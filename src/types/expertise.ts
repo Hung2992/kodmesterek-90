@@ -1,5 +1,5 @@
 
-import React from 'react';
+import { LucideIcon } from "lucide-react";
 
 export interface Skill {
   name: string;
@@ -11,7 +11,7 @@ export interface Skill {
 export interface SkillCategory {
   id: string;
   name: string;
-  icon: React.ReactNode;
+  icon: LucideIcon;
   skills: Skill[];
 }
 

@@ -8,11 +8,13 @@ interface SkillCategoryProps {
 }
 
 export function SkillCategoryComponent({ category }: SkillCategoryProps) {
+  const Icon = category.icon;
+  
   return (
     <div className="bg-nexus p-4 rounded-lg">
       <div className="flex items-center mb-3">
         <div className="p-2 rounded-full bg-nexus-primary/20 text-nexus-primary mr-2">
-          {category.icon}
+          <Icon className="h-5 w-5" />
         </div>
         <h3 className="font-medium">{category.name}</h3>
       </div>

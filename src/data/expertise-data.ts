@@ -1,13 +1,12 @@
 
-import React from 'react';
-import { Brain, Code, Shield, Leaf, LineChart, Database } from "lucide-react";
+import { Brain, Code, Shield, Leaf, Database } from "lucide-react";
 import { SkillCategory, MemberTraining } from "../types/expertise";
 
 export const skillCategories: SkillCategory[] = [
   {
     id: 'security',
     name: 'Kiberbiztonság',
-    icon: <Shield className="h-5 w-5" />,
+    icon: Shield,
     skills: [
       { name: 'End-to-end titkosítás', level: 90 },
       { name: 'Hálózati biztonság', level: 85 },
@@ -18,7 +17,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'blockchain',
     name: 'Blockchain',
-    icon: <Database className="h-5 w-5" />,
+    icon: Database,
     skills: [
       { name: 'Smart kontraktok', level: 85, certification: 'Ethereum Certified Developer' },
       { name: 'DeFi rendszerek', level: 70, inTraining: true },
@@ -29,7 +28,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'ai',
     name: 'Mesterséges intelligencia',
-    icon: <Brain className="h-5 w-5" />,
+    icon: Brain,
     skills: [
       { name: 'Prediktív elemzés', level: 80 },
       { name: 'Gépi tanulás modellek', level: 75, certification: 'ML Engineer' },
@@ -40,7 +39,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'sustainability',
     name: 'Fenntarthatóság',
-    icon: <Leaf className="h-5 w-5" />,
+    icon: Leaf,
     skills: [
       { name: 'Zöld energiaforrások', level: 70 },
       { name: 'Energiahatékonyság', level: 65, inTraining: true },
@@ -51,7 +50,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'dev',
     name: 'Fejlesztés',
-    icon: <Code className="h-5 w-5" />,
+    icon: Code,
     skills: [
       { name: 'Frontend fejlesztés', level: 90, certification: 'React Expert' },
       { name: 'Backend rendszerek', level: 85 },
