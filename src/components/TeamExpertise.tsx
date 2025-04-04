@@ -1,14 +1,15 @@
 
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Cpu, BookOpen, Shield } from "lucide-react";
+import { Cpu, BookOpen, Shield, UserX } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { SkillsTab } from './expertise/SkillsTab';
 import { TrainingTab } from './expertise/TrainingTab';
 import { QuantumTab } from './expertise/QuantumTab';
+import { ThreatDetection } from './quantum/ThreatDetection';
 
 export function TeamExpertise() {
-  const [activeTab, setActiveTab] = useState<'skills' | 'training' | 'quantum'>('skills');
+  const [activeTab, setActiveTab] = useState<'skills' | 'training' | 'quantum' | 'threats'>('skills');
   
   return (
     <Card className="bg-nexus-muted border-nexus-muted h-full">
@@ -43,6 +44,18 @@ export function TeamExpertise() {
             <button 
               className={cn(
                 "px-3 py-1 text-xs rounded-md",
+                activeTab === 'threats' 
+                  ? "bg-red-600 text-white" 
+                  : "bg-nexus hover:bg-nexus/80"
+              )}
+              onClick={() => setActiveTab('threats')}
+            >
+              <UserX className="h-3.5 w-3.5 inline mr-1" />
+              Fenyegetések
+            </button>
+            <button 
+              className={cn(
+                "px-3 py-1 text-xs rounded-md",
                 activeTab === 'training' 
                   ? "bg-nexus-primary text-white" 
                   : "bg-nexus hover:bg-nexus/80"
@@ -57,7 +70,9 @@ export function TeamExpertise() {
       </CardHeader>
       <CardContent className="p-0">
         {activeTab === 'skills' ? <SkillsTab /> : 
-         activeTab === 'quantum' ? <QuantumTab /> : <TrainingTab />}
+         activeTab === 'quantum' ? <QuantumTab /> : 
+         activeTab === 'threats' ? <ThreatDetection /> :
+         <TrainingTab />}
       </CardContent>
     </Card>
   );
