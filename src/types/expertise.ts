@@ -1,4 +1,6 @@
 
+import React from 'react';
+
 export interface Skill {
   name: string;
   level: number;

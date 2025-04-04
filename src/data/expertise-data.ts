@@ -1,4 +1,5 @@
 
+import React from 'react';
 import { Brain, Code, Shield, Leaf, LineChart, Database } from "lucide-react";
 import { SkillCategory, MemberTraining } from "../types/expertise";
 
