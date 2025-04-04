@@ -1,5 +1,5 @@
 
-import { cn } from './utils';
+import { cn } from '@/lib/utils';
 import { SecurityLevel, SecurityClearanceLevel } from '@/types/expertise';
 
 export function getSkillLevelClass(level: number) {
