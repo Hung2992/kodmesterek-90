@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,10 +16,16 @@ interface ProcessStep {
   dependencies?: number[];
 }
 
+interface StepGroup {
+  id: string;
+  name: string;
+  steps: ProcessStep[];
+}
+
 export function ProcessSteps() {
   const [visibleGroup, setVisibleGroup] = useState<string>('operations');
   
-  const stepGroups = [
+  const stepGroups: StepGroup[] = [
     {
       id: 'operations',
       name: 'Műveleti folyamat',
@@ -195,7 +200,7 @@ export function ProcessSteps() {
     }
   }
   
-  function getStatusClass(status: StepStatus) {
+  function getStatusClass(status: StepStatus): string {
     switch(status) {
       case 'completed':
         return "bg-green-500";
@@ -208,7 +213,7 @@ export function ProcessSteps() {
     }
   }
 
-  function getStatusText(status: StepStatus) {
+  function getStatusText(status: StepStatus): string {
     switch(status) {
       case 'completed':
         return "Kész";
