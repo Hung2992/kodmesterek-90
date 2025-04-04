@@ -8,6 +8,7 @@ import { WorldMap } from '@/components/WorldMap';
 import { EncryptedMessages } from '@/components/EncryptedMessages';
 import { TokenStatus } from '@/components/TokenStatus';
 import { ActiveProjects } from '@/components/ActiveProjects';
+import { BlockchainTransactions } from '@/components/BlockchainTransactions';
 
 const Index = () => {
   return (
@@ -25,6 +26,8 @@ const Index = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 space-y-6">
                 <GlobalChallenges />
+                
+                <BlockchainTransactions />
                 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <WorldMap />
