@@ -6,6 +6,7 @@ export interface Skill {
   level: number;
   certification?: string;
   inTraining?: boolean;
+  securityClearance?: SecurityClearanceLevel;
 }
 
 export interface SkillCategory {
@@ -13,6 +14,7 @@ export interface SkillCategory {
   name: string;
   icon: LucideIcon;
   skills: Skill[];
+  securityLevel?: SecurityLevel;
 }
 
 export interface MemberTraining {
@@ -21,3 +23,6 @@ export interface MemberTraining {
   progress: number;
   completionDate: string;
 }
+
+export type SecurityLevel = 'normal' | 'confidential' | 'secret' | 'top-secret';
+export type SecurityClearanceLevel = 'L1' | 'L2' | 'L3' | 'L4' | 'L5';
