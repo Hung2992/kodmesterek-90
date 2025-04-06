@@ -73,6 +73,20 @@ export function EncryptedMessages() {
     });
   };
 
+  const handleDeleteMessage = (id: number) => {
+    setMessages(messages.map(message => 
+      message.id === id 
+        ? { ...message, isDeleted: true } 
+        : message
+    ));
+    
+    toast({
+      title: "Üzenet törölve",
+      description: "Az üzenet sikeresen törölve lett.",
+      duration: 3000,
+    });
+  };
+
   const toggleEncrypted = () => setShowEncrypted(!showEncrypted);
   
   return (
@@ -95,7 +109,11 @@ export function EncryptedMessages() {
         </div>
       </CardHeader>
       <CardContent className="flex-1 overflow-hidden flex flex-col p-0">
-        <MessageList messages={messages} showEncrypted={showEncrypted} />
+        <MessageList 
+          messages={messages} 
+          showEncrypted={showEncrypted} 
+          onDeleteMessage={handleDeleteMessage} 
+        />
         <MessageForm onSendMessage={handleSendMessage} />
       </CardContent>
     </Card>

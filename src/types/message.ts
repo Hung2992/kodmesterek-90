@@ -9,4 +9,5 @@ export interface Message {
   encrypted: boolean;
   isOwn: boolean;
   securityLevel?: 'high' | 'medium' | 'low';
+  isDeleted?: boolean;
 }

@@ -3,20 +3,32 @@ import React from 'react';
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Lock, Shield, AlertTriangle } from "lucide-react";
+import { Lock, Shield, AlertTriangle, Trash2 } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { Message } from '@/types/message';
+import { Button } from "@/components/ui/button";
 
 interface MessageItemProps {
   message: Message;
   showEncrypted: boolean;
+  onDelete: (id: number) => void;
 }
 
-export function MessageItem({ message, showEncrypted }: MessageItemProps) {
+export function MessageItem({ message, showEncrypted, onDelete }: MessageItemProps) {
+  if (message.isDeleted) {
+    return (
+      <div className="flex items-center justify-center my-2">
+        <span className="text-xs text-muted-foreground italic px-2 py-1 bg-muted/30 rounded">
+          Üzenet törölve
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div 
       className={cn(
-        "flex items-start gap-2",
+        "flex items-start gap-2 group",
         message.isOwn ? "flex-row-reverse" : ""
       )}
     >
@@ -26,7 +38,7 @@ export function MessageItem({ message, showEncrypted }: MessageItemProps) {
         </AvatarFallback>
       </Avatar>
       
-      <div className="space-y-1 max-w-[80%]">
+      <div className="space-y-1 max-w-[80%] relative">
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium">{message.sender}</span>
           <span className="text-xs text-muted-foreground">{message.timestamp}</span>
@@ -44,6 +56,18 @@ export function MessageItem({ message, showEncrypted }: MessageItemProps) {
         )}>
           {showEncrypted && message.encryptedContent ? message.encryptedContent : message.content}
         </div>
+        
+        {message.isOwn && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="absolute -right-10 top-0 opacity-0 group-hover:opacity-100 transition-opacity"
+            onClick={() => onDelete(message.id)}
+            title="Üzenet törlése"
+          >
+            <Trash2 className="h-4 w-4 text-destructive" />
+          </Button>
+        )}
       </div>
     </div>
   );
