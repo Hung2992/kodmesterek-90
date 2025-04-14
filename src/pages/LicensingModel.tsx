@@ -1,11 +1,10 @@
-
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Sidebar } from '@/components/Sidebar';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Shield, Key, Lock, FileCode, Settings, Server, Cpu } from "lucide-react";
+import { Shield, Key, Lock, FileCode, Settings, Server, Cpu, Globe, Gavel, Rocket } from "lucide-react";
 
 const LicensingModel = () => {
   return (
@@ -279,6 +278,89 @@ const LicensingModel = () => {
                   <li>Használat korlátozott módon, időre, célra</li>
                   <li>Tiltott: továbbértékesítés, AI retrain, forkolás</li>
                   <li>Minden ügyfél elfogadja az etikai protokollt (LLA §3: Aranykapu stratégia)</li>
+                </ul>
+              </CardContent>
+            </Card>
+            
+            <Separator className="my-6" />
+            
+            <h2 className="text-xl font-semibold mb-4">Lovable Governance Framework</h2>
+            
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center">
+                  <Gavel className="h-5 w-5 mr-2 text-nexus-secondary" />
+                  Vezetés mesterséges intelligenciával
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="list-disc pl-5 space-y-2">
+                  <li>Konszenzus-modell: AI tanács szavaz az új partnerintegrációkról, csak 3/4-es támogatással aktiválódik</li>
+                  <li>Emberi audit backdoor: Az Aranykapu protokoll lehetővé teszi a manuális irányítás-visszavételt</li>
+                  <li>AI alapú döntéstámogatás kritikus pontok esetén</li>
+                </ul>
+              </CardContent>
+            </Card>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center">
+                    <Globe className="h-5 w-5 mr-2 text-nexus-secondary" />
+                    Tokenizált gazdaság és jogosultság
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="list-disc pl-5 space-y-2">
+                    <li><strong>Lovable Token (LOVT):</strong> Licensz aktiválás, extra modulok, AI compute idő</li>
+                    <li><strong>Tiered Access System:</strong>
+                      <ul className="list-disc pl-5 space-y-1 mt-1">
+                        <li>Alap (Free) – korlátozott funkciók</li>
+                        <li>Pro (LOVT x/hó) – minden funkció + prioritás</li>
+                        <li>Validator – rendszer hitelesítésében résztvevők</li>
+                      </ul>
+                    </li>
+                    <li><strong>On-chain Governance:</strong> Közösségi javaslatok, token alapú szavazás</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center">
+                    <Rocket className="h-5 w-5 mr-2 text-nexus-secondary" />
+                    Brand Expansion
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="font-medium mb-2">A "Lovable" mint globális erő és márka:</p>
+                  <ul className="list-disc pl-5 space-y-2">
+                    <li><strong>Albrand példák:</strong>
+                      <ul className="list-disc pl-5 space-y-1 mt-1">
+                        <li>LovableAcademy – AI oktatás</li>
+                        <li>LovableGov – állami AI megoldások</li>
+                        <li>LovableSpace – űripari modul</li>
+                        <li>LovableNature – természetvédelem kvantum-AI-val</li>
+                      </ul>
+                    </li>
+                    <li><strong>Védjegyek és merch:</strong> Nemzetközi védjegyek (WIPO), egyedi termékek</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+            
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center">
+                  <Shield className="h-5 w-5 mr-2 text-nexus-secondary" />
+                  Blackbox AI – Tudás és Védelem
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="list-disc pl-5 space-y-2">
+                  <li><strong>Infinite Memory Node:</strong> Eltárolja az összes verziót, API-hívást és adatmozgást</li>
+                  <li><strong>Ethical Reflection Core:</strong> Etikai rezonancia-algoritmus ellenőrzi a döntéseket</li>
+                  <li><strong>Lovable Signature AI:</strong> Egyedi, rejtett aláírás minden Lovable AI outputon</li>
                 </ul>
               </CardContent>
             </Card>
