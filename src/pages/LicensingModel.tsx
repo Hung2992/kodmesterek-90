@@ -13,6 +13,7 @@ import { SecurityLayer } from '@/components/licensing/SecurityLayer';
 import { FutureStrategy } from '@/components/licensing/FutureStrategy';
 import { EconomicMap } from '@/components/licensing/EconomicMap';
 import { SocialImpact } from '@/components/licensing/SocialImpact';
+import { LicenseAgreement } from '@/components/licensing/LicenseAgreement';
 
 const LicensingModel = () => {
   return (
@@ -28,6 +29,9 @@ const LicensingModel = () => {
             </div>
             
             <LicenseBlueprint />
+            <Separator className="my-6" />
+            
+            <LicenseAgreement />
             <Separator className="my-6" />
             
             <LicenseTypes />
