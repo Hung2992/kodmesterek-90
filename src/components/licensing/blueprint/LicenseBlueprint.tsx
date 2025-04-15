@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { City, Cpu, Key, Shield, Token } from "lucide-react";
+import { Globe, Shield, Laptop } from "lucide-react";
 import { ZoneMap } from './ZoneMap';
 import { TokenFlow } from './TokenFlow';
 import { ValidatorNetwork } from './ValidatorNetwork';

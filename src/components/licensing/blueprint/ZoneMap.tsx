@@ -1,14 +1,13 @@
-
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { City, Shield, Laptop, Globe } from "lucide-react";
+import { Globe, Shield, Laptop } from "lucide-react";
 
 export function ZoneMap() {
   return (
     <Card className="relative overflow-hidden">
       <CardHeader className="pb-2">
         <CardTitle className="text-lg flex items-center">
-          <City className="h-5 w-5 mr-2 text-nexus-secondary" />
+          <Globe className="h-5 w-5 mr-2 text-nexus-secondary" />
           License City Zones
         </CardTitle>
       </CardHeader>

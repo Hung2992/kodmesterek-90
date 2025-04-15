@@ -1,14 +1,14 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Token, ArrowRight } from "lucide-react";
+import { Globe, ArrowRight } from "lucide-react";
 
 export function TokenFlow() {
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-lg flex items-center">
-          <Token className="h-5 w-5 mr-2 text-nexus-secondary" />
+          <Globe className="h-5 w-5 mr-2 text-nexus-secondary" />
           Token Flow System
         </CardTitle>
       </CardHeader>
