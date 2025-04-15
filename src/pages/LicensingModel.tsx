@@ -10,6 +10,7 @@ import { SecurityLayer } from '@/components/licensing/SecurityLayer';
 import { FutureStrategy } from '@/components/licensing/FutureStrategy';
 import { EconomicMap } from '@/components/licensing/EconomicMap';
 import { SocialImpact } from '@/components/licensing/SocialImpact';
+import { LicenseBlueprint } from '@/components/licensing/blueprint/LicenseBlueprint';
 
 const LicensingModel = () => {
   return (
@@ -25,7 +26,7 @@ const LicensingModel = () => {
               <Badge className="bg-nexus-primary text-white">Lovable AI & Quantum2025Mind</Badge>
             </div>
             
-            <LicensingStructure />
+            <LicenseBlueprint />
             <Separator className="my-6" />
             
             <SecurityLayer />
