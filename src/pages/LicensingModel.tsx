@@ -5,6 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Shield, Key, Lock, FileCode, Settings, Server, Cpu, Globe, Gavel, Rocket } from "lucide-react";
+import { LicensingStructure } from '@/components/licensing/LicensingStructure';
+import { SecurityLayer } from '@/components/licensing/SecurityLayer';
+import { FutureStrategy } from '@/components/licensing/FutureStrategy';
+import { EconomicMap } from '@/components/licensing/EconomicMap';
+import { SocialImpact } from '@/components/licensing/SocialImpact';
 
 const LicensingModel = () => {
   return (
@@ -19,6 +24,21 @@ const LicensingModel = () => {
               <h1 className="text-2xl font-bold">Licensing Model Blueprint</h1>
               <Badge className="bg-nexus-primary text-white">Lovable AI & Quantum2025Mind</Badge>
             </div>
+            
+            <LicensingStructure />
+            <Separator className="my-6" />
+            
+            <SecurityLayer />
+            <Separator className="my-6" />
+            
+            <FutureStrategy />
+            <Separator className="my-6" />
+            
+            <EconomicMap />
+            <Separator className="my-6" />
+            
+            <SocialImpact />
+            <Separator className="my-6" />
             
             <Card>
               <CardHeader className="pb-2">
