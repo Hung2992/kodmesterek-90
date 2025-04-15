@@ -4,6 +4,7 @@ import { Navbar } from '@/components/Navbar';
 import { Sidebar } from '@/components/Sidebar';
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { LicenseBlueprint } from '@/components/licensing/blueprint/LicenseBlueprint';
 import { LicenseTypes } from '@/components/licensing/LicenseTypes';
 import { TechnicalProtection } from '@/components/licensing/TechnicalProtection';
 import { BusinessModel } from '@/components/licensing/BusinessModel';
@@ -12,7 +13,6 @@ import { SecurityLayer } from '@/components/licensing/SecurityLayer';
 import { FutureStrategy } from '@/components/licensing/FutureStrategy';
 import { EconomicMap } from '@/components/licensing/EconomicMap';
 import { SocialImpact } from '@/components/licensing/SocialImpact';
-import { LicenseBlueprint } from '@/components/licensing/blueprint/LicenseBlueprint';
 
 const LicensingModel = () => {
   return (
