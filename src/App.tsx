@@ -6,6 +6,7 @@ import Index from './pages/Index';
 import LicensingModel from './pages/LicensingModel';
 import NotFound from './pages/NotFound';
 import QuantumHustle from './pages/QuantumHustle';
+import ShadowLayerWhitepaper from './pages/ShadowLayerWhitepaper';
 
 const App = () => {
   return (
@@ -14,6 +15,7 @@ const App = () => {
         <Route path="/" element={<Index />} />
         <Route path="/licensing" element={<LicensingModel />} />
         <Route path="/quantum-hustle" element={<QuantumHustle />} />
+        <Route path="/shadow-layer-whitepaper" element={<ShadowLayerWhitepaper />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Toaster />

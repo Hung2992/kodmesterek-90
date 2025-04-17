@@ -1,13 +1,16 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { Sidebar } from '@/components/Sidebar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { QuantumRoadmap } from '@/components/quantum/QuantumRoadmap';
 import { QuantumPitchDeck } from '@/components/quantum/QuantumPitchDeck';
 import { QBankShield } from '@/components/quantum/QBankShield';
+import { FileText } from 'lucide-react';
 
 const QuantumHustle = () => {
   return (
@@ -22,7 +25,15 @@ const QuantumHustle = () => {
                 <h1 className="text-2xl font-bold">Quantum2025Mind AI</h1>
                 <p className="text-muted-foreground">The Future of Cybersecurity & Privacy</p>
               </div>
-              <Badge className="bg-purple-700 text-white">Quantum Hustle Project</Badge>
+              <div className="flex items-center gap-2">
+                <Badge className="bg-purple-700 text-white">Quantum Hustle Project</Badge>
+                <Link to="/shadow-layer-whitepaper">
+                  <Button variant="outline" size="sm" className="flex items-center gap-1">
+                    <FileText className="h-4 w-4" />
+                    ShadowLayer Whitepaper
+                  </Button>
+                </Link>
+              </div>
             </div>
             
             <Tabs defaultValue="pitch">
