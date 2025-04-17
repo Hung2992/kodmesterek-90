@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Rocket, Shield, Cpu, Database, Lock, Brain } from "lucide-react";
+import { Rocket, Shield, Cpu, Database, Lock, Brain, Globe, Coins, Users } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 
@@ -25,6 +25,8 @@ export function QuantumRoadmap() {
               <li>Zero-Knowledge kvantum rezisztens autentikáció</li>
               <li>Adattárolás kvantum-safe titkosítással (lattice alapú)</li>
               <li>AI-alapú anomália detektálás (pénzügyi csalás vagy adatmanipuláció)</li>
+              <li>Blockchain audit rendszer a tranzakciók naplózására</li>
+              <li>QuantumCreditX (QCX) token integráció előkészítése</li>
             </ul>
           </div>
           
@@ -32,29 +34,42 @@ export function QuantumRoadmap() {
             <h3 className="text-md font-semibold mb-2">Fejlesztési Ütemterv</h3>
             <div className="space-y-4">
               <div>
-                <h4 className="font-medium">Fázis 1 – Proto (0-1 hónap)</h4>
+                <h4 className="font-medium">2023 Q4 – Proto Fázis</h4>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>UX/UI mockup</li>
                   <li>Modul struktúra + technológiai stack meghatározása</li>
                   <li>Git repo, CI/CD alap beállítás</li>
+                  <li>Lovable License Protocol integrációs terv</li>
                 </ul>
               </div>
               
               <div>
-                <h4 className="font-medium">Fázis 2 – MVP Core (2-3 hónap)</h4>
+                <h4 className="font-medium">2024 Q1/Q2 – MVP Core</h4>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Kvantum-rezisztens crypto integráció (NIST post-quantum algo)</li>
                   <li>AI anomaly detection modul (pénzmozgás elemzés)</li>
-                  <li>API gateway + dashboard mock</li>
+                  <li>API gateway + dashboard implementáció</li>
+                  <li>Első pilot partnerek bevonása (demo bank / sandbox)</li>
                 </ul>
               </div>
               
               <div>
-                <h4 className="font-medium">Fázis 3 – Beta teszt (4-5 hónap)</h4>
+                <h4 className="font-medium">2024 Q3/Q4 – Piaci Terjeszkedés</h4>
                 <ul className="list-disc pl-5 space-y-1">
-                  <li>Pilot partner bevonása (demo bank / sandbox)</li>
-                  <li>Visszajelzés, finomítás</li>
-                  <li>ICO vagy grant pályázat</li>
+                  <li>Teljes funkcionalitású QBankShield piacra dobása</li>
+                  <li>QuantumCreditX (QCX) token rendszer aktiválása</li>
+                  <li>Nemzetközi partnerségek kialakítása</li>
+                  <li>Validátor hálózat kiépítése</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4 className="font-medium">2025 – Teljes Ökoszisztéma</h4>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>LovableCoin (LOV) bevezetése</li>
+                  <li>További modulok aktiválása</li>
+                  <li>Globális terjeszkedés</li>
+                  <li>Lovable Nation projekt előkészítése</li>
                 </ul>
               </div>
             </div>
@@ -66,48 +81,7 @@ export function QuantumRoadmap() {
         <CardHeader className="pb-2">
           <CardTitle className="text-lg flex items-center">
             <Cpu className="h-5 w-5 mr-2 text-nexus-secondary" />
-            MVP Képességek
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="list-disc pl-5 space-y-3">
-            <li>
-              <div className="font-medium">Kvantumellenálló Kriptográfia</div>
-              <p className="text-sm text-muted-foreground pl-2">
-                1.0 verzió: Kyber alapú titkosítás, biztosítva a hosszú távú adatvédelmet.
-                Esetleg egy kezdeti demo: "Kvantumbiztos tranzakció" grafikus megjelenítése.
-              </p>
-            </li>
-            <li>
-              <div className="font-medium">Beépített Anomáliadetektálás</div>
-              <p className="text-sm text-muted-foreground pl-2">
-                Alap mesterséges intelligenciával (gépi tanulás), amely figyeli a tranzakciók 
-                mintáit és jelez, ha gyanús tevékenységet észlel.
-                Kezdetben rule-based, később AI modellek folyamatosan fejlődnek.
-              </p>
-            </li>
-            <li>
-              <div className="font-medium">Blockchain Integráció</div>
-              <p className="text-sm text-muted-foreground pl-2">
-                Alap tranzakciók és nyilvántartások elosztott rendszeren (csak a kritikus adatok).
-              </p>
-            </li>
-            <li>
-              <div className="font-medium">Konzultációs AI Chatbot</div>
-              <p className="text-sm text-muted-foreground pl-2">
-                "QuantumBank Assistant" – egy egyszerű AI segít a felhasználóknak 
-                a biztonsági lehetőségek és tranzakciók világában.
-              </p>
-            </li>
-          </ul>
-        </CardContent>
-      </Card>
-      
-      <Card className="mb-6">
-        <CardHeader className="pb-2">
-          <CardTitle className="text-lg flex items-center">
-            <Database className="h-5 w-5 mr-2 text-nexus-secondary" />
-            További Modulok
+            Moduláris Felépítés
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -118,28 +92,39 @@ export function QuantumRoadmap() {
                   <th className="text-left p-2 border-b">Modul neve</th>
                   <th className="text-left p-2 border-b">Rövid leírás</th>
                   <th className="text-left p-2 border-b">Monetizációs lehetőség</th>
+                  <th className="text-left p-2 border-b">Várható indulás</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-2 border-b">QBlueComm</td>
+                  <td className="p-2 border-b font-medium">QBankShield</td>
+                  <td className="p-2 border-b">Kvantum-rezisztens titkosítás pénzügyi adatokhoz</td>
+                  <td className="p-2 border-b">Licensz bankoknak / fintechnek</td>
+                  <td className="p-2 border-b">2024 Q1</td>
+                </tr>
+                <tr>
+                  <td className="p-2 border-b font-medium">QBlueComm</td>
                   <td className="p-2 border-b">Kvantum Bluetooth alternatíva ultra-biztonságos kommunikációhoz</td>
                   <td className="p-2 border-b">Patent, OEM, B2G</td>
+                  <td className="p-2 border-b">2024 Q3</td>
                 </tr>
                 <tr>
-                  <td className="p-2 border-b">Q-DisasterAI</td>
+                  <td className="p-2 border-b font-medium">Q-DisasterAI</td>
                   <td className="p-2 border-b">Kvantum-AI vészhelyzetkezelés / prediktív rendszer</td>
                   <td className="p-2 border-b">EU grant, Gov pilot</td>
+                  <td className="p-2 border-b">2024 Q4</td>
                 </tr>
                 <tr>
-                  <td className="p-2 border-b">QuantumPoliceIntel</td>
+                  <td className="p-2 border-b font-medium">QPoliceMind</td>
                   <td className="p-2 border-b">Bűnüldöző szerveknek kvantum-alapú döntéshozó asszisztens</td>
                   <td className="p-2 border-b">State funding, Gov deal</td>
+                  <td className="p-2 border-b">2025 Q1</td>
                 </tr>
                 <tr>
-                  <td className="p-2 border-b">Q-CryptID</td>
+                  <td className="p-2 border-b font-medium">QCryptID</td>
                   <td className="p-2 border-b">Decentralizált kvantum ID és hozzáférés-kezelés</td>
                   <td className="p-2 border-b">Web3 integráció, licensz</td>
+                  <td className="p-2 border-b">2025 Q2</td>
                 </tr>
               </tbody>
             </table>
@@ -147,37 +132,123 @@ export function QuantumRoadmap() {
         </CardContent>
       </Card>
       
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg flex items-center">
+              <Coins className="h-5 w-5 mr-2 text-nexus-secondary" />
+              Token Ökoszisztéma
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-medium">QuantumCreditX (QCX)</h3>
+                <p className="text-sm text-muted-foreground mb-2">
+                  Belső modul és fizetési token a Quantum2025Mind AI ökoszisztémában
+                </p>
+                <ul className="list-disc pl-5 text-sm">
+                  <li>Modul-hozzáférések tokenizálása</li>
+                  <li>API-hívások és szolgáltatások elszámolása</li>
+                  <li>Tranzakciók auditálása és nyomon követése</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h3 className="font-medium">LovableCoin (LOV)</h3>
+                <p className="text-sm text-muted-foreground mb-2">
+                  Az egész Lovable License ökoszisztéma átfogó tokenje (2025)
+                </p>
+                <ul className="list-disc pl-5 text-sm">
+                  <li>Quantum2025Mind AI modulok közötti átjárhatóság</li>
+                  <li>Lovable License validáció és jogosultságkezelés</li>
+                  <li>Globális partnerek közötti elszámolás</li>
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg flex items-center">
+              <Globe className="h-5 w-5 mr-2 text-nexus-secondary" />
+              Lovable Nation Integráció
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm mb-3">
+              A Quantum2025Mind AI a tervezett Lovable Nation ökoszisztéma biztonsági alapjait képezi, egy 
+              decentralizált, kvantum-rezisztens infrastruktúrát biztosítva.
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="bg-purple-50 p-3 rounded">
+                <h3 className="text-sm font-medium text-purple-800 mb-1">Technológiai Zóna</h3>
+                <p className="text-xs">
+                  AI, kvantumtechnológia, földtudomány rendszerek biztonsági magja
+                </p>
+              </div>
+              
+              <div className="bg-blue-50 p-3 rounded">
+                <h3 className="text-sm font-medium text-blue-800 mb-1">Orvostudomány Zóna</h3>
+                <p className="text-xs">
+                  Egészségügyi adatok és AI-diagnosztika védelmi rendszere
+                </p>
+              </div>
+              
+              <div className="bg-green-50 p-3 rounded">
+                <h3 className="text-sm font-medium text-green-800 mb-1">Űrtechnológia Zóna</h3>
+                <p className="text-xs">
+                  Űrészlelési és földi védelem kommunikációs biztonsági rétege
+                </p>
+              </div>
+              
+              <div className="bg-amber-50 p-3 rounded">
+                <h3 className="text-sm font-medium text-amber-800 mb-1">Lovable Gate</h3>
+                <p className="text-xs">
+                  Központi validációs és biztonsági átjáró az összes zóna között
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+      
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-lg flex items-center">
-            <Rocket className="h-5 w-5 mr-2 text-nexus-secondary" />
-            Monetizálási Stratégiák
+            <Users className="h-5 w-5 mr-2 text-nexus-secondary" />
+            Stratégiai Partnerségek
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-medium">Freemium Model</h3>
-              <p className="text-sm text-muted-foreground">
-                Az alapfunkciók ingyenesek (tranzakciós limitációk), de prémium szolgáltatásokat 
-                kínálunk az adatok erősebb védelme, AI konzultáció, és a magasabb tranzakciók esetén.
-              </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="border p-4 rounded-lg">
+              <h3 className="font-medium mb-2">Akadémiai Szféra</h3>
+              <ul className="list-disc pl-5 text-sm space-y-1">
+                <li>Kvantuminformatikai kutatóközpontok</li>
+                <li>Kriptográfiai műhelyek</li>
+                <li>AI biztonsági laboratóriumok</li>
+              </ul>
             </div>
             
-            <div>
-              <h3 className="font-medium">Transaction Fees (Mini)</h3>
-              <p className="text-sm text-muted-foreground">
-                Mivel az MVP-ben blockchain alapú megoldások is jönnek, alacsony tranzakciós díjak 
-                kerülnek alkalmazásra (mivel az adatvédelmet erősen garantáljuk).
-              </p>
+            <div className="border p-4 rounded-lg">
+              <h3 className="font-medium mb-2">Ipari Partnerek</h3>
+              <ul className="list-disc pl-5 text-sm space-y-1">
+                <li>Fintech cégek és bankok</li>
+                <li>Telekommunikációs vállalatok</li>
+                <li>Védelmi ipari szereplők</li>
+              </ul>
             </div>
             
-            <div>
-              <h3 className="font-medium">Enterprise Sales (Custom Solutions)</h3>
-              <p className="text-sm text-muted-foreground">
-                Piaci igény szerint specializált vállalati megoldások. Az AI+Quantum titkosítási 
-                lehetőségek iránti kereslet folyamatosan növekvő, így vállalati integrációra is építhetünk.
-              </p>
+            <div className="border p-4 rounded-lg">
+              <h3 className="font-medium mb-2">Kormányzati Kapcsolatok</h3>
+              <ul className="list-disc pl-5 text-sm space-y-1">
+                <li>Kibervédelmi ügynökségek</li>
+                <li>Kritikus infrastruktúra biztonsági szervek</li>
+                <li>Nemzeti adatvédelmi hatóságok</li>
+              </ul>
             </div>
           </div>
         </CardContent>

@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Shield, Database, Lock, Fingerprint, BarChart, AlertTriangle } from "lucide-react";
+import { Shield, Database, Lock, Fingerprint, BarChart, AlertTriangle, Brain, Cpu, Coins } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { logSecurityEvent } from "@/utils/quantum-security-utils";
@@ -21,7 +21,10 @@ export function QBankShield() {
   return (
     <>
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">QBankShield - MVP</h2>
+        <div>
+          <h2 className="text-xl font-semibold">QBankShield - MVP</h2>
+          <p className="text-sm text-muted-foreground">Quantum2025Mind AI első modulja</p>
+        </div>
         <Badge className="bg-blue-500">Aktív Fejlesztés</Badge>
       </div>
       
@@ -63,7 +66,7 @@ export function QBankShield() {
             </div>
             
             <div className="flex items-start space-x-2">
-              <AlertTriangle className="h-5 w-5 text-blue-600 mt-0.5" />
+              <Brain className="h-5 w-5 text-blue-600 mt-0.5" />
               <div>
                 <h3 className="font-medium">AI Anomália-detektálás</h3>
                 <p className="text-sm text-muted-foreground">
@@ -75,7 +78,7 @@ export function QBankShield() {
             <div className="flex items-start space-x-2">
               <Database className="h-5 w-5 text-blue-600 mt-0.5" />
               <div>
-                <h3 className="font-medium">Biztonsági Audit Napló</h3>
+                <h3 className="font-medium">Blockchain Audit Napló</h3>
                 <p className="text-sm text-muted-foreground">
                   Megváltoztathatatlan biztonsági eseménynapló blockchain technológiával.
                 </p>
@@ -85,7 +88,7 @@ export function QBankShield() {
           
           <div className="bg-blue-50 p-4 rounded-lg mb-6">
             <h3 className="font-medium text-blue-800 mb-2 flex items-center">
-              <Lock className="h-4 w-4 mr-2" />
+              <Cpu className="h-4 w-4 mr-2" />
               Technikai Specifikációk
             </h3>
             <ul className="list-disc pl-5 text-sm text-blue-900 space-y-1">
@@ -94,6 +97,7 @@ export function QBankShield() {
               <li>TensorFlow alapú anomália-detekciós modellek</li>
               <li>API-first architektúra a könnyű integrációért</li>
               <li>ISO 27001 és GDPR-kompatibilis</li>
+              <li>QuantumCreditX (QCX) token-rendszer integrációs lehetőség</li>
             </ul>
           </div>
           
@@ -118,47 +122,124 @@ export function QBankShield() {
         </CardContent>
       </Card>
       
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg flex items-center">
+              <Shield className="h-5 w-5 mr-2 text-nexus-secondary" />
+              Célpiac és Használati Esetek
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-medium mb-2">1. Pénzintézetek</h3>
+                <p className="text-sm mb-2">
+                  Bankok, befektetési alapok és biztosítók számára kvantumellenálló 
+                  tranzakciós rendszerek és adattárolás.
+                </p>
+                <div className="bg-gray-100 p-3 rounded text-sm">
+                  <span className="font-medium">Használati eset:</span> Ügyfél-hitelesítés és 
+                  tranzakció-validálás kvantumbiztos módszerekkel, érzékeny pénzügyi adatok védelme.
+                </div>
+              </div>
+              
+              <div>
+                <h3 className="font-medium mb-2">2. Fintechek</h3>
+                <p className="text-sm mb-2">
+                  Fizetési rendszerek és digitális pénztárcák számára jövőbiztos biztonsági réteg.
+                </p>
+                <div className="bg-gray-100 p-3 rounded text-sm">
+                  <span className="font-medium">Használati eset:</span> Mobil fizetési megoldások 
+                  kvantumellenálló titkosítása, nemzetközi tranzakciók védelme.
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg flex items-center">
+              <Coins className="h-5 w-5 mr-2 text-nexus-secondary" />
+              Monetizáció és Árazás
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-medium mb-2">Licensz Modell</h3>
+                <p className="text-sm mb-2">
+                  Skálázható árazás az ügyfél mérete és igénye szerint.
+                </p>
+                <div className="bg-gray-100 p-3 rounded text-sm">
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <p className="font-medium">Alap csomag:</p>
+                      <p>200.000 Ft/hó</p>
+                    </div>
+                    <div>
+                      <p className="font-medium">Enterprise:</p>
+                      <p>1-3M Ft/hó</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <h3 className="font-medium mb-2">Token-alapú Tranzakciók</h3>
+                <p className="text-sm mb-2">
+                  QuantumCreditX (QCX) tokenek alapján történő díjazás.
+                </p>
+                <div className="bg-blue-50 p-3 rounded text-sm">
+                  <p>Várható ROI: 3 év alatt teljes megtérülés, 5 év alatt 10M+ € bevétel</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+      
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-lg flex items-center">
-            <Shield className="h-5 w-5 mr-2 text-nexus-secondary" />
-            Célpiac és Használati Esetek
+            <Lock className="h-5 w-5 mr-2 text-nexus-secondary" />
+            Lovable License Integráció
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-medium mb-2">1. Pénzintézetek</h3>
-              <p className="text-sm mb-2">
-                Bankok, befektetési alapok és biztosítók számára kvantumellenálló 
-                tranzakciós rendszerek és adattárolás.
+          <p className="mb-4">
+            A QBankShield a Lovable License Protocol alapján működik, ami biztosítja az etikus 
+            használatot és a technológia védelmét. Az integrációnak köszönhetően:
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-purple-50 p-4 rounded-lg">
+              <h3 className="font-medium text-purple-800 mb-2">Önvédelmi Rendszer</h3>
+              <p className="text-sm">
+                Beépített integritás-ellenőrzés és digitális vízjel, amely megakadályozza a jogosulatlan használatot.
               </p>
-              <div className="bg-gray-100 p-3 rounded text-sm">
-                <span className="font-medium">Használati eset:</span> Ügyfél-hitelesítés és 
-                tranzakció-validálás kvantumbiztos módszerekkel, érzékeny pénzügyi adatok védelme.
-              </div>
             </div>
             
-            <div>
-              <h3 className="font-medium mb-2">2. Fintechek</h3>
-              <p className="text-sm mb-2">
-                Fizetési rendszerek és digitális pénztárcák számára jövőbiztos biztonsági réteg.
+            <div className="bg-blue-50 p-4 rounded-lg">
+              <h3 className="font-medium text-blue-800 mb-2">Validátor Hálózat</h3>
+              <p className="text-sm">
+                Decentralizált jogosultság-ellenőrzés és hitelesítés a Lovable License alapján.
               </p>
-              <div className="bg-gray-100 p-3 rounded text-sm">
-                <span className="font-medium">Használati eset:</span> Mobil fizetési megoldások 
-                kvantumellenálló titkosítása, nemzetközi tranzakciók védelme.
-              </div>
             </div>
             
-            <div>
-              <h3 className="font-medium mb-2">3. Központi Bankok</h3>
-              <p className="text-sm mb-2">
-                Digitális jegybanki pénzek (CBDC) és kritikus infrastruktúra védelme.
+            <div className="bg-green-50 p-4 rounded-lg">
+              <h3 className="font-medium text-green-800 mb-2">White-label Lehetőségek</h3>
+              <p className="text-sm">
+                Partneri programok és testreszabás a Lovable License Agreement keretein belül.
               </p>
-              <div className="bg-gray-100 p-3 rounded text-sm">
-                <span className="font-medium">Használati eset:</span> Országos szintű 
-                pénzügyi rendszerek védelme kvantumtámadások ellen, makroprudenciális felügyelet.
-              </div>
+            </div>
+            
+            <div className="bg-amber-50 p-4 rounded-lg">
+              <h3 className="font-medium text-amber-800 mb-2">Etikus AI Használat</h3>
+              <p className="text-sm">
+                Garantáltan békés, fejlesztő, oktató és kollektív jövőépítő célokra limitált.
+              </p>
             </div>
           </div>
         </CardContent>
