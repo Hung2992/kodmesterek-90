@@ -14,7 +14,7 @@ import {
   Globe,
   Cpu,
   Coins,
-  Shield
+  Shield,  // Added this import
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
