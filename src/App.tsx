@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import Index from './pages/Index';
 import LicensingModel from './pages/LicensingModel';
 import NotFound from './pages/NotFound';
+import QuantumHustle from './pages/QuantumHustle';
 
 const App = () => {
   return (
@@ -12,6 +13,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/licensing" element={<LicensingModel />} />
+        <Route path="/quantum-hustle" element={<QuantumHustle />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Toaster />
