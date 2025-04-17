@@ -4,6 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Shield, Lock } from "lucide-react";
 
 export function WhitepaperHeader() {
+  // Format the current date as YYYY-MM-DD
+  const formattedDate = new Date().toISOString().split('T')[0];
+  
   return (
     <div className="mb-10 print:mb-6">
       <div className="flex items-center justify-center mb-8 print:mb-4">
@@ -33,7 +36,7 @@ export function WhitepaperHeader() {
           <p><strong>Author:</strong> Lovable Research Division</p>
         </div>
         <div className="text-right">
-          <p><strong>Created:</strong> {new Date().toLocaleDateString()}</p>
+          <p><strong>Created:</strong> {formattedDate}</p>
           <p><strong>Version:</strong> 1.0.0</p>
           <p><strong>Status:</strong> Confidential Release</p>
         </div>
