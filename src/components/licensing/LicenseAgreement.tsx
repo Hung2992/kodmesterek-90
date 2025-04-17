@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Shield, Token, GridIcon, Heart } from "lucide-react";
+import { FileText, Shield, Coins, GridIcon, Heart } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 export function LicenseAgreement() {
@@ -49,7 +49,7 @@ export function LicenseAgreement() {
       <Card className="mb-6">
         <CardHeader className="pb-2">
           <CardTitle className="text-lg flex items-center">
-            <Token className="h-5 w-5 mr-2 text-nexus-secondary" />
+            <Coins className="h-5 w-5 mr-2 text-nexus-secondary" />
             3. Tokenizációs Modell
           </CardTitle>
         </CardHeader>
