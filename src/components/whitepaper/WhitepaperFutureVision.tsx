@@ -7,6 +7,7 @@ import { GrowthSection } from './futureVision/GrowthSection';
 import { DecentralizedAISection } from './futureVision/DecentralizedAISection';
 import { GlobalExpansionSection } from './futureVision/GlobalExpansionSection';
 import { DigitalSovereigntySection } from './futureVision/DigitalSovereigntySection';
+import { FutureTechConceptsSection } from './futureVision/FutureTechConceptsSection';
 import { JoinBanner } from './futureVision/JoinBanner';
 
 export function WhitepaperFutureVision() {
@@ -26,6 +27,7 @@ export function WhitepaperFutureVision() {
       <DecentralizedAISection />
       <GlobalExpansionSection />
       <DigitalSovereigntySection />
+      <FutureTechConceptsSection />
       <JoinBanner />
     </section>
   );
