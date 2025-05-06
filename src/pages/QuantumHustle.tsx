@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { QuantumRoadmap } from '@/components/quantum/QuantumRoadmap';
 import { QuantumPitchDeck } from '@/components/quantum/QuantumPitchDeck';
 import { QBankShield } from '@/components/quantum/QBankShield';
-import { FileText } from 'lucide-react';
+import { FileText, Code } from 'lucide-react';
 
 const QuantumHustle = () => {
   return (
@@ -31,6 +31,12 @@ const QuantumHustle = () => {
                   <Button variant="outline" size="sm" className="flex items-center gap-1">
                     <FileText className="h-4 w-4" />
                     ShadowLayer Whitepaper
+                  </Button>
+                </Link>
+                <Link to="/quantum-mvp">
+                  <Button variant="secondary" size="sm" className="flex items-center gap-1">
+                    <Code className="h-4 w-4" />
+                    MVP Development
                   </Button>
                 </Link>
               </div>
