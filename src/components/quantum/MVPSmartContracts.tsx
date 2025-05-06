@@ -1,32 +1,32 @@
 
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { CodeBracket, Database, Shield, FileCode } from 'lucide-react';
+import { Code, Database, Shield, FileCode } from 'lucide-react';
 
 export function MVPSmartContracts() {
   return (
-    <>
-      <div className="mb-6">
+    <div className="space-y-6">
+      <div>
         <h2 className="text-xl font-semibold mb-2">Smart Contract Architecture</h2>
-        <p className="text-gray-600 mb-4">
-          The Quantum2025Mind AI platform utilizes several smart contracts to manage subscriptions, tokens, and secure auditing processes.
+        <p className="text-gray-500 mb-4">
+          Quantum2025Mind AI leverages secure, auditable smart contracts for token management,
+          subscription services, and audit trails.
         </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-lg flex items-center">
-              <Database className="h-5 w-5 mr-2 text-blue-600" />
-              SubscriptionManager Contract
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="p-4 bg-gray-50 rounded-md font-mono text-sm overflow-x-auto">
-              <pre className="whitespace-pre-wrap">
-{`pragma solidity ^0.8.0;
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <Card>
+            <CardContent className="pt-6">
+              <h3 className="text-lg font-medium flex items-center mb-3">
+                <Code className="h-5 w-5 mr-2 text-purple-600" />
+                SubscriptionManager Contract
+              </h3>
+              
+              <div className="bg-gray-50 p-4 rounded overflow-x-auto">
+                <pre className="text-sm text-gray-800">
+                  <code>{`// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.17;
 
 contract SubscriptionManager {
     struct Subscriber {
@@ -39,11 +39,12 @@ contract SubscriptionManager {
 
     function subscribe(string memory _plan) public payable {
         require(msg.value >= getPrice(_plan), "Insufficient funds");
-        subscribers[msg.sender] = Subscriber(
-            msg.sender, 
-            block.timestamp + 30 days, 
-            _plan
-        );
+        subscribers[msg.sender] = Subscriber({
+            wallet: msg.sender,
+            expiry: block.timestamp + 30 days,
+            plan: _plan
+        });
+        // Additional logic for payment processing
     }
 
     function getPrice(string memory _plan) public pure returns (uint256) {
@@ -57,164 +58,170 @@ contract SubscriptionManager {
     function isActive(address _user) public view returns (bool) {
         return subscribers[_user].expiry > block.timestamp;
     }
-}`}
-              </pre>
-            </div>
-            
-            <div className="mt-4">
-              <h3 className="font-medium mb-2">Key Functions:</h3>
-              <ul className="list-disc list-inside space-y-1 text-sm">
-                <li><span className="font-semibold">subscribe()</span> - Purchase a subscription with plan selection</li>
-                <li><span className="font-semibold">getPrice()</span> - Calculate the cost based on plan type</li>
-                <li><span className="font-semibold">isActive()</span> - Check if a subscription is still valid</li>
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
+}`}</code>
+                </pre>
+              </div>
+              
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Badge>Ethereum</Badge>
+                <Badge>Solidity 0.8+</Badge>
+                <Badge>Subscription</Badge>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="pt-6">
+              <h3 className="text-lg font-medium flex items-center mb-3">
+                <Database className="h-5 w-5 mr-2 text-blue-600" />
+                AuditVault Contract
+              </h3>
+              
+              <div className="bg-gray-50 p-4 rounded overflow-x-auto">
+                <pre className="text-sm text-gray-800">
+                  <code>{`// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.17;
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-lg flex items-center">
-              <CodeBracket className="h-5 w-5 mr-2 text-purple-600" />
-              QCXToken Contract
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="p-4 bg-gray-50 rounded-md font-mono text-sm overflow-x-auto">
-              <pre className="whitespace-pre-wrap">
-{`pragma solidity ^0.8.0;
-
-import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import "@openzeppelin/contracts/access/Ownable.sol";
-
-contract QCXToken is ERC20, Ownable {
-    constructor(uint256 initialSupply) ERC20("QuantumCreditX", "QCX") {
-        _mint(msg.sender, initialSupply);
-    }
-    
-    // Special function for rewarding users of the quantum platform
-    function reward(address user, uint256 amount) public onlyOwner {
-        _mint(user, amount);
-    }
-    
-    // Burning function for subscription payments
-    function burnFrom(address account, uint256 amount) public onlyOwner {
-        _burn(account, amount);
-    }
-}`}
-              </pre>
-            </div>
-            
-            <div className="mt-4">
-              <h3 className="font-medium mb-2">Features:</h3>
-              <ul className="list-disc list-inside space-y-1 text-sm">
-                <li>Standard ERC-20 token with custom reward/burn functions</li>
-                <li>Used for payments within the Quantum ecosystem</li>
-                <li>Owner-managed reward distribution system</li>
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card className="mb-6">
-        <CardHeader className="pb-2">
-          <CardTitle className="text-lg flex items-center">
-            <Shield className="h-5 w-5 mr-2 text-green-600" />
-            AuditVault Contract
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="p-4 bg-gray-50 rounded-md font-mono text-sm overflow-x-auto">
-            <pre className="whitespace-pre-wrap">
-{`pragma solidity ^0.8.0;
-
-import "@openzeppelin/contracts/access/AccessControl.sol";
-
-contract AuditVault is AccessControl {
-    bytes32 public constant AUDITOR_ROLE = keccak256("AUDITOR_ROLE");
-    
+contract AuditVault {
     struct AuditRecord {
         address submitter;
-        bytes32 documentHash;
+        string documentHash;
         uint256 timestamp;
-        string metadataURI;
-        bool verified;
+        string encryptionType;
     }
     
-    mapping(bytes32 => AuditRecord) public auditRecords;
+    AuditRecord[] public records;
+    mapping(string => bool) public hashExists;
     
-    event AuditSubmitted(bytes32 indexed documentHash, address indexed submitter);
-    event AuditVerified(bytes32 indexed documentHash, address indexed auditor);
+    event RecordAdded(address indexed submitter, string documentHash, uint256 indexed timestamp);
     
-    constructor() {
-        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
-    }
-    
-    function submitAudit(bytes32 _documentHash, string calldata _metadataURI) 
-        public returns (bytes32) 
-    {
-        auditRecords[_documentHash] = AuditRecord({
+    function addRecord(string memory _documentHash, string memory _encryptionType) public {
+        require(!hashExists[_documentHash], "Document already exists");
+        
+        records.push(AuditRecord({
             submitter: msg.sender,
             documentHash: _documentHash,
             timestamp: block.timestamp,
-            metadataURI: _metadataURI,
-            verified: false
-        });
+            encryptionType: _encryptionType
+        }));
         
-        emit AuditSubmitted(_documentHash, msg.sender);
-        return _documentHash;
+        hashExists[_documentHash] = true;
+        emit RecordAdded(msg.sender, _documentHash, block.timestamp);
     }
     
-    function verifyAudit(bytes32 _documentHash) 
-        public onlyRole(AUDITOR_ROLE) 
-    {
-        require(auditRecords[_documentHash].submitter != address(0), "Audit doesn't exist");
-        require(!auditRecords[_documentHash].verified, "Already verified");
-        
-        auditRecords[_documentHash].verified = true;
-        emit AuditVerified(_documentHash, msg.sender);
+    function getRecordCount() public view returns (uint256) {
+        return records.length;
     }
     
-    function getAuditRecord(bytes32 _documentHash) 
-        public view returns (AuditRecord memory) 
-    {
-        return auditRecords[_documentHash];
+    function verifyRecord(string memory _documentHash) public view returns (bool, uint256) {
+        if (!hashExists[_documentHash]) return (false, 0);
+        
+        for (uint i = 0; i < records.length; i++) {
+            if (keccak256(bytes(records[i].documentHash)) == keccak256(bytes(_documentHash))) {
+                return (true, records[i].timestamp);
+            }
+        }
+        
+        return (false, 0);
     }
-}`}
-            </pre>
+}`}</code>
+                </pre>
+              </div>
+              
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Badge>Audit Trail</Badge>
+                <Badge>Document Verification</Badge>
+                <Badge>Timestamping</Badge>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+        
+        <div className="mb-8">
+          <h3 className="text-lg font-medium mb-4">Interaction Pattern</h3>
+          <div className="relative">
+            <div className="absolute left-3 top-0 h-full w-0.5 bg-blue-200"></div>
+            <div className="ml-8 space-y-6 relative">
+              <div className="relative">
+                <div className="absolute -left-6 top-1 w-4 h-4 rounded-full bg-blue-500"></div>
+                <div>
+                  <h4 className="font-medium">1. Client Authentication</h4>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Secure wallet connection (MetaMask, WalletConnect) with signature verification
+                  </p>
+                </div>
+              </div>
+              
+              <div className="relative">
+                <div className="absolute -left-6 top-1 w-4 h-4 rounded-full bg-blue-500"></div>
+                <div>
+                  <h4 className="font-medium">2. Subscription Management</h4>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Selection of service tier and payment processing through SubscriptionManager
+                  </p>
+                </div>
+              </div>
+              
+              <div className="relative">
+                <div className="absolute -left-6 top-1 w-4 h-4 rounded-full bg-blue-500"></div>
+                <div>
+                  <h4 className="font-medium">3. Service Access</h4>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Access controlled by subscription status, triggering API access tokens
+                  </p>
+                </div>
+              </div>
+              
+              <div className="relative">
+                <div className="absolute -left-6 top-1 w-4 h-4 rounded-full bg-blue-500"></div>
+                <div>
+                  <h4 className="font-medium">4. Audit Recording</h4>
+                  <p className="text-sm text-gray-500 mt-1">
+                    All transactions and important actions are hashed and recorded on-chain
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-          
-          <div className="mt-4">
-            <h3 className="font-medium mb-2">Security Features:</h3>
-            <ul className="list-disc list-inside space-y-1 text-sm">
-              <li>Role-based access control for audit verification</li>
-              <li>Immutable audit trail of all submitted documents</li>
-              <li>Verified status for audited documents</li>
-              <li>Metadata URI support for off-chain data storage</li>
-            </ul>
+        </div>
+        
+        <Separator className="my-8" />
+        
+        <div>
+          <h3 className="text-lg font-medium mb-4">Contract Security Measures</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="border border-green-100 bg-green-50 p-4 rounded-md">
+              <div className="flex items-center mb-2">
+                <Shield className="h-5 w-5 text-green-600 mr-2" />
+                <h4 className="font-medium">Access Control</h4>
+              </div>
+              <p className="text-sm">
+                Role-based permissions system using OpenZeppelin's AccessControl for admin functions
+              </p>
+            </div>
+            
+            <div className="border border-blue-100 bg-blue-50 p-4 rounded-md">
+              <div className="flex items-center mb-2">
+                <FileCode className="h-5 w-5 text-blue-600 mr-2" />
+                <h4 className="font-medium">Code Auditing</h4>
+              </div>
+              <p className="text-sm">
+                Regular third-party security audits from Certik, Hacken, or Quantstamp
+              </p>
+            </div>
+            
+            <div className="border border-amber-100 bg-amber-50 p-4 rounded-md">
+              <div className="flex items-center mb-2">
+                <Database className="h-5 w-5 text-amber-600 mr-2" />
+                <h4 className="font-medium">Upgrade Pattern</h4>
+              </div>
+              <p className="text-sm">
+                Proxy pattern for contract upgradability with time-locked admin controls
+              </p>
+            </div>
           </div>
-        </CardContent>
-      </Card>
-      
-      <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-        <h3 className="font-medium mb-2 flex items-center">
-          <FileCode className="h-5 w-5 mr-2 text-blue-600" />
-          Contract Deployment & Integration
-        </h3>
-        <p className="text-sm text-gray-700 mb-3">
-          These smart contracts will be deployed to the Ethereum testnet (Sepolia or Goerli) for initial testing, 
-          and then to Polygon or Ethereum mainnet for production. The frontend will interact with these contracts 
-          using Web3.js or Ethers.js libraries.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Badge className="bg-blue-100 text-blue-800">Ethereum</Badge>
-          <Badge className="bg-blue-100 text-blue-800">Polygon</Badge>
-          <Badge className="bg-blue-100 text-blue-800">Solidity</Badge>
-          <Badge className="bg-blue-100 text-blue-800">Web3.js</Badge>
-          <Badge className="bg-blue-100 text-blue-800">Ethers.js</Badge>
         </div>
       </div>
-    </>
+    </div>
   );
 }

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { MVPArchitecture } from '@/components/quantum/MVPArchitecture';
 import { MVPSmartContracts } from '@/components/quantum/MVPSmartContracts';
 import { MVPTokenIntegration } from '@/components/quantum/MVPTokenIntegration';
-import { CodeBracket, FileCode, Database, Blocks } from 'lucide-react';
+import { FileCode, Database, Blocks } from 'lucide-react';
 
 const QuantumMVP = () => {
   return (
@@ -37,7 +37,7 @@ const QuantumMVP = () => {
                   Technical Architecture
                 </TabsTrigger>
                 <TabsTrigger value="smart-contracts" className="flex items-center gap-1">
-                  <CodeBracket className="h-4 w-4" />
+                  <FileCode className="h-4 w-4" />
                   Smart Contracts
                 </TabsTrigger>
                 <TabsTrigger value="token-integration" className="flex items-center gap-1">
