@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface StepItemProps {
   number: number;
@@ -11,23 +12,68 @@ interface StepItemProps {
 }
 
 export function StepItem({ number, title, description, timing, color }: StepItemProps) {
-  const bgColor = `bg-${color}-50`;
-  const borderColor = `border-${color}-100`;
-  const textColor = `text-${color}-700`;
-  const badgeBgColor = `bg-${color}-200`;
-  const badgeTextColor = `text-${color}-800`;
-  const bgNumberColor = `bg-${color}-700`;
+  // Használjuk a cn utility függvényt a Tailwind osztályok dinamikus összeállításához
+  const colorClasses = {
+    blue: {
+      bg: "bg-blue-50",
+      border: "border-blue-100",
+      text: "text-blue-700",
+      badge: "bg-blue-200 text-blue-800",
+      number: "bg-blue-700"
+    },
+    green: {
+      bg: "bg-green-50",
+      border: "border-green-100",
+      text: "text-green-700",
+      badge: "bg-green-200 text-green-800",
+      number: "bg-green-700"
+    },
+    purple: {
+      bg: "bg-purple-50",
+      border: "border-purple-100",
+      text: "text-purple-700",
+      badge: "bg-purple-200 text-purple-800",
+      number: "bg-purple-700"
+    },
+    amber: {
+      bg: "bg-amber-50",
+      border: "border-amber-100",
+      text: "text-amber-700",
+      badge: "bg-amber-200 text-amber-800",
+      number: "bg-amber-700"
+    },
+    red: {
+      bg: "bg-red-50",
+      border: "border-red-100",
+      text: "text-red-700",
+      badge: "bg-red-200 text-red-800",
+      number: "bg-red-700"
+    }
+  };
+  
+  const colorStyle = colorClasses[color as keyof typeof colorClasses] || colorClasses.blue;
   
   return (
-    <div className={`${bgColor} p-4 rounded-lg border ${borderColor}`}>
-      <h4 className={`font-medium mb-2 ${textColor} flex items-center`}>
-        <span className={`${bgNumberColor} text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs`}>{number}</span>
+    <div className={cn(
+      "p-4 rounded-lg border", 
+      colorStyle.bg,
+      colorStyle.border
+    )}>
+      <h4 className={cn("font-medium mb-2 flex items-center", colorStyle.text)}>
+        <span className={cn(
+          "text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs",
+          colorStyle.number
+        )}>
+          {number}
+        </span>
         {title}
       </h4>
       <p className="text-sm">
         {description}
       </p>
-      <Badge className={`mt-2 ${badgeBgColor} ${badgeTextColor}`}>{timing}</Badge>
+      <Badge className={cn("mt-2", colorStyle.badge)}>
+        {timing}
+      </Badge>
     </div>
   );
 }

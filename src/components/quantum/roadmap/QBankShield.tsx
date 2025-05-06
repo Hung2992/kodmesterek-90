@@ -3,8 +3,11 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Shield } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useRoadmap } from './RoadmapContext';
 
 export function QBankShieldRoadmap() {
+  const { filter } = useRoadmap();
+  
   return (
     <Card className="mb-6">
       <CardHeader className="pb-2">

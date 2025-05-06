@@ -1,232 +1,384 @@
 
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Rocket, Database, Code as CodeIcon } from 'lucide-react';
+import { useRoadmap } from './RoadmapContext';
 import { Badge } from "@/components/ui/badge";
+import { StepItem } from './StepItem';
 
 export function TechnicalView() {
+  const { filter, setFilter } = useRoadmap();
+  
+  // A 20 lépéses fejlesztési terv fázisokra bontva
+  const phases = {
+    product: [
+      { 
+        number: 1, 
+        title: "Funkciók priorizálása", 
+        description: "Elsődleges modulok kiválasztása: QuantumBank, tokenizált tranzakció, előfizetés", 
+        timing: "2023 Q4", 
+        color: "blue", 
+        phase: "phase1" 
+      },
+      { 
+        number: 2, 
+        title: "Célcsoport meghatározása", 
+        description: "MVP célközönség: befektetői bemutató, pilot ügyfelek, sandbox demó", 
+        timing: "2023 Q4", 
+        color: "blue", 
+        phase: "phase1" 
+      }
+    ],
+    tech: [
+      { 
+        number: 3, 
+        title: "Backend tech stack", 
+        description: "Node.js, Python vagy Go kiválasztása a smart contract API-khoz", 
+        timing: "2024 Q1", 
+        color: "green", 
+        phase: "phase1" 
+      },
+      { 
+        number: 4, 
+        title: "Frontend framework", 
+        description: "React, Next.js vagy Vue.js implementáció", 
+        timing: "2024 Q1", 
+        color: "green", 
+        phase: "phase1" 
+      },
+      { 
+        number: 5, 
+        title: "Blockchain választás", 
+        description: "Ethereum testnet (Sepolia/Goerli), Polygon vagy BNB hálózat", 
+        timing: "2024 Q1", 
+        color: "green", 
+        phase: "phase1" 
+      }
+    ],
+    architecture: [
+      { 
+        number: 6, 
+        title: "Adatbázisstruktúra", 
+        description: "Felhasználók, előfizetések, tranzakciók, tokenek és jogi modul", 
+        timing: "2024 Q1", 
+        color: "purple", 
+        phase: "phase1" 
+      },
+      { 
+        number: 7, 
+        title: "API specifikáció", 
+        description: "REST vagy GraphQL interfészek az egyes szolgáltatásokhoz", 
+        timing: "2024 Q1", 
+        color: "purple", 
+        phase: "phase1" 
+      },
+      { 
+        number: 8, 
+        title: "Smart contract tervek", 
+        description: "Okosszerződések a tokenekhez és audit logokhoz", 
+        timing: "2024 Q1", 
+        color: "purple", 
+        phase: "phase1" 
+      }
+    ],
+    modules: [
+      { 
+        number: 9, 
+        title: "Regisztráció és bejelentkezés", 
+        description: "Kétfaktoros, emailes vagy wallet-alapú autentikáció", 
+        timing: "2024 Q2", 
+        color: "amber", 
+        phase: "phase2" 
+      },
+      { 
+        number: 10, 
+        title: "Token tranzakció kezelő", 
+        description: "Alapértelmezett smart contract frontendről triggerelve", 
+        timing: "2024 Q2", 
+        color: "amber", 
+        phase: "phase2" 
+      },
+      { 
+        number: 11, 
+        title: "SaaS előfizetés modul", 
+        description: "Csomagválasztás és díjcsomag aktiválás funkcionalitás", 
+        timing: "2024 Q2", 
+        color: "amber", 
+        phase: "phase2" 
+      },
+      { 
+        number: 12, 
+        title: "Admin dashboard", 
+        description: "Statisztikák: ügyfélszám, bevételek, lemorzsolódás", 
+        timing: "2024 Q2", 
+        color: "amber", 
+        phase: "phase2" 
+      },
+      { 
+        number: 13, 
+        title: "Audit szolgáltatás demo", 
+        description: "Feltöltött fájl elemzése és titkosított tárolása", 
+        timing: "2024 Q2", 
+        color: "amber", 
+        phase: "phase2" 
+      }
+    ],
+    security: [
+      { 
+        number: 14, 
+        title: "Jogosultságkezelés", 
+        description: "Admin / ügyfél / partner jogosultsági szintek", 
+        timing: "2024 Q3", 
+        color: "red", 
+        phase: "phase2" 
+      },
+      { 
+        number: 15, 
+        title: "Alapvető titkosítási réteg", 
+        description: "RSA vagy quantum-resistant hash a fájlokra", 
+        timing: "2024 Q3", 
+        color: "red", 
+        phase: "phase2" 
+      }
+    ],
+    visualization: [
+      { 
+        number: 16, 
+        title: "Előfizetői grafikonok", 
+        description: "Chart.js vagy Recharts integráció", 
+        timing: "2024 Q3", 
+        color: "blue", 
+        phase: "phase2" 
+      },
+      { 
+        number: 17, 
+        title: "Tokenkereskedelem vizualizáció", 
+        description: "Árfolyamok, volumen és aktivitás megjelenítése", 
+        timing: "2024 Q3", 
+        color: "blue", 
+        phase: "phase2" 
+      }
+    ],
+    deployment: [
+      { 
+        number: 18, 
+        title: "Tesztkörnyezet", 
+        description: "Lokális + staging server (Vercel, Heroku, AWS)", 
+        timing: "2024 Q4", 
+        color: "green", 
+        phase: "phase3" 
+      },
+      { 
+        number: 19, 
+        title: "Alfa-tesztelők kiválasztása", 
+        description: "3–5 megbízható ember, akik visszajelzést adnak", 
+        timing: "2024 Q4", 
+        color: "green", 
+        phase: "phase3" 
+      },
+      { 
+        number: 20, 
+        title: "Demo bemutató", 
+        description: "Pitch deck + live demo integráció", 
+        timing: "2025 Q1", 
+        color: "green", 
+        phase: "phase3" 
+      }
+    ]
+  };
+
+  // Összes lépés egy lapos listában a szűréshez
+  const allSteps = [
+    ...phases.product, 
+    ...phases.tech, 
+    ...phases.architecture, 
+    ...phases.modules, 
+    ...phases.security, 
+    ...phases.visualization, 
+    ...phases.deployment
+  ];
+  
+  // Szűrt lépések a kiválasztott fázis alapján
+  const filteredSteps = filter === 'all' 
+    ? allSteps 
+    : allSteps.filter(step => step.phase === filter);
+  
   return (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-lg flex items-center">
-            <Rocket className="h-5 w-5 mr-2 text-blue-600" />
-            Quantum2025Mind AI MVP Development - 20 Steps
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="mb-6">
-            <h3 className="font-medium text-lg mb-3 text-blue-800">1. Product Strategy and MVP Goals</h3>
+    <div>
+      <div className="flex flex-wrap gap-2 mb-6">
+        <Badge 
+          className={`cursor-pointer ${filter === 'all' ? 'bg-blue-600' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+          onClick={() => setFilter('all')}
+        >
+          All Phases
+        </Badge>
+        <Badge 
+          className={`cursor-pointer ${filter === 'phase1' ? 'bg-green-600' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+          onClick={() => setFilter('phase1')}
+        >
+          2023 Q4 - 2024 Q1
+        </Badge>
+        <Badge 
+          className={`cursor-pointer ${filter === 'phase2' ? 'bg-purple-600' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+          onClick={() => setFilter('phase2')}
+        >
+          2024 Q2 - 2024 Q3
+        </Badge>
+        <Badge 
+          className={`cursor-pointer ${filter === 'phase3' ? 'bg-amber-600' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+          onClick={() => setFilter('phase3')}
+        >
+          2024 Q4 - 2025 Q1
+        </Badge>
+      </div>
+
+      {/* Szakaszok megjelenítése */}
+      <div className="space-y-6">
+        {/* Termékstratégia */}
+        {(filter === 'all' || filter === 'phase1') && phases.product.some(step => filter === 'all' || step.phase === filter) && (
+          <div>
+            <h3 className="text-lg font-semibold mb-3">1. Termékstratégia és MVP célok</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                <h4 className="font-medium mb-2 text-blue-700 flex items-center">
-                  <span className="bg-blue-700 text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">1</span>
-                  Feature Prioritization
-                </h4>
-                <p className="text-sm">
-                  Select primary modules for MVP development: QBankShield, tokenized transactions, subscription system.
-                </p>
-                <Badge className="mt-2 bg-blue-200 text-blue-800">Q2 2024</Badge>
-              </div>
-              
-              <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                <h4 className="font-medium mb-2 text-blue-700 flex items-center">
-                  <span className="bg-blue-700 text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">2</span>
-                  Target Audience Definition
-                </h4>
-                <p className="text-sm">
-                  Define who the MVP is for: investor demos, pilot customers, or sandbox demonstrations.
-                </p>
-                <Badge className="mt-2 bg-blue-200 text-blue-800">Q2 2024</Badge>
-              </div>
+              {phases.product
+                .filter(step => filter === 'all' || step.phase === filter)
+                .map(step => (
+                  <StepItem
+                    key={step.number}
+                    number={step.number}
+                    title={step.title}
+                    description={step.description}
+                    timing={step.timing}
+                    color={step.color}
+                  />
+                ))}
             </div>
           </div>
-          
-          {/* Continue with the other sections */}
-          <div className="mb-6">
-            <h3 className="font-medium text-lg mb-3 text-purple-800">2. Core Technology Selection</h3>
+        )}
+
+        {/* Alaptechnológia */}
+        {(filter === 'all' || filter === 'phase1') && phases.tech.some(step => filter === 'all' || step.phase === filter) && (
+          <div>
+            <h3 className="text-lg font-semibold mb-3">2. Alaptechnológia kiválasztása</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-purple-50 p-4 rounded-lg border border-purple-100">
-                <h4 className="font-medium mb-2 text-purple-700 flex items-center">
-                  <span className="bg-purple-700 text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">3</span>
-                  Backend Tech Stack
-                </h4>
-                <p className="text-sm">
-                  Node.js, Python, or Go for smart contract API integration and backend services.
-                </p>
-                <Badge className="mt-2 bg-purple-200 text-purple-800">Q2 2024</Badge>
-              </div>
-              
-              <div className="bg-purple-50 p-4 rounded-lg border border-purple-100">
-                <h4 className="font-medium mb-2 text-purple-700 flex items-center">
-                  <span className="bg-purple-700 text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">4</span>
-                  Frontend Framework
-                </h4>
-                <p className="text-sm">
-                  React, Next.js, or Vue.js for the user interface and dashboard development.
-                </p>
-                <Badge className="mt-2 bg-purple-200 text-purple-800">Q2 2024</Badge>
-              </div>
-              
-              <div className="bg-purple-50 p-4 rounded-lg border border-purple-100">
-                <h4 className="font-medium mb-2 text-purple-700 flex items-center">
-                  <span className="bg-purple-700 text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">5</span>
-                  Blockchain Selection
-                </h4>
-                <p className="text-sm">
-                  Ethereum testnet (Sepolia/Goerli), Polygon, or BNB Chain for smart contracts.
-                </p>
-                <Badge className="mt-2 bg-purple-200 text-purple-800">Q2 2024</Badge>
-              </div>
+              {phases.tech
+                .filter(step => filter === 'all' || step.phase === filter)
+                .map(step => (
+                  <StepItem
+                    key={step.number}
+                    number={step.number}
+                    title={step.title}
+                    description={step.description}
+                    timing={step.timing}
+                    color={step.color}
+                  />
+                ))}
             </div>
           </div>
-          
-          {/* Continue with remaining sections */}
-          <div className="mb-6">
-            <h3 className="font-medium text-lg mb-3 text-green-800">3. Architecture and Data Model</h3>
+        )}
+        
+        {/* Architektúra */}
+        {(filter === 'all' || filter === 'phase1') && phases.architecture.some(step => filter === 'all' || step.phase === filter) && (
+          <div>
+            <h3 className="text-lg font-semibold mb-3">3. Architektúra és adatmodell</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-green-50 p-4 rounded-lg border border-green-100">
-                <h4 className="font-medium mb-2 text-green-700 flex items-center">
-                  <span className="bg-green-700 text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">6</span>
-                  Database Structure
-                </h4>
-                <p className="text-sm">
-                  Schema design for users, subscriptions, transactions, tokens, and legal modules.
-                </p>
-                <Badge className="mt-2 bg-green-200 text-green-800">Q2-Q3 2024</Badge>
-              </div>
-              
-              <div className="bg-green-50 p-4 rounded-lg border border-green-100">
-                <h4 className="font-medium mb-2 text-green-700 flex items-center">
-                  <span className="bg-green-700 text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">7</span>
-                  API Specification
-                </h4>
-                <p className="text-sm">
-                  REST or GraphQL interfaces for each service component and data access layer.
-                </p>
-                <Badge className="mt-2 bg-green-200 text-green-800">Q2-Q3 2024</Badge>
-              </div>
-              
-              <div className="bg-green-50 p-4 rounded-lg border border-green-100">
-                <h4 className="font-medium mb-2 text-green-700 flex items-center">
-                  <span className="bg-green-700 text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">8</span>
-                  Smart Contract Designs
-                </h4>
-                <p className="text-sm">
-                  Solidity contracts for tokens, audit logs, and subscription management.
-                </p>
-                <Badge className="mt-2 bg-green-200 text-green-800">Q3 2024</Badge>
-              </div>
+              {phases.architecture
+                .filter(step => filter === 'all' || step.phase === filter)
+                .map(step => (
+                  <StepItem
+                    key={step.number}
+                    number={step.number}
+                    title={step.title}
+                    description={step.description}
+                    timing={step.timing}
+                    color={step.color}
+                  />
+                ))}
             </div>
           </div>
-          
-          {/* And the rest of the sections following the same pattern */}
-          {/* ... sections 4-7 with their respective cards */}
-        </CardContent>
-      </Card>
-      
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-lg flex items-center">
-            <Database className="h-5 w-5 mr-2 text-blue-600" />
-            Integration Timeline
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="relative">
-            <div className="absolute left-4 top-0 h-full w-0.5 bg-blue-200"></div>
-            <div className="space-y-8 relative">
-              <div className="relative pl-10">
-                <div className="absolute left-0 top-1.5 w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white">Q2</div>
-                <div>
-                  <h3 className="font-medium text-blue-800">Q2 2024 - Foundation Phase</h3>
-                  <ul className="mt-2 space-y-1.5 text-sm">
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-blue-500 mr-2"></div>
-                      MVP planning and requirements definition
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-blue-500 mr-2"></div>
-                      Technology stack selection and architecture design
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-blue-500 mr-2"></div>
-                      Initial database schema design
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              
-              <div className="relative pl-10">
-                <div className="absolute left-0 top-1.5 w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white">Q3</div>
-                <div>
-                  <h3 className="font-medium text-purple-800">Q3 2024 - Core Development</h3>
-                  <ul className="mt-2 space-y-1.5 text-sm">
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-purple-500 mr-2"></div>
-                      Smart contract development and testing
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-purple-500 mr-2"></div>
-                      Frontend dashboard implementation
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-purple-500 mr-2"></div>
-                      Authentication and subscription modules
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-purple-500 mr-2"></div>
-                      Token management system
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              
-              <div className="relative pl-10">
-                <div className="absolute left-0 top-1.5 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white">Q4</div>
-                <div>
-                  <h3 className="font-medium text-green-800">Q4 2024 - MVP Launch</h3>
-                  <ul className="mt-2 space-y-1.5 text-sm">
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
-                      Security and compliance features
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
-                      Data visualization and charts
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
-                      Alpha testing and feedback collection
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              
-              <div className="relative pl-10">
-                <div className="absolute left-0 top-1.5 w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-white">Q1</div>
-                <div>
-                  <h3 className="font-medium text-amber-800">Q1 2025 - Market Introduction</h3>
-                  <ul className="mt-2 space-y-1.5 text-sm">
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-amber-500 mr-2"></div>
-                      Demo presentations for investors
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-amber-500 mr-2"></div>
-                      First pilot with selected financial institutions
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-amber-500 mr-2"></div>
-                      Token pre-sale preparations
-                    </li>
-                  </ul>
-                </div>
-              </div>
+        )}
+        
+        {/* Moduláris komponensek */}
+        {(filter === 'all' || filter === 'phase2') && phases.modules.some(step => filter === 'all' || step.phase === filter) && (
+          <div>
+            <h3 className="text-lg font-semibold mb-3">4. Moduláris MVP komponensek</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {phases.modules
+                .filter(step => filter === 'all' || step.phase === filter)
+                .map(step => (
+                  <StepItem
+                    key={step.number}
+                    number={step.number}
+                    title={step.title}
+                    description={step.description}
+                    timing={step.timing}
+                    color={step.color}
+                  />
+                ))}
             </div>
           </div>
-        </CardContent>
-      </Card>
+        )}
+        
+        {/* Biztonság */}
+        {(filter === 'all' || filter === 'phase2') && phases.security.some(step => filter === 'all' || step.phase === filter) && (
+          <div>
+            <h3 className="text-lg font-semibold mb-3">5. Biztonság és compliance</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {phases.security
+                .filter(step => filter === 'all' || step.phase === filter)
+                .map(step => (
+                  <StepItem
+                    key={step.number}
+                    number={step.number}
+                    title={step.title}
+                    description={step.description}
+                    timing={step.timing}
+                    color={step.color}
+                  />
+                ))}
+            </div>
+          </div>
+        )}
+        
+        {/* Vizualizáció */}
+        {(filter === 'all' || filter === 'phase2') && phases.visualization.some(step => filter === 'all' || step.phase === filter) && (
+          <div>
+            <h3 className="text-lg font-semibold mb-3">6. Megjelenítés és vizualizáció</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {phases.visualization
+                .filter(step => filter === 'all' || step.phase === filter)
+                .map(step => (
+                  <StepItem
+                    key={step.number}
+                    number={step.number}
+                    title={step.title}
+                    description={step.description}
+                    timing={step.timing}
+                    color={step.color}
+                  />
+                ))}
+            </div>
+          </div>
+        )}
+        
+        {/* Tesztelés */}
+        {(filter === 'all' || filter === 'phase3') && phases.deployment.some(step => filter === 'all' || step.phase === filter) && (
+          <div>
+            <h3 className="text-lg font-semibold mb-3">7. Tesztelés és telepítés</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {phases.deployment
+                .filter(step => filter === 'all' || step.phase === filter)
+                .map(step => (
+                  <StepItem
+                    key={step.number}
+                    number={step.number}
+                    title={step.title}
+                    description={step.description}
+                    timing={step.timing}
+                    color={step.color}
+                  />
+                ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -63,6 +63,6 @@ const QuantumHustle = () => {
       </div>
     </div>
   );
-};
+}
 
 export default QuantumHustle;

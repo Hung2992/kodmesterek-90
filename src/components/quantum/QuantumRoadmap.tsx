@@ -1,13 +1,24 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 // Import the smaller components we created
 import { DefaultView } from './roadmap/DefaultView';
 import { TechnicalView } from './roadmap/TechnicalView';
+import { RoadmapProvider, useRoadmap } from './roadmap/RoadmapContext';
 
+// A központi komponens, amely integrálja a különböző nézeteket és a context-et
 export function QuantumRoadmap() {
-  const [view, setView] = useState<'default' | 'technical'>('default');
+  return (
+    <RoadmapProvider>
+      <QuantumRoadmapContent />
+    </RoadmapProvider>
+  );
+}
+
+// A tartalom komponens, amely már a context-en keresztül kommunikál
+function QuantumRoadmapContent() {
+  const { view, setView } = useRoadmap();
 
   return (
     <>
