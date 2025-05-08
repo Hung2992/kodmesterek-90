@@ -2,6 +2,7 @@
 import React from 'react';
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useTheme } from '@/styles/theme/ThemeProvider';
 
 interface StepItemProps {
   number: number;
@@ -12,6 +13,8 @@ interface StepItemProps {
 }
 
 export function StepItem({ number, title, description, timing, color }: StepItemProps) {
+  const theme = useTheme();
+  
   // Használjuk a cn utility függvényt a Tailwind osztályok dinamikus összeállításához
   const colorClasses = {
     blue: {
@@ -52,6 +55,10 @@ export function StepItem({ number, title, description, timing, color }: StepItem
   };
   
   const colorStyle = colorClasses[color as keyof typeof colorClasses] || colorClasses.blue;
+  
+  // Alkalmazzuk a dizájnrendszer értékeit
+  const cardStyles = theme.componentStyles.card;
+  const badgeStyles = theme.componentStyles.badge;
   
   return (
     <div className={cn(
