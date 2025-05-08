@@ -2,7 +2,7 @@
 import React, { createContext, useContext, ReactNode } from 'react';
 import * as tokens from './DesignTokens';
 
-// ThemeContext interfész definiálása
+// ThemeContext interface definition
 interface ThemeContextType {
   colors: typeof tokens.colors;
   typography: typeof tokens.typography;
@@ -14,7 +14,7 @@ interface ThemeContextType {
   componentStyles: typeof tokens.componentStyles;
 }
 
-// ThemeContext létrehozása az összes dizájn token-nel
+// Create ThemeContext with all design tokens
 const ThemeContext = createContext<ThemeContextType>({
   colors: tokens.colors,
   typography: tokens.typography,
@@ -26,9 +26,9 @@ const ThemeContext = createContext<ThemeContextType>({
   componentStyles: tokens.componentStyles,
 });
 
-// ThemeProvider komponens, ami a context-et biztosítja
+// ThemeProvider component that provides the context
 export const ThemeProvider: React.FC<{children: ReactNode}> = ({ children }) => {
-  // Itt lehetne további konfiguráció, pl. dinamikus téma váltás, stb.
+  // Here we could add dynamic theme switching, etc. in the future
   const theme = {
     colors: tokens.colors,
     typography: tokens.typography,
@@ -47,7 +47,7 @@ export const ThemeProvider: React.FC<{children: ReactNode}> = ({ children }) => 
   );
 };
 
-// Hook a theme használatához
+// Hook for using the theme
 export const useTheme = () => {
   const context = useContext(ThemeContext);
   if (context === undefined) {
