@@ -1,15 +1,23 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Shield } from "lucide-react";
+import { Shield, ShieldCheck, ShieldHalf, ShieldAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useRoadmap, RoadmapPhaseType } from './RoadmapContext';
 import { useTheme } from '@/styles/theme/ThemeProvider';
-import { getRoadmapBadgeClasses } from '@/styles/theme/ThemeUtils';
+import { usePhaseStyles } from '@/styles/theme/ThemeUtils';
 
 export function QBankShieldRoadmap() {
   const { isPhaseVisible } = useRoadmap();
   const theme = useTheme();
+  
+  // Ikonok dinamikus megjelenítéséhez
+  const iconComponents = {
+    'shield': Shield,
+    'shield-check': ShieldCheck,
+    'shield-half': ShieldHalf,
+    'shield-alert': ShieldAlert
+  };
   
   // PhaseSection komponens a kód újrafelhasználáshoz
   const PhaseSection = ({ phase, title, items }: { 
@@ -19,11 +27,15 @@ export function QBankShieldRoadmap() {
   }) => {
     if (!isPhaseVisible(phase)) return null;
     
-    const badgeClass = getRoadmapBadgeClasses(phase);
+    const styles = usePhaseStyles(phase);
+    const PhaseIcon = iconComponents[styles.iconName as keyof typeof iconComponents];
     
     return (
       <div className="mb-4">
-        <Badge className={`${badgeClass} mb-2`}>{`${phase}. Fázis`}</Badge>
+        <Badge className={`${styles.badgeClasses} mb-2`}>
+          <PhaseIcon className="h-3 w-3 mr-1" />
+          {`${phase}. Fázis`}
+        </Badge>
         <h3 className="text-md font-semibold mb-2">{title}</h3>
         <ul className="list-disc pl-5 space-y-1">
           {items.map((item, index) => (
@@ -42,8 +54,10 @@ export function QBankShieldRoadmap() {
   }) => {
     if (!isPhaseVisible(phase)) return null;
     
+    const styles = usePhaseStyles(phase);
+    
     return (
-      <div>
+      <div className={`p-3 rounded-md ${styles.cardClasses} mb-3`}>
         <h4 className="font-medium">{title}</h4>
         <ul className="list-disc pl-5 space-y-1">
           {items.map((item, index) => (
