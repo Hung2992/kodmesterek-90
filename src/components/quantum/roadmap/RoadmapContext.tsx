@@ -1,8 +1,9 @@
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-type RoadmapViewType = 'default' | 'technical';
-type RoadmapFilterType = 'all' | 'phase1' | 'phase2' | 'phase3';
+// Define consistent type names that will be used throughout the application
+export type RoadmapViewType = 'default' | 'technical';
+export type RoadmapFilterType = 'all' | 'phase1' | 'phase2' | 'phase3';
 
 interface RoadmapContextValue {
   view: RoadmapViewType;
