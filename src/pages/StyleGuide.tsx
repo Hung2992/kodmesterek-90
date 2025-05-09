@@ -226,12 +226,18 @@ const ComponentShowcase = () => {
 const RoadmapPhaseGuide = () => {
   const PhaseShowcase = ({ phase }: { phase: 1 | 2 | 3 }) => {
     const styles = usePhaseStyles(phase);
-    const IconComponent = {
+    
+    // Fixed the TypeScript error by creating a proper icon mapping
+    const iconMapping = {
       'shield': Shield,
       'shield-check': ShieldCheck,
-      'shield-half': ShieldHalf,
+      'shield-half': ShieldHalf, 
       'shield-alert': ShieldAlert
-    }[styles.iconName as keyof typeof { 'shield': Shield, 'shield-check': ShieldCheck, 'shield-half': ShieldHalf, 'shield-alert': ShieldAlert }];
+    };
+    
+    // Type assertion to ensure iconName is a valid key
+    const iconKey = styles.iconName as keyof typeof iconMapping;
+    const IconComponent = iconMapping[iconKey];
     
     return (
       <div className="space-y-4">
