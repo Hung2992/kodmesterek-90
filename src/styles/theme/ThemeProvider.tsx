@@ -1,6 +1,6 @@
 
 import React, { createContext, useContext, ReactNode } from 'react';
-import * as tokens from './DesignTokens';
+import * as tokens from './tokens';
 
 // ThemeContext interface definition
 interface ThemeContextType {

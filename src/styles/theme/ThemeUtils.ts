@@ -1,5 +1,5 @@
 
-import { colors } from './DesignTokens';
+import { colors } from './tokens/colors';
 import { RoadmapPhaseType } from '@/components/quantum/roadmap/RoadmapContext';
 import { useTheme } from './ThemeProvider';
 
