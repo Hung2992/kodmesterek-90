@@ -1,31 +1,29 @@
 
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Toaster } from "@/components/ui/toaster";
-import Index from './pages/Index';
-import LicensingModel from './pages/LicensingModel';
-import NotFound from './pages/NotFound';
-import QuantumHustle from './pages/QuantumHustle';
-import QuantumMVP from './pages/QuantumMVP';
-import ShadowLayerWhitepaper from './pages/ShadowLayerWhitepaper';
-import { ThemeProvider } from './styles/theme/ThemeProvider';
+import { Routes, Route } from 'react-router-dom';
+import Index from '@/pages/Index';
+import LicensingModel from '@/pages/LicensingModel';
+import ShadowLayerWhitepaper from '@/pages/ShadowLayerWhitepaper';
+import QuantumHustle from '@/pages/QuantumHustle';
+import QuantumMVP from '@/pages/QuantumMVP';
+import StyleGuide from '@/pages/StyleGuide'; // Add this import
+import NotFound from '@/pages/NotFound';
+import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
-const App = () => {
+// Apply the theme provider to the entire application
+function App() {
   return (
     <ThemeProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/licensing" element={<LicensingModel />} />
-          <Route path="/quantum-hustle" element={<QuantumHustle />} />
-          <Route path="/quantum-mvp" element={<QuantumMVP />} />
-          <Route path="/shadow-layer-whitepaper" element={<ShadowLayerWhitepaper />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <Toaster />
-      </Router>
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/licensing-model" element={<LicensingModel />} />
+        <Route path="/shadow-layer-whitepaper" element={<ShadowLayerWhitepaper />} />
+        <Route path="/quantum-hustle" element={<QuantumHustle />} />
+        <Route path="/quantum-mvp" element={<QuantumMVP />} />
+        <Route path="/style-guide" element={<StyleGuide />} /> {/* Add new route */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </ThemeProvider>
   );
-};
+}
 
 export default App;
