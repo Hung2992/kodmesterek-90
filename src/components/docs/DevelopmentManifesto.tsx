@@ -66,7 +66,7 @@ const ManifestoPDF = () => (
         <Text style={styles.subtitle}>Alapelveink</Text>
         
         <View style={styles.listItem}>
-          <Text style={styles.principleTitle}>Egyszerűség &gt; Bonyolultság –</Text>
+          <Text style={styles.principleTitle}>Egyszerűség {'>'} Bonyolultság –</Text>
           <Text style={styles.principleDescription}>A legjobb kód az, amit bárki megérthet.</Text>
         </View>
         

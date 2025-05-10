@@ -54,7 +54,7 @@ const FullManifestoPDF = () => (
         <Text style={styles.subtitle}>Development Manifesto</Text>
         <Text style={styles.text}>Küldetés: „Nem csak szoftvert írunk. Rendszert építünk, ami jövőt teremt."</Text>
         <Text style={styles.text}>Alapelveink:</Text>
-        <Text style={styles.text}>• Egyszerűség > Bonyolultság – A legjobb kód az, amit bárki megérthet.</Text>
+        <Text style={styles.text}>• Egyszerűség {'>'} Bonyolultság – A legjobb kód az, amit bárki megérthet.</Text>
         <Text style={styles.text}>• Komponensalapú gondolkodás – A UI és a logika újrahasználható, jól izolált elemekből épül fel.</Text>
         <Text style={styles.text}>• Dokumentált logika = hosszú távú siker – Amit nem dokumentálunk, az elveszik.</Text>
         <Text style={styles.text}>• Tesztelés = bizalom – Minden változtatás érték, amit validálni kell.</Text>
