@@ -5,7 +5,8 @@ import LicensingModel from '@/pages/LicensingModel';
 import ShadowLayerWhitepaper from '@/pages/ShadowLayerWhitepaper';
 import QuantumHustle from '@/pages/QuantumHustle';
 import QuantumMVP from '@/pages/QuantumMVP';
-import StyleGuide from '@/pages/StyleGuide'; // Add this import
+import StyleGuide from '@/pages/StyleGuide';
+import DevelopmentManifesto from '@/pages/DevelopmentManifesto'; // Add this import
 import NotFound from '@/pages/NotFound';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
@@ -19,7 +20,8 @@ function App() {
         <Route path="/shadow-layer-whitepaper" element={<ShadowLayerWhitepaper />} />
         <Route path="/quantum-hustle" element={<QuantumHustle />} />
         <Route path="/quantum-mvp" element={<QuantumMVP />} />
-        <Route path="/style-guide" element={<StyleGuide />} /> {/* Add new route */}
+        <Route path="/style-guide" element={<StyleGuide />} />
+        <Route path="/development-manifesto" element={<DevelopmentManifesto />} /> {/* Add new route */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </ThemeProvider>
