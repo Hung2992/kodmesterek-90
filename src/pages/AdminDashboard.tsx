@@ -1,0 +1,66 @@
+
+import React from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Navbar } from '@/components/Navbar';
+import { AdminSidebar } from '@/components/admin/AdminSidebar';
+import { AdminOverview } from '@/components/admin/AdminOverview';
+import { UserManagement } from '@/components/admin/UserManagement';
+import { FinancialTransactions } from '@/components/admin/FinancialTransactions';
+import { ContractManagement } from '@/components/admin/ContractManagement';
+import { AdminSettings } from '@/components/admin/AdminSettings';
+
+/**
+ * AdminDashboard - Admin felület kezelőpultja
+ * Rendszeradminisztrátorok számára biztosít hozzáférést a felhasználói adatokhoz, 
+ * pénzügyi tranzakciókhoz, szerződésekhez és rendszerbeállításokhoz.
+ */
+const AdminDashboard = () => {
+  return (
+    <div className="flex h-screen flex-col overflow-hidden">
+      <Navbar />
+      <div className="flex flex-1 overflow-hidden">
+        <AdminSidebar />
+        <main className="flex-1 overflow-y-auto bg-gradient-to-br from-slate-50 to-blue-50">
+          <div className="container mx-auto py-6 space-y-6">
+            <div className="mb-6">
+              <h1 className="text-3xl font-bold mb-1">Admin Vezérlőpult</h1>
+              <p className="text-muted-foreground">Rendszeradminisztráció és felügyelet</p>
+            </div>
+            
+            <Tabs defaultValue="overview" className="space-y-6">
+              <TabsList className="grid w-full grid-cols-5">
+                <TabsTrigger value="overview">Áttekintés</TabsTrigger>
+                <TabsTrigger value="users">Felhasználók</TabsTrigger>
+                <TabsTrigger value="finance">Pénzügyek</TabsTrigger>
+                <TabsTrigger value="contracts">Szerződések</TabsTrigger>
+                <TabsTrigger value="settings">Beállítások</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="overview" className="space-y-6">
+                <AdminOverview />
+              </TabsContent>
+              
+              <TabsContent value="users" className="space-y-6">
+                <UserManagement />
+              </TabsContent>
+              
+              <TabsContent value="finance" className="space-y-6">
+                <FinancialTransactions />
+              </TabsContent>
+              
+              <TabsContent value="contracts" className="space-y-6">
+                <ContractManagement />
+              </TabsContent>
+              
+              <TabsContent value="settings" className="space-y-6">
+                <AdminSettings />
+              </TabsContent>
+            </Tabs>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default AdminDashboard;

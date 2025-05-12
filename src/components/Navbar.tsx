@@ -19,7 +19,8 @@ export function Navbar({ className, ...props }: React.HTMLAttributes<HTMLElement
         <Link to="/licensing-model" className="text-sm font-medium">Licensing</Link>
         <Link to="/quantum-hustle" className="text-sm font-medium">Quantum</Link>
         <Link to="/shadow-layer-whitepaper" className="text-sm font-medium">Whitepaper</Link>
-        <Link to="/style-guide" className="text-sm font-medium text-blue-500 hover:text-blue-700">Style Guide</Link>
+        <Link to="/style-guide" className="text-sm font-medium">Style Guide</Link>
+        <Link to="/admin" className="text-sm font-medium text-blue-600 hover:text-blue-800">Admin</Link>
       </div>
     </nav>
   );

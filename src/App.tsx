@@ -6,7 +6,8 @@ import ShadowLayerWhitepaper from '@/pages/ShadowLayerWhitepaper';
 import QuantumHustle from '@/pages/QuantumHustle';
 import QuantumMVP from '@/pages/QuantumMVP';
 import StyleGuide from '@/pages/StyleGuide';
-import DevelopmentManifesto from '@/pages/DevelopmentManifesto'; // Add this import
+import DevelopmentManifesto from '@/pages/DevelopmentManifesto';
+import AdminDashboard from '@/pages/AdminDashboard'; // Új admin oldal importálása
 import NotFound from '@/pages/NotFound';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
@@ -21,7 +22,8 @@ function App() {
         <Route path="/quantum-hustle" element={<QuantumHustle />} />
         <Route path="/quantum-mvp" element={<QuantumMVP />} />
         <Route path="/style-guide" element={<StyleGuide />} />
-        <Route path="/development-manifesto" element={<DevelopmentManifesto />} /> {/* Add new route */}
+        <Route path="/development-manifesto" element={<DevelopmentManifesto />} />
+        <Route path="/admin" element={<AdminDashboard />} /> {/* Új admin útvonal */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </ThemeProvider>
