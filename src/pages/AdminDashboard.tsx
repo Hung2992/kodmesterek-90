@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Navbar } from '@/components/Navbar';
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { AdminOverview } from '@/components/admin/AdminOverview';
-import { UserManagement } from '@/components/admin/UserManagement';
+import { UsersManagement } from '@/components/admin/users/UsersManagement';
 import { FinancialTransactions } from '@/components/admin/FinancialTransactions';
 import { ContractManagement } from '@/components/admin/ContractManagement';
 import { AdminSettings } from '@/components/admin/AdminSettings';
@@ -41,7 +41,7 @@ const AdminDashboard = () => {
               </TabsContent>
               
               <TabsContent value="users" className="space-y-6">
-                <UserManagement />
+                <UsersManagement />
               </TabsContent>
               
               <TabsContent value="finance" className="space-y-6">

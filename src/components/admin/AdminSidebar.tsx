@@ -17,15 +17,17 @@ interface SidebarItemProps {
   text: string;
   active?: boolean;
   hasNotification?: boolean;
+  onClick?: () => void;
 }
 
-function SidebarItem({ icon, text, active = false, hasNotification = false }: SidebarItemProps) {
+function SidebarItem({ icon, text, active = false, hasNotification = false, onClick }: SidebarItemProps) {
   return (
     <div 
       className={cn(
         "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-all hover:bg-blue-50 cursor-pointer",
         active && "bg-blue-50 font-medium text-blue-700"
       )}
+      onClick={onClick}
     >
       <div className={cn(
         "flex items-center justify-center",
@@ -55,8 +57,8 @@ export function AdminSidebar() {
       </div>
       
       <div className="flex flex-1 flex-col gap-1 p-2">
-        <SidebarItem icon={<LayoutDashboard className="h-4 w-4" />} text="Áttekintés" active />
-        <SidebarItem icon={<Users className="h-4 w-4" />} text="Felhasználók" />
+        <SidebarItem icon={<LayoutDashboard className="h-4 w-4" />} text="Áttekintés" />
+        <SidebarItem icon={<Users className="h-4 w-4" />} text="Felhasználók" active />
         <SidebarItem icon={<DollarSign className="h-4 w-4" />} text="Pénzügyek" hasNotification />
         <SidebarItem icon={<FileText className="h-4 w-4" />} text="Szerződések" />
         <SidebarItem icon={<BarChart3 className="h-4 w-4" />} text="Jelentések" />
