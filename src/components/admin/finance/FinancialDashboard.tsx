@@ -267,12 +267,14 @@ export function FinancialDashboard() {
                   <div key={type} className="flex items-center">
                     <div className="w-1/3 text-sm">{type === 'income' ? 'Bevétel' : 
                                                    type === 'expense' ? 'Kiadás' : 
-                                                   type === 'withdrawal' ? 'Kivét' : 'Befizetés'}</div>
+                                                   type === 'withdrawal' ? 'Kivét' : 
+                                                   type === 'pending' ? 'Függőben' : 'Befizetés'}</div>
                     <div className="w-2/3 flex-1">
                       <div className="flex h-2 items-center">
                         <div
                           className={`h-2 rounded ${type === 'income' || type === 'deposit' ? 
-                            'bg-green-500' : 'bg-red-500'}`}
+                            'bg-green-500' : type === 'pending' ? 
+                            'bg-amber-500' : 'bg-red-500'}`}
                           style={{ width: `${(count / transactions.length) * 100}%` }}
                         />
                         <span className="ml-2 text-xs font-medium">{count}</span>
@@ -317,7 +319,7 @@ export function FinancialDashboard() {
                   <div className="flex items-center justify-between">
                     <div className="text-sm">Várható egyenleg</div>
                     <div className="text-right text-sm font-medium">
-                      {Math.round(summary.income * 1.05 - summary.expense * 0.9).toLocaleString()} Ft
+                      {Math.round((summary.income * 1.05) - (summary.expense * 0.9)).toLocaleString()} Ft
                     </div>
                   </div>
                   <div className="mt-2 h-2 w-full rounded-full bg-gray-100">
