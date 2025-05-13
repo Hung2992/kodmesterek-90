@@ -9,6 +9,7 @@ import { TransactionFilter } from './finance/TransactionFilter';
 import { Transaction } from '@/types/transaction';
 import TransactionService from '@/services/transactionService';
 import { toast } from "@/hooks/use-toast";
+import { transactionsToCSV, downloadCSV, getTransactionTypeLabel, getTransactionStatusLabel } from '@/utils/exportUtils';
 
 export function FinancialTransactions() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -82,22 +83,23 @@ export function FinancialTransactions() {
     // Ez példa adat, valós használatban API hívás vagy helyi szűrés lenne
   };
 
-  const getTransactionTypeLabel = (type: string) => {
-    switch (type) {
-      case 'income': return 'Bevétel';
-      case 'expense': return 'Kiadás';
-      case 'withdrawal': return 'Kivét';
-      case 'deposit': return 'Befizetés';
-      default: return type;
-    }
-  };
-
-  const getTransactionStatusLabel = (status: string) => {
-    switch (status) {
-      case 'pending': return 'Folyamatban';
-      case 'completed': return 'Teljesítve';
-      case 'failed': return 'Sikertelen';
-      default: return status;
+  // Adatexport kezelése
+  const handleExportCSV = () => {
+    try {
+      const csvContent = transactionsToCSV(transactions);
+      const fileName = `tranzakciok-${new Date().toISOString().slice(0, 10)}.csv`;
+      downloadCSV(csvContent, fileName);
+      
+      toast({
+        title: "Sikeres exportálás",
+        description: "A tranzakciók exportálva CSV formátumban"
+      });
+    } catch (error) {
+      toast({
+        title: "Hiba történt",
+        description: "Az adatok exportálása sikertelen volt",
+        variant: "destructive"
+      });
     }
   };
 
@@ -160,9 +162,13 @@ export function FinancialTransactions() {
         </Card>
         
         <div className="flex flex-wrap gap-2 justify-end">
-          <Button className="flex items-center gap-2" variant="outline">
+          <Button 
+            className="flex items-center gap-2" 
+            variant="outline"
+            onClick={handleExportCSV}
+          >
             <Download className="h-4 w-4" />
-            Exportálás
+            CSV Exportálás
           </Button>
           <NewTransactionDialog onTransactionCreate={handleCreateTransaction} />
         </div>

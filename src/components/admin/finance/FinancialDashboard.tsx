@@ -316,7 +316,9 @@ export function FinancialDashboard() {
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="text-sm">Várható egyenleg</div>
-                    <div className="text-right text-sm font-medium">{Math.round(summary.income * 1.05 - summary.expense * 0.9).toLocaleString()} Ft</div>
+                    <div className="text-right text-sm font-medium">
+                      {Math.round(summary.income * 1.05 - summary.expense * 0.9).toLocaleString()} Ft
+                    </div>
                   </div>
                   <div className="mt-2 h-2 w-full rounded-full bg-gray-100">
                     <div className="h-2 rounded-full bg-blue-500" style={{ width: '75%' }} />
