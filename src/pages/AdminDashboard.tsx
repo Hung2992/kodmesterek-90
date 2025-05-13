@@ -8,6 +8,7 @@ import { UsersManagement } from '@/components/admin/users/UsersManagement';
 import { FinancialTransactions } from '@/components/admin/FinancialTransactions';
 import { ContractManagement } from '@/components/admin/ContractManagement';
 import { AdminSettings } from '@/components/admin/AdminSettings';
+import { FinancialDashboard } from '@/components/admin/finance/FinancialDashboard';
 
 /**
  * AdminDashboard - Admin felület kezelőpultja
@@ -45,7 +46,7 @@ const AdminDashboard = () => {
               </TabsContent>
               
               <TabsContent value="finance" className="space-y-6">
-                <FinancialTransactions />
+                <FinancialDashboard />
               </TabsContent>
               
               <TabsContent value="contracts" className="space-y-6">
