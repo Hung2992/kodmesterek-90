@@ -3,8 +3,8 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { TransactionSummaryCard } from './finance/components/TransactionSummaryCard';
 import { ExportButtonGroup } from './finance/components/ExportButtonGroup';
-import { TransactionTable } from './finance/components/TransactionTable';
 import { TransactionFilter } from './finance/TransactionFilter';
+import { TransactionList } from './finance/components/TransactionList';
 import { Transaction } from '@/types/transaction';
 import TransactionService from '@/services/transactionService';
 import { toast } from "@/hooks/use-toast";
@@ -12,6 +12,7 @@ import { transactionsToCSV, downloadCSV } from '@/utils/exportUtils';
 
 export function FinancialTransactions() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [filteredTransactions, setFilteredTransactions] = useState<Transaction[]>([]);
   const [summary, setSummary] = useState({
     income: 0,
     expense: 0,
@@ -26,6 +27,7 @@ export function FinancialTransactions() {
       try {
         const data = await TransactionService.getAll();
         setTransactions(data);
+        setFilteredTransactions(data);
         setSummary(TransactionService.getSummary());
       } catch (error) {
         toast({
@@ -46,7 +48,13 @@ export function FinancialTransactions() {
     try {
       const newTransaction = await TransactionService.create(transaction);
       setTransactions(prev => [newTransaction, ...prev]);
+      setFilteredTransactions(prev => [newTransaction, ...prev]);
       setSummary(TransactionService.getSummary());
+      
+      toast({
+        title: "Sikeres művelet",
+        description: "Az új tranzakció létrehozva"
+      });
     } catch (error) {
       toast({
         title: "Hiba történt",
@@ -61,7 +69,9 @@ export function FinancialTransactions() {
     try {
       await TransactionService.delete(id);
       setTransactions(prev => prev.filter(t => t.id !== id));
+      setFilteredTransactions(prev => prev.filter(t => t.id !== id));
       setSummary(TransactionService.getSummary());
+      
       toast({
         title: "Tranzakció törölve",
         description: "A tranzakciót sikeresen törölte",
@@ -78,14 +88,53 @@ export function FinancialTransactions() {
   // Szűrő kezelése
   const handleFilterChange = (filters: any) => {
     console.log("Alkalmazott szűrők:", filters);
-    // Itt implementálnánk a szűrési logikát
-    // Ez példa adat, valós használatban API hívás vagy helyi szűrés lenne
+    
+    let result = [...transactions];
+    
+    // Szöveg alapú keresés
+    if (filters.search) {
+      const searchLower = filters.search.toLowerCase();
+      result = result.filter(
+        t => t.id.toLowerCase().includes(searchLower) || 
+             t.description.toLowerCase().includes(searchLower)
+      );
+    }
+    
+    // Típus szerinti szűrés
+    if (filters.type && filters.type !== 'all') {
+      result = result.filter(t => t.type === filters.type);
+    }
+    
+    // Státusz szerinti szűrés
+    if (filters.status && filters.status !== 'all') {
+      result = result.filter(t => t.status === filters.status);
+    }
+    
+    // Dátum szűrés
+    if (filters.dateFrom) {
+      const dateFrom = new Date(filters.dateFrom);
+      result = result.filter(t => {
+        const transactionDate = new Date(t.timestamp);
+        return transactionDate >= dateFrom;
+      });
+    }
+    
+    if (filters.dateTo) {
+      const dateTo = new Date(filters.dateTo);
+      dateTo.setHours(23, 59, 59, 999); // Nap végéig
+      result = result.filter(t => {
+        const transactionDate = new Date(t.timestamp);
+        return transactionDate <= dateTo;
+      });
+    }
+    
+    setFilteredTransactions(result);
   };
 
   // Adatexport kezelése
   const handleExportCSV = () => {
     try {
-      const csvContent = transactionsToCSV(transactions);
+      const csvContent = transactionsToCSV(filteredTransactions);
       const fileName = `tranzakciok-${new Date().toISOString().slice(0, 10)}.csv`;
       downloadCSV(csvContent, fileName);
       
@@ -119,8 +168,8 @@ export function FinancialTransactions() {
         </CardHeader>
         <CardContent className="space-y-6">
           <TransactionFilter onFilterChange={handleFilterChange} />
-          <TransactionTable 
-            transactions={transactions} 
+          <TransactionList 
+            transactions={filteredTransactions} 
             isLoading={isLoading} 
             onDeleteTransaction={handleDeleteTransaction} 
           />

@@ -1,8 +1,8 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { Download } from 'lucide-react';
-import { NewTransactionDialog } from '../NewTransactionDialog';
+import { Download, Plus } from 'lucide-react';
+import { TransactionForm } from './TransactionForm';
 import { Transaction } from '@/types/transaction';
 
 interface ExportButtonGroupProps {
@@ -11,17 +11,41 @@ interface ExportButtonGroupProps {
 }
 
 export function ExportButtonGroup({ onExportCSV, onTransactionCreate }: ExportButtonGroupProps) {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleOpenDialog = () => {
+    setIsDialogOpen(true);
+  };
+
+  const handleCloseDialog = () => {
+    setIsDialogOpen(false);
+  };
+
   return (
-    <div className="flex flex-wrap gap-2 justify-end">
+    <div className="flex space-x-2">
       <Button 
-        className="flex items-center gap-2" 
-        variant="outline"
+        variant="outline" 
+        size="sm" 
+        className="h-9"
         onClick={onExportCSV}
       >
-        <Download className="h-4 w-4" />
-        CSV Exportálás
+        <Download className="mr-2 h-4 w-4" />
+        Exportálás
       </Button>
-      <NewTransactionDialog onTransactionCreate={onTransactionCreate} />
+      <Button 
+        size="sm" 
+        className="h-9"
+        onClick={handleOpenDialog}
+      >
+        <Plus className="mr-2 h-4 w-4" />
+        Új tranzakció
+      </Button>
+
+      <TransactionForm 
+        isOpen={isDialogOpen}
+        onClose={handleCloseDialog}
+        onSubmit={onTransactionCreate}
+      />
     </div>
   );
 }
