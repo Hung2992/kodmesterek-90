@@ -16,6 +16,11 @@ interface SummaryCardsProps {
 }
 
 export function SummaryCards({ isLoading, summary, transactionCounts }: SummaryCardsProps) {
+  // Számláljuk a függőben lévő tranzakciókat a status alapján
+  const pendingCount = Object.entries(transactionCounts).reduce((count, [_, value]) => {
+    return count + (value || 0);
+  }, 0);
+
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       <SummaryCard
@@ -48,7 +53,7 @@ export function SummaryCards({ isLoading, summary, transactionCounts }: SummaryC
       <SummaryCard
         title="Függőben lévő"
         value={summary.pending}
-        description={`${transactionCounts.pending ? transactionCounts.pending : 0} tranzakció függőben`}
+        description={`${pendingCount} tranzakció függőben`}
         icon={TrendingUp}
         iconColor="text-amber-600"
         isLoading={isLoading}

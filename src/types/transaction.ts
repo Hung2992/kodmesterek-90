@@ -1,5 +1,5 @@
 
-export type TransactionType = 'income' | 'expense' | 'withdrawal' | 'deposit';
+export type TransactionType = 'income' | 'expense' | 'withdrawal' | 'deposit' | 'pending';
 export type TransactionMethod = 'bank_transfer' | 'stripe' | 'paypal' | 'cash' | 'other';
 export type TransactionStatus = 'pending' | 'completed' | 'failed';
 export type TransactionCurrency = 'HUF' | 'EUR' | 'USD';
