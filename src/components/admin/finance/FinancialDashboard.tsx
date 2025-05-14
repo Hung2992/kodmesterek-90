@@ -164,7 +164,7 @@ export function FinancialDashboard() {
               <>
                 <div className="text-2xl font-bold">{summary.pending.toLocaleString()} Ft</div>
                 <p className="text-xs text-muted-foreground">
-                  {transactionCounts.pending || 0} tranzakció függőben
+                  {transactionCounts.pending ? transactionCounts.pending : 0} tranzakció függőben
                 </p>
               </>
             )}
