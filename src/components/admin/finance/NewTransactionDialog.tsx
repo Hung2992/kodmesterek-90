@@ -1,5 +1,7 @@
 
-import React, { useState } from 'react';
+import React from 'react';
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Dialog,
   DialogClose,
@@ -10,10 +12,19 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Transaction } from '@/types/transaction';
+import { transactionSchema, TransactionFormValues } from '@/schemas/transaction.schema';
+import { toast } from '@/hooks/use-toast';
 
 interface NewTransactionDialogProps {
   isOpen: boolean;
@@ -26,46 +37,35 @@ export function NewTransactionDialog({
   onOpenChange,
   onTransactionCreate
 }: NewTransactionDialogProps) {
-  const [formData, setFormData] = useState({
-    type: 'income',
-    amount: '',
-    currency: 'HUF',
-    method: 'bank_transfer',
-    description: '',
-    status: 'completed',
-    timestamp: new Date().toISOString().split('T')[0]
-  });
-
-  const handleChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Adatok formázása és küldése
-    const transactionData: Omit<Transaction, 'id'> = {
-      ...formData,
-      amount: Number(formData.amount),
-      type: formData.type as any,
-      method: formData.method as any,
-      status: formData.status as any,
-      currency: formData.currency as any,
-    };
-    
-    await onTransactionCreate(transactionData);
-    onOpenChange(false);
-    
-    // Form reset
-    setFormData({
+  const form = useForm<TransactionFormValues>({
+    resolver: zodResolver(transactionSchema),
+    defaultValues: {
       type: 'income',
-      amount: '',
+      amount: 0,
       currency: 'HUF',
       method: 'bank_transfer',
       description: '',
       status: 'completed',
       timestamp: new Date().toISOString().split('T')[0]
-    });
+    }
+  });
+
+  const onSubmit = async (data: TransactionFormValues) => {
+    try {
+      await onTransactionCreate(data);
+      onOpenChange(false);
+      form.reset();
+      toast({
+        title: "Sikeres művelet",
+        description: "Az új tranzakció létrehozva"
+      });
+    } catch (error) {
+      toast({
+        title: "Hiba történt",
+        description: "A tranzakció létrehozása sikertelen",
+        variant: "destructive"
+      });
+    }
   };
 
   return (
@@ -78,123 +78,177 @@ export function NewTransactionDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="grid gap-4 py-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="type">Típus</Label>
-              <Select 
-                value={formData.type} 
-                onValueChange={(value) => handleChange('type', value)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Típus" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="income">Bevétel</SelectItem>
-                  <SelectItem value="expense">Kiadás</SelectItem>
-                  <SelectItem value="withdrawal">Kivét</SelectItem>
-                  <SelectItem value="deposit">Befizetés</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 py-4">
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="type"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Típus</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Típus" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="income">Bevétel</SelectItem>
+                        <SelectItem value="expense">Kiadás</SelectItem>
+                        <SelectItem value="withdrawal">Kivét</SelectItem>
+                        <SelectItem value="deposit">Befizetés</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-            <div className="space-y-2">
-              <Label htmlFor="amount">Összeg</Label>
-              <Input
-                id="amount"
-                type="number"
-                value={formData.amount}
-                onChange={(e) => handleChange('amount', e.target.value)}
-                required
+              <FormField
+                control={form.control}
+                name="amount"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Összeg</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        {...field}
+                        onChange={(e) => field.onChange(Number(e.target.value))}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
             </div>
-          </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="description">Leírás</Label>
-            <Input
-              id="description"
-              value={formData.description}
-              onChange={(e) => handleChange('description', e.target.value)}
-              required
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Leírás</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
             />
-          </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="method">Fizetési mód</Label>
-              <Select 
-                value={formData.method} 
-                onValueChange={(value) => handleChange('method', value)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Fizetési mód" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="bank_transfer">Átutalás</SelectItem>
-                  <SelectItem value="cash">Készpénz</SelectItem>
-                  <SelectItem value="stripe">Bankkártya</SelectItem>
-                  <SelectItem value="paypal">PayPal</SelectItem>
-                  <SelectItem value="other">Egyéb</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="method"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Fizetési mód</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Fizetési mód" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="bank_transfer">Átutalás</SelectItem>
+                        <SelectItem value="cash">Készpénz</SelectItem>
+                        <SelectItem value="stripe">Bankkártya</SelectItem>
+                        <SelectItem value="paypal">PayPal</SelectItem>
+                        <SelectItem value="other">Egyéb</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-            <div className="space-y-2">
-              <Label htmlFor="date">Dátum</Label>
-              <Input
-                id="date"
-                type="date"
-                value={formData.timestamp}
-                onChange={(e) => handleChange('timestamp', e.target.value)}
-                required
+              <FormField
+                control={form.control}
+                name="timestamp"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Dátum</FormLabel>
+                    <FormControl>
+                      <Input type="date" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
             </div>
-          </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="status">Státusz</Label>
-              <Select 
-                value={formData.status} 
-                onValueChange={(value) => handleChange('status', value)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Státusz" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="completed">Teljesítve</SelectItem>
-                  <SelectItem value="pending">Folyamatban</SelectItem>
-                  <SelectItem value="failed">Sikertelen</SelectItem>
-                </SelectContent>
-              </Select>
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="status"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Státusz</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Státusz" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="completed">Teljesítve</SelectItem>
+                        <SelectItem value="pending">Folyamatban</SelectItem>
+                        <SelectItem value="failed">Sikertelen</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="currency"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Pénznem</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Pénznem" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="HUF">HUF</SelectItem>
+                        <SelectItem value="EUR">EUR</SelectItem>
+                        <SelectItem value="USD">USD</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="currency">Pénznem</Label>
-              <Select 
-                value={formData.currency} 
-                onValueChange={(value) => handleChange('currency', value)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Pénznem" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="HUF">HUF</SelectItem>
-                  <SelectItem value="EUR">EUR</SelectItem>
-                  <SelectItem value="USD">USD</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <DialogFooter className="pt-4">
-            <DialogClose asChild>
-              <Button type="button" variant="outline">Mégsem</Button>
-            </DialogClose>
-            <Button type="submit">Létrehozás</Button>
-          </DialogFooter>
-        </form>
+            <DialogFooter className="pt-4">
+              <DialogClose asChild>
+                <Button type="button" variant="outline">Mégsem</Button>
+              </DialogClose>
+              <Button type="submit" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting ? 'Mentés...' : 'Létrehozás'}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
       </DialogContent>
     </Dialog>
   );
