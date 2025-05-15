@@ -46,7 +46,7 @@ export function TransactionForm({ isOpen, onClose, onSubmit }: TransactionFormPr
 
   const handleSubmit = async (data: TransactionFormValues) => {
     try {
-      await onSubmit(data);
+      await onSubmit(data as Omit<Transaction, 'id'>);
       form.reset();
       onClose();
     } catch (error) {

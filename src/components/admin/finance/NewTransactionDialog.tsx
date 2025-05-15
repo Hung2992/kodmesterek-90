@@ -52,7 +52,7 @@ export function NewTransactionDialog({
 
   const onSubmit = async (data: TransactionFormValues) => {
     try {
-      await onTransactionCreate(data);
+      await onTransactionCreate(data as Omit<Transaction, 'id'>);
       onOpenChange(false);
       form.reset();
       toast({
