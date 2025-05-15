@@ -45,8 +45,9 @@ export function TransactionTableRow({ transaction, onDelete }: TransactionTableR
     transaction.timestamp.split('T')[0] : 
     transaction.timestamp.toISOString().split('T')[0];
 
+  // Virtualizált nézetben div wrapper, egyébként sima TableRow
   return (
-    <TableRow key={transaction.id}>
+    <TableRow>
       <TableCell className="font-medium">{transaction.id}</TableCell>
       <TableCell>{formattedDate}</TableCell>
       <TableCell>{transaction.description}</TableCell>

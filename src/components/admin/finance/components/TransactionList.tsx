@@ -4,6 +4,7 @@ import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components
 import { Skeleton } from "@/components/ui/skeleton";
 import { Transaction } from '@/types/transaction';
 import { TransactionTableRow } from './TransactionTableRow';
+import { VirtualizedTransactionList } from './VirtualizedTransactionList';
 
 interface TransactionListProps {
   transactions: Transaction[];
@@ -11,7 +12,21 @@ interface TransactionListProps {
   onDeleteTransaction: (id: string) => Promise<void>;
 }
 
+const VIRTUALIZATION_THRESHOLD = 50; // Ha több mint 50 elem van, virtualizálunk
+
 export function TransactionList({ transactions, isLoading, onDeleteTransaction }: TransactionListProps) {
+  // Ha sok tranzakció van, használjuk a virtualizált listát
+  if (transactions.length > VIRTUALIZATION_THRESHOLD) {
+    return (
+      <VirtualizedTransactionList 
+        transactions={transactions}
+        isLoading={isLoading}
+        onDeleteTransaction={onDeleteTransaction}
+      />
+    );
+  }
+
+  // Hagyományos lista kisebb adatmennyiséghez
   if (isLoading) {
     return (
       <div className="space-y-2">
