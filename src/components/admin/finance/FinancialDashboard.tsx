@@ -4,8 +4,8 @@ import { SummaryCards } from './components/SummaryCards';
 import { FinancialChart } from './components/FinancialChart';
 import { TransactionAnalysis } from './components/TransactionAnalysis';
 import { FinancialForecast } from './components/FinancialForecast';
-import TransactionService from '@/services/transactionService';
 import { TransactionType } from '@/types/transaction';
+import { useTransactionStore } from '@/store/useTransactionStore';
 
 // Dátumok formázása a diagramokhoz
 const formatDate = (dateString: string) => {
@@ -40,33 +40,17 @@ const generateChartData = (transactions: any[], period: 'daily' | 'weekly' | 'mo
 };
 
 export function FinancialDashboard() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [transactions, setTransactions] = useState<any[]>([]);
-  const [summary, setSummary] = useState({
-    income: 0,
-    expense: 0,
-    balance: 0,
-    pending: 0
-  });
+  const { transactions, isLoading, summary, fetchTransactions } = useTransactionStore();
   const [period, setPeriod] = useState<'daily' | 'weekly' | 'monthly'>('monthly');
   const [chartData, setChartData] = useState<any[]>([]);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await TransactionService.getAll();
-        setTransactions(data);
-        setSummary(TransactionService.getSummary());
-        setChartData(generateChartData(data, period));
-      } catch (error) {
-        console.error("Hiba a tranzakciók betöltésekor:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+    fetchTransactions();
+  }, [fetchTransactions]);
 
-    fetchData();
-  }, [period]);
+  useEffect(() => {
+    setChartData(generateChartData(transactions, period));
+  }, [transactions, period]);
 
   const handlePeriodChange = (value: string) => {
     setPeriod(value as 'daily' | 'weekly' | 'monthly');
