@@ -6,7 +6,7 @@ import { ExportButtonGroup } from './finance/components/ExportButtonGroup';
 import { TransactionFilter } from './finance/TransactionFilter';
 import { TransactionList } from './finance/components/TransactionList';
 import { toast } from "@/hooks/use-toast";
-import { exportTransactionsToExcel } from '@/utils/exportUtils';
+import { exportTransactionsToExcel, exportTransactionsToJSON } from '@/utils/exportUtils';
 import { useTransactionStore } from '@/store/useTransactionStore';
 import { Loader2 } from 'lucide-react';
 
@@ -47,6 +47,24 @@ export function FinancialTransactions() {
       });
     }
   };
+  
+  // JSON export kezelése
+  const handleExportJSON = () => {
+    try {
+      exportTransactionsToJSON(filteredTransactions);
+      
+      toast({
+        title: "Sikeres exportálás",
+        description: "A tranzakciók exportálva JSON formátumban"
+      });
+    } catch (error) {
+      toast({
+        title: "Hiba történt",
+        description: "Az adatok exportálása sikertelen volt",
+        variant: "destructive"
+      });
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -54,6 +72,7 @@ export function FinancialTransactions() {
         <TransactionSummaryCard summary={summary} />
         <ExportButtonGroup 
           onExportCSV={handleExportCSV}
+          onExportJSON={handleExportJSON}
           onTransactionCreate={createTransaction}
         />
       </div>

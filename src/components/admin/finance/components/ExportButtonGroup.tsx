@@ -5,7 +5,8 @@ import {
   PlusCircle, 
   FileDown, 
   FileText, 
-  FileSpreadsheet
+  FileSpreadsheet,
+  FileJson
 } from "lucide-react";
 import { 
   DropdownMenu,
@@ -20,11 +21,13 @@ import { Transaction } from '@/types/transaction';
 
 interface ExportButtonGroupProps {
   onExportCSV: () => void;
+  onExportJSON?: () => void;
   onTransactionCreate?: (transaction: Omit<Transaction, 'id'>) => Promise<void>;
 }
 
 export function ExportButtonGroup({
   onExportCSV,
+  onExportJSON,
   onTransactionCreate
 }: ExportButtonGroupProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -62,6 +65,15 @@ export function ExportButtonGroup({
               <FileSpreadsheet className="h-4 w-4" />
               Excel kompatibilis
             </DropdownMenuItem>
+            {onExportJSON && (
+              <DropdownMenuItem 
+                onClick={onExportJSON} 
+                className="flex items-center gap-2 cursor-pointer"
+              >
+                <FileJson className="h-4 w-4" />
+                JSON formátum
+              </DropdownMenuItem>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

@@ -27,6 +27,25 @@ export const formatCurrency = (amount: number, currency: string, locale: string 
 };
 
 /**
+ * Formats a date with localization options
+ */
+export const formatDate = (date: Date | string, locale: string = 'hu-HU', options?: Intl.DateTimeFormatOptions): string => {
+  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  const defaultOptions: Intl.DateTimeFormatOptions = options || { 
+    year: 'numeric', 
+    month: '2-digit', 
+    day: '2-digit' 
+  };
+  
+  try {
+    return new Intl.DateTimeFormat(locale, defaultOptions).format(dateObj);
+  } catch (error) {
+    // Fallback if date formatting fails
+    return dateObj.toLocaleDateString(locale);
+  }
+};
+
+/**
  * Converts transaction data to CSV format
  */
 export const transactionsToCSV = (transactions: Transaction[]): string => {
@@ -44,10 +63,10 @@ export const transactionsToCSV = (transactions: Transaction[]): string => {
   
   // Format transaction data for CSV 
   const csvRows = transactions.map(transaction => {
-    // Format date if it's a string or Date object
-    const date = typeof transaction.timestamp === 'string' ? 
-      transaction.timestamp.split('T')[0] : 
-      transaction.timestamp.toISOString().split('T')[0];
+    // Format date using the new formatDate function
+    const date = typeof transaction.timestamp === 'string' 
+      ? formatDate(new Date(transaction.timestamp))
+      : formatDate(transaction.timestamp);
     
     // Get localized type and status
     const type = getTransactionTypeLabel(transaction.type);
@@ -71,6 +90,21 @@ export const transactionsToCSV = (transactions: Transaction[]): string => {
 };
 
 /**
+ * Converts transaction data to JSON format
+ */
+export const transactionsToJSON = (transactions: Transaction[]): string => {
+  const formattedTransactions = transactions.map(t => ({
+    ...t,
+    formattedAmount: formatCurrency(t.amount, t.currency),
+    formattedDate: formatDate(t.timestamp),
+    typeLabel: getTransactionTypeLabel(t.type),
+    statusLabel: getTransactionStatusLabel(t.status),
+  }));
+  
+  return JSON.stringify(formattedTransactions, null, 2);
+};
+
+/**
  * Trigger download of CSV data
  */
 export const downloadCSV = (csvContent: string, fileName: string): void => {
@@ -89,6 +123,23 @@ export const downloadCSV = (csvContent: string, fileName: string): void => {
 };
 
 /**
+ * Generic file download helper
+ */
+export const downloadFile = (content: string, fileName: string, type: string): void => {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  
+  const link = document.createElement('a');
+  link.setAttribute('href', url);
+  link.setAttribute('download', fileName);
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url); // Clean up
+};
+
+/**
  * Export transactions to Excel-compatible CSV with encoding for international characters
  */
 export const exportTransactionsToExcel = (transactions: Transaction[]): void => {
@@ -102,6 +153,19 @@ export const exportTransactionsToExcel = (transactions: Transaction[]): void => 
   
   // Download the file
   downloadCSV(csvContent, fileName);
+};
+
+/**
+ * Export transactions to JSON file
+ */
+export const exportTransactionsToJSON = (transactions: Transaction[]): void => {
+  const jsonContent = transactionsToJSON(transactions);
+  
+  // Generate filename with timestamp
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  const fileName = `penzugyi-tranzakciok-${timestamp}.json`;
+  
+  downloadFile(jsonContent, fileName, 'application/json');
 };
 
 /**
