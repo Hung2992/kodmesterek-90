@@ -1,7 +1,20 @@
 
 import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { PlusCircle, FileDown, FilePlus } from "lucide-react";
+import { 
+  PlusCircle, 
+  FileDown, 
+  FileText, 
+  FileSpreadsheet
+} from "lucide-react";
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { NewTransactionDialog } from "../NewTransactionDialog";
 import { Transaction } from '@/types/transaction';
 
@@ -28,14 +41,29 @@ export function ExportButtonGroup({
           Új tranzakció
         </Button>
 
-        <Button
-          variant="outline"
-          className="flex items-center gap-2"
-          onClick={onExportCSV}
-        >
-          <FileDown className="h-4 w-4" />
-          Exportálás CSV
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" className="flex items-center gap-2">
+              <FileDown className="h-4 w-4" />
+              Exportálás
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>Exportálási lehetőségek</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={onExportCSV} className="flex items-center gap-2 cursor-pointer">
+              <FileText className="h-4 w-4" />
+              CSV formátumban
+            </DropdownMenuItem>
+            <DropdownMenuItem 
+              onClick={onExportCSV} 
+              className="flex items-center gap-2 cursor-pointer"
+            >
+              <FileSpreadsheet className="h-4 w-4" />
+              Excel kompatibilis
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {onTransactionCreate && (

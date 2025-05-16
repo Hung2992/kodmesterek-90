@@ -6,7 +6,7 @@ import { ExportButtonGroup } from './finance/components/ExportButtonGroup';
 import { TransactionFilter } from './finance/TransactionFilter';
 import { TransactionList } from './finance/components/TransactionList';
 import { toast } from "@/hooks/use-toast";
-import { transactionsToCSV, downloadCSV } from '@/utils/exportUtils';
+import { exportTransactionsToExcel } from '@/utils/exportUtils';
 import { useTransactionStore } from '@/store/useTransactionStore';
 import { Loader2 } from 'lucide-react';
 
@@ -33,9 +33,7 @@ export function FinancialTransactions() {
   // Adatexport kezelése
   const handleExportCSV = () => {
     try {
-      const csvContent = transactionsToCSV(filteredTransactions);
-      const fileName = `tranzakciok-${new Date().toISOString().slice(0, 10)}.csv`;
-      downloadCSV(csvContent, fileName);
+      exportTransactionsToExcel(filteredTransactions);
       
       toast({
         title: "Sikeres exportálás",

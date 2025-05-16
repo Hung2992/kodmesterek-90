@@ -2,17 +2,27 @@
 import { Transaction } from '@/types/transaction';
 
 /**
- * Formats a currency amount with the appropriate symbol
+ * Formats a currency amount with the appropriate symbol and localization
  */
-export const formatCurrency = (amount: number, currency: string): string => {
-  switch (currency) {
-    case 'USD':
-      return `$${amount.toLocaleString()}`;
-    case 'EUR':
-      return `€${amount.toLocaleString()}`;
-    case 'HUF':
-    default:
-      return `${amount.toLocaleString()} Ft`;
+export const formatCurrency = (amount: number, currency: string, locale: string = 'hu-HU'): string => {
+  try {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    }).format(amount);
+  } catch (error) {
+    // Fallback for unsupported currencies
+    switch (currency) {
+      case 'USD':
+        return `$${amount.toLocaleString()}`;
+      case 'EUR':
+        return `€${amount.toLocaleString()}`;
+      case 'HUF':
+      default:
+        return `${amount.toLocaleString()} Ft`;
+    }
   }
 };
 
@@ -76,6 +86,22 @@ export const downloadCSV = (csvContent: string, fileName: string): void => {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+};
+
+/**
+ * Export transactions to Excel-compatible CSV with encoding for international characters
+ */
+export const exportTransactionsToExcel = (transactions: Transaction[]): void => {
+  // Add UTF-8 BOM to ensure Excel recognizes special characters correctly
+  const BOM = '\uFEFF';
+  const csvContent = BOM + transactionsToCSV(transactions);
+  
+  // Generate filename with current date
+  const date = new Date().toISOString().slice(0, 10);
+  const fileName = `penzugyi-tranzakciok-${date}.csv`;
+  
+  // Download the file
+  downloadCSV(csvContent, fileName);
 };
 
 /**
