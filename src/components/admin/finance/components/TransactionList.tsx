@@ -10,11 +10,17 @@ interface TransactionListProps {
   transactions: Transaction[];
   isLoading: boolean;
   onDeleteTransaction: (id: string) => Promise<void>;
+  deleteStatus?: 'idle' | 'loading' | 'success' | 'error';
 }
 
 const VIRTUALIZATION_THRESHOLD = 50; // Ha több mint 50 elem van, virtualizálunk
 
-export function TransactionList({ transactions, isLoading, onDeleteTransaction }: TransactionListProps) {
+export function TransactionList({ 
+  transactions, 
+  isLoading, 
+  onDeleteTransaction,
+  deleteStatus = 'idle' 
+}: TransactionListProps) {
   // Ha sok tranzakció van, használjuk a virtualizált listát
   if (transactions.length > VIRTUALIZATION_THRESHOLD) {
     return (
@@ -22,6 +28,7 @@ export function TransactionList({ transactions, isLoading, onDeleteTransaction }
         transactions={transactions}
         isLoading={isLoading}
         onDeleteTransaction={onDeleteTransaction}
+        deleteStatus={deleteStatus}
       />
     );
   }
@@ -63,6 +70,7 @@ export function TransactionList({ transactions, isLoading, onDeleteTransaction }
               key={transaction.id} 
               transaction={transaction} 
               onDelete={onDeleteTransaction} 
+              deleteStatus={deleteStatus}
             />
           ))
         )}

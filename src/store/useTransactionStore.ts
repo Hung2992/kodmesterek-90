@@ -5,11 +5,19 @@ import { Transaction } from '@/types/transaction';
 import TransactionService from '@/services/transactionService';
 import { toast } from '@/hooks/use-toast';
 
+type LoadingStatus = 'idle' | 'loading' | 'success' | 'error';
+
 interface TransactionState {
   // Állapot
   transactions: Transaction[];
   filteredTransactions: Transaction[];
   isLoading: boolean;
+  status: {
+    fetch: LoadingStatus;
+    create: LoadingStatus;
+    delete: LoadingStatus;
+  };
+  error: string | null;
   summary: {
     income: number;
     expense: number;
@@ -37,7 +45,13 @@ export const useTransactionStore = create<TransactionState>()(
       // Kezdeti állapot
       transactions: [],
       filteredTransactions: [],
-      isLoading: true,
+      isLoading: false,
+      status: {
+        fetch: 'idle',
+        create: 'idle',
+        delete: 'idle'
+      },
+      error: null,
       summary: {
         income: 0,
         expense: 0,
@@ -47,70 +61,114 @@ export const useTransactionStore = create<TransactionState>()(
       
       // Műveletek implementációi
       fetchTransactions: async () => {
-        set({ isLoading: true });
+        // Elkerüljük a felesleges adatlekérést
+        if (get().transactions.length > 0 && get().status.fetch !== 'loading') {
+          return;
+        }
+        
+        set({ status: { ...get().status, fetch: 'loading' }, isLoading: true, error: null });
+        
         try {
           const data = await TransactionService.getAll();
           const summary = TransactionService.getSummary();
+          
           set({ 
             transactions: data, 
             filteredTransactions: data,
             summary,
-            isLoading: false 
+            isLoading: false,
+            status: { ...get().status, fetch: 'success' }
           });
+          
+          console.log(`${data.length} tranzakció betöltve`);
         } catch (error) {
           console.error("Hiba a tranzakciók betöltésekor:", error);
+          
           toast({
             title: "Hiba történt",
             description: "A tranzakciók betöltése sikertelen",
             variant: "destructive"
           });
-          set({ isLoading: false });
+          
+          set({ 
+            isLoading: false, 
+            status: { ...get().status, fetch: 'error' },
+            error: error instanceof Error ? error.message : 'Ismeretlen hiba'
+          });
         }
       },
       
       createTransaction: async (transaction: Omit<Transaction, 'id'>) => {
+        set({ status: { ...get().status, create: 'loading' }, error: null });
+        
         try {
           const newTransaction = await TransactionService.create(transaction);
+          
           set(state => ({
             transactions: [newTransaction, ...state.transactions],
             filteredTransactions: [newTransaction, ...state.filteredTransactions],
-            summary: TransactionService.getSummary()
+            summary: TransactionService.getSummary(),
+            status: { ...state.status, create: 'success' }
           }));
           
           toast({
             title: "Sikeres művelet",
             description: "Az új tranzakció létrehozva"
           });
+          
+          return Promise.resolve();
         } catch (error) {
           console.error("Hiba a tranzakció létrehozásakor:", error);
+          
           toast({
             title: "Hiba történt",
             description: "A tranzakció létrehozása sikertelen",
             variant: "destructive"
           });
+          
+          set({ 
+            status: { ...get().status, create: 'error' },
+            error: error instanceof Error ? error.message : 'Ismeretlen hiba'
+          });
+          
+          return Promise.reject(error);
         }
       },
       
       deleteTransaction: async (id: string) => {
+        set({ status: { ...get().status, delete: 'loading' }, error: null });
+        
         try {
           await TransactionService.delete(id);
+          
           set(state => ({
             transactions: state.transactions.filter(t => t.id !== id),
             filteredTransactions: state.filteredTransactions.filter(t => t.id !== id),
-            summary: TransactionService.getSummary()
+            summary: TransactionService.getSummary(),
+            status: { ...state.status, delete: 'success' }
           }));
           
           toast({
             title: "Tranzakció törölve",
             description: "A tranzakciót sikeresen törölte",
           });
+          
+          return Promise.resolve();
         } catch (error) {
           console.error("Hiba a tranzakció törlésekor:", error);
+          
           toast({
             title: "Hiba történt",
             description: "A tranzakció törlése sikertelen",
             variant: "destructive"
           });
+          
+          set({ 
+            status: { ...get().status, delete: 'error' },
+            error: error instanceof Error ? error.message : 'Ismeretlen hiba'
+          });
+          
+          return Promise.reject(error);
         }
       },
       
@@ -175,6 +233,11 @@ export const useTransactionStore = create<TransactionState>()(
             rehydratedState.filteredTransactions = [...transactions];
             rehydratedState.summary = TransactionService.getSummary();
             rehydratedState.isLoading = false;
+            rehydratedState.status = {
+              fetch: 'success',
+              create: 'idle',
+              delete: 'idle'
+            };
             
             console.log('A tranzakciós adatok sikeresen betöltve a lokális tárolóból');
           }

@@ -2,81 +2,111 @@
 import React from 'react';
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { FileText, DollarSign, Trash2 } from 'lucide-react';
+import { Badge } from "@/components/ui/badge";
 import { Transaction } from '@/types/transaction';
-import { getTransactionTypeLabel, getTransactionStatusLabel } from '@/utils/exportUtils';
+import { formatCurrency } from '@/utils/exportUtils';
+import { Trash2, Loader2 } from "lucide-react";
 
 interface TransactionTableRowProps {
   transaction: Transaction;
   onDelete: (id: string) => Promise<void>;
+  deleteStatus?: 'idle' | 'loading' | 'success' | 'error';
 }
 
-export function TransactionTableRow({ transaction, onDelete }: TransactionTableRowProps) {
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'income': 
-      case 'deposit': 
-        return 'bg-green-100 text-green-800';
-      case 'expense': 
-      case 'withdrawal': 
-        return 'bg-red-100 text-red-800';
-      default: 
-        return 'bg-gray-100 text-gray-800';
+export function TransactionTableRow({ transaction, onDelete, deleteStatus = 'idle' }: TransactionTableRowProps) {
+  const [isDeleting, setIsDeleting] = React.useState(false);
+  
+  // Helyi deleteStatus kezelés
+  React.useEffect(() => {
+    if (deleteStatus === 'success' || deleteStatus === 'error') {
+      setIsDeleting(false);
+    }
+  }, [deleteStatus]);
+
+  const formatDate = (dateString: string | Date) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('hu-HU', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  };
+
+  const getTypeText = (type: string) => {
+    const typeMap: Record<string, string> = {
+      income: 'Bevétel',
+      expense: 'Kiadás',
+      withdrawal: 'Kivét',
+      deposit: 'Befizetés',
+      pending: 'Függő'
+    };
+    return typeMap[type] || type;
+  };
+
+  const getTypeVariant = (type: string) => {
+    const variantMap: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
+      income: 'default',
+      expense: 'destructive',
+      withdrawal: 'destructive',
+      deposit: 'default',
+      pending: 'outline'
+    };
+    return variantMap[type] || 'secondary';
+  };
+
+  const getStatusVariant = (status: string) => {
+    const variantMap: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
+      completed: 'default',
+      pending: 'secondary',
+      failed: 'destructive'
+    };
+    return variantMap[status] || 'secondary';
+  };
+
+  const getStatusText = (status: string) => {
+    const statusMap: Record<string, string> = {
+      completed: 'Teljesítve',
+      pending: 'Folyamatban',
+      failed: 'Sikertelen'
+    };
+    return statusMap[status] || status;
+  };
+
+  const handleDelete = async () => {
+    setIsDeleting(true);
+    try {
+      await onDelete(transaction.id);
+    } catch (error) {
+      setIsDeleting(false);
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'completed': return 'bg-blue-100 text-blue-800';
-      case 'pending': return 'bg-amber-100 text-amber-800';
-      case 'failed': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  const getAmountColor = (transaction: Transaction) => {
-    if (transaction.type === 'income' || transaction.type === 'deposit') {
-      return 'text-green-600';
-    }
-    return 'text-red-500';
-  };
-
-  const formattedDate = typeof transaction.timestamp === 'string' ? 
-    transaction.timestamp.split('T')[0] : 
-    transaction.timestamp.toISOString().split('T')[0];
-
-  // Virtualizált nézetben div wrapper, egyébként sima TableRow
   return (
     <TableRow>
-      <TableCell className="font-medium">{transaction.id}</TableCell>
-      <TableCell>{formattedDate}</TableCell>
-      <TableCell>{transaction.description}</TableCell>
-      <TableCell className={`text-right font-medium ${getAmountColor(transaction)}`}>
-        {transaction.amount.toLocaleString()} {transaction.currency}
+      <TableCell className="font-mono text-xs">{transaction.id}</TableCell>
+      <TableCell>{formatDate(transaction.timestamp)}</TableCell>
+      <TableCell className="max-w-[200px] truncate">{transaction.description}</TableCell>
+      <TableCell className="text-right font-mono">
+        {formatCurrency(transaction.amount, transaction.currency)}
       </TableCell>
       <TableCell>
-        <span className={`px-2 py-1 rounded-full text-xs ${getTypeColor(transaction.type)}`}>
-          {getTransactionTypeLabel(transaction.type)}
-        </span>
+        <Badge variant={getTypeVariant(transaction.type)}>
+          {getTypeText(transaction.type)}
+        </Badge>
       </TableCell>
       <TableCell>
-        <span className={`px-2 py-1 rounded-full text-xs ${getStatusColor(transaction.status)}`}>
-          {getTransactionStatusLabel(transaction.status)}
-        </span>
+        <Badge variant={getStatusVariant(transaction.status)}>
+          {getStatusText(transaction.status)}
+        </Badge>
       </TableCell>
-      <TableCell className="text-right space-x-2">
-        <Button variant="ghost" size="sm">
-          <FileText className="h-4 w-4" />
-        </Button>
-        <Button variant="ghost" size="sm">
-          <DollarSign className="h-4 w-4" />
-        </Button>
-        <Button 
-          variant="ghost" 
+      <TableCell className="text-right">
+        <Button
+          variant="ghost"
           size="sm"
-          onClick={() => onDelete(transaction.id)}
+          onClick={handleDelete}
+          disabled={isDeleting}
         >
-          <Trash2 className="h-4 w-4" />
+          {isDeleting ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Trash2 className="h-4 w-4" />
+          )}
         </Button>
       </TableCell>
     </TableRow>

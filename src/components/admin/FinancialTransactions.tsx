@@ -8,6 +8,7 @@ import { TransactionList } from './finance/components/TransactionList';
 import { toast } from "@/hooks/use-toast";
 import { transactionsToCSV, downloadCSV } from '@/utils/exportUtils';
 import { useTransactionStore } from '@/store/useTransactionStore';
+import { Loader2 } from 'lucide-react';
 
 export function FinancialTransactions() {
   const { 
@@ -15,19 +16,19 @@ export function FinancialTransactions() {
     filteredTransactions,
     summary,
     isLoading,
+    status,
     fetchTransactions,
     createTransaction,
     deleteTransaction,
     filterTransactions
   } = useTransactionStore();
 
-  // Tranzakciók lekérése csak akkor, ha még nincsenek betöltve
-  // (vagy a localStorage-ből, vagy a szerverről)
+  // Tranzakciók lekérése szelektíven
   useEffect(() => {
-    if (transactions.length === 0) {
+    if (transactions.length === 0 && status.fetch !== 'loading') {
       fetchTransactions();
     }
-  }, [transactions.length, fetchTransactions]);
+  }, [transactions.length, status.fetch, fetchTransactions]);
 
   // Adatexport kezelése
   const handleExportCSV = () => {
@@ -61,15 +62,21 @@ export function FinancialTransactions() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Pénzügyi tranzakciók</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            Pénzügyi tranzakciók
+            {status.fetch === 'loading' && (
+              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+            )}
+          </CardTitle>
           <CardDescription>Bevételek és kiadások nyomon követése</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <TransactionFilter onFilterChange={filterTransactions} />
           <TransactionList 
             transactions={filteredTransactions} 
-            isLoading={isLoading} 
-            onDeleteTransaction={deleteTransaction} 
+            isLoading={isLoading || status.fetch === 'loading'} 
+            onDeleteTransaction={deleteTransaction}
+            deleteStatus={status.delete} 
           />
         </CardContent>
       </Card>

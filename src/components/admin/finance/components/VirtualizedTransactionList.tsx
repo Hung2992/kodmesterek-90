@@ -10,9 +10,15 @@ interface VirtualizedTransactionListProps {
   transactions: Transaction[];
   isLoading: boolean;
   onDeleteTransaction: (id: string) => Promise<void>;
+  deleteStatus?: 'idle' | 'loading' | 'success' | 'error';
 }
 
-export function VirtualizedTransactionList({ transactions, isLoading, onDeleteTransaction }: VirtualizedTransactionListProps) {
+export function VirtualizedTransactionList({ 
+  transactions, 
+  isLoading, 
+  onDeleteTransaction,
+  deleteStatus = 'idle' 
+}: VirtualizedTransactionListProps) {
   const [height, setHeight] = useState(400);
   const [width, setWidth] = useState(0);
   const tableRef = useRef<HTMLDivElement>(null);
@@ -81,7 +87,8 @@ export function VirtualizedTransactionList({ transactions, isLoading, onDeleteTr
         <TransactionTableRow 
           key={transaction.id} 
           transaction={transaction} 
-          onDelete={onDeleteTransaction} 
+          onDelete={onDeleteTransaction}
+          deleteStatus={deleteStatus} 
         />
       </div>
     );

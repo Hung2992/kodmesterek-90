@@ -40,16 +40,23 @@ const generateChartData = (transactions: any[], period: 'daily' | 'weekly' | 'mo
 };
 
 export function FinancialDashboard() {
-  const { transactions, isLoading, summary, fetchTransactions } = useTransactionStore();
+  const { 
+    transactions, 
+    isLoading, 
+    status,
+    summary, 
+    fetchTransactions 
+  } = useTransactionStore();
+  
   const [period, setPeriod] = useState<'daily' | 'weekly' | 'monthly'>('monthly');
   const [chartData, setChartData] = useState<any[]>([]);
 
-  // Betöltés csak akkor, ha még nincs adat
+  // Betöltés optimalizálva
   useEffect(() => {
-    if (transactions.length === 0) {
+    if (transactions.length === 0 && status.fetch !== 'loading') {
       fetchTransactions();
     }
-  }, [transactions.length, fetchTransactions]);
+  }, [transactions.length, status.fetch, fetchTransactions]);
 
   useEffect(() => {
     setChartData(generateChartData(transactions, period));
@@ -70,14 +77,14 @@ export function FinancialDashboard() {
     <div className="space-y-6">
       {/* Összefoglaló kártyák */}
       <SummaryCards 
-        isLoading={isLoading} 
+        isLoading={isLoading || status.fetch === 'loading'} 
         summary={summary} 
         transactionCounts={transactionCounts} 
       />
 
       {/* Diagram szekció */}
       <FinancialChart 
-        isLoading={isLoading} 
+        isLoading={isLoading || status.fetch === 'loading'} 
         chartData={chartData} 
         period={period} 
         onPeriodChange={handlePeriodChange} 
@@ -86,13 +93,13 @@ export function FinancialDashboard() {
       {/* Tranzakció analízis és előrejelzés */}
       <div className="grid gap-4 md:grid-cols-2">
         <TransactionAnalysis 
-          isLoading={isLoading} 
+          isLoading={isLoading || status.fetch === 'loading'} 
           transactionCounts={transactionCounts} 
           transactions={transactions} 
         />
         
         <FinancialForecast 
-          isLoading={isLoading} 
+          isLoading={isLoading || status.fetch === 'loading'} 
           summary={summary} 
         />
       </div>
