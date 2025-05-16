@@ -2,6 +2,21 @@
 import { Transaction } from '@/types/transaction';
 
 /**
+ * Formats a currency amount with the appropriate symbol
+ */
+export const formatCurrency = (amount: number, currency: string): string => {
+  switch (currency) {
+    case 'USD':
+      return `$${amount.toLocaleString()}`;
+    case 'EUR':
+      return `€${amount.toLocaleString()}`;
+    case 'HUF':
+    default:
+      return `${amount.toLocaleString()} Ft`;
+  }
+};
+
+/**
  * Converts transaction data to CSV format
  */
 export const transactionsToCSV = (transactions: Transaction[]): string => {
