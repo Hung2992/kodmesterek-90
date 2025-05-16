@@ -44,9 +44,12 @@ export function FinancialDashboard() {
   const [period, setPeriod] = useState<'daily' | 'weekly' | 'monthly'>('monthly');
   const [chartData, setChartData] = useState<any[]>([]);
 
+  // Betöltés csak akkor, ha még nincs adat
   useEffect(() => {
-    fetchTransactions();
-  }, [fetchTransactions]);
+    if (transactions.length === 0) {
+      fetchTransactions();
+    }
+  }, [transactions.length, fetchTransactions]);
 
   useEffect(() => {
     setChartData(generateChartData(transactions, period));

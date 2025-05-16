@@ -21,10 +21,13 @@ export function FinancialTransactions() {
     filterTransactions
   } = useTransactionStore();
 
-  // Tranzakciók lekérése az első rendereléskor
+  // Tranzakciók lekérése csak akkor, ha még nincsenek betöltve
+  // (vagy a localStorage-ből, vagy a szerverről)
   useEffect(() => {
-    fetchTransactions();
-  }, [fetchTransactions]);
+    if (transactions.length === 0) {
+      fetchTransactions();
+    }
+  }, [transactions.length, fetchTransactions]);
 
   // Adatexport kezelése
   const handleExportCSV = () => {
