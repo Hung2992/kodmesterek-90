@@ -6,8 +6,7 @@ import {
   FileDown, 
   FileText, 
   FileSpreadsheet,
-  FileJson,
-  FileX
+  FileJson
 } from "lucide-react";
 import { 
   DropdownMenu,
@@ -66,7 +65,7 @@ export function ExportButtonGroup({
                 onClick={onExportXLSX} 
                 className="flex items-center gap-2 cursor-pointer"
               >
-                <FileX className="h-4 w-4" />
+                <FileSpreadsheet className="h-4 w-4" />
                 Excel (XLSX) formátum
               </DropdownMenuItem>
             )}

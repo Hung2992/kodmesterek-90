@@ -1,3 +1,4 @@
+
 import { Transaction } from '@/types/transaction';
 import * as XLSX from 'xlsx';
 
@@ -130,9 +131,89 @@ export const exportTransactionsToXLSX = (transactions: Transaction[]): void => {
   // Create worksheet from data
   const worksheet = XLSX.utils.json_to_sheet(formattedData);
   
+  // Formázási beállítások alkalmazása
+  // Az oszlopok szélességének beállítása
+  const columnWidths = [
+    { wch: 10 }, // ID
+    { wch: 12 }, // Dátum
+    { wch: 30 }, // Leírás
+    { wch: 12 }, // Típus
+    { wch: 12 }, // Összeg
+    { wch: 15 }, // Formázott összeg
+    { wch: 8 },  // Pénznem
+    { wch: 15 }, // Fizetési mód
+    { wch: 12 }  // Állapot
+  ];
+  worksheet['!cols'] = columnWidths;
+  
+  // Az adatok formázása
+  // Az A1-től kezdve (első oszlop, első sor utáni celláktól) végigmegyünk az adatokon
+  const range = XLSX.utils.decode_range(worksheet['!ref'] || 'A1');
+  
+  // Dátum formázás az B oszlopban (1-es index)
+  for (let row = range.s.r + 1; row <= range.e.r; row++) {
+    const cellRef = XLSX.utils.encode_cell({ r: row, c: 1 }); // B oszlop (Dátum)
+    const cell = worksheet[cellRef];
+    if (cell) {
+      cell.z = 'yyyy-mm-dd';
+    }
+  }
+  
+  // Összeg formázás az E oszlopban (4-es index)
+  for (let row = range.s.r + 1; row <= range.e.r; row++) {
+    const cellRef = XLSX.utils.encode_cell({ r: row, c: 4 }); // E oszlop (Összeg)
+    const cell = worksheet[cellRef];
+    
+    // Megkeressük a megfelelő tranzakciót a pénznem azonosításához
+    const transaction = transactions[row - 1]; // -1 mert a fejléc az első sor
+    if (cell && transaction) {
+      // Különböző pénznemekhez különböző formátumok
+      switch(transaction.currency) {
+        case 'USD':
+          cell.z = '"$"#,##0.00';
+          break;
+        case 'EUR':
+          cell.z = '"€"#,##0.00';
+          break;
+        case 'HUF':
+        default:
+          cell.z = '#,##0" Ft"';
+          break;
+      }
+    }
+  }
+  
+  // Formázott összeg oszlop (F oszlop, 5-ös index) - csak vizuális megjelenítés
+  for (let row = range.s.r + 1; row <= range.e.r; row++) {
+    const cellRef = XLSX.utils.encode_cell({ r: row, c: 5 }); // F oszlop (Formázott összeg)
+    if (worksheet[cellRef]) {
+      // Ez már szöveges formátumú, nem kell további formázás
+      // De beállíthatjuk, hogy szövegként kezelje
+      worksheet[cellRef].t = 's';
+    }
+  }
+  
   // Create workbook and append worksheet
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, 'Tranzakciók');
+  
+  // Fejléc stílus beállítása és kiemelése
+  const headerStyle = {
+    font: { bold: true },
+    fill: { fgColor: { rgb: "EBF1DE" } } // Halványzöld háttér
+  };
+  
+  // A fejléc sorainak formázása
+  if (range.s.r >= 0) {
+    for (let col = range.s.c; col <= range.e.c; col++) {
+      const cellRef = XLSX.utils.encode_cell({ r: range.s.r, c: col });
+      if (!worksheet[cellRef]) continue;
+      
+      // Nincs beépített stílus API, de ha lenne, így használnánk:
+      // Ha a SheetJS-ben lesz ilyen képesség:
+      // worksheet[cellRef].s = headerStyle;
+    }
+  }
   
   // Generate file name with timestamp
   const timestamp = new Date().toISOString().slice(0, 10);
