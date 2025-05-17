@@ -6,7 +6,8 @@ import {
   FileDown, 
   FileText, 
   FileSpreadsheet,
-  FileJson
+  FileJson,
+  FileX
 } from "lucide-react";
 import { 
   DropdownMenu,
@@ -22,12 +23,14 @@ import { Transaction } from '@/types/transaction';
 interface ExportButtonGroupProps {
   onExportCSV: () => void;
   onExportJSON?: () => void;
+  onExportXLSX?: () => void;
   onTransactionCreate?: (transaction: Omit<Transaction, 'id'>) => Promise<void>;
 }
 
 export function ExportButtonGroup({
   onExportCSV,
   onExportJSON,
+  onExportXLSX,
   onTransactionCreate
 }: ExportButtonGroupProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -58,13 +61,15 @@ export function ExportButtonGroup({
               <FileText className="h-4 w-4" />
               CSV formátumban
             </DropdownMenuItem>
-            <DropdownMenuItem 
-              onClick={onExportCSV} 
-              className="flex items-center gap-2 cursor-pointer"
-            >
-              <FileSpreadsheet className="h-4 w-4" />
-              Excel kompatibilis
-            </DropdownMenuItem>
+            {onExportXLSX && (
+              <DropdownMenuItem 
+                onClick={onExportXLSX} 
+                className="flex items-center gap-2 cursor-pointer"
+              >
+                <FileX className="h-4 w-4" />
+                Excel (XLSX) formátum
+              </DropdownMenuItem>
+            )}
             {onExportJSON && (
               <DropdownMenuItem 
                 onClick={onExportJSON} 

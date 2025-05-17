@@ -1,5 +1,5 @@
-
 import { Transaction } from '@/types/transaction';
+import * as XLSX from 'xlsx';
 
 /**
  * Formats a currency amount with the appropriate symbol and localization
@@ -102,6 +102,44 @@ export const transactionsToJSON = (transactions: Transaction[]): string => {
   }));
   
   return JSON.stringify(formattedTransactions, null, 2);
+};
+
+/**
+ * Exports transaction data to XLSX format using SheetJS
+ */
+export const exportTransactionsToXLSX = (transactions: Transaction[]): void => {
+  // Prepare data for Excel - format values for better readability
+  const formattedData = transactions.map(transaction => {
+    const date = typeof transaction.timestamp === 'string' 
+      ? new Date(transaction.timestamp) 
+      : transaction.timestamp;
+    
+    return {
+      ID: transaction.id,
+      Dátum: formatDate(date),
+      Leírás: transaction.description,
+      Típus: getTransactionTypeLabel(transaction.type),
+      Összeg: transaction.amount,
+      "Formázott összeg": formatCurrency(transaction.amount, transaction.currency),
+      Pénznem: transaction.currency,
+      "Fizetési mód": transaction.method,
+      Állapot: getTransactionStatusLabel(transaction.status),
+    };
+  });
+  
+  // Create worksheet from data
+  const worksheet = XLSX.utils.json_to_sheet(formattedData);
+  
+  // Create workbook and append worksheet
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Tranzakciók');
+  
+  // Generate file name with timestamp
+  const timestamp = new Date().toISOString().slice(0, 10);
+  const fileName = `penzugyi-tranzakciok-${timestamp}.xlsx`;
+  
+  // Write workbook and trigger download
+  XLSX.writeFile(workbook, fileName);
 };
 
 /**
