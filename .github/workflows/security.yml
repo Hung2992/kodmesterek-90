@@ -1,0 +1,142 @@
+
+name: Security Audit
+
+on:
+  # Run on all PRs
+  pull_request:
+    branches: [ main, develop ]
+  
+  # Run on pushes to main
+  push:
+    branches: [ main ]
+  
+  # Scheduled run every day at 6 AM UTC
+  schedule:
+    - cron: '0 6 * * *'
+  
+  # Allow manual trigger
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  security-audit:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Verify lockfile integrity
+        run: |
+          echo "🔍 Checking package-lock.json integrity..."
+          npm ci --audit=false
+          echo "✅ Lockfile integrity verified"
+
+      - name: Install dependencies (production only)
+        run: |
+          echo "📦 Installing production dependencies..."
+          npm ci --only=production --audit=false
+
+      - name: Run npm audit (production)
+        run: |
+          echo "🔍 Running security audit on production dependencies..."
+          npm audit --audit-level=moderate --only=prod
+          echo "✅ Production dependencies audit completed"
+
+      - name: Install all dependencies for dev audit
+        run: |
+          echo "📦 Installing all dependencies for development audit..."
+          npm ci --audit=false
+
+      - name: Run npm audit (all dependencies)
+        run: |
+          echo "🔍 Running security audit on all dependencies..."
+          npm audit --audit-level=high
+          echo "✅ Full dependencies audit completed"
+
+      - name: Check for known vulnerabilities with audit signatures
+        run: |
+          echo "🔍 Checking package signatures..."
+          npm audit signatures
+          echo "✅ Package signatures verified"
+
+      - name: Dependency Review
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v3
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: true
+
+  codeql-analysis:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ 'javascript' ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-and-quality
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build project
+        run: npm run build
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{matrix.language}}"
+
+  security-summary:
+    name: Security Summary
+    runs-on: ubuntu-latest
+    needs: [security-audit, codeql-analysis]
+    if: always()
+    
+    steps:
+      - name: Security Check Summary
+        run: |
+          echo "## 🛡️ Security Audit Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Dependency Audit | ${{ needs.security-audit.result == 'success' && '✅ Passed' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| CodeQL Analysis | ${{ needs.codeql-analysis.result == 'success' && '✅ Passed' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "🔍 **Next Steps:**" >> $GITHUB_STEP_SUMMARY
+          echo "- Review any security alerts in the Security tab" >> $GITHUB_STEP_SUMMARY
+          echo "- Check Dependabot PRs for dependency updates" >> $GITHUB_STEP_SUMMARY
+          echo "- Monitor scheduled security scans" >> $GITHUB_STEP_SUMMARY

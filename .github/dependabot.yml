@@ -1,0 +1,58 @@
+
+version: 2
+updates:
+  # Enable version updates for npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "@lovable-dev"
+    assignees:
+      - "@lovable-dev"
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+    # Group updates to reduce PR noise
+    groups:
+      development-dependencies:
+        dependency-type: "development"
+        patterns:
+          - "@types/*"
+          - "@typescript-eslint/*"
+          - "eslint*"
+          - "prettier"
+          - "vite*"
+          - "vitest*"
+      production-dependencies:
+        dependency-type: "production"
+        patterns:
+          - "@radix-ui/*"
+          - "react*"
+          - "tailwindcss*"
+    # Auto-merge minor and patch updates for dev dependencies
+    auto-merge:
+      - dependency-type: "development"
+        update-type: "semver:patch"
+      - dependency-type: "development"
+        update-type: "semver:minor"
+
+  # Enable security updates
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "@lovable-dev"
+    assignees:
+      - "@lovable-dev"
+    commit-message:
+      prefix: "security"
+      include: "scope"
+    # Only security updates
+    update-types: ["security"]

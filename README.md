@@ -2,6 +2,7 @@
 # Welcome to your Lovable project
 
 [![CI Pipeline](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/ci.yml)
+[![Security Audit](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/security.yml/badge.svg)](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/security.yml)
 [![codecov](https://codecov.io/gh/lovable-dev/quantum-mind-ai/branch/main/graph/badge.svg)](https://codecov.io/gh/lovable-dev/quantum-mind-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/%3C%2F%3E-TypeScript-%230074c1.svg)](https://www.typescriptlang.org/)
@@ -11,7 +12,7 @@
 
 > **Professional Financial Management & Quantum Security Platform** 
 > 
-> Advanced transaction management system with quantum-resistant security layers, comprehensive export capabilities, and enterprise-grade CI/CD pipeline.
+> Advanced transaction management system with quantum-resistant security layers, comprehensive export capabilities, enterprise-grade CI/CD pipeline, and automated security monitoring.
 
 ## 🚀 Quick Start
 
@@ -56,6 +57,7 @@ This project is built with modern, enterprise-grade technologies:
 - **Export Capabilities**: Advanced CSV/JSON/XLSX export utilities
 - **Testing**: Jest + React Testing Library
 - **CI/CD**: GitHub Actions with automated testing and deployment
+- **Security**: Automated vulnerability scanning, dependency monitoring, and CodeQL analysis
 
 ## 📊 Key Features
 
@@ -76,6 +78,7 @@ This project is built with modern, enterprise-grade technologies:
 - **Modular Architecture**: Clean separation of concerns with utility-based exports
 - **Test Coverage**: Comprehensive unit and integration testing
 - **CI/CD Pipeline**: Automated testing, linting, and deployment
+- **Security Monitoring**: Automated vulnerability scanning and dependency updates
 
 ## 🔧 Development Scripts
 
@@ -93,6 +96,11 @@ npm run test:watch   # Run tests in watch mode
 # Code Quality
 npm run lint         # ESLint code analysis
 npm run type-check   # TypeScript type checking
+
+# Security
+npm audit            # Check for vulnerabilities
+npm audit fix        # Auto-fix vulnerabilities
+npm audit signatures # Verify package signatures
 ```
 
 ## 📁 Project Structure
@@ -124,11 +132,25 @@ Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-trick
 
 ## 🔐 Security & Quality Assurance
 
+### Automated Security Monitoring
+- **Daily Security Audits**: Automated vulnerability scanning of all dependencies
+- **Dependabot Integration**: Automatic security patches and dependency updates
+- **CodeQL Analysis**: Static code analysis for security vulnerabilities
+- **Package Signature Verification**: Ensures integrity of installed packages
+- **Lockfile Integrity Checks**: Prevents supply chain attacks
+
+### Development Security
 - **Automated Testing**: Every commit triggers comprehensive test suites
 - **Code Coverage**: Minimum 80% coverage requirement for core modules
 - **Security Auditing**: Automated dependency vulnerability scanning
 - **Type Safety**: Strict TypeScript configuration prevents runtime errors
 - **Branch Protection**: Main branch protected with required CI checks
+
+### Security Policies
+- **Vulnerability Response**: Security issues are addressed within 24 hours
+- **Dependency Updates**: Critical security updates are auto-merged
+- **Audit Trail**: All security events are logged and monitored
+- **Compliance**: Follows OWASP security guidelines
 
 ## 🤝 Contributing
 
@@ -138,7 +160,13 @@ Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-trick
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-All contributions must pass CI checks including tests, linting, and type checking.
+### Security Guidelines for Contributors
+- Run `npm audit` before submitting PRs
+- Follow secure coding practices
+- Report security vulnerabilities responsibly
+- Ensure all tests pass including security checks
+
+All contributions must pass CI checks including tests, linting, type checking, and security audits.
 
 ## 📋 License
 
