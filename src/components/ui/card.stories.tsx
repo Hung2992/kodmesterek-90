@@ -20,7 +20,7 @@ const meta: Meta<typeof Card> = {
     layout: 'centered',
     docs: {
       description: {
-        component: 'Quantum card component for displaying grouped content in security dashboards, financial interfaces, and data visualizations. Optimized for readability and quantum-grade information hierarchy.',
+        component: 'Quantum card component for displaying grouped content in security dashboards, financial interfaces, and data visualizations.',
       },
     },
   },
@@ -68,13 +68,6 @@ export const SecurityStatus: Story = {
       </CardContent>
     </Card>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Security status card showing quantum encryption status with visual indicators.',
-      },
-    },
-  },
 };
 
 export const FinancialSummary: Story = {
@@ -99,13 +92,6 @@ export const FinancialSummary: Story = {
       </CardFooter>
     </Card>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Financial summary card with trend indicators and quantum transaction verification.',
-      },
-    },
-  },
 };
 
 export const QuantumMetrics: Story = {
@@ -145,56 +131,6 @@ export const QuantumMetrics: Story = {
       </Card>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Quantum metrics dashboard cards showing real-time system performance and security status.',
-      },
-    },
-  },
-};
-
-export const Interactive: Story = {
-  render: () => (
-    <Card className="w-[350px] cursor-pointer transition-all hover:shadow-lg hover:scale-105">
-      <CardHeader>
-        <CardTitle className="flex items-center space-x-2">
-          <Shield className="h-5 w-5 text-blue-600" />
-          <span>Quantum Shield</span>
-        </CardTitle>
-        <CardDescription>
-          Advanced security protocol with real-time threat detection
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-3">
-          <div className="flex justify-between items-center">
-            <span className="text-sm">Protection Level</span>
-            <Badge>Maximum</Badge>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm">Threats Blocked</span>
-            <span className="font-mono text-sm">1,247</span>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm">Uptime</span>
-            <span className="text-green-600 font-medium">99.99%</span>
-          </div>
-        </div>
-      </CardContent>
-      <CardFooter className="space-x-2">
-        <Button variant="outline" size="sm">Configure</Button>
-        <Button size="sm">Activate</Button>
-      </CardFooter>
-    </Card>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Interactive card with hover effects and multiple action buttons for quantum security configuration.',
-      },
-    },
-  },
 };
 
 export const AlertCard: Story = {
@@ -217,9 +153,6 @@ export const AlertCard: Story = {
           <div className="text-sm text-red-700">
             <strong>Severity:</strong> High
           </div>
-          <div className="text-sm text-red-700">
-            <strong>Location:</strong> Quantum node 7-alpha
-          </div>
         </div>
       </CardContent>
       <CardFooter className="space-x-2">
@@ -228,11 +161,4 @@ export const AlertCard: Story = {
       </CardFooter>
     </Card>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Alert card with distinctive styling for security warnings and critical notifications.',
-      },
-    },
-  },
 };

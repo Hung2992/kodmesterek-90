@@ -1,6 +1,5 @@
 
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
 import { Button } from './button';
 import { 
   Download, 
@@ -36,7 +35,6 @@ const meta: Meta<typeof Button> = {
       control: 'boolean',
     },
   },
-  args: { onClick: fn() },
 };
 
 export default meta;
@@ -79,13 +77,6 @@ export const Sizes: Story = {
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Button sizes for different interface contexts, from compact security panels to prominent CTAs.',
-      },
-    },
-  },
 };
 
 export const SecurityActions: Story = {
@@ -103,19 +94,8 @@ export const SecurityActions: Story = {
         <Lock className="mr-2 h-4 w-4" />
         Encrypt Data
       </Button>
-      <Button variant="secondary">
-        <Zap className="mr-2 h-4 w-4" />
-        Quantum Boost
-      </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Security-focused button configurations with appropriate icons and color coding for quantum operations.',
-      },
-    },
-  },
 };
 
 export const FinancialActions: Story = {
@@ -129,72 +109,6 @@ export const FinancialActions: Story = {
         <Download className="mr-2 h-4 w-4" />
         Export Report
       </Button>
-      <Button variant="secondary">
-        View Analytics
-      </Button>
-      <Button variant="ghost" size="sm">
-        Quick Transfer
-      </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Financial interface buttons with appropriate styling for trading, reporting, and transaction management.',
-      },
-    },
-  },
-};
-
-export const LoadingState: Story = {
-  render: () => (
-    <div className="flex gap-4">
-      <Button disabled>
-        <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-background border-t-foreground" />
-        Processing...
-      </Button>
-      <Button variant="outline" disabled>
-        <div className="mr-2 h-4 w-4 animate-pulse rounded-full bg-current" />
-        Authenticating...
-      </Button>
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Loading states for quantum operations and security processes that require user feedback.',
-      },
-    },
-  },
-};
-
-export const Accessibility: Story = {
-  render: () => (
-    <div className="space-y-4">
-      <div className="flex gap-4">
-        <Button aria-label="Secure quantum connection with 256-bit encryption">
-          <Shield className="mr-2 h-4 w-4" />
-          Connect Securely
-        </Button>
-        <Button 
-          variant="destructive" 
-          aria-describedby="emergency-help"
-          title="Emergency stop will halt all quantum operations immediately"
-        >
-          <AlertTriangle className="mr-2 h-4 w-4" />
-          Emergency Stop
-        </Button>
-      </div>
-      <div id="emergency-help" className="text-sm text-gray-600">
-        Use emergency stop only when immediate halt of all operations is required.
-      </div>
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Accessibility-enhanced buttons with proper ARIA labels and descriptions for security-critical actions.',
-      },
-    },
-  },
 };

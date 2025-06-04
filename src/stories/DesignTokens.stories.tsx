@@ -29,7 +29,7 @@ export const Colors: Story = {
         </p>
         
         {Object.entries(colors).map(([colorName, colorValue]) => {
-          if (typeof colorValue === 'object' && colorValue !== null) {
+          if (typeof colorValue === 'object' && colorValue !== null && !Array.isArray(colorValue)) {
             return (
               <div key={colorName} className="mb-6">
                 <h4 className="text-lg font-semibold mb-3 capitalize">{colorName}</h4>
@@ -38,7 +38,7 @@ export const Colors: Story = {
                     <div key={shade} className="text-center">
                       <div 
                         className="w-20 h-20 rounded-lg border shadow-sm mx-auto mb-2"
-                        style={{ backgroundColor: hex }}
+                        style={{ backgroundColor: hex as string }}
                       />
                       <div className="text-sm font-medium">{shade}</div>
                       <div className="text-xs text-gray-500 font-mono">{hex}</div>
@@ -47,7 +47,7 @@ export const Colors: Story = {
                 </div>
               </div>
             );
-          } else {
+          } else if (typeof colorValue === 'string') {
             return (
               <div key={colorName} className="mb-4">
                 <h4 className="text-lg font-semibold mb-2 capitalize">{colorName}</h4>
@@ -64,17 +64,11 @@ export const Colors: Story = {
               </div>
             );
           }
+          return null;
         })}
       </div>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Complete color palette including primary quantum blue, secondary aqua, accent orange, and specialized phase colors for roadmap visualization.',
-      },
-    },
-  },
 };
 
 // Spacing Tokens Story
@@ -105,13 +99,6 @@ export const Spacing: Story = {
       </div>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Spacing tokens from 0.125rem (2px) to 20rem (320px), following a consistent mathematical progression for optimal visual hierarchy.',
-      },
-    },
-  },
 };
 
 // Typography Preview
@@ -148,11 +135,4 @@ export const Typography: Story = {
       </div>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Typography system optimized for readability in security contexts, with monospace options for technical data display.',
-      },
-    },
-  },
 };
