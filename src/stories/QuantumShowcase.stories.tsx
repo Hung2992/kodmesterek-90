@@ -270,7 +270,7 @@ export const InvestorDemo: Story = {
               <Zap className="h-8 w-8 text-yellow-600 mb-2" />
               <CardTitle>Performance</CardTitle>
               <CardDescription>
-                Sub-2s load times, <100ms interactions, 90+ Lighthouse scores
+                Sub-2s load times, less than 100ms interactions, 90+ Lighthouse scores
               </CardDescription>
             </CardHeader>
             <CardContent>
