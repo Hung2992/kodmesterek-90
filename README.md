@@ -45,87 +45,29 @@ npm i
 npm run dev
 ```
 
+## 📖 Documentation
+
+### 📚 Core Documentation
+- **[📋 Project Overview](docs/overview.md)** - Architecture, features, and business value
+- **[🎨 Design System](docs/design-system.md)** - Component guidelines and design tokens
+- **[🚀 Deployment Guide](docs/deployment.md)** - CI/CD, hosting, and infrastructure
+- **[📸 Visual Testing](docs/visual-testing.md)** - Chromatic integration and quality assurance
+- **[🤝 Contributing](docs/contributing.md)** - Development guidelines and standards
+
+### 🔗 Quick Links
+- **[Live Storybook](https://lovable-dev.github.io/quantum-mind-ai/)** - Component documentation
+- **[Chromatic Dashboard](https://www.chromatic.com/)** - Visual regression testing
+- **[Security Guidelines](docs/contributing.md#security-guidelines)** - Security best practices
+- **[Performance Standards](docs/overview.md#performance-metrics)** - Performance benchmarks
+
 ## 🏗️ Tech Stack
 
-This project is built with modern, enterprise-grade technologies:
-
-- **Frontend Framework**: React 18 with TypeScript
-- **Build Tool**: Vite for lightning-fast development
+- **Frontend**: React 18 + TypeScript + Vite
 - **Styling**: Tailwind CSS + shadcn/ui components
-- **State Management**: Zustand for efficient state handling
-- **Data Fetching**: TanStack Query for server state management
-- **Charts & Visualization**: Recharts for financial data visualization
-- **Export Capabilities**: Advanced CSV/JSON/XLSX export utilities
-- **Testing**: Jest + React Testing Library
-- **Visual Testing**: Chromatic for automated visual regression testing
+- **State Management**: Zustand + TanStack Query
+- **Testing**: Jest + React Testing Library + Chromatic
 - **CI/CD**: GitHub Actions with automated testing and deployment
-- **Security**: Automated vulnerability scanning, dependency monitoring, and CodeQL analysis
-
-## 📊 Key Features
-
-### Financial Management
-- **Advanced Transaction Processing**: Multi-currency support with real-time conversion
-- **Comprehensive Export System**: CSV, JSON, and Excel export with Hungarian localization
-- **Data Visualization**: Interactive charts and financial forecasting
-- **Enterprise Security**: Multi-layer authentication and quantum-resistant encryption
-
-### Export Capabilities
-- **Excel-Compatible CSV**: UTF-8 BOM encoding for proper international character support
-- **JSON Export**: Structured data export with full transaction metadata
-- **XLSX Export**: Native Excel format with advanced formatting and currency handling
-- **Batch Processing**: Efficient handling of large transaction datasets
-
-### Development Excellence
-- **Type Safety**: Full TypeScript implementation with strict type checking
-- **Modular Architecture**: Clean separation of concerns with utility-based exports
-- **Test Coverage**: Comprehensive unit and integration testing
-- **Visual Regression Testing**: Automated UI consistency validation with Chromatic
-- **CI/CD Pipeline**: Automated testing, linting, and deployment
-- **Security Monitoring**: Automated vulnerability scanning and dependency updates
-
-## 📸 Visual QA & UI Regression Testing
-
-This project uses [Chromatic](https://www.chromatic.com/) for automated visual regression testing, ensuring UI consistency across all components and preventing visual bugs from reaching production.
-
-### 🔍 Features:
-- **Instant Visual Diffs**: Automated comparison on every PR
-- **Hosted Preview Environments**: Live component previews for stakeholders
-- **UI Integrity Audits**: Component-level visual validation
-- **GitHub Actions Integration**: Seamless CI/CD pipeline integration
-- **Cross-Browser Testing**: Ensures consistency across different browsers
-- **Responsive Design Validation**: Tests components across various screen sizes
-
-### 🚀 Usage:
-Chromatic is triggered automatically on every push or pull request to `main`. The workflow:
-
-1. **On PR Creation**: Chromatic captures screenshots of all Storybook stories
-2. **Visual Comparison**: Compares new screenshots with baseline images
-3. **Review Process**: Flags visual changes for manual review
-4. **Approval Flow**: Approve legitimate changes, reject regressions
-5. **Baseline Update**: Approved changes become new visual baselines
-
-### 🧪 Access Visual Testing Dashboard:
-[Open Chromatic Dashboard](https://www.chromatic.com/builds?appId=YOUR_PROJECT_ID)
-
-> Replace `YOUR_PROJECT_ID` with your actual Chromatic project link after setup.
-
-### 🛠️ Setup Instructions:
-
-1. **Create Chromatic Project**:
-   - Visit [Chromatic](https://www.chromatic.com/)
-   - Sign in with GitHub
-   - Click "Add project" and select this repository
-   - Copy the provided `CHROMATIC_PROJECT_TOKEN`
-
-2. **Configure GitHub Secrets**:
-   - Navigate to Repository Settings > Secrets and variables > Actions
-   - Click "New repository secret"
-   - Name: `CHROMATIC_PROJECT_TOKEN`
-   - Value: Your Chromatic project token
-
-3. **Workflow Activation**:
-   - The workflow is automatically triggered on pushes and PRs
-   - Check the Actions tab to monitor visual testing progress
+- **Security**: Automated vulnerability scanning and dependency monitoring
 
 ## 🔧 Development Scripts
 
@@ -135,40 +77,30 @@ npm run dev          # Start development server
 npm run build        # Build for production
 npm run preview      # Preview production build
 
-# Testing
+# Testing & Quality
 npm run test         # Run unit tests
-npm run test:coverage # Run tests with coverage report
-npm run test:watch   # Run tests in watch mode
+npm run test:coverage # Run tests with coverage
+npm run lint         # ESLint analysis
+npm run type-check   # TypeScript validation
 
-# Code Quality
-npm run lint         # ESLint code analysis
-npm run type-check   # TypeScript type checking
-
-# Storybook & Visual Testing
-npm run storybook    # Start Storybook development server
+# Documentation
+npm run storybook    # Start Storybook server
 npm run build-storybook # Build Storybook for production
-
-# Security
-npm audit            # Check for vulnerabilities
-npm audit fix        # Auto-fix vulnerabilities
-npm audit signatures # Verify package signatures
 ```
 
-## 📁 Project Structure
+## 🔐 Security & Quality
 
-```
-src/
-├── components/          # React components
-│   ├── admin/          # Admin dashboard components
-│   ├── ui/             # Reusable UI components (shadcn/ui)
-│   └── docs/           # Documentation components
-├── utils/              # Utility functions
-│   └── export/         # Export functionality modules
-├── types/              # TypeScript type definitions
-├── hooks/              # Custom React hooks
-├── stories/            # Storybook stories for visual testing
-└── styles/             # Styling and theme configuration
-```
+### Automated Security
+- **Daily Security Audits** with vulnerability scanning
+- **Dependabot Integration** for automated security updates
+- **CodeQL Analysis** for static security analysis
+- **Package Integrity Verification** to prevent supply chain attacks
+
+### Visual Quality Assurance
+- **Automated Visual Testing** with Chromatic integration
+- **Component Documentation** with comprehensive Storybook
+- **Cross-Browser Validation** ensuring consistent experience
+- **Accessibility Auditing** with WCAG 2.1 AA compliance
 
 ## 🚀 Deployment
 
@@ -180,53 +112,22 @@ Simply open [Lovable](https://lovable.dev/projects/edfd532a-00ee-43e3-b19d-d531f
 
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Read more: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
 
-## 🔐 Security & Quality Assurance
+**Self-Hosting**
 
-### Automated Security Monitoring
-- **Daily Security Audits**: Automated vulnerability scanning of all dependencies
-- **Dependabot Integration**: Automatic security patches and dependency updates
-- **CodeQL Analysis**: Static code analysis for security vulnerabilities
-- **Package Signature Verification**: Ensures integrity of installed packages
-- **Lockfile Integrity Checks**: Prevents supply chain attacks
-
-### Visual Quality Assurance
-- **Automated Visual Testing**: Chromatic integration prevents UI regressions
-- **Component Documentation**: Comprehensive Storybook documentation
-- **Cross-Browser Validation**: Ensures consistent user experience
-- **Responsive Design Testing**: Validates layouts across screen sizes
-- **Accessibility Auditing**: Automated a11y testing in visual workflows
-
-### Development Security
-- **Automated Testing**: Every commit triggers comprehensive test suites
-- **Code Coverage**: Minimum 80% coverage requirement for core modules
-- **Security Auditing**: Automated dependency vulnerability scanning
-- **Type Safety**: Strict TypeScript configuration prevents runtime errors
-- **Branch Protection**: Main branch protected with required CI checks
-
-### Security Policies
-- **Vulnerability Response**: Security issues are addressed within 24 hours
-- **Dependency Updates**: Critical security updates are auto-merged
-- **Audit Trail**: All security events are logged and monitored
-- **Compliance**: Follows OWASP security guidelines
+The project supports deployment to any static hosting platform. See our [Deployment Guide](docs/deployment.md) for detailed instructions.
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+We welcome contributions! Please see our [Contributing Guidelines](docs/contributing.md) for detailed information on:
 
-### Security Guidelines for Contributors
-- Run `npm audit` before submitting PRs
-- Follow secure coding practices
-- Report security vulnerabilities responsibly
-- Ensure all tests pass including security checks
-- Visual changes must pass Chromatic review
+- Development setup and workflow
+- Code quality standards and testing requirements
+- Security guidelines and review process
+- Documentation standards
 
-All contributions must pass CI checks including tests, linting, type checking, security audits, and visual regression testing.
+All contributions must pass our comprehensive CI pipeline including tests, linting, security audits, and visual regression testing.
 
 ## 📋 License
 
