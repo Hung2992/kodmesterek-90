@@ -3,6 +3,7 @@
 
 [![CI Pipeline](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/ci.yml)
 [![Security Audit](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/security.yml/badge.svg)](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/security.yml)
+[![Chromatic Visual Tests](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/chromatic.yml/badge.svg)](https://github.com/lovable-dev/quantum-mind-ai/actions/workflows/chromatic.yml)
 [![codecov](https://codecov.io/gh/lovable-dev/quantum-mind-ai/branch/main/graph/badge.svg)](https://codecov.io/gh/lovable-dev/quantum-mind-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/%3C%2F%3E-TypeScript-%230074c1.svg)](https://www.typescriptlang.org/)
@@ -12,7 +13,7 @@
 
 > **Professional Financial Management & Quantum Security Platform** 
 > 
-> Advanced transaction management system with quantum-resistant security layers, comprehensive export capabilities, enterprise-grade CI/CD pipeline, and automated security monitoring.
+> Advanced transaction management system with quantum-resistant security layers, comprehensive export capabilities, enterprise-grade CI/CD pipeline, automated security monitoring, and visual regression testing.
 
 ## 🚀 Quick Start
 
@@ -56,6 +57,7 @@ This project is built with modern, enterprise-grade technologies:
 - **Charts & Visualization**: Recharts for financial data visualization
 - **Export Capabilities**: Advanced CSV/JSON/XLSX export utilities
 - **Testing**: Jest + React Testing Library
+- **Visual Testing**: Chromatic for automated visual regression testing
 - **CI/CD**: GitHub Actions with automated testing and deployment
 - **Security**: Automated vulnerability scanning, dependency monitoring, and CodeQL analysis
 
@@ -77,8 +79,53 @@ This project is built with modern, enterprise-grade technologies:
 - **Type Safety**: Full TypeScript implementation with strict type checking
 - **Modular Architecture**: Clean separation of concerns with utility-based exports
 - **Test Coverage**: Comprehensive unit and integration testing
+- **Visual Regression Testing**: Automated UI consistency validation with Chromatic
 - **CI/CD Pipeline**: Automated testing, linting, and deployment
 - **Security Monitoring**: Automated vulnerability scanning and dependency updates
+
+## 📸 Visual QA & UI Regression Testing
+
+This project uses [Chromatic](https://www.chromatic.com/) for automated visual regression testing, ensuring UI consistency across all components and preventing visual bugs from reaching production.
+
+### 🔍 Features:
+- **Instant Visual Diffs**: Automated comparison on every PR
+- **Hosted Preview Environments**: Live component previews for stakeholders
+- **UI Integrity Audits**: Component-level visual validation
+- **GitHub Actions Integration**: Seamless CI/CD pipeline integration
+- **Cross-Browser Testing**: Ensures consistency across different browsers
+- **Responsive Design Validation**: Tests components across various screen sizes
+
+### 🚀 Usage:
+Chromatic is triggered automatically on every push or pull request to `main`. The workflow:
+
+1. **On PR Creation**: Chromatic captures screenshots of all Storybook stories
+2. **Visual Comparison**: Compares new screenshots with baseline images
+3. **Review Process**: Flags visual changes for manual review
+4. **Approval Flow**: Approve legitimate changes, reject regressions
+5. **Baseline Update**: Approved changes become new visual baselines
+
+### 🧪 Access Visual Testing Dashboard:
+[Open Chromatic Dashboard](https://www.chromatic.com/builds?appId=YOUR_PROJECT_ID)
+
+> Replace `YOUR_PROJECT_ID` with your actual Chromatic project link after setup.
+
+### 🛠️ Setup Instructions:
+
+1. **Create Chromatic Project**:
+   - Visit [Chromatic](https://www.chromatic.com/)
+   - Sign in with GitHub
+   - Click "Add project" and select this repository
+   - Copy the provided `CHROMATIC_PROJECT_TOKEN`
+
+2. **Configure GitHub Secrets**:
+   - Navigate to Repository Settings > Secrets and variables > Actions
+   - Click "New repository secret"
+   - Name: `CHROMATIC_PROJECT_TOKEN`
+   - Value: Your Chromatic project token
+
+3. **Workflow Activation**:
+   - The workflow is automatically triggered on pushes and PRs
+   - Check the Actions tab to monitor visual testing progress
 
 ## 🔧 Development Scripts
 
@@ -96,6 +143,10 @@ npm run test:watch   # Run tests in watch mode
 # Code Quality
 npm run lint         # ESLint code analysis
 npm run type-check   # TypeScript type checking
+
+# Storybook & Visual Testing
+npm run storybook    # Start Storybook development server
+npm run build-storybook # Build Storybook for production
 
 # Security
 npm audit            # Check for vulnerabilities
@@ -115,6 +166,7 @@ src/
 │   └── export/         # Export functionality modules
 ├── types/              # TypeScript type definitions
 ├── hooks/              # Custom React hooks
+├── stories/            # Storybook stories for visual testing
 └── styles/             # Styling and theme configuration
 ```
 
@@ -138,6 +190,13 @@ Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-trick
 - **CodeQL Analysis**: Static code analysis for security vulnerabilities
 - **Package Signature Verification**: Ensures integrity of installed packages
 - **Lockfile Integrity Checks**: Prevents supply chain attacks
+
+### Visual Quality Assurance
+- **Automated Visual Testing**: Chromatic integration prevents UI regressions
+- **Component Documentation**: Comprehensive Storybook documentation
+- **Cross-Browser Validation**: Ensures consistent user experience
+- **Responsive Design Testing**: Validates layouts across screen sizes
+- **Accessibility Auditing**: Automated a11y testing in visual workflows
 
 ### Development Security
 - **Automated Testing**: Every commit triggers comprehensive test suites
@@ -165,8 +224,9 @@ Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-trick
 - Follow secure coding practices
 - Report security vulnerabilities responsibly
 - Ensure all tests pass including security checks
+- Visual changes must pass Chromatic review
 
-All contributions must pass CI checks including tests, linting, type checking, and security audits.
+All contributions must pass CI checks including tests, linting, type checking, security audits, and visual regression testing.
 
 ## 📋 License
 
