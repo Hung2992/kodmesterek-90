@@ -1,0 +1,279 @@
+
+# Quantum2025Mind Documentation Configuration
+# Enterprise-grade documentation with professional branding
+
+site_name: "Quantum2025Mind Documentation"
+site_description: "Professional Financial Management & Quantum Security Platform Documentation"
+site_author: "Quantum2025Mind Development Team"
+site_url: "https://docs.quantum2025mind.com"
+
+# Repository Information
+repo_name: "lovable-dev/quantum-mind-ai"
+repo_url: "https://github.com/lovable-dev/quantum-mind-ai"
+edit_uri: "edit/main/docs/"
+
+# Copyright
+copyright: |
+  &copy; 2025 <a href="https://quantum2025mind.com" target="_blank" rel="noopener">Quantum2025Mind</a> - 
+  Professional Financial Management & Quantum Security Platform
+
+# Configuration
+theme:
+  name: material
+  custom_dir: docs/overrides
+  
+  # Branding
+  logo: branding/logo-light.svg
+  favicon: branding/favicon.svg
+  
+  # Features
+  features:
+    - announce.dismiss
+    - content.action.edit
+    - content.action.view
+    - content.code.annotate
+    - content.code.copy
+    - content.code.select
+    - content.footnote.tooltips
+    - content.tabs.link
+    - content.tooltips
+    - header.autohide
+    - navigation.expand
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.prune
+    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.follow
+    - toc.integrate
+
+  # Color Palette with Quantum Branding
+  palette:
+    # Automatic mode with user preference detection
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: green
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+
+  # Typography
+  font:
+    text: Inter
+    code: Roboto Mono
+
+  # Language
+  language: en
+
+# Customization
+extra_css:
+  - stylesheets/brand.css
+  - stylesheets/custom.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# Extensions
+markdown_extensions:
+  # Python Markdown
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+      title: Page contents
+
+  # Python Markdown Extensions
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink:
+      normalize_issue_symbols: true
+      repo_url_shorthand: true
+      user: lovable-dev
+      repo: quantum-mind-ai
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      auto_append:
+        - includes/mkdocs.md
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      combine_header_slug: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+# Plugins
+plugins:
+  - blog
+  - search:
+      separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+  - minify:
+      minify_html: true
+      minify_css: true
+      minify_js: true
+      htmlmin_opts:
+        remove_comments: true
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: timeago
+  - git-committers:
+      repository: lovable-dev/quantum-mind-ai
+      branch: main
+
+# Hooks
+hooks:
+  - docs/hooks/branding.py
+
+# Page Tree
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Quick Start: getting-started/quick-start.md
+    - Installation: getting-started/installation.md
+    - Configuration: getting-started/configuration.md
+    - First Steps: getting-started/first-steps.md
+  
+  - Architecture:
+    - Overview: architecture/overview.md
+    - Frontend Stack: architecture/frontend.md
+    - Security Layers: architecture/security.md
+    - Database Design: architecture/database.md
+    - API Documentation: architecture/api.md
+  
+  - Features:
+    - Transaction Management: features/transactions.md
+    - Quantum Security: features/quantum-security.md
+    - Export System: features/export-system.md
+    - User Management: features/user-management.md
+    - Analytics Dashboard: features/analytics.md
+  
+  - Development:
+    - Setup Guide: development/setup.md
+    - Coding Standards: development/coding-standards.md
+    - Testing Strategy: development/testing.md
+    - Git Workflow: development/git-workflow.md
+    - Contributing: development/contributing.md
+  
+  - Deployment:
+    - Production Setup: deployment/production.md
+    - CI/CD Pipeline: deployment/cicd.md
+    - Security Hardening: deployment/security.md
+    - Monitoring: deployment/monitoring.md
+    - Troubleshooting: deployment/troubleshooting.md
+  
+  - API Reference:
+    - Authentication: api/authentication.md
+    - Transactions: api/transactions.md
+    - Users: api/users.md
+    - Security: api/security.md
+    - Webhooks: api/webhooks.md
+  
+  - Branding:
+    - Brand Guidelines: branding/brand-guidelines.md
+    - MkDocs Integration: branding/mkdocs-integration.md
+    - Logo Usage: branding/logo-usage.md
+    - Color Palette: branding/color-palette.md
+  
+  - Blog:
+    - blog/index.md
+
+# Social Links
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/lovable-dev/quantum-mind-ai
+      name: GitHub Repository
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/quantum2025mind
+      name: Follow on Twitter
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/company/quantum2025mind
+      name: LinkedIn Company Page
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/quantum2025mind
+      name: Join Discord Community
+
+  # Analytics
+  analytics:
+    provider: google
+    property: !ENV [GOOGLE_ANALYTICS_KEY, ""]
+    feedback:
+      title: Was this page helpful?
+      ratings:
+        - icon: material/emoticon-happy-outline
+          name: This page was helpful
+          data: 1
+          note: >-
+            Thanks for your feedback!
+        - icon: material/emoticon-sad-outline
+          name: This page could be improved
+          data: 0
+          note: >-
+            Thanks for your feedback! Help us improve this page by
+            using our <a href="..." target="_blank" rel="noopener">feedback form</a>.
+
+  # Version Information
+  version:
+    provider: mike
+    default: stable
+
+  # Generator Notice
+  generator: false
+
+# Watch for file changes during development
+watch:
+  - docs/
+  - mkdocs.yml
+  - includes/
