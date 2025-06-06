@@ -1,0 +1,126 @@
+
+name: PDF Export Workflow
+
+on:
+  push:
+    branches: [ main ]
+  release:
+    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      pdf_type:
+        description: 'PDF type to generate'
+        required: true
+        default: 'investor'
+        type: choice
+        options:
+        - investor
+        - technical
+        - enterprise
+        - all
+
+jobs:
+  generate-pdfs:
+    runs-on: ubuntu-latest
+    name: Generate Documentation PDFs
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          libpango-1.0-0 \
+          libharfbuzz0b \
+          libpangoft2-1.0-0 \
+          libgdk-pixbuf2.0-0 \
+          libffi-dev \
+          libjpeg-dev \
+          libopenjp2-7-dev \
+          fonts-liberation \
+          fonts-roboto \
+          fonts-roboto-slab
+    
+    - name: Install Python dependencies
+      run: |
+        cd docs/pdf-export
+        pip install -r scripts/requirements.txt
+    
+    - name: Validate configuration
+      run: |
+        cd docs/pdf-export
+        python scripts/exporter.py --validate
+    
+    - name: Generate Investor PDF
+      if: github.event.inputs.pdf_type == 'investor' || github.event.inputs.pdf_type == 'all' || github.event_name != 'workflow_dispatch'
+      run: |
+        cd docs/pdf-export
+        python scripts/exporter.py --type investor
+    
+    - name: Generate Technical PDF
+      if: github.event.inputs.pdf_type == 'technical' || github.event.inputs.pdf_type == 'all'
+      run: |
+        cd docs/pdf-export
+        python scripts/exporter.py --type technical
+    
+    - name: Generate Enterprise PDF
+      if: github.event.inputs.pdf_type == 'enterprise' || github.event.inputs.pdf_type == 'all'
+      run: |
+        cd docs/pdf-export
+        python scripts/exporter.py --type enterprise
+    
+    - name: List generated files
+      run: |
+        ls -la docs/pdf-export/output/
+    
+    - name: Upload PDF artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: quantum2025mind-pdfs-${{ github.run_number }}
+        path: docs/pdf-export/output/*.pdf
+        retention-days: 30
+    
+    - name: Add PDFs to release
+      if: github.event_name == 'release'
+      uses: softprops/action-gh-release@v1
+      with:
+        files: docs/pdf-export/output/*.pdf
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    
+    - name: Comment on PR with PDF links
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const fs = require('fs');
+          const path = require('path');
+          
+          const outputDir = 'docs/pdf-export/output';
+          const files = fs.readdirSync(outputDir).filter(f => f.endsWith('.pdf'));
+          
+          const comment = `
+          ## 📄 Generated PDFs
+          
+          The following PDFs have been generated from this PR:
+          
+          ${files.map(f => `- 📋 ${f}`).join('\n')}
+          
+          You can download them from the workflow artifacts.
+          `;
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: comment
+          });

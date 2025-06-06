@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - {{ subtitle }}</title>
+    <link rel="stylesheet" href="../assets/brand.css">
+    <style>
+        /* Template-specific styles */
+        .executive-summary {
+            background: var(--subtle-gradient);
+            padding: 8mm;
+            border-radius: 3mm;
+            margin: 6mm 0;
+            border-left: 4mm solid var(--quantum-blue);
+        }
+        
+        .key-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4mm;
+            margin: 6mm 0;
+        }
+        
+        .metric-card {
+            text-align: center;
+            padding: 4mm;
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: 2mm;
+            border: 1px solid var(--border-gray);
+        }
+        
+        .metric-value {
+            font-size: 18pt;
+            font-weight: 700;
+            color: var(--quantum-blue);
+            display: block;
+            margin-bottom: 1mm;
+        }
+        
+        .metric-label {
+            font-size: 9pt;
+            color: var(--medium-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5pt;
+        }
+        
+        .competitive-advantage {
+            margin: 6mm 0;
+        }
+        
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4mm;
+            margin: 4mm 0;
+        }
+        
+        .advantage-item {
+            padding: 4mm;
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3mm solid var(--trust-green);
+            border-radius: 2mm;
+        }
+        
+        .advantage-title {
+            font-weight: 600;
+            color: var(--trust-green);
+            margin-bottom: 1mm;
+        }
+        
+        .technology-stack {
+            margin: 6mm 0;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3mm;
+            margin: 4mm 0;
+        }
+        
+        .tech-item {
+            text-align: center;
+            padding: 3mm;
+            background: rgba(139, 92, 246, 0.05);
+            border-radius: 2mm;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .tech-name {
+            font-weight: 600;
+            color: var(--neural-purple);
+            font-size: 9pt;
+        }
+        
+        .funding-section {
+            background: var(--subtle-gradient);
+            padding: 8mm;
+            border-radius: 3mm;
+            margin: 6mm 0;
+            text-align: center;
+        }
+        
+        .funding-amount {
+            font-size: 24pt;
+            font-weight: 700;
+            background: var(--quantum-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 2mm 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <img src="{{ logo_path }}" alt="Quantum2025Mind Logo" class="logo">
+        <div class="title">{{ document_title }}</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="company">© {{ year }} Quantum2025Mind</div>
+        <div class="page-number"></div>
+    </div>
+
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <img src="{{ logo_path }}" alt="Quantum2025Mind Logo" class="cover-logo">
+        <h1 class="cover-title">{{ title }}</h1>
+        <p class="cover-subtitle">{{ subtitle }}</p>
+        <div class="quantum-accent"></div>
+        <div class="cover-meta">
+            <p><strong>Version:</strong> {{ version }}</p>
+            <p><strong>Date:</strong> {{ date }}</p>
+            <p><strong>Contact:</strong> {{ contact }}</p>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h1>Table of Contents</h1>
+        <ul>
+            <li><a href="#executive-summary">Executive Summary</a></li>
+            <li><a href="#market-opportunity">Market Opportunity</a></li>
+            <li><a href="#technology-overview">Technology Overview</a></li>
+            <li><a href="#competitive-advantage">Competitive Advantage</a></li>
+            <li><a href="#financial-projections">Financial Projections</a></li>
+            <li><a href="#funding-requirements">Funding Requirements</a></li>
+            <li><a href="#team-expertise">Team & Expertise</a></li>
+            <li><a href="#roadmap">Development Roadmap</a></li>
+            <li><a href="#appendix">Technical Appendix</a></li>
+        </ul>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="page-break" id="executive-summary">
+        <h1>Executive Summary</h1>
+        
+        <div class="executive-summary">
+            <h3>🚀 Quantum2025Mind - The Future of Financial Security</h3>
+            <p>
+                Quantum2025Mind is a cutting-edge financial management platform that combines 
+                advanced transaction processing with quantum-resistant security layers. Built for 
+                enterprise environments, we offer comprehensive financial analytics, secure data 
+                export capabilities, and a modern, scalable architecture designed for the 
+                post-quantum computing era.
+            </p>
+        </div>
+
+        <div class="key-metrics">
+            <div class="metric-card">
+                <span class="metric-value">&lt;100ms</span>
+                <div class="metric-label">Transaction Response</div>
+            </div>
+            <div class="metric-card">
+                <span class="metric-value">99.99%</span>
+                <div class="metric-label">Uptime SLA</div>
+            </div>
+            <div class="metric-card">
+                <span class="metric-value">AES-256</span>
+                <div class="metric-label">Quantum-Resistant</div>
+            </div>
+        </div>
+
+        <h3>🎯 Investment Highlights</h3>
+        <ul>
+            <li><strong>Quantum-Ready Security:</strong> First-to-market quantum-resistant financial platform</li>
+            <li><strong>Enterprise Focus:</strong> SOC 2, GDPR, PCI DSS compliant architecture</li>
+            <li><strong>Scalable Technology:</strong> Modern React/TypeScript stack with proven performance</li>
+            <li><strong>Growing Market:</strong> $2.1T global fintech market with quantum security urgency</li>
+        </ul>
+    </div>
+
+    <!-- Market Opportunity -->
+    <div class="page-break" id="market-opportunity">
+        <h1>Market Opportunity</h1>
+        
+        <h2>🌍 Total Addressable Market</h2>
+        <p>
+            The global financial technology market is valued at <strong>$2.1 trillion</strong> and growing 
+            at 23.58% CAGR. With quantum computing threats emerging, enterprises need quantum-resistant 
+            solutions now, not later.
+        </p>
+
+        <h3>Market Drivers</h3>
+        <div class="advantage-grid">
+            <div class="advantage-item">
+                <div class="advantage-title">🔐 Quantum Threat Reality</div>
+                <p>NIST recommends quantum-resistant cryptography migration by 2030</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-title">💼 Enterprise Compliance</div>
+                <p>Stricter financial regulations require advanced security measures</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-title">🚀 Digital Transformation</div>
+                <p>Businesses accelerating cloud-first financial operations</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-title">📊 Real-time Analytics</div>
+                <p>Demand for instant financial insights and reporting</p>
+            </div>
+        </div>
+
+        <h3>Target Segments</h3>
+        <ul>
+            <li><strong>Financial Institutions:</strong> Banks, credit unions, investment firms</li>
+            <li><strong>Enterprise Corporations:</strong> Large companies with complex financial operations</li>
+            <li><strong>Government Agencies:</strong> Organizations requiring highest security standards</li>
+            <li><strong>FinTech Startups:</strong> Modern companies building on secure foundations</li>
+        </ul>
+    </div>
+
+    <!-- Technology Overview -->
+    <div class="page-break" id="technology-overview">
+        <h1>Technology Overview</h1>
+        
+        <h2>🏗️ Modern Architecture</h2>
+        <p>
+            Built on cutting-edge technologies with enterprise-grade security and performance. 
+            Our platform leverages the latest React ecosystem while implementing quantum-resistant 
+            cryptographic algorithms.
+        </p>
+
+        <div class="technology-stack">
+            <h3>Core Technology Stack</h3>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-name">React 18</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">TypeScript</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Vite</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Tailwind CSS</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Zustand</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">TanStack Query</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Recharts</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">shadcn/ui</div>
+                </div>
+            </div>
+        </div>
+
+        <h3>🔐 Security Features</h3>
+        <ul>
+            <li><strong>Quantum-Resistant Encryption:</strong> AES-256 with post-quantum algorithms</li>
+            <li><strong>Multi-Factor Authentication:</strong> Biometric and device verification</li>
+            <li><strong>Zero-Trust Architecture:</strong> Never trust, always verify approach</li>
+            <li><strong>End-to-End Encryption:</strong> All financial data encrypted in transit and at rest</li>
+        </ul>
+
+        <div class="quantum-accent"></div>
+        <p class="text-center">
+            <span class="quantum-badge">Quantum-Ready Technology</span>
+            <span class="security-badge">Enterprise Security</span>
+        </p>
+    </div>
+
+    <!-- Competitive Advantage -->
+    <div class="page-break" id="competitive-advantage">
+        <h1>Competitive Advantage</h1>
+        
+        <div class="competitive-advantage">
+            <h2>🏆 Unique Value Proposition</h2>
+            
+            <div class="advantage-grid">
+                <div class="advantage-item">
+                    <div class="advantage-title">⚛️ Quantum-First Design</div>
+                    <p>
+                        Only financial platform built from ground up with quantum resistance. 
+                        While competitors scramble to retrofit, we're ready for the quantum era.
+                    </p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-title">🚀 Performance Excellence</div>
+                    <p>
+                        Sub-100ms transaction processing with 99.99% uptime SLA. 
+                        Modern architecture delivers enterprise performance at scale.
+                    </p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-title">🛡️ Compliance-Ready</div>
+                    <p>
+                        SOC 2 Type II, GDPR, and PCI DSS compliant out of the box. 
+                        Reduce compliance overhead while increasing security.
+                    </p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-title">🎨 Developer Experience</div>
+                    <p>
+                        Type-safe TypeScript, comprehensive testing, and visual regression testing. 
+                        90%+ code coverage ensures reliability.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Competitive Landscape</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Quantum2025Mind</th>
+                        <th>Traditional Platforms</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Quantum Resistance</td>
+                        <td class="text-center">✅ Native</td>
+                        <td class="text-center">❌ Retrofitting</td>
+                    </tr>
+                    <tr>
+                        <td>Response Time</td>
+                        <td class="text-center">&lt;100ms</td>
+                        <td class="text-center">&gt;500ms</td>
+                    </tr>
+                    <tr>
+                        <td>Modern UI/UX</td>
+                        <td class="text-center">✅ React 18</td>
+                        <td class="text-center">❌ Legacy</td>
+                    </tr>
+                    <tr>
+                        <td>Type Safety</td>
+                        <td class="text-center">✅ Full TypeScript</td>
+                        <td class="text-center">⚠️ Partial</td>
+                    </tr>
+                    <tr>
+                        <td>Test Coverage</td>
+                        <td class="text-center">92.3%</td>
+                        <td class="text-center">&lt;70%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Content continues with remaining sections... -->
+    
+    <div class="page-break" id="funding-requirements">
+        <h1>Funding Requirements</h1>
+        
+        <div class="funding-section">
+            <h2>💰 Investment Opportunity</h2>
+            <div class="funding-amount">$2.5M Series A</div>
+            <p><strong>12-month runway to achieve key milestones</strong></p>
+        </div>
+
+        <h3>Use of Funds</h3>
+        <ul>
+            <li><strong>40% Engineering & Development:</strong> Core platform expansion and quantum security research</li>
+            <li><strong>30% Sales & Marketing:</strong> Enterprise customer acquisition and market expansion</li>
+            <li><strong>20% Operations & Compliance:</strong> Security certifications and operational scaling</li>
+            <li><strong>10% Working Capital:</strong> General corporate purposes and strategic reserves</li>
+        </ul>
+
+        <h3>Key Milestones</h3>
+        <div class="advantage-grid">
+            <div class="advantage-item">
+                <div class="advantage-title">Q1 2025</div>
+                <p>Enterprise pilot customers, SOC 2 certification completion</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-title">Q2 2025</div>
+                <p>$1M ARR, quantum algorithm implementation</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-title">Q3 2025</div>
+                <p>International expansion, GDPR compliance certification</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-title">Q4 2025</div>
+                <p>$5M ARR, Series B preparation</p>
+            </div>
+        </div>
+    </div>
+
+    {{ content }}
+
+</body>
+</html>

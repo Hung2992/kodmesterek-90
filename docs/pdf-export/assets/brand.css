@@ -1,0 +1,390 @@
+
+/*!
+ * Quantum2025Mind PDF Brand Styles
+ * Professional documentation styling for PDF export
+ */
+
+/* Page Layout */
+@page {
+  size: A4;
+  margin: 20mm 15mm;
+  
+  @top-center {
+    content: element(header);
+  }
+  
+  @bottom-center {
+    content: element(footer);
+  }
+}
+
+/* Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
+
+/* Root Variables */
+:root {
+  --quantum-blue: #3B82F6;
+  --neural-purple: #8B5CF6;
+  --trust-green: #10B981;
+  --dark-gray: #1F2937;
+  --medium-gray: #6B7280;
+  --light-gray: #F9FAFB;
+  --border-gray: #E5E7EB;
+  
+  --quantum-gradient: linear-gradient(135deg, var(--quantum-blue) 0%, var(--neural-purple) 50%, var(--trust-green) 100%);
+  --subtle-gradient: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+  
+  --font-primary: 'Inter', sans-serif;
+  --font-code: 'Roboto Mono', monospace;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: 11pt;
+  line-height: 1.6;
+  color: var(--dark-gray);
+  margin: 0;
+  padding: 0;
+  background: white;
+}
+
+/* Header & Footer */
+.header {
+  position: running(header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--quantum-blue);
+  padding-bottom: 5mm;
+  margin-bottom: 10mm;
+}
+
+.header .logo {
+  height: 8mm;
+}
+
+.header .title {
+  font-size: 10pt;
+  font-weight: 600;
+  color: var(--quantum-blue);
+}
+
+.footer {
+  position: running(footer);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-gray);
+  padding-top: 3mm;
+  font-size: 9pt;
+  color: var(--medium-gray);
+}
+
+.footer .page-number::before {
+  content: "Page " counter(page);
+}
+
+.footer .company {
+  font-weight: 500;
+}
+
+/* Cover Page */
+.cover-page {
+  page-break-after: always;
+  text-align: center;
+  padding: 50mm 0;
+  background: var(--subtle-gradient);
+}
+
+.cover-logo {
+  height: 25mm;
+  margin-bottom: 15mm;
+}
+
+.cover-title {
+  font-size: 24pt;
+  font-weight: 700;
+  color: var(--dark-gray);
+  margin-bottom: 5mm;
+  background: var(--quantum-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cover-subtitle {
+  font-size: 16pt;
+  font-weight: 400;
+  color: var(--medium-gray);
+  margin-bottom: 20mm;
+}
+
+.cover-meta {
+  font-size: 12pt;
+  color: var(--medium-gray);
+}
+
+/* Typography */
+h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  color: var(--dark-gray);
+  margin: 15mm 0 8mm 0;
+  page-break-after: avoid;
+  background: var(--quantum-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 16pt;
+  font-weight: 600;
+  color: var(--dark-gray);
+  margin: 12mm 0 6mm 0;
+  border-bottom: 2px solid var(--quantum-blue);
+  padding-bottom: 2mm;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 14pt;
+  font-weight: 600;
+  color: var(--neural-purple);
+  margin: 10mm 0 4mm 0;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 12pt;
+  font-weight: 600;
+  color: var(--medium-gray);
+  margin: 8mm 0 3mm 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 4mm 0;
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+
+/* Links */
+a {
+  color: var(--quantum-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Code */
+code {
+  font-family: var(--font-code);
+  font-size: 9pt;
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--quantum-blue);
+  padding: 1mm 2mm;
+  border-radius: 1mm;
+  font-weight: 500;
+}
+
+pre {
+  font-family: var(--font-code);
+  font-size: 9pt;
+  background: var(--subtle-gradient);
+  border-left: 3mm solid var(--quantum-blue);
+  padding: 4mm;
+  margin: 4mm 0;
+  border-radius: 2mm;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4mm 0;
+  page-break-inside: avoid;
+}
+
+table th {
+  background: var(--quantum-gradient);
+  color: white;
+  font-weight: 600;
+  padding: 3mm;
+  text-align: left;
+  border: none;
+}
+
+table td {
+  padding: 3mm;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+table tr:nth-child(even) {
+  background: rgba(59, 130, 246, 0.02);
+}
+
+/* Lists */
+ul, ol {
+  margin: 4mm 0;
+  padding-left: 8mm;
+}
+
+li {
+  margin: 2mm 0;
+}
+
+/* Blockquotes */
+blockquote {
+  border-left: 3mm solid var(--trust-green);
+  background: rgba(16, 185, 129, 0.05);
+  padding: 4mm;
+  margin: 4mm 0;
+  border-radius: 2mm;
+  font-style: italic;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  margin: 4mm 0;
+  border-radius: 2mm;
+}
+
+/* Admonitions */
+.admonition {
+  border-radius: 2mm;
+  padding: 4mm;
+  margin: 4mm 0;
+  page-break-inside: avoid;
+}
+
+.admonition.quantum {
+  border-left: 3mm solid var(--quantum-blue);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.admonition.security {
+  border-left: 3mm solid var(--trust-green);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.admonition.enterprise {
+  border-left: 3mm solid var(--neural-purple);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+.admonition-title {
+  font-weight: 600;
+  margin-bottom: 2mm;
+  font-size: 12pt;
+}
+
+/* Table of Contents */
+.toc {
+  page-break-after: always;
+}
+
+.toc h1 {
+  border-bottom: 2px solid var(--quantum-blue);
+  padding-bottom: 4mm;
+  margin-bottom: 8mm;
+}
+
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.toc > ul > li {
+  margin: 3mm 0;
+  font-weight: 600;
+}
+
+.toc ul ul li {
+  margin: 1mm 0;
+  font-weight: 400;
+  padding-left: 4mm;
+}
+
+.toc a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.toc a::after {
+  content: leader('.') target-counter(attr(href), page);
+  float: right;
+}
+
+/* Page Breaks */
+.page-break {
+  page-break-before: always;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+}
+
+/* Print Optimizations */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* Quantum Gradient Accent */
+.quantum-accent {
+  background: var(--quantum-gradient);
+  height: 2mm;
+  width: 100%;
+  margin: 4mm 0;
+  border-radius: 1mm;
+}
+
+/* Security Indicators */
+.security-badge {
+  display: inline-block;
+  background: var(--trust-green);
+  color: white;
+  padding: 1mm 2mm;
+  border-radius: 1mm;
+  font-size: 8pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+}
+
+.quantum-badge {
+  display: inline-block;
+  background: var(--quantum-gradient);
+  color: white;
+  padding: 1mm 2mm;
+  border-radius: 1mm;
+  font-size: 8pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+}
