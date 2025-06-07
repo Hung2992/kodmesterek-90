@@ -269,6 +269,44 @@ img {
   border-radius: 2mm;
 }
 
+/* Diagram Styling */
+.diagram-container {
+  width: 100%;
+  text-align: center;
+  margin: 8mm 0;
+  padding: 4mm;
+  background: var(--subtle-gradient);
+  border-radius: 3mm;
+  border: 1px solid var(--border-gray);
+  page-break-inside: avoid;
+}
+
+.diagram-container svg {
+  max-width: 100%;
+  height: auto;
+  max-height: 60mm;
+}
+
+.diagram-placeholder {
+  background: rgba(59, 130, 246, 0.1);
+  border: 2px dashed var(--quantum-blue);
+  padding: 8mm;
+  text-align: center;
+  color: var(--quantum-blue);
+  font-style: italic;
+  border-radius: 2mm;
+}
+
+.diagram-error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 2px dashed #EF4444;
+  padding: 8mm;
+  text-align: center;
+  color: #EF4444;
+  font-style: italic;
+  border-radius: 2mm;
+}
+
 /* Admonitions */
 .admonition {
   border-radius: 2mm;

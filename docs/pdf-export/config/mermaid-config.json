@@ -1,0 +1,35 @@
+
+{
+  "theme": "default",
+  "themeVariables": {
+    "primaryColor": "#3B82F6",
+    "primaryTextColor": "#1F2937",
+    "primaryBorderColor": "#1E40AF",
+    "lineColor": "#6B7280",
+    "secondaryColor": "#8B5CF6",
+    "tertiaryColor": "#10B981",
+    "background": "#FFFFFF",
+    "mainBkg": "#F9FAFB",
+    "secondBkg": "#F3F4F6",
+    "tertiaryBkg": "#E5E7EB"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "basis"
+  },
+  "sequence": {
+    "actorMargin": 50,
+    "width": 150,
+    "height": 65,
+    "boxMargin": 10,
+    "boxTextMargin": 5,
+    "noteMargin": 10,
+    "messageMargin": 35
+  },
+  "gantt": {
+    "titleTopMargin": 25,
+    "barHeight": 20,
+    "fontSize": 11,
+    "fontFamily": "Inter, sans-serif"
+  }
+}

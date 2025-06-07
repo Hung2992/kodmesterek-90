@@ -22,6 +22,7 @@ class PDFExporter:
         self.config_path = Path(config_path)
         self.config = self.load_config()
         self.font_config = FontConfiguration()
+        self.diagrams_path = Path("assets/diagrams")
         
     def load_config(self):
         """Load PDF configuration from YAML file"""
@@ -62,6 +63,25 @@ class PDFExporter:
         except Exception as e:
             print(f"❌ Error loading {docs_path}: {e}")
             return f"<p><em>Error loading {section_path}</em></p>"
+    
+    def get_diagram_svg(self, diagram_name):
+        """Get SVG content for a diagram"""
+        svg_path = self.diagrams_path / f"{diagram_name}.svg"
+        
+        if not svg_path.exists():
+            print(f"⚠️  Warning: Diagram not found: {svg_path}")
+            return f'<div class="diagram-placeholder">Diagram: {diagram_name} (not found)</div>'
+        
+        try:
+            with open(svg_path, 'r', encoding='utf-8') as f:
+                svg_content = f.read()
+            
+            # Wrap SVG in a container for styling
+            return f'<div class="diagram-container">{svg_content}</div>'
+            
+        except Exception as e:
+            print(f"❌ Error loading diagram {diagram_name}: {e}")
+            return f'<div class="diagram-error">Error loading diagram: {diagram_name}</div>'
     
     def generate_content(self, export_type):
         """Generate complete HTML content for specified export type"""
@@ -108,7 +128,9 @@ class PDFExporter:
                 'year': datetime.now().year,
                 'contact': metadata['contact'],
                 'logo_path': branding['logo']['light'],
-                'content': content
+                'content': content,
+                # Diagram helper function
+                'get_diagram': self.get_diagram_svg
             }
             
             rendered_html = template.render(**template_vars)
@@ -160,7 +182,15 @@ class PDFExporter:
             import weasyprint
             import jinja2
             import markdown
-            print("✅ All dependencies available")
+            print("✅ All PDF dependencies available")
+            
+            # Check diagrams
+            if self.diagrams_path.exists():
+                svg_files = list(self.diagrams_path.glob("*.svg"))
+                print(f"📊 Found {len(svg_files)} rendered diagrams")
+            else:
+                print("⚠️  No diagrams directory found (run render_diagrams.py first)")
+            
             return True
         except ImportError as e:
             print(f"❌ Missing dependency: {e}")

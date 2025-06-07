@@ -1,0 +1,25 @@
+
+sequenceDiagram
+    participant User as 👤 User
+    participant Auth as 🔐 Auth Layer
+    participant QShield as ⚛️ Quantum Shield
+    participant Core as 💳 Transaction Core
+    participant DB as 🗄️ Encrypted DB
+    
+    User->>Auth: Login Request
+    Auth->>Auth: Multi-Factor Verification
+    Auth->>QShield: Security Validation
+    QShield->>QShield: Quantum Threat Analysis
+    QShield-->>Auth: ✅ Security Cleared
+    Auth-->>User: ✅ Authenticated
+    
+    User->>Core: Financial Transaction
+    Core->>QShield: Pre-Transaction Scan
+    QShield->>QShield: Anomaly Detection
+    QShield-->>Core: ✅ Transaction Safe
+    Core->>DB: Encrypted Storage
+    DB-->>Core: ✅ Stored
+    Core-->>User: ✅ Transaction Complete
+    
+    Note over QShield: Continuous monitoring<br/>& threat detection
+    Note over DB: AES-256 + Quantum-Resistant<br/>encryption at rest

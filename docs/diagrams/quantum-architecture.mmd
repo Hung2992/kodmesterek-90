@@ -1,0 +1,43 @@
+
+graph TB
+    subgraph "Frontend Layer"
+        A[React 18 App] --> B[TypeScript Components]
+        B --> C[Tailwind + shadcn/ui]
+        C --> D[Zustand State Management]
+    end
+    
+    subgraph "Security Layer"
+        E[Multi-Factor Auth] --> F[AES-256 Encryption]
+        F --> G[Quantum-Resistant Algorithms]
+        G --> H[Zero-Trust Architecture]
+    end
+    
+    subgraph "Transaction Core"
+        I[Financial Processing] --> J[Real-time Validation]
+        J --> K[Multi-Currency Support]
+        K --> L[Export Engine]
+    end
+    
+    subgraph "Data Layer"
+        M[Encrypted Storage] --> N[Backup Systems]
+        N --> O[Audit Trails]
+        O --> P[GDPR Compliance]
+    end
+    
+    subgraph "Quantum Shield"
+        Q[Threat Detection] --> R[Anomaly Analysis]
+        R --> S[Response Automation]
+        S --> T[Recovery Protocols]
+    end
+    
+    A --> E
+    E --> I
+    I --> M
+    M --> Q
+    Q --> A
+    
+    style A fill:#3B82F6,stroke:#1E40AF,color:#fff
+    style E fill:#10B981,stroke:#047857,color:#fff
+    style I fill:#8B5CF6,stroke:#6D28D9,color:#fff
+    style M fill:#F59E0B,stroke:#D97706,color:#fff
+    style Q fill:#EF4444,stroke:#DC2626,color:#fff

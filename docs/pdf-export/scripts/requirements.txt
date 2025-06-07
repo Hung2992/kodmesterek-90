@@ -20,3 +20,7 @@ fonttools>=4.40.0
 # Development and testing
 pytest>=7.0.0
 pytest-cov>=4.0.0
+
+# Diagram rendering support
+pillow>=10.0.0
+cairosvg>=2.7.0
