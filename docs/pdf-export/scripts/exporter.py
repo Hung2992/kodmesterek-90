@@ -17,12 +17,19 @@ import markdown
 from weasyprint import HTML, CSS
 from weasyprint.text.fonts import FontConfiguration
 
+# Import our metrics loader
+from metrics_loader import get_metrics_loader, create_metrics_helper
+
 class PDFExporter:
     def __init__(self, config_path="config/pdf-config.yaml"):
         self.config_path = Path(config_path)
         self.config = self.load_config()
         self.font_config = FontConfiguration()
         self.diagrams_path = Path("assets/diagrams")
+        
+        # Initialize metrics loader
+        self.metrics_loader = get_metrics_loader()
+        self.metrics_helper = create_metrics_helper()
         
     def load_config(self):
         """Load PDF configuration from YAML file"""
@@ -98,7 +105,7 @@ class PDFExporter:
         return content_html
     
     def render_template(self, export_type):
-        """Render HTML template with content and branding"""
+        """Render HTML template with content, branding, and metrics"""
         template_path = Path(f"templates/{export_type}-template.html")
         
         if not template_path.exists():
@@ -113,6 +120,10 @@ class PDFExporter:
             
             # Generate content
             content = self.generate_content(export_type)
+            
+            # Load business metrics
+            business_metrics = self.metrics_loader.load_metrics()
+            print(f"📊 Loaded business metrics: {list(business_metrics.keys())}")
             
             # Prepare template variables
             export_config = self.config['export_types'][export_type]
@@ -130,7 +141,11 @@ class PDFExporter:
                 'logo_path': branding['logo']['light'],
                 'content': content,
                 # Diagram helper function
-                'get_diagram': self.get_diagram_svg
+                'get_diagram': self.get_diagram_svg,
+                # Business metrics helper function
+                'metrics': self.metrics_helper,
+                # Direct access to metrics for advanced usage
+                'business_metrics': business_metrics
             }
             
             rendered_html = template.render(**template_vars)
@@ -177,7 +192,7 @@ class PDFExporter:
             sys.exit(1)
     
     def validate_dependencies(self):
-        """Validate required dependencies are installed"""
+        """Validate required dependencies and metrics are available"""
         try:
             import weasyprint
             import jinja2
@@ -190,6 +205,12 @@ class PDFExporter:
                 print(f"📊 Found {len(svg_files)} rendered diagrams")
             else:
                 print("⚠️  No diagrams directory found (run render_diagrams.py first)")
+            
+            # Validate business metrics
+            if self.metrics_loader.validate_metrics():
+                print("📈 Business metrics validation passed")
+            else:
+                print("⚠️  Business metrics validation failed")
             
             return True
         except ImportError as e:
@@ -221,6 +242,11 @@ def main():
         action='store_true',
         help='Validate dependencies and configuration'
     )
+    parser.add_argument(
+        '--refresh-metrics',
+        action='store_true',
+        help='Force refresh business metrics cache'
+    )
     
     args = parser.parse_args()
     
@@ -229,6 +255,11 @@ def main():
     
     # Initialize exporter
     exporter = PDFExporter(args.config)
+    
+    # Force refresh metrics if requested
+    if args.refresh_metrics:
+        print("🔄 Refreshing business metrics...")
+        exporter.metrics_loader.load_metrics(force_reload=True)
     
     # Validate dependencies
     if not exporter.validate_dependencies():
