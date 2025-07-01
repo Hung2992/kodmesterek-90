@@ -11,5 +11,11 @@
   "ltv_cac_ratio": "4.7x",
   "gross_margin": "87.3%",
   "team_size": 24,
-  "last_updated": "2025-01-07T10:30:00Z"
+  "mrr": "$138,000",
+  "cac": "$112",
+  "ltv": "$3,250",
+  "net_revenue_retention": "126%",
+  "pmf_score": "88%",
+  "funding_stage": "Series A",
+  "last_updated": "2025-07-01T10:30:00Z"
 }
