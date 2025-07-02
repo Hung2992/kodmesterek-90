@@ -1,26 +1,8 @@
 
-# PDF Export Dependencies for Quantum2025Mind Documentation
+weasyprint==60.2
+Jinja2==3.1.2
+Markdown==3.5.1
+PyYAML==6.0.1
+requests==2.31.0
+Pillow==10.1.0
 
-# Core PDF generation
-weasyprint>=60.0
-# HTML templating
-jinja2>=3.1.0
-# Markdown processing
-markdown>=3.5.0
-# YAML configuration
-pyyaml>=6.0
-
-# Optional extensions for enhanced markdown processing
-pymdown-extensions>=10.0
-markdown-include>=0.8.0
-
-# For enhanced font support
-fonttools>=4.40.0
-
-# Development and testing
-pytest>=7.0.0
-pytest-cov>=4.0.0
-
-# Diagram rendering support
-pillow>=10.0.0
-cairosvg>=2.7.0

@@ -1,5 +1,5 @@
 
-name: PDF Export Workflow
+name: PDF Export Workflow with Live Metrics
 
 on:
   push:
@@ -18,11 +18,21 @@ on:
         - technical
         - enterprise
         - all
+      use_live_metrics:
+        description: 'Use live metrics API'
+        required: false
+        default: true
+        type: boolean
+      force_fresh:
+        description: 'Force fresh metrics (bypass cache)'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   generate-pdfs:
     runs-on: ubuntu-latest
-    name: Generate Documentation PDFs
+    name: Generate Documentation PDFs with Live Metrics
     
     steps:
     - name: Checkout repository
@@ -66,6 +76,25 @@ jobs:
       run: |
         cd docs/pdf-export
         pip install -r scripts/requirements.txt
+        pip install -r api/requirements.txt
+    
+    - name: Start Live Metrics API (if enabled)
+      if: github.event.inputs.use_live_metrics == 'true' || github.event_name != 'workflow_dispatch'
+      run: |
+        cd docs/pdf-export/api
+        echo "🚀 Starting Live Metrics API..."
+        # Set API credentials from secrets
+        export METRICS_API_KEY="${{ secrets.METRICS_API_KEY || 'quantum2025-dev-key' }}"
+        export METRICS_API_URL="${{ secrets.METRICS_API_URL || 'http://localhost:8000/api/metrics' }}"
+        
+        # Start API in background
+        python main.py &
+        API_PID=$!
+        echo "API_PID=$API_PID" >> $GITHUB_ENV
+        
+        # Wait for API to be ready
+        sleep 5
+        curl -f http://localhost:8000/api/health || echo "⚠️ API health check failed"
     
     - name: Render diagrams
       run: |
@@ -77,23 +106,43 @@ jobs:
         cd docs/pdf-export
         python scripts/exporter.py --validate
     
-    - name: Generate Investor PDF
+    - name: Generate Investor PDF with Live Metrics
       if: github.event.inputs.pdf_type == 'investor' || github.event.inputs.pdf_type == 'all' || github.event_name != 'workflow_dispatch'
       run: |
         cd docs/pdf-export
-        python scripts/exporter.py --type investor
+        # Set API environment
+        export METRICS_API_KEY="${{ secrets.METRICS_API_KEY || 'quantum2025-dev-key' }}"
+        export METRICS_API_URL="${{ secrets.METRICS_API_URL || 'http://localhost:8000/api/metrics' }}"
+        
+        # Generate with fresh metrics if requested
+        FRESH_FLAG=""
+        if [ "${{ github.event.inputs.force_fresh }}" == "true" ]; then
+          FRESH_FLAG="--fresh"
+        fi
+        
+        python scripts/exporter.py --type investor $FRESH_FLAG
     
     - name: Generate Technical PDF
       if: github.event.inputs.pdf_type == 'technical' || github.event.inputs.pdf_type == 'all'
       run: |
         cd docs/pdf-export
+        export METRICS_API_KEY="${{ secrets.METRICS_API_KEY || 'quantum2025-dev-key' }}"
+        export METRICS_API_URL="${{ secrets.METRICS_API_URL || 'http://localhost:8000/api/metrics' }}"
         python scripts/exporter.py --type technical
     
     - name: Generate Enterprise PDF
       if: github.event.inputs.pdf_type == 'enterprise' || github.event.inputs.pdf_type == 'all'
       run: |
         cd docs/pdf-export
+        export METRICS_API_KEY="${{ secrets.METRICS_API_KEY || 'quantum2025-dev-key' }}"
+        export METRICS_API_URL="${{ secrets.METRICS_API_URL || 'http://localhost:8000/api/metrics' }}"
         python scripts/exporter.py --type enterprise
+    
+    - name: Stop API server
+      if: env.API_PID != ''
+      run: |
+        echo "🛑 Stopping API server (PID: $API_PID)"
+        kill $API_PID || true
     
     - name: List generated files
       run: |
@@ -101,14 +150,17 @@ jobs:
         ls -la docs/pdf-export/assets/diagrams/
         echo "📄 Generated PDFs:"
         ls -la docs/pdf-export/output/
+        echo "📊 Metrics cache:"
+        ls -la docs/pdf-export/data/.metrics-cache.json || echo "No cache file"
     
     - name: Upload PDF artifacts
       uses: actions/upload-artifact@v3
       with:
-        name: quantum2025mind-pdfs-${{ github.run_number }}
+        name: quantum2025mind-live-pdfs-${{ github.run_number }}
         path: |
           docs/pdf-export/output/*.pdf
           docs/pdf-export/assets/diagrams/*.svg
+          docs/pdf-export/data/.metrics-cache.json
         retention-days: 30
     
     - name: Add PDFs to release
@@ -119,7 +171,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     
-    - name: Comment on PR with PDF links
+    - name: Comment on PR with Live PDF links
       if: github.event_name == 'pull_request'
       uses: actions/github-script@v6
       with:
@@ -133,16 +185,20 @@ jobs:
           const pdfFiles = fs.readdirSync(outputDir).filter(f => f.endsWith('.pdf'));
           const svgFiles = fs.readdirSync(diagramsDir).filter(f => f.endsWith('.svg'));
           
+          // Check if live metrics were used
+          const liveMetrics = process.env.METRICS_API_URL ? '🌐 LIVE' : '📋 Static';
+          
           const comment = `
-          ## 📄 Generated PDFs & Diagrams
+          ## 📄 Generated PDFs & Diagrams (${liveMetrics} Metrics)
           
-          The following files have been generated from this PR:
-          
-          ### 📋 PDFs
-          ${pdfFiles.map(f => `- 📄 ${f}`).join('\n')}
+          ### 📋 PDFs with Live Data
+          ${pdfFiles.map(f => `- 📄 ${f} (${liveMetrics} metrics)`).join('\n')}
           
           ### 🎨 Diagrams
           ${svgFiles.map(f => `- 🎨 ${f}`).join('\n')}
+          
+          **Data Source**: ${liveMetrics === '🌐 LIVE' ? 'Real-time API metrics' : 'Static fallback data'}
+          **Generated**: ${new Date().toISOString()}
           
           You can download them from the workflow artifacts.
           `;

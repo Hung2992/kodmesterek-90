@@ -2,7 +2,7 @@
 #!/usr/bin/env python3
 """
 Quantum2025Mind PDF Export Script
-Generates professional PDFs from MkDocs documentation with branding integration
+Generates professional PDFs from MkDocs documentation with live metrics integration
 """
 
 import os
@@ -17,8 +17,8 @@ import markdown
 from weasyprint import HTML, CSS
 from weasyprint.text.fonts import FontConfiguration
 
-# Import our metrics loader
-from metrics_loader import get_metrics_loader, create_metrics_helper
+# Import our live metrics loader
+from live_metrics_loader import get_live_metrics_loader, create_live_metrics_helper
 
 class PDFExporter:
     def __init__(self, config_path="config/pdf-config.yaml"):
@@ -27,9 +27,9 @@ class PDFExporter:
         self.font_config = FontConfiguration()
         self.diagrams_path = Path("assets/diagrams")
         
-        # Initialize metrics loader
-        self.metrics_loader = get_metrics_loader()
-        self.metrics_helper = create_metrics_helper()
+        # Initialize live metrics loader
+        self.metrics_loader = get_live_metrics_loader()
+        self.metrics_helper = create_live_metrics_helper()
         
     def load_config(self):
         """Load PDF configuration from YAML file"""
@@ -104,8 +104,8 @@ class PDFExporter:
         
         return content_html
     
-    def render_template(self, export_type):
-        """Render HTML template with content, branding, and metrics"""
+    def render_template(self, export_type, force_fresh_metrics=False):
+        """Render HTML template with content, branding, and live metrics"""
         template_path = Path(f"templates/{export_type}-template.html")
         
         if not template_path.exists():
@@ -121,9 +121,14 @@ class PDFExporter:
             # Generate content
             content = self.generate_content(export_type)
             
-            # Load business metrics
-            business_metrics = self.metrics_loader.load_metrics()
-            print(f"📊 Loaded business metrics: {list(business_metrics.keys())}")
+            # Load live business metrics
+            business_metrics = self.metrics_loader.load_metrics(force_fresh=force_fresh_metrics)
+            metrics_source = business_metrics.get('_source', 'unknown')
+            print(f"📊 Using {metrics_source} metrics: {list(business_metrics.keys())[:5]}...")
+            
+            # Show data source info
+            if '_warning' in business_metrics:
+                print(f"⚠️  {business_metrics['_warning']}")
             
             # Prepare template variables
             export_config = self.config['export_types'][export_type]
@@ -142,10 +147,13 @@ class PDFExporter:
                 'content': content,
                 # Diagram helper function
                 'get_diagram': self.get_diagram_svg,
-                # Business metrics helper function
+                # Live business metrics helper function
                 'metrics': self.metrics_helper,
                 # Direct access to metrics for advanced usage
-                'business_metrics': business_metrics
+                'business_metrics': business_metrics,
+                # Metrics metadata
+                'metrics_source': metrics_source,
+                'metrics_last_updated': business_metrics.get('last_updated', 'unknown')
             }
             
             rendered_html = template.render(**template_vars)
@@ -155,17 +163,18 @@ class PDFExporter:
             print(f"❌ Error rendering template: {e}")
             sys.exit(1)
     
-    def generate_pdf(self, export_type, output_path=None):
-        """Generate PDF from rendered HTML template"""
-        print(f"🚀 Generating {export_type} PDF...")
+    def generate_pdf(self, export_type, output_path=None, force_fresh_metrics=False):
+        """Generate PDF from rendered HTML template with live metrics"""
+        print(f"🚀 Generating {export_type} PDF with live metrics...")
         
-        # Render HTML content
-        html_content = self.render_template(export_type)
+        # Render HTML content with live metrics
+        html_content = self.render_template(export_type, force_fresh_metrics)
         
         # Prepare output path
         if not output_path:
             export_config = self.config['export_types'][export_type]
-            filename = f"{export_config['filename']}-{datetime.now().strftime('%Y%m%d')}.pdf"
+            timestamp = datetime.now().strftime('%Y%m%d-%H%M')
+            filename = f"{export_config['filename']}-live-{timestamp}.pdf"
             output_path = Path("output") / filename
         
         # Ensure output directory exists
@@ -184,7 +193,7 @@ class PDFExporter:
                 font_config=self.font_config
             )
             
-            print(f"✅ PDF generated successfully: {output_path}")
+            print(f"✅ Live PDF generated successfully: {output_path}")
             return output_path
             
         except Exception as e:
@@ -192,11 +201,12 @@ class PDFExporter:
             sys.exit(1)
     
     def validate_dependencies(self):
-        """Validate required dependencies and metrics are available"""
+        """Validate required dependencies and live API connection"""
         try:
             import weasyprint
             import jinja2
             import markdown
+            import requests
             print("✅ All PDF dependencies available")
             
             # Check diagrams
@@ -206,21 +216,27 @@ class PDFExporter:
             else:
                 print("⚠️  No diagrams directory found (run render_diagrams.py first)")
             
-            # Validate business metrics
-            if self.metrics_loader.validate_metrics():
-                print("📈 Business metrics validation passed")
+            # Test API connection
+            api_connected = self.metrics_loader.validate_api_connection()
+            if api_connected:
+                print("🌐 Live metrics API: Connected")
             else:
-                print("⚠️  Business metrics validation failed")
+                print("🔌 Live metrics API: Disconnected (will use fallback)")
+            
+            # Validate metrics loading
+            test_metrics = self.metrics_loader.load_metrics()
+            source = test_metrics.get('_source', 'unknown')
+            print(f"📈 Metrics validation: {source} source active")
             
             return True
         except ImportError as e:
             print(f"❌ Missing dependency: {e}")
-            print("📦 Install with: pip install weasyprint jinja2 markdown")
+            print("📦 Install with: pip install -r requirements.txt")
             return False
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate professional PDFs from Quantum2025Mind documentation"
+        description="Generate professional PDFs with live business metrics"
     )
     parser.add_argument(
         '--type',
@@ -240,28 +256,28 @@ def main():
     parser.add_argument(
         '--validate',
         action='store_true',
-        help='Validate dependencies and configuration'
+        help='Validate dependencies and API connection'
     )
     parser.add_argument(
-        '--refresh-metrics',
+        '--fresh',
         action='store_true',
-        help='Force refresh business metrics cache'
+        help='Force fresh metrics from API (bypass cache)'
+    )
+    parser.add_argument(
+        '--snapshot',
+        action='store_true',
+        help='Create metrics snapshot and generate PDF'
     )
     
     args = parser.parse_args()
     
-    print("🎨 Quantum2025Mind PDF Exporter")
+    print("🚀 Quantum2025Mind Live PDF Exporter")
     print("=" * 50)
     
     # Initialize exporter
     exporter = PDFExporter(args.config)
     
-    # Force refresh metrics if requested
-    if args.refresh_metrics:
-        print("🔄 Refreshing business metrics...")
-        exporter.metrics_loader.load_metrics(force_reload=True)
-    
-    # Validate dependencies
+    # Validate dependencies and API
     if not exporter.validate_dependencies():
         sys.exit(1)
     
@@ -274,12 +290,24 @@ def main():
         print(f"❌ Export type '{args.type}' not configured")
         sys.exit(1)
     
-    # Generate PDF
-    output_path = exporter.generate_pdf(args.type, args.output)
+    # Create snapshot if requested
+    if args.snapshot:
+        print("📸 Creating fresh metrics snapshot...")
+        snapshot_metrics = exporter.metrics_loader.create_snapshot()
+        print(f"✅ Snapshot created with {len(snapshot_metrics)} metrics")
     
-    print("\n🎉 PDF Export Complete!")
+    # Generate PDF with live metrics
+    output_path = exporter.generate_pdf(
+        args.type, 
+        args.output, 
+        force_fresh_metrics=args.fresh or args.snapshot
+    )
+    
+    print("\n🎉 Live PDF Export Complete!")
     print(f"📁 Output: {output_path}")
     print(f"📊 Size: {output_path.stat().st_size / 1024:.1f} KB")
+    print(f"🕒 Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
 if __name__ == "__main__":
     main()
+
