@@ -65,7 +65,7 @@ const getStatusIcon = (status: string) => {
     case 'completed': return <CheckCircle className="w-4 h-4 text-green-500" />;
     case 'generating': return <Clock className="w-4 h-4 text-orange-500 animate-spin" />;
     case 'failed': return <AlertCircle className="w-4 h-4 text-red-500" />;
-    default: return <Clock className="w-4 h-4 text-gray-500" />;
+    default: return <AlertCircle className="w-4 h-4 text-gray-400" />;
   }
 };
 
@@ -146,6 +146,7 @@ export const PdfExportPanel = () => {
             <Button 
               onClick={() => handlePreview(pdfType)}
               variant="outline"
+              disabled={generating}
               className="flex items-center gap-2"
             >
               <Eye className="w-4 h-4" />
