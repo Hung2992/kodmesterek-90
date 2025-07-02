@@ -9,11 +9,12 @@ import { FinancialTransactions } from '@/components/admin/FinancialTransactions'
 import { ContractManagement } from '@/components/admin/ContractManagement';
 import { AdminSettings } from '@/components/admin/AdminSettings';
 import { FinancialDashboard } from '@/components/admin/finance/FinancialDashboard';
+import { PdfExportPanel } from '@/components/admin/pdf-export';
 
 /**
  * AdminDashboard - Admin felület kezelőpultja
  * Rendszeradminisztrátorok számára biztosít hozzáférést a felhasználói adatokhoz, 
- * pénzügyi tranzakciókhoz, szerződésekhez és rendszerbeállításokhoz.
+ * pénzügyi tranzakciókhoz, szerződésekhez, PDF exportáláshoz és rendszerbeállításokhoz.
  */
 const AdminDashboard = () => {
   return (
@@ -29,10 +30,11 @@ const AdminDashboard = () => {
             </div>
             
             <Tabs defaultValue="overview" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-5">
+              <TabsList className="grid w-full grid-cols-6">
                 <TabsTrigger value="overview">Áttekintés</TabsTrigger>
                 <TabsTrigger value="users">Felhasználók</TabsTrigger>
                 <TabsTrigger value="finance">Pénzügyek</TabsTrigger>
+                <TabsTrigger value="pdf">PDF Export</TabsTrigger>
                 <TabsTrigger value="contracts">Szerződések</TabsTrigger>
                 <TabsTrigger value="settings">Beállítások</TabsTrigger>
               </TabsList>
@@ -47,6 +49,10 @@ const AdminDashboard = () => {
               
               <TabsContent value="finance" className="space-y-6">
                 <FinancialDashboard />
+              </TabsContent>
+
+              <TabsContent value="pdf" className="space-y-6">
+                <PdfExportPanel />
               </TabsContent>
               
               <TabsContent value="contracts" className="space-y-6">
