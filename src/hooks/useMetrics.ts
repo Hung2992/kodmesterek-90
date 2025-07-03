@@ -112,13 +112,15 @@ export const useMetrics = (options: {
       if (failureCount >= 2) return false;
       return error instanceof TypeError; // Network errors are typically TypeErrors
     },
-    onError: (error) => {
-      console.error('❌ Metrics fetch error:', error);
-      toast({
-        title: "Metrikák betöltése sikertelen",
-        description: "Fallback adatok használata. API kapcsolat ellenőrzése szükséges.",
-        variant: "destructive",
-      });
+    meta: {
+      onError: (error: Error) => {
+        console.error('❌ Metrics fetch error:', error);
+        toast({
+          title: "Metrikák betöltése sikertelen",
+          description: "Fallback adatok használata. API kapcsolat ellenőrzése szükséges.",
+          variant: "destructive",
+        });
+      }
     }
   });
 
@@ -129,7 +131,7 @@ export const useMetrics = (options: {
       await queryClient.invalidateQueries({ queryKey: ['live-metrics'] });
       const result = await queryClient.refetchQueries({ queryKey: ['live-metrics'] });
       
-      if (result.some(r => r.state.status === 'success')) {
+      if (Array.isArray(result) && result.some(r => r.state.status === 'success')) {
         toast({
           title: "Metrikák frissítve",
           description: "Legfrissebb adatok betöltve.",
@@ -173,7 +175,7 @@ export const useMetrics = (options: {
     isLoading: query.isLoading,
     isError: query.isError,
     error: query.error,
-    isLive: query.data?._source === 'live_api',
+    isLive: (query.data as LiveMetrics)?._source === 'live_api',
     lastUpdated: query.dataUpdatedAt,
     forceRefreshMetrics,
     createSnapshot,
