@@ -5,10 +5,26 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import '@testing-library/jest-dom';
 import { LiveMetricsCard } from '../LiveMetricsCard';
 import { useMetrics } from '@/hooks/useMetrics';
+import { LiveMetrics } from '@/hooks/useMetrics';
 
 // Mock the useMetrics hook
 jest.mock('@/hooks/useMetrics');
 const mockUseMetrics = useMetrics as jest.MockedFunction<typeof useMetrics>;
+
+// Complete mock data that satisfies the LiveMetrics interface
+const createMockMetrics = (overrides: Partial<LiveMetrics> = {}): LiveMetrics => ({
+  current_valuation: '$10M',
+  user_growth_rate: '10%',
+  active_users: '1000',
+  burn_rate: '$20k',
+  runway: '12 months',
+  arr: '$500k',
+  customer_satisfaction: '95%',
+  churn_rate: '3%',
+  ltv_cac_ratio: '4.0x',
+  gross_margin: '85%',
+  ...overrides
+});
 
 const createWrapper = () => {
   const queryClient = new QueryClient({
@@ -31,7 +47,7 @@ describe('LiveMetricsCard', () => {
 
   it('shows loading state', () => {
     mockUseMetrics.mockReturnValue({
-      metrics: {},
+      metrics: createMockMetrics(),
       isLoading: true,
       isError: false,
       error: null,
@@ -53,7 +69,7 @@ describe('LiveMetricsCard', () => {
     const mockForceRefresh = jest.fn();
     
     mockUseMetrics.mockReturnValue({
-      metrics: {},
+      metrics: createMockMetrics(),
       isLoading: false,
       isError: true,
       error: new Error('API Error'),
@@ -77,13 +93,13 @@ describe('LiveMetricsCard', () => {
   });
 
   it('renders live metrics correctly', () => {
-    const mockMetrics = {
+    const mockMetrics = createMockMetrics({
       current_valuation: '$12M',
       churn_rate: '2%',
       user_growth_rate: '15%',
       active_users: '5000',
       _source: 'live_api'
-    };
+    });
 
     mockUseMetrics.mockReturnValue({
       metrics: mockMetrics,
@@ -108,12 +124,12 @@ describe('LiveMetricsCard', () => {
   });
 
   it('shows fallback data indicator when not live', () => {
-    const mockMetrics = {
+    const mockMetrics = createMockMetrics({
       current_valuation: '$18.4M',
       churn_rate: '2.1%',
       _source: 'fallback',
       _warning: 'Using fallback data'
-    };
+    });
 
     mockUseMetrics.mockReturnValue({
       metrics: mockMetrics,
@@ -139,7 +155,7 @@ describe('LiveMetricsCard', () => {
     const mockForceRefresh = jest.fn();
     
     mockUseMetrics.mockReturnValue({
-      metrics: { current_valuation: '$10M' },
+      metrics: createMockMetrics({ current_valuation: '$10M' }),
       isLoading: false,
       isError: false,
       error: null,

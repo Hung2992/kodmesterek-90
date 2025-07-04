@@ -6,6 +6,7 @@ import '@testing-library/jest-dom';
 import { PdfExportSelector } from '../PdfExportSelector';
 import { useToast } from '@/hooks/use-toast';
 import { useMetrics } from '@/hooks/useMetrics';
+import { LiveMetrics } from '@/hooks/useMetrics';
 
 // Mock the hooks
 jest.mock('@/hooks/use-toast', () => ({
@@ -16,6 +17,21 @@ jest.mock('@/hooks/use-toast', () => ({
 
 jest.mock('@/hooks/useMetrics');
 const mockUseMetrics = useMetrics as jest.MockedFunction<typeof useMetrics>;
+
+// Complete mock data that satisfies the LiveMetrics interface
+const createMockMetrics = (overrides: Partial<LiveMetrics> = {}): LiveMetrics => ({
+  current_valuation: '$10M',
+  user_growth_rate: '10%',
+  active_users: '1000',
+  burn_rate: '$20k',
+  runway: '12 months',
+  arr: '$500k',
+  customer_satisfaction: '95%',
+  churn_rate: '3%',
+  ltv_cac_ratio: '4.0x',
+  gross_margin: '85%',
+  ...overrides
+});
 
 const createWrapper = () => {
   const queryClient = new QueryClient({
@@ -37,14 +53,14 @@ describe('PdfExportSelector', () => {
     
     // Default mock setup
     mockUseMetrics.mockReturnValue({
-      metrics: {},
+      metrics: createMockMetrics(),
       isLoading: false,
       isError: false,
       error: null,
       isLive: true,
       lastUpdated: Date.now(),
       forceRefreshMetrics: jest.fn(),
-      createSnapshot: jest.fn().mockResolvedValue({ current_valuation: '$10M' }),
+      createSnapshot: jest.fn().mockResolvedValue(createMockMetrics()),
       refetch: jest.fn(),
     });
   });
@@ -85,13 +101,13 @@ describe('PdfExportSelector', () => {
   });
 
   it('handles export button click and shows generating state', async () => {
-    const mockSnapshot = jest.fn().mockResolvedValue({
+    const mockSnapshot = jest.fn().mockResolvedValue(createMockMetrics({
       current_valuation: '$10M',
       user_growth_rate: '15%',
-    });
+    }));
 
     mockUseMetrics.mockReturnValue({
-      metrics: {},
+      metrics: createMockMetrics(),
       isLoading: false,
       isError: false,
       error: null,
@@ -153,7 +169,7 @@ describe('PdfExportSelector', () => {
     });
 
     mockUseMetrics.mockReturnValue({
-      metrics: {},
+      metrics: createMockMetrics(),
       isLoading: false,
       isError: false,
       error: null,
@@ -186,11 +202,11 @@ describe('PdfExportSelector', () => {
 
   it('disables buttons during generation', async () => {
     const mockSnapshot = jest.fn().mockImplementation(() => 
-      new Promise(resolve => setTimeout(() => resolve({ data: 'test' }), 100))
+      new Promise(resolve => setTimeout(() => resolve(createMockMetrics()), 100))
     );
 
     mockUseMetrics.mockReturnValue({
-      metrics: {},
+      metrics: createMockMetrics(),
       isLoading: false,
       isError: false,
       error: null,
