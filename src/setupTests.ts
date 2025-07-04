@@ -1,20 +1,29 @@
 
 import '@testing-library/jest-dom';
 
-// Mock IntersectionObserver
-global.IntersectionObserver = class IntersectionObserver {
-  constructor() {}
-  disconnect() {}
+// Mock IntersectionObserver with proper interface
+global.IntersectionObserver = class IntersectionObserver implements IntersectionObserver {
+  readonly root: Document | Element | null = null;
+  readonly rootMargin: string = '';
+  readonly thresholds: ReadonlyArray<number> = [];
+  
+  constructor(_callback: IntersectionObserverCallback, _options?: IntersectionObserverInit) {}
+  
   observe() {}
   unobserve() {}
+  disconnect() {}
+  takeRecords(): IntersectionObserverEntry[] {
+    return [];
+  }
 };
 
-// Mock ResizeObserver
-global.ResizeObserver = class ResizeObserver {
-  constructor() {}
-  disconnect() {}
+// Mock ResizeObserver with proper interface
+global.ResizeObserver = class ResizeObserver implements ResizeObserver {
+  constructor(_callback: ResizeObserverCallback) {}
+  
   observe() {}
   unobserve() {}
+  disconnect() {}
 };
 
 // Mock matchMedia
