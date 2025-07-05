@@ -13,7 +13,7 @@
 
 > **Professional Financial Management & Quantum Security Platform** 
 > 
-> Advanced transaction management system with quantum-resistant security layers, comprehensive export capabilities, enterprise-grade CI/CD pipeline, automated security monitoring, and visual regression testing.
+> Advanced transaction management system with quantum-resistant security layers, comprehensive export capabilities, enterprise-grade CI/CD pipeline, automated security monitoring, visual regression testing, and comprehensive test coverage reporting.
 
 ## 🚀 Quick Start
 
@@ -52,11 +52,13 @@ npm run dev
 - **[🎨 Design System](docs/design-system.md)** - Component guidelines and design tokens
 - **[🚀 Deployment Guide](docs/deployment.md)** - CI/CD, hosting, and infrastructure
 - **[📸 Visual Testing](docs/visual-testing.md)** - Chromatic integration and quality assurance
+- **[🧪 Testing Setup](docs/testing-setup.md)** - Coverage reporting and quality gates
 - **[🤝 Contributing](docs/contributing.md)** - Development guidelines and standards
 
 ### 🔗 Quick Links
 - **[Live Storybook](https://lovable-dev.github.io/quantum-mind-ai/)** - Component documentation
 - **[Chromatic Dashboard](https://www.chromatic.com/)** - Visual regression testing
+- **[Codecov Dashboard](https://codecov.io/gh/lovable-dev/quantum-mind-ai)** - Test coverage reporting
 - **[Security Guidelines](docs/contributing.md#security-guidelines)** - Security best practices
 - **[Performance Standards](docs/overview.md#performance-metrics)** - Performance benchmarks
 
@@ -67,6 +69,7 @@ npm run dev
 - **State Management**: Zustand + TanStack Query
 - **Testing**: Jest + React Testing Library + Chromatic
 - **CI/CD**: GitHub Actions with automated testing and deployment
+- **Quality Assurance**: Codecov integration with 80% coverage target
 - **Security**: Automated vulnerability scanning and dependency monitoring
 
 ## 🔧 Development Scripts
@@ -88,6 +91,19 @@ npm run storybook    # Start Storybook server
 npm run build-storybook # Build Storybook for production
 ```
 
+## 📊 Quality Metrics
+
+### Test Coverage
+- **Target**: 80% minimum coverage across all modules
+- **Automated Reporting**: Codecov integration with PR status checks
+- **Coverage Types**: Unit tests, integration tests, and performance tests
+- **Quality Gates**: Coverage decrease blocks PR merging
+
+### Performance Standards
+- **Core Components**: <100ms render times
+- **Bundle Size**: Optimized code splitting and lazy loading
+- **Lighthouse Scores**: 90+ for performance, accessibility, and SEO
+
 ## 🔐 Security & Quality
 
 ### Automated Security
@@ -101,6 +117,12 @@ npm run build-storybook # Build Storybook for production
 - **Component Documentation** with comprehensive Storybook
 - **Cross-Browser Validation** ensuring consistent experience
 - **Accessibility Auditing** with WCAG 2.1 AA compliance
+
+### Code Quality
+- **Comprehensive Test Coverage** with automated reporting
+- **TypeScript Strict Mode** for type safety
+- **ESLint Configuration** for code consistency
+- **Automated PR Checks** preventing quality regressions
 
 ## 🚀 Deployment
 
@@ -126,8 +148,9 @@ We welcome contributions! Please see our [Contributing Guidelines](docs/contribu
 - Code quality standards and testing requirements
 - Security guidelines and review process
 - Documentation standards
+- Coverage requirements and quality gates
 
-All contributions must pass our comprehensive CI pipeline including tests, linting, security audits, and visual regression testing.
+All contributions must pass our comprehensive CI pipeline including tests, linting, security audits, visual regression testing, and coverage requirements.
 
 ## 📋 License
 

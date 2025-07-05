@@ -66,6 +66,57 @@ coverageThreshold: {
 }
 ```
 
+## Codecov Integration
+
+### Setup és Konfiguráció
+
+A projekt Codecov integrációval rendelkezik a következő funkciókkal:
+
+- **Automatikus Coverage Upload**: Minden CI run után
+- **PR Status Checks**: Coverage változások vizualizálása
+- **Threshold Enforcement**: 80% minimum coverage követelmény
+- **Trend Monitoring**: Coverage history tracking
+
+### Codecov Dashboard
+
+A coverage jelentések elérhetőek a [Codecov Dashboard](https://codecov.io/gh/lovable-dev/quantum-mind-ai)-on:
+
+- **Coverage Percentage**: Aktuális és történeti coverage
+- **File-level Details**: Részletes fájl-szintű coverage
+- **PR Comparisons**: Pull request coverage változások
+- **Sunburst Charts**: Vizuális coverage reprezentáció
+
+### CI/CD Integráció
+
+```yaml
+- name: Upload coverage to Codecov
+  uses: codecov/codecov-action@v4
+  with:
+    token: ${{ secrets.CODECOV_TOKEN }}
+    files: ./coverage/lcov.info
+    flags: unittests
+    name: codecov-umbrella
+    fail_ci_if_error: false
+    verbose: true
+```
+
+### Quality Gates
+
+A `codecov.yml` konfiguráció:
+
+```yaml
+coverage:
+  status:
+    project:
+      default:
+        target: 80%
+        threshold: 1%
+    patch:
+      default:
+        target: 80%
+        threshold: 1%
+```
+
 ## Test Types
 
 1. **Unit Tests**: Test individual components and hooks in isolation
@@ -77,6 +128,7 @@ coverageThreshold: {
 - **Unit Tests**: 80%+ coverage for all components and hooks
 - **Integration Tests**: Critical user flows covered
 - **Performance Tests**: Render times < 100ms
+- **Quality Gates**: Automated coverage checks in PRs
 
 ## Generating Coverage Reports
 
@@ -88,7 +140,7 @@ npm run test:coverage
 
 Ez létrehozza a `coverage/` mappát a következő fájlokkal:
 - `lcov-report/index.html` - HTML coverage report
-- `lcov.info` - LCOV formátumú report
+- `lcov.info` - LCOV formátumú report (Codecov-hoz)
 - `coverage-final.json` - JSON formátumú report
 
 A HTML reportot megnyithatod böngészőben a részletes coverage megtekintéséhez:
@@ -97,12 +149,45 @@ A HTML reportot megnyithatod böngészőben a részletes coverage megtekintésé
 open coverage/lcov-report/index.html
 ```
 
-## Coverage Badges (Opcionális)
+## Coverage Badges
 
-Coverage badge generálásához használhatod a `jest-coverage-badges` csomagot:
+A README-ben látható coverage badge automatikusan frissül Codecov-ból:
 
-```bash
-npx jest-coverage-badges
+```markdown
+[![codecov](https://codecov.io/gh/lovable-dev/quantum-mind-ai/branch/main/graph/badge.svg)](https://codecov.io/gh/lovable-dev/quantum-mind-ai)
 ```
 
-Ez létrehoz SVG badge-eket a `coverage/` mappában, amelyeket beilleszthetsz a README-be.
+## GitHub Integration
+
+### Repository Setup
+
+1. **GitHub Account kapcsolás**: Automatikus ha publikus repo
+2. **Private Repository**: `CODECOV_TOKEN` secret szükséges
+3. **PR Comments**: Automatikus coverage összehasonlítás
+4. **Status Checks**: Coverage csökkenés blokkolja a merge-t
+
+### Secret Configuration (Private Repos)
+
+Ha privát repository, add hozzá a GitHub Secretet:
+
+1. Menj a GitHub repo Settings → Secrets and variables → Actions
+2. Új secret: `CODECOV_TOKEN`
+3. Érték: Codecov dashboard-ból másolt token
+
+## Troubleshooting
+
+### Common Issues
+
+- **Coverage Upload Failed**: Ellenőrizd a `CODECOV_TOKEN` secret-et
+- **No Coverage Data**: Győződj meg róla, hogy `lcov.info` generálódik
+- **Threshold Failed**: Növeld a tesztek számát vagy csökkentsd a threshold-ot
+
+### Debug Commands
+
+```bash
+# Coverage fájl ellenőrzése
+ls -la coverage/
+
+# Codecov CLI debug
+npx codecov --dry-run
+```

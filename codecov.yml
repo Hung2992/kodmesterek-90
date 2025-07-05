@@ -1,0 +1,33 @@
+
+# Codecov configuration
+coverage:
+  status:
+    project:
+      default:
+        target: 80%
+        threshold: 1%
+        if_ci_passed: yes
+    patch:
+      default:
+        target: 80%
+        threshold: 1%
+        if_ci_passed: yes
+
+  ignore:
+    - "src/stories/**/*"
+    - "src/**/*.stories.tsx"
+    - "src/setupTests.ts"
+    - "src/vite-env.d.ts"
+    - "**/*.d.ts"
+    - "docs/**/*"
+    - ".storybook/**/*"
+
+comment:
+  layout: "reach,diff,flags,tree"
+  behavior: default
+  require_changes: false
+  require_base: no
+  require_head: yes
+
+github_checks:
+  annotations: true
