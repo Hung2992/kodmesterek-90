@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -49,14 +48,21 @@ export const LicenseForm: React.FC<LicenseFormProps> = ({ onLicenseCreated }) =>
     defaultValues: {
       owner: '',
       durationMonths: 12,
-      level: 'pro'
+      level: 'pro' as const
     }
   });
 
   const onSubmit = async (data: LicenseFormData) => {
     setIsCreating(true);
     try {
-      const newLicense = await createLicense(data);
+      // Explicit type conversion to ensure compatibility
+      const licenseInput: LicenseFormInput = {
+        owner: data.owner,
+        durationMonths: data.durationMonths,
+        level: data.level
+      };
+
+      const newLicense = await createLicense(licenseInput);
       
       toast({
         title: "Licenc sikeresen létrehozva! 🎉",
