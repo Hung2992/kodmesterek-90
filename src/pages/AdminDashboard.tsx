@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Navbar } from '@/components/Navbar';
@@ -10,6 +9,7 @@ import { ContractManagement } from '@/components/admin/ContractManagement';
 import { AdminSettings } from '@/components/admin/AdminSettings';
 import { FinancialDashboard } from '@/components/admin/finance/FinancialDashboard';
 import { PdfExportPanel } from '@/components/admin/pdf-export';
+import { LicenseAdminPanel } from '@/components/license-admin/LicenseAdminPanel';
 
 /**
  * AdminDashboard - Admin felület kezelőpultja
@@ -30,9 +30,10 @@ const AdminDashboard = () => {
             </div>
             
             <Tabs defaultValue="overview" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-6">
+              <TabsList className="grid w-full grid-cols-7">
                 <TabsTrigger value="overview">Áttekintés</TabsTrigger>
                 <TabsTrigger value="users">Felhasználók</TabsTrigger>
+                <TabsTrigger value="license">Licencek</TabsTrigger>
                 <TabsTrigger value="finance">Pénzügyek</TabsTrigger>
                 <TabsTrigger value="pdf">PDF Export</TabsTrigger>
                 <TabsTrigger value="contracts">Szerződések</TabsTrigger>
@@ -45,6 +46,10 @@ const AdminDashboard = () => {
               
               <TabsContent value="users" className="space-y-6">
                 <UsersManagement />
+              </TabsContent>
+
+              <TabsContent value="license" className="space-y-6">
+                <LicenseAdminPanel />
               </TabsContent>
               
               <TabsContent value="finance" className="space-y-6">
