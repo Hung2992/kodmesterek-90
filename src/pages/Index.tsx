@@ -11,6 +11,7 @@ import { ActiveProjects } from '@/components/ActiveProjects';
 import { BlockchainTransactions } from '@/components/BlockchainTransactions';
 import { TeamExpertise } from '@/components/TeamExpertise';
 import { ProcessSteps } from '@/components/ProcessSteps';
+import { LicensePurchaseButton } from '@/components/license/LicensePurchaseButton';
 
 const Index = () => {
   return (
@@ -21,7 +22,10 @@ const Index = () => {
         
         <main className="flex-1 overflow-y-auto">
           <div className="container mx-auto py-6 space-y-6">
-            <h1 className="text-2xl font-bold mb-8">Vezérlőpult</h1>
+            <div className="flex items-center justify-between mb-8">
+              <h1 className="text-2xl font-bold">Vezérlőpult</h1>
+              <LicensePurchaseButton />
+            </div>
             
             <ActiveProjects />
             

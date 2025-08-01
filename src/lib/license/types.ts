@@ -8,6 +8,7 @@ export interface LicenseData {
   expiresAt: string;
   token: string;
   status: LicenseStatus;
+  level?: string;
 }
 
 export interface LicenseValidationResult {
