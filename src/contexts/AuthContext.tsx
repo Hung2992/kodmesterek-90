@@ -2,11 +2,20 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { useSubscription } from '@/hooks/useSubscription';
 
 interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
+  // Subscription data
+  subscribed: boolean;
+  subscription_tier: string | null;
+  subscription_end: string | null;
+  subscriptionLoading: boolean;
+  subscriptionError: string | null;
+  refreshSubscription: () => Promise<void>;
+  // Auth methods
   signUp: (email: string, password: string, metadata?: any) => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
   signOut: () => Promise<void>;
@@ -28,6 +37,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+
+  // Use the subscription hook to get subscription data
+  const {
+    subscribed,
+    subscription_tier,
+    subscription_end,
+    loading: subscriptionLoading,
+    error: subscriptionError,
+    refreshSubscription,
+  } = useSubscription();
 
   useEffect(() => {
     // Set up auth state listener FIRST
@@ -194,6 +213,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     user,
     session,
     loading,
+    // Subscription data
+    subscribed,
+    subscription_tier,
+    subscription_end,
+    subscriptionLoading,
+    subscriptionError,
+    refreshSubscription,
+    // Auth methods
     signUp,
     signIn,
     signOut,
