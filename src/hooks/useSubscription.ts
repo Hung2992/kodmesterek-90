@@ -32,6 +32,17 @@ export const useSubscription = (): SubscriptionData => {
       setLoading(true);
       setError(null);
 
+      // First try to get data from the check-subscription function
+      const { data: functionData, error: functionError } = await supabase.functions.invoke('check-subscription');
+      
+      if (!functionError && functionData) {
+        setSubscribed(functionData.subscribed || false);
+        setSubscriptionTier(functionData.subscription_tier);
+        setSubscriptionEnd(functionData.subscription_end);
+        return;
+      }
+
+      // Fallback to direct database query
       const { data, error: fetchError } = await (supabase as any)
         .from('subscribers')
         .select('subscribed, subscription_tier, subscription_end')

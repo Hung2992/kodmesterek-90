@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -195,9 +196,11 @@ const UserMenu = () => {
           <Settings className="mr-2 h-4 w-4" />
           <span>Beállítások</span>
         </DropdownMenuItem>
-        <DropdownMenuItem className="cursor-pointer">
-          <CreditCard className="mr-2 h-4 w-4" />
-          <span>Előfizetés kezelése</span>
+        <DropdownMenuItem asChild className="cursor-pointer">
+          <Link to="/subscription">
+            <CreditCard className="mr-2 h-4 w-4" />
+            <span>Előfizetés kezelése</span>
+          </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem 

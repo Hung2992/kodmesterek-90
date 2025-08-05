@@ -8,8 +8,8 @@ const corsHeaders = {
 };
 
 interface CheckoutRequest {
-  tier: 'basic' | 'premium' | 'enterprise';
-  billingPeriod: 'monthly' | 'yearly';
+  priceId: string;
+  planName?: string;
 }
 
 // Helper logging function for debugging
@@ -51,47 +51,21 @@ serve(async (req) => {
     logStep("User authenticated", { userId: user.id, email: user.email });
 
     // Parse request body
-    const { tier, billingPeriod }: CheckoutRequest = await req.json();
-    logStep("Checkout request", { tier, billingPeriod });
-
-    // Validate request
-    if (!['basic', 'premium', 'enterprise'].includes(tier)) {
-      throw new Error("Érvénytelen subscription tier");
-    }
-    if (!['monthly', 'yearly'].includes(billingPeriod)) {
-      throw new Error("Érvénytelen billing periódus");
-    }
+    const { priceId, planName }: CheckoutRequest = await req.json();
+    if (!priceId) throw new Error("priceId is required");
+    logStep("Request body parsed", { priceId, planName });
 
     // Initialize Stripe
     const stripe = new Stripe(stripeKey, { apiVersion: "2023-10-16" });
-
-    // Define pricing (you'll need to replace these with your actual Stripe Price IDs)
-    const priceMapping = {
-      basic: {
-        monthly: "price_basic_monthly", // Replace with actual Stripe price ID
-        yearly: "price_basic_yearly"    // Replace with actual Stripe price ID
-      },
-      premium: {
-        monthly: "price_premium_monthly", // Replace with actual Stripe price ID
-        yearly: "price_premium_yearly"    // Replace with actual Stripe price ID
-      },
-      enterprise: {
-        monthly: "price_enterprise_monthly", // Replace with actual Stripe price ID
-        yearly: "price_enterprise_yearly"    // Replace with actual Stripe price ID
-      }
-    };
-
-    const priceId = priceMapping[tier][billingPeriod];
-    logStep("Price ID determined", { tier, billingPeriod, priceId });
-
+    
     // Check if customer already exists
     const customers = await stripe.customers.list({ email: user.email, limit: 1 });
     let customerId;
     if (customers.data.length > 0) {
       customerId = customers.data[0].id;
-      logStep("Existing Stripe customer found", { customerId });
+      logStep("Found existing customer", { customerId });
     } else {
-      logStep("Creating new Stripe customer");
+      logStep("No existing customer found, will create during checkout");
     }
 
     // Create checkout session
@@ -112,15 +86,7 @@ serve(async (req) => {
       metadata: {
         user_id: user.id,
         user_email: user.email,
-        subscription_tier: tier,
-        billing_period: billingPeriod,
-      },
-      subscription_data: {
-        metadata: {
-          user_id: user.id,
-          user_email: user.email,
-          subscription_tier: tier,
-        },
+        plan_name: planName || "Premium"
       },
       customer_update: {
         address: "auto",
