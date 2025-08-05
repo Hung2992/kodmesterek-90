@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { User, Settings, LogOut, Crown, Star } from 'lucide-react';
+import { User, Settings, LogOut, Crown, Star, Shield, CreditCard } from 'lucide-react';
 
 interface UserProfile {
   display_name: string | null;
@@ -23,7 +23,7 @@ interface UserProfile {
 }
 
 const UserMenu = () => {
-  const { user, signOut } = useAuth();
+  const { user, signOut, subscribed, subscription_tier, subscription_end } = useAuth();
   const [profile, setProfile] = useState<UserProfile | null>(null);
 
   useEffect(() => {
@@ -78,6 +78,51 @@ const UserMenu = () => {
     }
   };
 
+  const getSubscriptionBadge = () => {
+    if (!subscribed) {
+      return (
+        <Badge variant="outline" className="text-xs bg-gray-500/20 text-gray-500 border-gray-500/30">
+          Ingyenes
+        </Badge>
+      );
+    }
+    
+    switch (subscription_tier) {
+      case 'Basic':
+        return (
+          <Badge variant="outline" className="text-xs bg-blue-500/20 text-blue-500 border-blue-500/30">
+            <Shield className="h-3 w-3 mr-1" />
+            Basic
+          </Badge>
+        );
+      case 'Premium':
+        return (
+          <Badge variant="outline" className="text-xs bg-purple-500/20 text-purple-500 border-purple-500/30">
+            <Crown className="h-3 w-3 mr-1" />
+            Premium
+          </Badge>
+        );
+      case 'Enterprise':
+        return (
+          <Badge variant="outline" className="text-xs bg-yellow-500/20 text-yellow-500 border-yellow-500/30">
+            <Star className="h-3 w-3 mr-1" />
+            Enterprise
+          </Badge>
+        );
+      default:
+        return (
+          <Badge variant="outline" className="text-xs bg-primary/20 text-primary border-primary/30">
+            Előfizető
+          </Badge>
+        );
+    }
+  };
+
+  const formatSubscriptionEnd = () => {
+    if (!subscription_end) return null;
+    return new Date(subscription_end).toLocaleDateString('hu-HU');
+  };
+
   if (!user) return null;
 
   const displayName = profile?.display_name || user.email?.split('@')[0] || 'User';
@@ -130,6 +175,15 @@ const UserMenu = () => {
                 <span>{profile.total_xp} XP</span>
               </div>
             )}
+            <div className="flex items-center justify-between mt-2">
+              <span className="text-xs text-muted-foreground">Előfizetés:</span>
+              {getSubscriptionBadge()}
+            </div>
+            {subscribed && subscription_end && (
+              <p className="text-xs text-muted-foreground">
+                Lejárat: {formatSubscriptionEnd()}
+              </p>
+            )}
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -140,6 +194,10 @@ const UserMenu = () => {
         <DropdownMenuItem className="cursor-pointer">
           <Settings className="mr-2 h-4 w-4" />
           <span>Beállítások</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem className="cursor-pointer">
+          <CreditCard className="mr-2 h-4 w-4" />
+          <span>Előfizetés kezelése</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem 

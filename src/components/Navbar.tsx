@@ -3,10 +3,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import UserMenu from '@/components/UserMenu';
+import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { Crown, Shield, Star } from 'lucide-react';
 
 export function Navbar({ className, ...props }: React.HTMLAttributes<HTMLElement>) {
-  const { user } = useAuth();
+  const { user, subscribed, subscription_tier } = useAuth();
 
   return (
     <nav
@@ -16,10 +18,27 @@ export function Navbar({ className, ...props }: React.HTMLAttributes<HTMLElement
       )}
       {...props}
     >
-      <div className="flex items-center">
+      <div className="flex items-center gap-3">
         <Link to="/" className="font-bold text-lg bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
           Quantum Platform
         </Link>
+        {user && subscribed && subscription_tier && (
+          <Badge 
+            variant="outline" 
+            className={`text-xs ${
+              subscription_tier === 'Enterprise' 
+                ? 'bg-yellow-500/20 text-yellow-500 border-yellow-500/30' 
+                : subscription_tier === 'Premium'
+                ? 'bg-purple-500/20 text-purple-500 border-purple-500/30'
+                : 'bg-blue-500/20 text-blue-500 border-blue-500/30'
+            }`}
+          >
+            {subscription_tier === 'Enterprise' && <Star className="h-3 w-3 mr-1" />}
+            {subscription_tier === 'Premium' && <Crown className="h-3 w-3 mr-1" />}
+            {subscription_tier === 'Basic' && <Shield className="h-3 w-3 mr-1" />}
+            {subscription_tier}
+          </Badge>
+        )}
       </div>
       
       <div className="flex items-center space-x-4">
