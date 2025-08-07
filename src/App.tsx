@@ -15,6 +15,8 @@ import NotFound from '@/pages/NotFound';
 import { LicenseSuccess } from '@/pages/LicenseSuccess';
 import { LicenseCanceled } from '@/pages/LicenseCanceled';
 import LicensePurchasePage from '@/pages/LicensePurchasePage';
+import SubscriptionPage from '@/pages/SubscriptionPage';
+import PricingPage from '@/pages/PricingPage';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
 // Apply the theme provider to the entire application
@@ -56,6 +58,12 @@ function App() {
             <LicensePurchasePage />
           </ProtectedRoute>
         } />
+        <Route path="/subscription" element={
+          <ProtectedRoute>
+            <SubscriptionPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/pricing" element={<PricingPage />} />
         <Route path="/license-success" element={<LicenseSuccess />} />
         <Route path="/license-canceled" element={<LicenseCanceled />} />
         <Route path="*" element={<NotFound />} />
