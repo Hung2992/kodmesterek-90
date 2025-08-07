@@ -17,6 +17,7 @@ import { LicenseCanceled } from '@/pages/LicenseCanceled';
 import LicensePurchasePage from '@/pages/LicensePurchasePage';
 import SubscriptionPage from '@/pages/SubscriptionPage';
 import PricingPage from '@/pages/PricingPage';
+import AccountPage from '@/pages/AccountPage';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
 // Apply the theme provider to the entire application
@@ -61,6 +62,11 @@ function App() {
         <Route path="/subscription" element={
           <ProtectedRoute>
             <SubscriptionPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/account" element={
+          <ProtectedRoute>
+            <AccountPage />
           </ProtectedRoute>
         } />
         <Route path="/pricing" element={<PricingPage />} />
