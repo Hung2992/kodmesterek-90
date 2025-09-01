@@ -77,8 +77,10 @@ export const SubscriptionSummary: React.FC = () => {
   const getStatusIcon = () => {
     if (!subscribed) return <CreditCard className="h-4 w-4" />;
     const daysLeft = subscription_end ? getDaysUntilExpiry(subscription_end) : null;
-    if (daysLeft && daysLeft <= 7) return <AlertCircle className="h-4 w-4" />;
-    return <CheckCircle2 className="h-4 w-4" />;
+    if (daysLeft && daysLeft <= 0) return <AlertCircle className="h-4 w-4 text-destructive" />;
+    if (daysLeft && daysLeft <= 7) return <AlertCircle className="h-4 w-4 text-destructive" />;
+    if (daysLeft && daysLeft <= 30) return <AlertCircle className="h-4 w-4 text-orange-500" />;
+    return <CheckCircle2 className="h-4 w-4 text-primary" />;
   };
 
   const getStatusText = () => {
