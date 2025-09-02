@@ -1,0 +1,76 @@
+graph TB
+    subgraph "User Roles"
+        Admin[👑 Admin<br/>Full CRUD Access]
+        Analyst[🔍 Analyst<br/>Read + Alert Actions]
+        Viewer[👁️ Viewer<br/>Read Only]
+    end
+
+    subgraph "Security Tables"
+        Machines[🖥️ machines<br/>SELECT: all roles<br/>WRITE: admin only]
+        Status[📊 machine_status<br/>SELECT: all roles<br/>WRITE: admin only]
+        Alerts[🚨 security_alerts<br/>SELECT: all roles<br/>WRITE: admin only]
+        Actions[⚡ alert_actions<br/>SELECT: all roles<br/>INSERT: analyst+admin]
+        Audit[📋 audit_logs<br/>SELECT: analyst+admin<br/>WRITE: admin only]
+    end
+
+    subgraph "Triggers & Functions"
+        UpdateTrigger[🔄 updated_at triggers<br/>Auto-timestamp all tables]
+        AlertTrigger[🎯 apply_alert_action<br/>ack/resolve → update alerts]
+        AuditTrigger[📝 audit_machine_status<br/>Log all status changes]
+        HasRole[🔐 has_role(user, role)<br/>SECURITY DEFINER function]
+    end
+
+    subgraph "Data Flow"
+        RT[📡 Realtime<br/>RLS-filtered subscriptions]
+        Client[💻 TypeScript Client<br/>Zod validation]
+    end
+
+    Admin --> Machines
+    Admin --> Status
+    Admin --> Alerts
+    Admin --> Actions
+    Admin --> Audit
+    
+    Analyst --> Machines
+    Analyst --> Status
+    Analyst --> Alerts
+    Analyst --> Actions
+    Analyst --> Audit
+    
+    Viewer --> Machines
+    Viewer --> Status
+    Viewer --> Alerts
+    
+    Actions --> AlertTrigger
+    Status --> AuditTrigger
+    Machines --> UpdateTrigger
+    Status --> UpdateTrigger
+    Alerts --> UpdateTrigger
+    
+    AlertTrigger --> Audit
+    AuditTrigger --> Audit
+    
+    HasRole --> Admin
+    HasRole --> Analyst
+    HasRole --> Viewer
+    
+    Machines --> RT
+    Status --> RT
+    Alerts --> RT
+    Actions --> RT
+    
+    RT --> Client
+
+    classDef adminNode fill:#ff6b6b,stroke:#333,stroke-width:2px,color:#fff
+    classDef analystNode fill:#4ecdc4,stroke:#333,stroke-width:2px,color:#fff
+    classDef viewerNode fill:#45b7d1,stroke:#333,stroke-width:2px,color:#fff
+    classDef tableNode fill:#96ceb4,stroke:#333,stroke-width:2px
+    classDef triggerNode fill:#ffd93d,stroke:#333,stroke-width:2px
+    classDef flowNode fill:#dda0dd,stroke:#333,stroke-width:2px
+
+    class Admin adminNode
+    class Analyst analystNode
+    class Viewer viewerNode
+    class Machines,Status,Alerts,Actions,Audit tableNode
+    class UpdateTrigger,AlertTrigger,AuditTrigger,HasRole triggerNode
+    class RT,Client flowNode
