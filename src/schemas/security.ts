@@ -1,10 +1,30 @@
 import { z } from 'zod';
+import { toast } from '@/hooks/use-toast';
 
 // Base enums and primitives
 export const severitySchema = z.enum(['low', 'medium', 'high', 'critical']);
 export const machineStatusEnum = z.enum(['online', 'warning', 'maintenance', 'offline']);
 export const machineTypeSchema = z.enum(['server', 'production', 'testing', 'backup']);
 export const alertActionSchema = z.enum(['acknowledge', 'resolve', 'reopen', 'assign', 'comment']);
+
+// Safe parse helper with error handling
+export function safeParse<T>(
+  schema: z.ZodType<T>,
+  data: unknown,
+  context: string
+): T {
+  const result = schema.safeParse(data);
+  if (!result.success) {
+    console.error(`❌ Validation failed in ${context}:`, result.error);
+    toast({
+      title: "Data validation error",
+      description: `Invalid data received from server in ${context}`,
+      variant: "destructive",
+    });
+    throw new Error(`Validation failed in ${context}: ${result.error.message}`);
+  }
+  return result.data;
+}
 
 // Database schemas
 export const machineSchema = z.object({
@@ -50,7 +70,7 @@ export const alertActionRecordSchema = z.object({
 
 export const auditLogSchema = z.object({
   id: z.number().int().positive(),
-  actor_user_id: z.string().uuid().nullable().optional(),
+  user_id: z.string().uuid().nullable().optional(),
   actor_display_name: z.string().nullable().optional(),
   action: z.string().min(1),
   resource_type: z.string().min(1),

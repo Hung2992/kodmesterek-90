@@ -47,7 +47,7 @@ export interface AlertActionRecord {
 
 export interface AuditLogRecord {
   id: number;
-  actor_user_id?: string;
+  user_id?: string;
   actor_display_name?: string;
   action: string;
   resource_type: string;
