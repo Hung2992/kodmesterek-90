@@ -1,0 +1,82 @@
+---
+title: 🔐 Security Client Architecture - Production Ready Data Flow
+---
+flowchart TD
+    A["👨‍💻 User Code<br/>React Components"] --> B["🛡️ SecurityClient<br/>getMachines() | createAlert()"]
+    B --> C["🔧 SupabaseQueryWrapper<br/>DRY CRUD Operations"]
+    
+    C --> D{"🔀 Query Router"}
+    D -->|📖 Read| E["📊 select()<br/>selectSingle()"]
+    D -->|✏️ Write| F["📝 insert()"]
+    D -->|🔄 Update| G["🔄 update()"]
+    D -->|⚙️ Complex| H["🔧 customQuery()"]
+    
+    E --> I["🗄️ Supabase Database<br/>machines | alerts | audit_logs"]
+    F --> I
+    G --> I
+    H --> I
+    
+    I --> J{"🎯 Response Check"}
+    J -->|✅ Success| K["🔍 safeParse()<br/>Zod Schema Validation"]
+    J -->|❌ Error| L["🚨 handleSupabaseError()<br/>Log + Toast"]
+    
+    K --> M{"✔️ Data Valid?"}
+    M -->|✅ Valid| N["🎉 Type-Safe Data<br/>Machine[] | Alert[]"]
+    M -->|❌ Invalid| O["⚠️ Validation Error<br/>Toast + Throw"]
+    
+    L --> P["🔔 Error Toast<br/>📋 Console Log"]
+    P --> Q["🚫 Throw Error"]
+    
+    N --> R{"🎊 Success Handler?"}
+    R -->|Yes| S["🔔 Success Toast<br/>'✅ Machine created'"]
+    R -->|No| T["📤 Return Data<br/>Ready for UI"]
+    S --> T
+    
+    O --> Q
+    
+    subgraph "🛡️ Security & Error Layer"
+        direction TB
+        L
+        P
+        O
+        Q
+    end
+    
+    subgraph "🔍 Validation & Type Safety"
+        direction TB
+        K
+        M
+        N
+    end
+    
+    subgraph "🗄️ Data Persistence Layer"
+        direction TB
+        I
+        J
+    end
+    
+    subgraph "🎯 Business Logic Layer"
+        direction TB
+        B
+        C
+        D
+        E
+        F
+        G
+        H
+    end
+    
+    classDef userCode fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
+    classDef clientLayer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#000
+    classDef dataLayer fill:#e8f5e8,stroke:#388e3c,stroke-width:2px,color:#000
+    classDef validationLayer fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#000
+    classDef errorLayer fill:#ffebee,stroke:#d32f2f,stroke-width:2px,color:#000
+    classDef successPath fill:#e8f5e8,stroke:#4caf50,stroke-width:3px,color:#000
+    classDef errorPath fill:#ffebee,stroke:#f44336,stroke-width:3px,color:#000
+    
+    class A userCode
+    class B,C,D,E,F,G,H clientLayer
+    class I,J dataLayer
+    class K,M,N validationLayer
+    class L,P,O,Q errorLayer
+    class T successPath
