@@ -1,0 +1,69 @@
+---
+title: Security Client Data Flow Architecture
+---
+flowchart TD
+    A[User Code] --> B[SecurityClient Method]
+    B --> C[SupabaseQueryWrapper]
+    
+    C --> D{Query Type}
+    D -->|SELECT| E[select/selectSingle]
+    D -->|INSERT| F[insert]
+    D -->|UPDATE| G[update]
+    D -->|CUSTOM| H[customQuery]
+    
+    E --> I[Supabase Query]
+    F --> I
+    G --> I
+    H --> I
+    
+    I --> J{Supabase Response}
+    J -->|Success| K[safeParse with Zod Schema]
+    J -->|Error| L[handleSupabaseError]
+    
+    K --> M{Validation}
+    M -->|Valid| N[Type-safe Data]
+    M -->|Invalid| O[Validation Error + Toast]
+    
+    L --> P[Error Toast + Console Log]
+    P --> Q[Throw Error]
+    
+    N --> R{onSuccess Callback?}
+    R -->|Yes| S[Success Toast]
+    R -->|No| T[Return Data]
+    S --> T
+    
+    O --> Q
+    
+    subgraph "Error Handling Layer"
+        L
+        P
+        O
+        Q
+    end
+    
+    subgraph "Validation Layer"
+        K
+        M
+        N
+    end
+    
+    subgraph "Supabase Layer"
+        I
+        J
+    end
+    
+    subgraph "Client Layer"
+        B
+        C
+        D
+        E
+        F
+        G
+        H
+    end
+    
+    style A fill:#e1f5fe
+    style T fill:#e8f5e8
+    style Q fill:#ffebee
+    style N fill:#f3e5f5
+    style K fill:#fff3e0
