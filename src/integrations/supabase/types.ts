@@ -827,6 +827,15 @@ export type Database = {
           user_id: string
         }[]
       }
+      get_qsanctum_public_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          countries_count: number
+          recent_activity: Json
+          top_countries: Json
+          total_signatures: number
+        }[]
+      }
       get_user_roles: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"][]
