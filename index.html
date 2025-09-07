@@ -12,9 +12,10 @@
     <link rel="preconnect" href="https://cdn.gpteng.co" />
     <link rel="preconnect" href="https://api.lovable.dev" />
 
-    <!-- Preload critical resources to improve performance -->
+    <!-- Non-blocking CSS loading strategy -->
     <link rel="modulepreload" href="/src/main.tsx" />
     <link rel="preload" href="/src/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="/src/index.css" media="print" onload="this.media='all'; this.onload=null;">
     <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
 
     <meta property="og:title" content="shadow-nexus-initiative" />
