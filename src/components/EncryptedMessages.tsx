@@ -49,28 +49,37 @@ export function EncryptedMessages() {
   
   const [showEncrypted, setShowEncrypted] = useState(false);
   
-  const handleSendMessage = (content: string, securityLevel: 'high' | 'medium' | 'low') => {
-    const encrypted = encryptMessage(content);
-    
-    const newMessage: Message = {
-      id: messages.length + 1,
-      sender: "Te",
-      senderInitials: "NK",
-      content: content,
-      encryptedContent: encrypted,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      encrypted: true,
-      isOwn: true,
-      securityLevel: securityLevel
-    };
-    
-    setMessages([...messages, newMessage]);
+  const handleSendMessage = async (content: string, securityLevel: 'high' | 'medium' | 'low') => {
+    try {
+      const encrypted = await encryptMessage(content, securityLevel);
+      
+      const newMessage: Message = {
+        id: messages.length + 1,
+        sender: "Te",
+        senderInitials: "NK",
+        content: content,
+        encryptedContent: encrypted,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        encrypted: true,
+        isOwn: true,
+        securityLevel: securityLevel
+      };
+      
+      setMessages([...messages, newMessage]);
 
-    toast({
-      title: "Üzenet elküldve",
-      description: "Az üzenet titkosítva lett end-to-end protokoll használatával.",
-      duration: 3000,
-    });
+      toast({
+        title: "Üzenet elküldve",
+        description: `Az üzenet ${securityLevel} szintű AES-256-GCM titkosítással lett védve.`,
+        duration: 3000,
+      });
+    } catch (error) {
+      toast({
+        title: "Titkosítási hiba",
+        description: "Az üzenet titkosítása sikertelen. Kérlek próbáld újra.",
+        variant: "destructive",
+        duration: 5000,
+      });
+    }
   };
 
   const handleDeleteMessage = (id: number) => {

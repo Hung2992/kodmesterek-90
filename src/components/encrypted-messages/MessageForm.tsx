@@ -4,19 +4,27 @@ import { Send } from 'lucide-react';
 import { EncryptionLevelSelector } from './EncryptionLevelSelector';
 
 interface MessageFormProps {
-  onSendMessage: (content: string, encryptionLevel: 'high' | 'medium' | 'low') => void;
+  onSendMessage: (content: string, encryptionLevel: 'high' | 'medium' | 'low') => Promise<void>;
 }
 
 export function MessageForm({ onSendMessage }: MessageFormProps) {
   const [inputValue, setInputValue] = useState("");
   const [encryptionLevel, setEncryptionLevel] = useState<'high' | 'medium' | 'low'>('high');
+  const [isEncrypting, setIsEncrypting] = useState(false);
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputValue.trim()) return;
+    if (!inputValue.trim() || isEncrypting) return;
     
-    onSendMessage(inputValue, encryptionLevel);
-    setInputValue("");
+    setIsEncrypting(true);
+    try {
+      await onSendMessage(inputValue, encryptionLevel);
+      setInputValue("");
+    } catch (error) {
+      console.error('Failed to send message:', error);
+    } finally {
+      setIsEncrypting(false);
+    }
   };
   
   return (
@@ -36,10 +44,10 @@ export function MessageForm({ onSendMessage }: MessageFormProps) {
         />
         <button 
           type="submit"
-          className="bg-nexus-primary hover:bg-nexus-primary/90 text-white rounded-md p-1.5 transition-colors"
-          disabled={!inputValue.trim()}
+          className="bg-nexus-primary hover:bg-nexus-primary/90 text-white rounded-md p-1.5 transition-colors disabled:opacity-50"
+          disabled={!inputValue.trim() || isEncrypting}
         >
-          <Send className="h-4 w-4" />
+          <Send className={`h-4 w-4 ${isEncrypting ? 'animate-pulse' : ''}`} />
         </button>
       </form>
     </div>
