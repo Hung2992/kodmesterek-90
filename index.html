@@ -7,19 +7,53 @@
     <meta name="description" content="Lovable Generated Project" />
     <meta name="author" content="Lovable" />
 
-    <!-- DNS prefetch and preconnect for performance -->
+    <!-- DNS prefetch: lightweight előkészítés -->
     <link rel="dns-prefetch" href="https://tnjoaoofknmvttqmprxy.supabase.co" />
     <link rel="dns-prefetch" href="https://cdn.gpteng.co" />
     <link rel="dns-prefetch" href="https://api.lovable.dev" />
+    
+    <!-- Preconnect: valódi TCP/TLS kézfogás előre -->
     <link rel="preconnect" href="https://tnjoaoofknmvttqmprxy.supabase.co" crossorigin />
     <link rel="preconnect" href="https://cdn.gpteng.co" crossorigin />
     <link rel="preconnect" href="https://api.lovable.dev" crossorigin />
 
-    <!-- Critical resource preloading to break dependency chains -->
-    <link rel="modulepreload" href="/src/main.tsx" />
-    <link rel="preload" href="/src/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="stylesheet" href="/src/index.css" media="print" onload="this.media='all'; this.onload=null;">
-    <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
+    <!-- Critical CSS inline a gyors first paint-hez -->
+    <style>
+      :root {
+        --background: 218 23% 7%;
+        --foreground: 210 20% 85%;
+        --card: 222 25% 11%;
+        --card-foreground: 210 20% 85%;
+        --primary: 209 92% 45%;
+        --primary-foreground: 210 40% 98%;
+        --secondary: 187 100% 42%;
+        --accent: 24 94% 53%;
+        --border: 217 19% 18%;
+        --radius: 0.5rem;
+      }
+      * {
+        border-color: hsl(var(--border));
+      }
+      body {
+        margin: 0;
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      #root {
+        min-height: 100vh;
+      }
+    </style>
+
+    <!-- Preload kritikus erőforrások -->
+    <link rel="modulepreload" href="/src/main.tsx" fetchpriority="high" />
+    <link rel="preload" href="/src/index.css" as="style" fetchpriority="high" />
+    
+    <!-- Teljes CSS betöltés nem blokkolva -->
+    <link rel="stylesheet" href="/src/index.css" media="print" onload="this.media='all'; this.onload=null;" />
+    <noscript><link rel="stylesheet" href="/src/index.css" /></noscript>
 
     <meta property="og:title" content="shadow-nexus-initiative" />
     <meta property="og:description" content="Lovable Generated Project" />
