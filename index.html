@@ -51,6 +51,9 @@
     <link rel="modulepreload" href="/src/main.tsx" fetchpriority="high" />
     <link rel="preload" href="/src/index.css" as="style" fetchpriority="high" />
     
+    <!-- Hero image preload (ha van above-the-fold kép, aktiváld) -->
+    <!-- <link rel="preload" as="image" href="/images/hero.jpg" fetchpriority="high" imagesrcset="/images/hero-320w.jpg 320w, /images/hero-640w.jpg 640w" imagesizes="100vw" /> -->
+    
     <!-- Teljes CSS betöltés nem blokkolva -->
     <link rel="stylesheet" href="/src/index.css" media="print" onload="this.media='all'; this.onload=null;" />
     <noscript><link rel="stylesheet" href="/src/index.css" /></noscript>
