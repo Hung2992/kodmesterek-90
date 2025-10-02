@@ -1,11 +1,6 @@
 
 import { LicenseData, LicenseStatus } from './types';
-import { createClient } from '@supabase/supabase-js';
-
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-);
+import { supabase } from '@/integrations/supabase/client';
 
 export interface LicenseFormInput {
   owner: string;
@@ -85,10 +80,10 @@ export async function createLicense(data: LicenseFormInput): Promise<LicenseData
 
     // Insert into Supabase
     const { data: insertedLicense, error } = await supabase
-      .from('licenses')
+      .from('licenses' as any)
       .insert(newLicense)
       .select()
-      .single();
+      .single() as any;
 
     if (error) {
       console.error('❌ Hiba a licenc létrehozásában:', error);
@@ -136,9 +131,9 @@ export async function getAllLicenses(): Promise<LicenseListItem[]> {
     console.log('📋 Licencek lekérése Supabase-ből...');
 
     const { data: licenses, error } = await supabase
-      .from('licenses')
+      .from('licenses' as any)
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false }) as any;
 
     if (error) {
       console.error('❌ Hiba a licencek lekérésében:', error);
