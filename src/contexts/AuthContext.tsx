@@ -2,7 +2,6 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
-import { useSubscription } from '@/hooks/useSubscription';
 
 interface AuthContextType {
   user: User | null;
@@ -38,15 +37,62 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Use the subscription hook to get subscription data
-  const {
-    subscribed,
-    subscription_tier,
-    subscription_end,
-    loading: subscriptionLoading,
-    error: subscriptionError,
-    refreshSubscription,
-  } = useSubscription();
+  // Subscription state
+  const [subscribed, setSubscribed] = useState<boolean>(false);
+  const [subscription_tier, setSubscriptionTier] = useState<string | null>(null);
+  const [subscription_end, setSubscriptionEnd] = useState<string | null>(null);
+  const [subscriptionLoading, setSubscriptionLoading] = useState<boolean>(true);
+  const [subscriptionError, setSubscriptionError] = useState<string | null>(null);
+
+  // Fetch subscription data
+  const fetchSubscriptionData = async (userEmail: string) => {
+    try {
+      setSubscriptionLoading(true);
+      setSubscriptionError(null);
+
+      const { data: functionData, error: functionError } = await supabase.functions.invoke('check-subscription');
+      
+      if (!functionError && functionData) {
+        setSubscribed(functionData.subscribed || false);
+        setSubscriptionTier(functionData.subscription_tier);
+        setSubscriptionEnd(functionData.subscription_end);
+        return;
+      }
+
+      const { data, error: fetchError } = await (supabase as any)
+        .from('subscribers')
+        .select('subscribed, subscription_tier, subscription_end')
+        .eq('email', userEmail)
+        .maybeSingle();
+
+      if (fetchError) {
+        console.error('Error fetching subscription data:', fetchError);
+        setSubscriptionError('Hiba történt az előfizetési adatok betöltésekor');
+        return;
+      }
+
+      if (data) {
+        setSubscribed(data.subscribed || false);
+        setSubscriptionTier(data.subscription_tier);
+        setSubscriptionEnd(data.subscription_end);
+      } else {
+        setSubscribed(false);
+        setSubscriptionTier(null);
+        setSubscriptionEnd(null);
+      }
+    } catch (err) {
+      console.error('Unexpected error:', err);
+      setSubscriptionError('Váratlan hiba történt');
+    } finally {
+      setSubscriptionLoading(false);
+    }
+  };
+
+  const refreshSubscription = async () => {
+    if (user?.email) {
+      await fetchSubscriptionData(user.email);
+    }
+  };
 
   useEffect(() => {
     // Set up auth state listener FIRST
@@ -76,6 +122,56 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     return () => subscription.unsubscribe();
   }, []);
+
+  // Fetch subscription when user changes
+  useEffect(() => {
+    if (user?.email) {
+      fetchSubscriptionData(user.email);
+    } else {
+      setSubscribed(false);
+      setSubscriptionTier(null);
+      setSubscriptionEnd(null);
+      setSubscriptionLoading(false);
+    }
+  }, [user?.email]);
+
+  // Set up real-time subscription listener
+  useEffect(() => {
+    if (!user?.email) return;
+
+    const channel = supabase
+      .channel('subscription-changes')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'subscribers',
+          filter: `email=eq.${user.email}`,
+        },
+        (payload) => {
+          console.log('Subscription change detected:', payload);
+          
+          if (payload.eventType === 'DELETE') {
+            setSubscribed(false);
+            setSubscriptionTier(null);
+            setSubscriptionEnd(null);
+          } else {
+            const newData = payload.new as any;
+            if (newData) {
+              setSubscribed(newData.subscribed || false);
+              setSubscriptionTier(newData.subscription_tier);
+              setSubscriptionEnd(newData.subscription_end);
+            }
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user?.email]);
 
   const ensureUserProfile = async (user: User) => {
     try {
