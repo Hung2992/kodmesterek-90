@@ -1,8 +1,15 @@
 -- ============================================================================
--- SECURITY EDGE CASE TESTS
+-- SECURITY EDGE CASE VALIDATION SUITE v1.0
 -- ============================================================================
+-- Author: ZGPT#2992∞ (Horváth Zoltán)
+-- Purpose: Enforces security integrity and verifies RLS, content validation,
+--          audit logging, and cross-user isolation.
+-- 
 -- This script contains advanced edge case tests to validate security fixes
 -- beyond basic verification. These tests simulate real attack scenarios.
+--
+-- Run via CI/CD or manually using psql or Supabase SQL Editor.
+-- Output can be parsed using: docs/testing/parseEdgeTestResults.ts
 --
 -- ⚠️ WARNING: Run these tests ONLY in a test/staging environment
 -- ⚠️ Some tests intentionally attempt to bypass security - DO NOT run in production
