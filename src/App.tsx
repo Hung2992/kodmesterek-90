@@ -18,6 +18,7 @@ import LicensePurchasePage from '@/pages/LicensePurchasePage';
 import SubscriptionPage from '@/pages/SubscriptionPage';
 import PricingPage from '@/pages/PricingPage';
 import AccountPage from '@/pages/AccountPage';
+import QuantumFinancialHierarchy from '@/pages/QuantumFinancialHierarchy';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
 // Apply the theme provider to the entire application
@@ -70,6 +71,11 @@ function App() {
           </ProtectedRoute>
         } />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/quantum-financial-hierarchy" element={
+          <ProtectedRoute>
+            <QuantumFinancialHierarchy />
+          </ProtectedRoute>
+        } />
         <Route path="/license-success" element={<LicenseSuccess />} />
         <Route path="/license-canceled" element={<LicenseCanceled />} />
         <Route path="*" element={<NotFound />} />
