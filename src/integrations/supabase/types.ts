@@ -23,7 +23,7 @@ export type Database = {
           prompt: string
           title: string
           updated_at: string
-          user_id: string | null
+          user_id: string
         }
         Insert: {
           created_at?: string
@@ -33,7 +33,7 @@ export type Database = {
           prompt: string
           title: string
           updated_at?: string
-          user_id?: string | null
+          user_id: string
         }
         Update: {
           created_at?: string
@@ -43,7 +43,7 @@ export type Database = {
           prompt?: string
           title?: string
           updated_at?: string
-          user_id?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -92,21 +92,6 @@ export type Database = {
         }
         Relationships: []
       }
-      ala: {
-        Row: {
-          created_at: string
-          id: number
-        }
-        Insert: {
-          created_at?: string
-          id?: number
-        }
-        Update: {
-          created_at?: string
-          id?: number
-        }
-        Relationships: []
-      }
       audit_logs: {
         Row: {
           action: string
@@ -114,7 +99,7 @@ export type Database = {
           created_at: string
           error_message: string | null
           id: string
-          ip_address: unknown | null
+          ip_address: unknown
           metadata: Json | null
           new_values: Json | null
           old_values: Json | null
@@ -132,7 +117,7 @@ export type Database = {
           created_at?: string
           error_message?: string | null
           id?: string
-          ip_address?: unknown | null
+          ip_address?: unknown
           metadata?: Json | null
           new_values?: Json | null
           old_values?: Json | null
@@ -150,7 +135,7 @@ export type Database = {
           created_at?: string
           error_message?: string | null
           id?: string
-          ip_address?: unknown | null
+          ip_address?: unknown
           metadata?: Json | null
           new_values?: Json | null
           old_values?: Json | null
@@ -161,6 +146,33 @@ export type Database = {
           target_user_id?: string | null
           user_agent?: string | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      auth_config: {
+        Row: {
+          created_at: string
+          description: string | null
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: string
         }
         Relationships: []
       }
@@ -248,13 +260,6 @@ export type Database = {
             referencedRelation: "todos"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "events_related_todo_id_fkey"
-            columns: ["related_todo_id"]
-            isOneToOne: false
-            referencedRelation: "todos_with_categories"
-            referencedColumns: ["id"]
-          },
         ]
       }
       export_history: {
@@ -271,7 +276,7 @@ export type Database = {
           id: string
           status: string | null
           updated_at: string
-          user_id: string | null
+          user_id: string
         }
         Insert: {
           created_at?: string
@@ -286,7 +291,7 @@ export type Database = {
           id?: string
           status?: string | null
           updated_at?: string
-          user_id?: string | null
+          user_id: string
         }
         Update: {
           created_at?: string
@@ -301,7 +306,7 @@ export type Database = {
           id?: string
           status?: string | null
           updated_at?: string
-          user_id?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -343,18 +348,81 @@ export type Database = {
           },
         ]
       }
-      "Horvath Zoltan": {
+      financial_institution_audit: {
         Row: {
+          changed_by: string | null
+          changes: Json | null
           created_at: string
-          id: number
+          id: string
+          institution_id: string
+          institution_name: string
+          new_data: Json | null
+          old_data: Json | null
+          operation: string
         }
         Insert: {
+          changed_by?: string | null
+          changes?: Json | null
           created_at?: string
-          id?: number
+          id?: string
+          institution_id: string
+          institution_name: string
+          new_data?: Json | null
+          old_data?: Json | null
+          operation: string
         }
         Update: {
+          changed_by?: string | null
+          changes?: Json | null
           created_at?: string
-          id?: number
+          id?: string
+          institution_id?: string
+          institution_name?: string
+          new_data?: Json | null
+          old_data?: Json | null
+          operation?: string
+        }
+        Relationships: []
+      }
+      financial_institutions: {
+        Row: {
+          assets_usd: number | null
+          country: string
+          created_at: string
+          founded_year: number | null
+          id: string
+          name: string
+          quantum_ready: boolean
+          size: string
+          specialization: string[]
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          assets_usd?: number | null
+          country: string
+          created_at?: string
+          founded_year?: number | null
+          id: string
+          name: string
+          quantum_ready?: boolean
+          size: string
+          specialization?: string[]
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          assets_usd?: number | null
+          country?: string
+          created_at?: string
+          founded_year?: number | null
+          id?: string
+          name?: string
+          quantum_ready?: boolean
+          size?: string
+          specialization?: string[]
+          type?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -364,9 +432,11 @@ export type Database = {
           description: string | null
           id: string
           is_active: boolean
+          last_xp_change: string | null
           title: string
           type: string
           updated_at: string | null
+          xp_change_reason: string | null
           xp_reward: number
         }
         Insert: {
@@ -374,9 +444,11 @@ export type Database = {
           description?: string | null
           id?: string
           is_active?: boolean
+          last_xp_change?: string | null
           title: string
           type?: string
           updated_at?: string | null
+          xp_change_reason?: string | null
           xp_reward?: number
         }
         Update: {
@@ -384,9 +456,11 @@ export type Database = {
           description?: string | null
           id?: string
           is_active?: boolean
+          last_xp_change?: string | null
           title?: string
           type?: string
           updated_at?: string | null
+          xp_change_reason?: string | null
           xp_reward?: number
         }
         Relationships: []
@@ -433,14 +507,42 @@ export type Database = {
         }
         Relationships: []
       }
+      qsanctum_signature_emails: {
+        Row: {
+          created_at: string | null
+          email: string
+          id: string
+          signature_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          email: string
+          id?: string
+          signature_id: string
+        }
+        Update: {
+          created_at?: string | null
+          email?: string
+          id?: string
+          signature_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qsanctum_signature_emails_signature_id_fkey"
+            columns: ["signature_id"]
+            isOneToOne: false
+            referencedRelation: "qsanctum_signatures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       qsanctum_signatures: {
         Row: {
           country: string
           created_at: string
-          email: string | null
           id: string
           institution: string
-          ip_address: unknown | null
+          ip_address: unknown
           name: string
           signed_at: string
           user_agent: string | null
@@ -448,10 +550,9 @@ export type Database = {
         Insert: {
           country: string
           created_at?: string
-          email?: string | null
           id?: string
           institution: string
-          ip_address?: unknown | null
+          ip_address?: unknown
           name: string
           signed_at?: string
           user_agent?: string | null
@@ -459,13 +560,144 @@ export type Database = {
         Update: {
           country?: string
           created_at?: string
-          email?: string | null
           id?: string
           institution?: string
-          ip_address?: unknown | null
+          ip_address?: unknown
           name?: string
           signed_at?: string
           user_agent?: string | null
+        }
+        Relationships: []
+      }
+      rate_limit_log: {
+        Row: {
+          blocked: boolean
+          created_at: string
+          endpoint: string
+          id: string
+          ip_address: unknown
+          metadata: Json | null
+          request_count: number
+          user_id: string | null
+          window_start: string
+        }
+        Insert: {
+          blocked?: boolean
+          created_at?: string
+          endpoint: string
+          id?: string
+          ip_address: unknown
+          metadata?: Json | null
+          request_count?: number
+          user_id?: string | null
+          window_start?: string
+        }
+        Update: {
+          blocked?: boolean
+          created_at?: string
+          endpoint?: string
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          request_count?: number
+          user_id?: string | null
+          window_start?: string
+        }
+        Relationships: []
+      }
+      rate_limit_tracker: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          identifier: string
+          request_count: number
+          updated_at: string
+          window_start: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          identifier: string
+          request_count?: number
+          updated_at?: string
+          window_start?: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          identifier?: string
+          request_count?: number
+          updated_at?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      saved_filters: {
+        Row: {
+          created_at: string | null
+          filter_options: Json
+          id: string
+          is_shared: boolean | null
+          name: string
+          shared_with_users: string[] | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          filter_options: Json
+          id?: string
+          is_shared?: boolean | null
+          name: string
+          shared_with_users?: string[] | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          filter_options?: Json
+          id?: string
+          is_shared?: boolean | null
+          name?: string
+          shared_with_users?: string[] | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      signature_rate_limit: {
+        Row: {
+          attempt_count: number
+          blocked_until: string | null
+          created_at: string
+          first_attempt_at: string
+          ip_address: unknown
+          ip_hash: string | null
+          last_attempt_at: string
+          updated_at: string
+        }
+        Insert: {
+          attempt_count?: number
+          blocked_until?: string | null
+          created_at?: string
+          first_attempt_at?: string
+          ip_address: unknown
+          ip_hash?: string | null
+          last_attempt_at?: string
+          updated_at?: string
+        }
+        Update: {
+          attempt_count?: number
+          blocked_until?: string | null
+          created_at?: string
+          first_attempt_at?: string
+          ip_address?: unknown
+          ip_hash?: string | null
+          last_attempt_at?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -479,6 +711,7 @@ export type Database = {
           subscription_end: string | null
           subscription_tier: string | null
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           created_at?: string
@@ -489,6 +722,7 @@ export type Database = {
           subscription_end?: string | null
           subscription_tier?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           created_at?: string
@@ -499,6 +733,7 @@ export type Database = {
           subscription_end?: string | null
           subscription_tier?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -606,6 +841,78 @@ export type Database = {
           metadata?: Json | null
           user_agent?: string | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      user_consent: {
+        Row: {
+          analytics_consent: boolean
+          created_at: string
+          id: string
+          ip_address: unknown
+          marketing_consent: boolean
+          tracking_consent: boolean
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          analytics_consent?: boolean
+          created_at?: string
+          id?: string
+          ip_address?: unknown
+          marketing_consent?: boolean
+          tracking_consent?: boolean
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          analytics_consent?: boolean
+          created_at?: string
+          id?: string
+          ip_address?: unknown
+          marketing_consent?: boolean
+          tracking_consent?: boolean
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      user_consent_audit: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          consent_type: string
+          id: string
+          ip_address: unknown
+          metadata: Json | null
+          new_value: boolean | null
+          old_value: boolean | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          consent_type: string
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          new_value?: boolean | null
+          old_value?: boolean | null
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          consent_type?: string
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          new_value?: boolean | null
+          old_value?: boolean | null
+          user_agent?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -733,50 +1040,9 @@ export type Database = {
       qsanctum_stats: {
         Row: {
           countries_count: number | null
-          country: string | null
-          country_signatures: number | null
+          recent_activity: Json | null
+          top_countries: Json | null
           total_signatures: number | null
-        }
-        Relationships: []
-      }
-      todos_with_categories: {
-        Row: {
-          category_color: string | null
-          category_icon: string | null
-          category_id: number | null
-          category_name: string | null
-          description: string | null
-          due_date: string | null
-          id: number | null
-          inserted_at: string | null
-          is_complete: boolean | null
-          priority: string | null
-          task: string | null
-          updated_at: string | null
-          user_id: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "todos_category_id_fkey"
-            columns: ["category_id"]
-            isOneToOne: false
-            referencedRelation: "todo_categories"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      upcoming_tasks_and_events: {
-        Row: {
-          color: string | null
-          description: string | null
-          end_time: string | null
-          is_complete: boolean | null
-          item_id: string | null
-          item_type: string | null
-          priority: string | null
-          start_time: string | null
-          title: string | null
-          user_id: string | null
         }
         Relationships: []
       }
@@ -790,6 +1056,42 @@ export type Database = {
           p_xp_amount: number
         }
         Returns: undefined
+      }
+      audit_anonymous_policies: {
+        Args: never
+        Returns: {
+          allows_anonymous: boolean
+          policy_command: string
+          policy_name: string
+          risk_level: string
+          schema_name: string
+          table_name: string
+        }[]
+      }
+      check_rate_limit: {
+        Args: {
+          p_action: string
+          p_identifier: string
+          p_max_requests?: number
+          p_window_seconds?: number
+        }
+        Returns: boolean
+      }
+      check_signature_rate_limit:
+        | {
+            Args: {
+              p_block_duration_minutes?: number
+              p_ip_address: unknown
+              p_max_attempts?: number
+              p_time_window_minutes?: number
+            }
+            Returns: Json
+          }
+        | { Args: { ip_addr: unknown }; Returns: boolean }
+      cleanup_rate_limit_logs: { Args: never; Returns: undefined }
+      cleanup_signature_rate_limits: {
+        Args: { p_retention_days?: number }
+        Returns: number
       }
       get_audit_logs: {
         Args: {
@@ -828,7 +1130,7 @@ export type Database = {
         }[]
       }
       get_qsanctum_public_stats: {
-        Args: Record<PropertyKey, never>
+        Args: never
         Returns: {
           countries_count: number
           recent_activity: Json
@@ -836,9 +1138,50 @@ export type Database = {
           total_signatures: number
         }[]
       }
+      get_rate_limit_stats: {
+        Args: never
+        Returns: {
+          active_blocks: number
+          avg_attempts_per_ip: number
+          top_blocked_ips: Json
+          total_blocked: number
+        }[]
+      }
       get_user_roles: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"][]
+      }
+      get_user_todos_with_categories: {
+        Args: { p_user_id?: string }
+        Returns: {
+          category_color: string
+          category_icon: string
+          category_id: number
+          category_name: string
+          description: string
+          due_date: string
+          id: number
+          inserted_at: string
+          is_complete: boolean
+          priority: string
+          task: string
+          updated_at: string
+          user_id: string
+        }[]
+      }
+      get_user_upcoming_items: {
+        Args: { p_days_ahead?: number; p_user_id?: string }
+        Returns: {
+          color: string
+          description: string
+          end_time: string
+          is_complete: boolean
+          item_id: string
+          item_type: string
+          priority: string
+          start_time: string
+          title: string
+        }[]
       }
       grant_role: {
         Args: {
@@ -869,12 +1212,26 @@ export type Database = {
         }
         Returns: undefined
       }
+      log_blocked_signature_attempt: {
+        Args: { p_ip_address: unknown; p_reason: string; p_user_agent: string }
+        Returns: undefined
+      }
       revoke_role: {
         Args: {
           target_role: Database["public"]["Enums"]["app_role"]
           target_user_id: string
         }
         Returns: undefined
+      }
+      validate_user_table_security: {
+        Args: never
+        Returns: {
+          has_auth_uid_policy: boolean
+          has_rls: boolean
+          has_user_id_column: boolean
+          security_status: string
+          table_name: string
+        }[]
       }
     }
     Enums: {
