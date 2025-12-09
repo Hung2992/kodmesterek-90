@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Check, Crown, Shield, Star, Zap } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 
 interface PricingPlan {
@@ -18,9 +17,12 @@ interface PricingPlan {
   recommended?: boolean;
   current?: boolean;
   icon: React.ReactNode;
-  stripePriceId: string;
+  // Stripe Payment Link URL - ezt kell beállítani a Stripe Dashboardból
+  paymentLink: string;
 }
 
+// FONTOS: A Stripe Dashboardból másold ide a Payment Link URL-eket
+// https://dashboard.stripe.com/payment-links
 const plans: PricingPlan[] = [
   {
     id: 'free',
@@ -36,7 +38,7 @@ const plans: PricingPlan[] = [
       'Export PDF formátumban'
     ],
     icon: <Shield className="h-6 w-6" />,
-    stripePriceId: ''
+    paymentLink: ''
   },
   {
     id: 'basic',
@@ -53,7 +55,8 @@ const plans: PricingPlan[] = [
       'Export többféle formátumban'
     ],
     icon: <Zap className="h-6 w-6" />,
-    stripePriceId: 'price_basic_monthly'
+    // IDE ILLESZD BE A BASIC PLAN PAYMENT LINK-ET
+    paymentLink: ''
   },
   {
     id: 'premium',
@@ -72,7 +75,8 @@ const plans: PricingPlan[] = [
       'Haladó analytics'
     ],
     icon: <Crown className="h-6 w-6" />,
-    stripePriceId: 'price_premium_monthly'
+    // IDE ILLESZD BE A PREMIUM PLAN PAYMENT LINK-ET
+    paymentLink: ''
   },
   {
     id: 'enterprise',
@@ -90,7 +94,8 @@ const plans: PricingPlan[] = [
       'Egyedi számlázás'
     ],
     icon: <Star className="h-6 w-6" />,
-    stripePriceId: 'price_enterprise_monthly'
+    // IDE ILLESZD BE AZ ENTERPRISE PLAN PAYMENT LINK-ET
+    paymentLink: ''
   }
 ];
 
@@ -100,60 +105,32 @@ interface PricingTableProps {
 
 export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) => {
   const { user, subscribed, subscription_tier, subscriptionLoading } = useAuth();
-  const [loading, setLoading] = React.useState<string | null>(null);
 
-  const handleSubscribe = async (plan: PricingPlan) => {
-    if (!user) {
-      toast({
-        title: "Bejelentkezés szükséges",
-        description: "A fizetős előfizetéshez először jelentkezz be.",
-        variant: "destructive",
-      });
-      return;
-    }
-
+  const handleSubscribe = (plan: PricingPlan) => {
     if (plan.id === 'free') {
       toast({
-        title: "Már ingyenes előfizetésed van",
+        title: "Ingyenes csomag",
         description: "Ez a csomag már aktív.",
       });
       return;
     }
 
-    setLoading(plan.id);
-
-    try {
-      const { data, error } = await supabase.functions.invoke('create-checkout-session', {
-        body: {
-          priceId: plan.stripePriceId,
-          planName: plan.name
-        }
-      });
-
-      if (error) {
-        console.error('Checkout session error:', error);
-        toast({
-          title: "Hiba történt",
-          description: "Nem sikerült létrehozni a fizetési folyamatot. Próbáld újra.",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      if (data?.url) {
-        // Stripe checkout megnyitása új fülben
-        window.open(data.url, '_blank');
-      }
-    } catch (error) {
-      console.error('Subscription error:', error);
+    if (!plan.paymentLink) {
       toast({
-        title: "Váratlan hiba",
-        description: "Kérjük próbáld újra később.",
+        title: "Fizetési link nincs beállítva",
+        description: "Kérjük vedd fel a kapcsolatot az ügyfélszolgálattal.",
         variant: "destructive",
       });
-    } finally {
-      setLoading(null);
+      return;
     }
+
+    // Payment Link megnyitása - egyszerű redirect
+    // A ?prefilled_email paraméterrel előre kitöltjük az email mezőt
+    const url = user?.email 
+      ? `${plan.paymentLink}?prefilled_email=${encodeURIComponent(user.email)}`
+      : plan.paymentLink;
+    
+    window.open(url, '_blank');
   };
 
   const formatPrice = (price: number) => {
@@ -175,11 +152,12 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
     
     if (isCurrent) return 'Jelenlegi csomag';
     if (plan.id === 'free') return 'Ingyenes marad';
+    if (!plan.paymentLink) return 'Hamarosan';
     return 'Előfizetés';
   };
 
   const isButtonDisabled = (plan: PricingPlan) => {
-    return getCurrentPlan(plan) || subscriptionLoading || loading === plan.id;
+    return getCurrentPlan(plan) || subscriptionLoading || (plan.id !== 'free' && !plan.paymentLink);
   };
 
   return (
@@ -248,7 +226,7 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
                 onClick={() => handleSubscribe(plan)}
                 disabled={isButtonDisabled(plan)}
               >
-                {loading === plan.id ? "Betöltés..." : getButtonText(plan)}
+                {getButtonText(plan)}
               </Button>
             </CardFooter>
           </Card>
