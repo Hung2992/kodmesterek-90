@@ -1078,6 +1078,7 @@ export type Database = {
         Returns: boolean
       }
       check_signature_rate_limit:
+        | { Args: { ip_addr: unknown }; Returns: boolean }
         | {
             Args: {
               p_block_duration_minutes?: number
@@ -1087,7 +1088,6 @@ export type Database = {
             }
             Returns: Json
           }
-        | { Args: { ip_addr: unknown }; Returns: boolean }
       cleanup_rate_limit_logs: { Args: never; Returns: undefined }
       cleanup_signature_rate_limits: {
         Args: { p_retention_days?: number }

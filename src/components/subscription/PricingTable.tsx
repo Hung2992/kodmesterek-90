@@ -3,7 +3,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Check, Crown, Shield, Star, Zap } from 'lucide-react';
+import { Check, Crown, MessageCircle, Shield, Star, Zap } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 interface PricingPlan {
@@ -106,6 +106,15 @@ interface PricingTableProps {
 export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) => {
   const { user, subscribed, subscription_tier, subscriptionLoading } = useAuth();
 
+  const WHATSAPP_NUMBER = '+36707444095';
+
+  const handleWhatsAppContact = (plan: PricingPlan) => {
+    const message = encodeURIComponent(
+      `Szia! Érdeklődnék a ${plan.name} csomag (${formatPrice(plan.price)}/${plan.interval}) iránt.`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER.replace(/\s/g, '')}?text=${message}`, '_blank');
+  };
+
   const handleSubscribe = (plan: PricingPlan) => {
     if (plan.id === 'free') {
       toast({
@@ -115,22 +124,8 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
       return;
     }
 
-    if (!plan.paymentLink) {
-      toast({
-        title: "Fizetési link nincs beállítva",
-        description: "Kérjük vedd fel a kapcsolatot az ügyfélszolgálattal.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Payment Link megnyitása - egyszerű redirect
-    // A ?prefilled_email paraméterrel előre kitöltjük az email mezőt
-    const url = user?.email 
-      ? `${plan.paymentLink}?prefilled_email=${encodeURIComponent(user.email)}`
-      : plan.paymentLink;
-    
-    window.open(url, '_blank');
+    // WhatsApp-on keresztül vesszük fel a kapcsolatot
+    handleWhatsAppContact(plan);
   };
 
   const formatPrice = (price: number) => {
@@ -152,12 +147,11 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
     
     if (isCurrent) return 'Jelenlegi csomag';
     if (plan.id === 'free') return 'Ingyenes marad';
-    if (!plan.paymentLink) return 'Hamarosan';
-    return 'Előfizetés';
+    return 'Kapcsolat';
   };
 
   const isButtonDisabled = (plan: PricingPlan) => {
-    return getCurrentPlan(plan) || subscriptionLoading || (plan.id !== 'free' && !plan.paymentLink);
+    return getCurrentPlan(plan) || subscriptionLoading;
   };
 
   return (
@@ -219,7 +213,7 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
               </ul>
             </CardContent>
 
-            <CardFooter>
+            <CardFooter className="flex flex-col gap-2">
               <Button
                 className="w-full"
                 variant={isCurrent ? "outline" : plan.recommended ? "default" : "outline"}
@@ -228,6 +222,17 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
               >
                 {getButtonText(plan)}
               </Button>
+              {plan.id !== 'free' && !isCurrent && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full text-green-600 hover:text-green-700 hover:bg-green-50"
+                  onClick={() => handleWhatsAppContact(plan)}
+                >
+                  <MessageCircle className="h-4 w-4 mr-2" />
+                  WhatsApp
+                </Button>
+              )}
             </CardFooter>
           </Card>
         );
