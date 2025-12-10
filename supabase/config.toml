@@ -3,6 +3,24 @@ project_id = "tnjoaoofknmvttqmprxy"
 [functions.setup-stripe-products]
 verify_jwt = false
 
+[functions.create-license-payment]
+verify_jwt = true
+
+[functions.verify-license-payment]
+verify_jwt = true
+
+[functions.create-checkout-session]
+verify_jwt = true
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.create-paypal-order]
+verify_jwt = true
+
+[functions.capture-paypal-order]
+verify_jwt = true
+
 [api]
 enabled = true
 port = 54321
@@ -45,15 +63,3 @@ additional_redirect_urls = ["https://127.0.0.1:3000"]
 jwt_expiry = 3600
 enable_signup = true
 enable_confirmations = false
-
-[functions.create-license-payment]
-verify_jwt = true
-
-[functions.verify-license-payment]
-verify_jwt = true
-
-[functions.create-checkout-session]
-verify_jwt = true
-
-[functions.stripe-webhook]
-verify_jwt = false

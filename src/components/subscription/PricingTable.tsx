@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Check, Crown, MessageCircle, Shield, Star, Zap } from 'lucide-react';
+import { Check, Crown, Loader2, Shield, Star, Zap } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 
 interface PricingPlan {
   id: string;
@@ -17,12 +18,8 @@ interface PricingPlan {
   recommended?: boolean;
   current?: boolean;
   icon: React.ReactNode;
-  // Stripe Payment Link URL - ezt kell beállítani a Stripe Dashboardból
-  paymentLink: string;
 }
 
-// FONTOS: A Stripe Dashboardból másold ide a Payment Link URL-eket
-// https://dashboard.stripe.com/payment-links
 const plans: PricingPlan[] = [
   {
     id: 'free',
@@ -38,7 +35,6 @@ const plans: PricingPlan[] = [
       'Export PDF formátumban'
     ],
     icon: <Shield className="h-6 w-6" />,
-    paymentLink: ''
   },
   {
     id: 'basic',
@@ -55,8 +51,6 @@ const plans: PricingPlan[] = [
       'Export többféle formátumban'
     ],
     icon: <Zap className="h-6 w-6" />,
-    // IDE ILLESZD BE A BASIC PLAN PAYMENT LINK-ET
-    paymentLink: ''
   },
   {
     id: 'premium',
@@ -75,8 +69,6 @@ const plans: PricingPlan[] = [
       'Haladó analytics'
     ],
     icon: <Crown className="h-6 w-6" />,
-    // IDE ILLESZD BE A PREMIUM PLAN PAYMENT LINK-ET
-    paymentLink: ''
   },
   {
     id: 'enterprise',
@@ -94,8 +86,6 @@ const plans: PricingPlan[] = [
       'Egyedi számlázás'
     ],
     icon: <Star className="h-6 w-6" />,
-    // IDE ILLESZD BE AZ ENTERPRISE PLAN PAYMENT LINK-ET
-    paymentLink: ''
   }
 ];
 
@@ -105,17 +95,9 @@ interface PricingTableProps {
 
 export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) => {
   const { user, subscribed, subscription_tier, subscriptionLoading } = useAuth();
+  const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
 
-  const WHATSAPP_NUMBER = '+36707444095';
-
-  const handleWhatsAppContact = (plan: PricingPlan) => {
-    const message = encodeURIComponent(
-      `Szia! Érdeklődnék a ${plan.name} csomag (${formatPrice(plan.price)}/${plan.interval}) iránt.`
-    );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER.replace(/\s/g, '')}?text=${message}`, '_blank');
-  };
-
-  const handleSubscribe = (plan: PricingPlan) => {
+  const handleSubscribe = async (plan: PricingPlan) => {
     if (plan.id === 'free') {
       toast({
         title: "Ingyenes csomag",
@@ -124,8 +106,43 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
       return;
     }
 
-    // WhatsApp-on keresztül vesszük fel a kapcsolatot
-    handleWhatsAppContact(plan);
+    if (!user) {
+      toast({
+        title: "Bejelentkezés szükséges",
+        description: "Az előfizetéshez először jelentkezz be.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLoadingPlan(plan.id);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('create-paypal-order', {
+        body: {
+          planId: plan.id,
+          planName: plan.name,
+          price: plan.price,
+        },
+      });
+
+      if (error) throw error;
+
+      if (data?.approvalUrl) {
+        window.location.href = data.approvalUrl;
+      } else {
+        throw new Error('No approval URL received');
+      }
+    } catch (error: any) {
+      console.error('PayPal order error:', error);
+      toast({
+        title: "Hiba történt",
+        description: error.message || "Nem sikerült létrehozni a fizetési folyamatot.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoadingPlan(null);
+    }
   };
 
   const formatPrice = (price: number) => {
@@ -147,17 +164,18 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
     
     if (isCurrent) return 'Jelenlegi csomag';
     if (plan.id === 'free') return 'Ingyenes marad';
-    return 'Kapcsolat';
+    return 'Előfizetés PayPallal';
   };
 
   const isButtonDisabled = (plan: PricingPlan) => {
-    return getCurrentPlan(plan) || subscriptionLoading;
+    return getCurrentPlan(plan) || subscriptionLoading || loadingPlan !== null;
   };
 
   return (
     <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 ${className}`}>
       {plans.map((plan) => {
         const isCurrent = getCurrentPlan(plan);
+        const isLoading = loadingPlan === plan.id;
         
         return (
           <Card 
@@ -213,26 +231,22 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
               </ul>
             </CardContent>
 
-            <CardFooter className="flex flex-col gap-2">
+            <CardFooter>
               <Button
                 className="w-full"
                 variant={isCurrent ? "outline" : plan.recommended ? "default" : "outline"}
                 onClick={() => handleSubscribe(plan)}
                 disabled={isButtonDisabled(plan)}
               >
-                {getButtonText(plan)}
+                {isLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    Feldolgozás...
+                  </>
+                ) : (
+                  getButtonText(plan)
+                )}
               </Button>
-              {plan.id !== 'free' && !isCurrent && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="w-full text-green-600 hover:text-green-700 hover:bg-green-50"
-                  onClick={() => handleWhatsAppContact(plan)}
-                >
-                  <MessageCircle className="h-4 w-4 mr-2" />
-                  WhatsApp
-                </Button>
-              )}
             </CardFooter>
           </Card>
         );
