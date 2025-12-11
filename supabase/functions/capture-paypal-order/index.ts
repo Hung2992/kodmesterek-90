@@ -29,8 +29,8 @@ serve(async (req) => {
 
     logStep("Getting PayPal access token");
     
-    // Get PayPal access token (SANDBOX MODE)
-    const authResponse = await fetch("https://api-m.sandbox.paypal.com/v1/oauth2/token", {
+    // Get PayPal access token (LIVE MODE)
+    const authResponse = await fetch("https://api-m.paypal.com/v1/oauth2/token", {
       method: "POST",
       headers: {
         "Authorization": `Basic ${btoa(`${clientId}:${clientSecret}`)}`,
@@ -67,8 +67,8 @@ serve(async (req) => {
     }
     logStep("User authenticated", { userId: user.id });
 
-    // Capture PayPal order (SANDBOX MODE)
-    const captureResponse = await fetch(`https://api-m.sandbox.paypal.com/v2/checkout/orders/${orderId}/capture`, {
+    // Capture PayPal order (LIVE MODE)
+    const captureResponse = await fetch(`https://api-m.paypal.com/v2/checkout/orders/${orderId}/capture`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${accessToken}`,
