@@ -10,6 +10,7 @@ import { AdminSettings } from '@/components/admin/AdminSettings';
 import { FinancialDashboard } from '@/components/admin/finance/FinancialDashboard';
 import { PdfExportPanel } from '@/components/admin/pdf-export';
 import { LicenseAdminPanel } from '@/components/license-admin/LicenseAdminPanel';
+import { SubscribersManagement, PaymentsManagement } from '@/components/admin/subscriptions';
 
 /**
  * AdminDashboard - Admin felület kezelőpultja
@@ -30,9 +31,11 @@ const AdminDashboard = () => {
             </div>
             
             <Tabs defaultValue="overview" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-7">
+              <TabsList className="grid w-full grid-cols-9">
                 <TabsTrigger value="overview">Áttekintés</TabsTrigger>
                 <TabsTrigger value="users">Felhasználók</TabsTrigger>
+                <TabsTrigger value="subscribers">Előfizetők</TabsTrigger>
+                <TabsTrigger value="payments">Fizetések</TabsTrigger>
                 <TabsTrigger value="license">Licencek</TabsTrigger>
                 <TabsTrigger value="finance">Pénzügyek</TabsTrigger>
                 <TabsTrigger value="pdf">PDF Export</TabsTrigger>
@@ -46,6 +49,14 @@ const AdminDashboard = () => {
               
               <TabsContent value="users" className="space-y-6">
                 <UsersManagement />
+              </TabsContent>
+
+              <TabsContent value="subscribers" className="space-y-6">
+                <SubscribersManagement />
+              </TabsContent>
+
+              <TabsContent value="payments" className="space-y-6">
+                <PaymentsManagement />
               </TabsContent>
 
               <TabsContent value="license" className="space-y-6">
