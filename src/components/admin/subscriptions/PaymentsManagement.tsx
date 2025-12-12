@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CreditCard, Search, RefreshCw, DollarSign, TrendingUp, AlertCircle } from 'lucide-react';
+import { CreditCard, Search, RefreshCw, DollarSign, TrendingUp, AlertCircle, Download } from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
@@ -92,6 +92,35 @@ export function PaymentsManagement() {
     }).format(amount);
   };
 
+  const exportToCSV = () => {
+    const headers = ['Tranzakció ID', 'Csomag', 'Összeg', 'Valuta', 'Státusz', 'Dátum'];
+    const rows = filteredPayments.map(payment => [
+      payment.id,
+      payment.tier || 'N/A',
+      payment.amount.toString(),
+      payment.currency.toUpperCase(),
+      payment.status === 'completed' ? 'Sikeres' : payment.status === 'pending' ? 'Függőben' : 'Sikertelen',
+      format(new Date(payment.created_at), 'yyyy-MM-dd HH:mm')
+    ]);
+    
+    const csvContent = [headers, ...rows]
+      .map(row => row.map(cell => `"${cell}"`).join(','))
+      .join('\n');
+    
+    const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `fizetesek_${format(new Date(), 'yyyy-MM-dd')}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    toast({
+      title: "CSV exportálva",
+      description: `${filteredPayments.length} fizetés exportálva`,
+    });
+  };
+
   return (
     <div className="space-y-6">
       {/* Stats Cards */}
@@ -169,6 +198,10 @@ export function PaymentsManagement() {
             <Button variant="outline" onClick={fetchPayments} disabled={loading}>
               <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
               Frissítés
+            </Button>
+            <Button variant="outline" onClick={exportToCSV} disabled={filteredPayments.length === 0}>
+              <Download className="h-4 w-4 mr-2" />
+              CSV Export
             </Button>
           </div>
 
