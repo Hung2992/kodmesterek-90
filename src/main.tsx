@@ -1,7 +1,8 @@
-
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import { HelmetProvider } from 'react-helmet-async'
 import { AuthProvider } from './contexts/AuthContext'
+import { Web3Provider } from './contexts/Web3Context'
 import App from './App.tsx'
 import './index.css'
 import { initQuantumPerformanceMonitoring } from './utils/performance'
@@ -19,9 +20,13 @@ initQuantumPerformanceMonitoring({
 });
 
 createRoot(document.getElementById("root")!).render(
-  <BrowserRouter>
-    <AuthProvider>
-      <App />
-    </AuthProvider>
-  </BrowserRouter>
+  <HelmetProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <Web3Provider>
+          <App />
+        </Web3Provider>
+      </AuthProvider>
+    </BrowserRouter>
+  </HelmetProvider>
 );

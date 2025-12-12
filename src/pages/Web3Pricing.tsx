@@ -1,0 +1,152 @@
+import React from 'react';
+import { Navbar } from '@/components/Navbar';
+import WalletButton from '@/components/web3/WalletButton';
+import Web3PricingCard from '@/components/web3/Web3PricingCard';
+import { useWeb3 } from '@/contexts/Web3Context';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { QCX_TOKEN, ACTIVE_CHAIN } from '@/lib/web3/config';
+import { Coins, Shield, Zap, Globe } from 'lucide-react';
+import { toast } from 'sonner';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/contexts/AuthContext';
+
+const Web3Pricing: React.FC = () => {
+  const { isConnected, address } = useWeb3();
+  const { user } = useAuth();
+
+  const handlePaymentSuccess = async (txHash: string, tier: string) => {
+    if (user) {
+      try {
+        await supabase.from('payments').insert({
+          user_id: user.id,
+          amount: 0,
+          currency: 'QCX',
+          status: 'completed',
+          tier: tier,
+          stripe_payment_intent_id: txHash
+        });
+        
+        toast.success('Előfizetés aktiválva!', {
+          description: 'Köszönjük a vásárlást!'
+        });
+      } catch (error) {
+        console.error('Error recording payment:', error);
+      }
+    }
+  };
+
+  return (
+    <>
+      <Navbar />
+      
+      <main className="min-h-screen bg-background pt-20">
+        <div className="container mx-auto px-4 py-12">
+          {/* Hero Section */}
+          <div className="text-center mb-12">
+            <Badge variant="outline" className="mb-4">
+              <Coins className="h-3 w-3 mr-1" />
+              {ACTIVE_CHAIN.name} Network
+            </Badge>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              Web3 Előfizetések
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+              Fizess <span className="text-primary font-semibold">{QCX_TOKEN.symbol}</span> tokennel 
+              és élvezd a decentralizált fizetés előnyeit
+            </p>
+            
+            <div className="flex justify-center mb-8">
+              <WalletButton />
+            </div>
+
+            {isConnected && (
+              <p className="text-sm text-muted-foreground">
+                Csatlakozva: <span className="font-mono">{address?.slice(0, 10)}...</span>
+              </p>
+            )}
+          </div>
+
+          {/* Features */}
+          <div className="grid md:grid-cols-3 gap-6 mb-16">
+            <Card className="text-center">
+              <CardHeader>
+                <Shield className="h-10 w-10 mx-auto text-primary mb-2" />
+                <CardTitle className="text-lg">Biztonságos</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Blockchain alapú fizetés, teljes átláthatósággal
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <Zap className="h-10 w-10 mx-auto text-primary mb-2" />
+                <CardTitle className="text-lg">Azonnali</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Másodpercek alatt feldolgozott tranzakciók
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <Globe className="h-10 w-10 mx-auto text-primary mb-2" />
+                <CardTitle className="text-lg">Globális</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Bárhonnan fizethetsz, nincs banki korlát
+                </CardDescription>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Pricing Cards */}
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <Web3PricingCard 
+              tier="basic" 
+              onPaymentSuccess={(tx) => handlePaymentSuccess(tx, 'basic')}
+            />
+            <Web3PricingCard 
+              tier="pro" 
+              isPopular 
+              onPaymentSuccess={(tx) => handlePaymentSuccess(tx, 'pro')}
+            />
+            <Web3PricingCard 
+              tier="enterprise"
+              onPaymentSuccess={(tx) => handlePaymentSuccess(tx, 'enterprise')}
+            />
+          </div>
+
+          {/* Token Info */}
+          <Card className="mt-16 max-w-2xl mx-auto">
+            <CardHeader className="text-center">
+              <CardTitle className="flex items-center justify-center gap-2">
+                <Coins className="h-6 w-6" />
+                {QCX_TOKEN.name} ({QCX_TOKEN.symbol})
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-center space-y-4">
+              <p className="text-muted-foreground">
+                A QCX token a Quantum2025Mind ökoszisztéma natív fizetési tokenje.
+                Használd előfizetésekhez, szolgáltatásokhoz és jutalmakhoz.
+              </p>
+              <div className="flex justify-center gap-4">
+                <Badge variant="outline">Polygon Network</Badge>
+                <Badge variant="outline">ERC-20 Token</Badge>
+                <Badge variant="outline">Alacsony díjak</Badge>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+    </>
+  );
+};
+
+export default Web3Pricing;

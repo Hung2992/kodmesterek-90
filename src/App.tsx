@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -19,6 +18,7 @@ import SubscriptionPage from '@/pages/SubscriptionPage';
 import PricingPage from '@/pages/PricingPage';
 import AccountPage from '@/pages/AccountPage';
 import QuantumFinancialHierarchy from '@/pages/QuantumFinancialHierarchy';
+import Web3Pricing from '@/pages/Web3Pricing';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
 // Apply the theme provider to the entire application
@@ -71,6 +71,7 @@ function App() {
           </ProtectedRoute>
         } />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/web3-pricing" element={<Web3Pricing />} />
         <Route path="/quantum-financial-hierarchy" element={
           <ProtectedRoute>
             <QuantumFinancialHierarchy />
