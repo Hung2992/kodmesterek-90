@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Users, Search, RefreshCw, UserCheck, UserX, Calendar } from 'lucide-react';
+import { Users, Search, RefreshCw, UserCheck, UserX, Calendar, Download } from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
@@ -93,6 +93,34 @@ export function SubscribersManagement() {
     }
   };
 
+  const exportToCSV = () => {
+    const headers = ['Email', 'Csomag', 'Státusz', 'Lejárat', 'Regisztráció'];
+    const rows = filteredSubscribers.map(sub => [
+      sub.email,
+      sub.subscription_tier || 'N/A',
+      sub.subscribed ? 'Aktív' : 'Inaktív',
+      sub.subscription_end ? format(new Date(sub.subscription_end), 'yyyy-MM-dd') : '-',
+      format(new Date(sub.created_at), 'yyyy-MM-dd')
+    ]);
+    
+    const csvContent = [headers, ...rows]
+      .map(row => row.map(cell => `"${cell}"`).join(','))
+      .join('\n');
+    
+    const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `elofizetok_${format(new Date(), 'yyyy-MM-dd')}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    toast({
+      title: "CSV exportálva",
+      description: `${filteredSubscribers.length} előfizető exportálva`,
+    });
+  };
+
   return (
     <div className="space-y-6">
       {/* Stats Cards */}
@@ -159,6 +187,10 @@ export function SubscribersManagement() {
             <Button variant="outline" onClick={fetchSubscribers} disabled={loading}>
               <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
               Frissítés
+            </Button>
+            <Button variant="outline" onClick={exportToCSV} disabled={filteredSubscribers.length === 0}>
+              <Download className="h-4 w-4 mr-2" />
+              CSV Export
             </Button>
           </div>
 
