@@ -1,12 +1,14 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
+import Footer from '@/components/layout/Footer';
 import WalletButton from '@/components/web3/WalletButton';
 import Web3PricingCard from '@/components/web3/Web3PricingCard';
 import { useWeb3 } from '@/contexts/Web3Context';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { QCX_TOKEN, ACTIVE_CHAIN } from '@/lib/web3/config';
-import { Coins, Shield, Zap, Globe } from 'lucide-react';
+import { Coins, Shield, Zap, Globe, AlertTriangle, FileText } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -136,15 +138,59 @@ const Web3Pricing: React.FC = () => {
                 A QCX token a Quantum2025Mind ökoszisztéma natív fizetési tokenje.
                 Használd előfizetésekhez, szolgáltatásokhoz és jutalmakhoz.
               </p>
-              <div className="flex justify-center gap-4">
+              <div className="flex justify-center gap-4 flex-wrap">
                 <Badge variant="outline">Polygon Network</Badge>
                 <Badge variant="outline">ERC-20 Token</Badge>
                 <Badge variant="outline">Alacsony díjak</Badge>
+              </div>
+              {QCX_TOKEN.address !== '0x0000000000000000000000000000000000000000' && (
+                <a 
+                  href={`${ACTIVE_CHAIN.explorerUrl}/address/${QCX_TOKEN.address}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary text-sm hover:underline inline-flex items-center gap-1"
+                >
+                  Contract megtekintése Polygonscan-on →
+                </a>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Utility Token Disclaimer */}
+          <Card className="mt-8 max-w-2xl mx-auto border-amber-500/30 bg-amber-500/5">
+            <CardContent className="pt-6">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">Fontos figyelmeztetés</p>
+                  <p className="text-sm text-muted-foreground">
+                    A {QCX_TOKEN.symbol} kizárólag a platform funkcióinak elérésére szolgáló 
+                    utility token, <strong>nem befektetési eszköz</strong>. Nem ígérünk 
+                    értéknövekedést vagy pénzügyi hozamot. A blockchain tranzakciók visszavonhatatlanok.
+                  </p>
+                  <div className="flex gap-4 pt-2">
+                    <Link 
+                      to="/terms" 
+                      className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+                    >
+                      <FileText className="h-3 w-3" />
+                      Felhasználási feltételek
+                    </Link>
+                    <Link 
+                      to="/privacy" 
+                      className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+                    >
+                      <Shield className="h-3 w-3" />
+                      Adatvédelem
+                    </Link>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
         </div>
       </main>
+      <Footer />
     </>
   );
 };
