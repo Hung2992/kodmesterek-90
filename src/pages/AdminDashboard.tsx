@@ -11,6 +11,7 @@ import { FinancialDashboard } from '@/components/admin/finance/FinancialDashboar
 import { PdfExportPanel } from '@/components/admin/pdf-export';
 import { LicenseAdminPanel } from '@/components/license-admin/LicenseAdminPanel';
 import { SubscribersManagement, PaymentsManagement } from '@/components/admin/subscriptions';
+import { WalletBalanceCard } from '@/components/web3/WalletBalanceCard';
 
 /**
  * AdminDashboard - Admin felület kezelőpultja
@@ -25,9 +26,14 @@ const AdminDashboard = () => {
         <AdminSidebar />
         <main className="flex-1 overflow-y-auto bg-gradient-to-br from-slate-50 to-blue-50">
           <div className="container mx-auto py-6 space-y-6">
-            <div className="mb-6">
-              <h1 className="text-3xl font-bold mb-1">Admin Vezérlőpult</h1>
-              <p className="text-muted-foreground">Rendszeradminisztráció és felügyelet</p>
+            <div className="flex items-start justify-between mb-6">
+              <div>
+                <h1 className="text-3xl font-bold mb-1">Admin Vezérlőpult</h1>
+                <p className="text-muted-foreground">Rendszeradminisztráció és felügyelet</p>
+              </div>
+              <div className="w-80">
+                <WalletBalanceCard compact />
+              </div>
             </div>
             
             <Tabs defaultValue="overview" className="space-y-6">

@@ -15,6 +15,7 @@ import { BlockchainTransactions } from '@/components/BlockchainTransactions';
 import { TeamExpertise } from '@/components/TeamExpertise';
 import { ProcessSteps } from '@/components/ProcessSteps';
 import { LicensePurchaseButton } from '@/components/license/LicensePurchaseButton';
+import { WalletBalanceCard } from '@/components/web3/WalletBalanceCard';
 
 const Index = () => {
   const { user } = useAuth();
@@ -106,6 +107,7 @@ const Index = () => {
               </div>
               
               <div className="space-y-6">
+                <WalletBalanceCard />
                 <TeamMembers />
                 <EncryptedMessages />
               </div>
