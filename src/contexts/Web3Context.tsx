@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { BrowserProvider, JsonRpcSigner, formatEther, parseEther, Contract } from 'ethers';
-import { ACTIVE_CHAIN, QCX_TOKEN, SUBSCRIPTION_PRICES, SubscriptionTier, BillingPeriod } from '@/lib/web3/config';
-import { ERC20_ABI, PAYMENT_RECEIVER } from '@/lib/web3/contracts';
+import { ACTIVE_CHAIN, QCX_TOKEN, SUBSCRIPTION_PRICES, SubscriptionTier, BillingPeriod, TierEnum } from '@/lib/web3/config';
+import { ERC20_ABI, QCX_CONTRACT_ABI } from '@/lib/web3/contracts';
 import { toast } from 'sonner';
 
 interface Web3ContextType {
@@ -15,6 +15,8 @@ interface Web3ContextType {
   disconnect: () => void;
   switchToPolygon: () => Promise<void>;
   payWithQCX: (tier: SubscriptionTier, period: BillingPeriod) => Promise<string | null>;
+  approveQCX: (amount: string) => Promise<boolean>;
+  getAllowance: () => Promise<string>;
 }
 
 const Web3Context = createContext<Web3ContextType | null>(null);
@@ -142,6 +144,59 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
     }
   }, []);
 
+  // Get current allowance for the QCX contract
+  const getAllowance = useCallback(async (): Promise<string> => {
+    if (!provider || !address) return '0';
+    
+    if (QCX_TOKEN.address === '0x0000000000000000000000000000000000000000') {
+      return '0';
+    }
+
+    try {
+      const tokenContract = new Contract(QCX_TOKEN.address, ERC20_ABI, provider);
+      const allowance = await tokenContract.allowance(address, QCX_TOKEN.address);
+      return formatEther(allowance);
+    } catch (error) {
+      console.error('Error getting allowance:', error);
+      return '0';
+    }
+  }, [provider, address]);
+
+  // Approve QCX tokens for the contract
+  const approveQCX = useCallback(async (amount: string): Promise<boolean> => {
+    if (!signer || !address) {
+      toast.error('Wallet nincs csatlakoztatva');
+      return false;
+    }
+
+    if (QCX_TOKEN.address === '0x0000000000000000000000000000000000000000') {
+      toast.error('QCX token még nincs telepítve');
+      return false;
+    }
+
+    try {
+      toast.loading('Jóváhagyás kérése...', { id: 'approve' });
+      
+      const tokenContract = new Contract(QCX_TOKEN.address, ERC20_ABI, signer);
+      const amountWei = parseEther(amount);
+      
+      const tx = await tokenContract.approve(QCX_TOKEN.address, amountWei);
+      
+      toast.loading('Jóváhagyás feldolgozása...', { id: 'approve' });
+      await tx.wait();
+      
+      toast.success('Jóváhagyás sikeres!', { id: 'approve' });
+      return true;
+    } catch (error: any) {
+      console.error('Approval error:', error);
+      toast.error('Jóváhagyás sikertelen', {
+        id: 'approve',
+        description: error.reason || error.message
+      });
+      return false;
+    }
+  }, [signer, address]);
+
   const payWithQCX = useCallback(async (tier: SubscriptionTier, period: BillingPeriod): Promise<string | null> => {
     if (!signer || !address) {
       toast.error('Wallet nincs csatlakoztatva');
@@ -160,7 +215,7 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
         return null;
       }
 
-      const tokenContract = new Contract(QCX_TOKEN.address, ERC20_ABI, signer);
+      const tokenContract = new Contract(QCX_TOKEN.address, QCX_CONTRACT_ABI, signer);
       
       // Check balance
       const currentBalance = await tokenContract.balanceOf(address);
@@ -171,16 +226,31 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
         return null;
       }
 
-      toast.loading('Tranzakció jóváhagyása...', { id: 'payment' });
+      // Check allowance
+      const currentAllowance = await tokenContract.allowance(address, QCX_TOKEN.address);
+      if (currentAllowance < amount) {
+        toast.loading('Jóváhagyás szükséges...', { id: 'payment' });
+        
+        // Request approval first
+        const approveTx = await tokenContract.approve(QCX_TOKEN.address, amount);
+        await approveTx.wait();
+        
+        toast.success('Jóváhagyás sikeres!', { id: 'payment' });
+      }
 
-      // Send tokens to payment receiver
-      const tx = await tokenContract.transfer(PAYMENT_RECEIVER, amount);
+      toast.loading('Előfizetés vásárlása...', { id: 'payment' });
+
+      // Call purchaseSubscription with tier enum value
+      const tierValue = TierEnum[tier];
+      const isYearly = period === 'yearly';
+      
+      const tx = await tokenContract.purchaseSubscription(tierValue, isYearly);
       
       toast.loading('Tranzakció feldolgozása...', { id: 'payment' });
       
       const receipt = await tx.wait();
       
-      toast.success('Fizetés sikeres!', {
+      toast.success('Előfizetés sikeres!', {
         id: 'payment',
         description: `${price} QCX - ${SUBSCRIPTION_PRICES[tier].name} ${period === 'monthly' ? 'havi' : 'éves'}`
       });
@@ -255,7 +325,9 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
       connect,
       disconnect,
       switchToPolygon,
-      payWithQCX
+      payWithQCX,
+      approveQCX,
+      getAllowance
     }}>
       {children}
     </Web3Context.Provider>
