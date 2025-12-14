@@ -1,4 +1,4 @@
-// ERC20 Token ABI (minimal interface for transfers)
+// ERC20 Token ABI (minimal interface for transfers and approvals)
 export const ERC20_ABI = [
   'function name() view returns (string)',
   'function symbol() view returns (string)',
@@ -11,16 +11,21 @@ export const ERC20_ABI = [
   'event Approval(address indexed owner, address indexed spender, uint256 value)'
 ];
 
-// Subscription Manager Contract ABI
-export const SUBSCRIPTION_MANAGER_ABI = [
-  'function subscribe(string plan, uint256 duration) payable',
-  'function subscribeWithToken(address token, string plan, uint256 duration)',
-  'function isActive(address user) view returns (bool)',
-  'function getSubscription(address user) view returns (string plan, uint256 expiresAt, bool active)',
-  'function getPrice(string plan, uint256 duration) view returns (uint256)',
-  'event Subscribed(address indexed user, string plan, uint256 expiresAt)',
-  'event SubscriptionCanceled(address indexed user)'
+// QCX Token Contract ABI (subscription functions)
+export const QCX_CONTRACT_ABI = [
+  // ERC20 standard
+  ...ERC20_ABI,
+  // Subscription functions
+  'function purchaseSubscription(uint8 tier, bool yearly) external',
+  'function hasActiveSubscription(address user) view returns (bool)',
+  'function getSubscription(address user) view returns (uint8 tier, uint256 expiresAt, bool active)',
+  'function getPrice(uint8 tier, bool yearly) view returns (uint256)',
+  'function monthlyPrices(uint8 tier) view returns (uint256)',
+  'function yearlyPrices(uint8 tier) view returns (uint256)',
+  // Events
+  'event SubscriptionPurchased(address indexed user, uint8 tier, uint256 amount, uint256 expiresAt, bool isYearly)',
+  'event SubscriptionUpdated(address indexed user, uint8 oldTier, uint8 newTier, uint256 oldExpiresAt, uint256 newExpiresAt)'
 ];
 
-// Payment receiver address (your wallet to receive QCX payments)
+// Payment receiver address (your wallet to receive QCX payments - legacy, now in contract)
 export const PAYMENT_RECEIVER = '0x0000000000000000000000000000000000000000' as `0x${string}`;
