@@ -63,6 +63,15 @@ contract QCXToken is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, AccessCon
 
     event PriceUpdated(Tier tier, uint256 monthlyPrice, uint256 yearlyPrice);
     event PaymentReceiverUpdated(address indexed oldReceiver, address indexed newReceiver);
+    
+    // Payment event for analytics and backend indexing
+    event SubscriptionPayment(
+        address indexed user,
+        address indexed receiver,
+        uint256 amount,
+        Tier tier,
+        bool isYearly
+    );
 
     constructor(address defaultAdmin) 
         ERC20("Quantum Core X", "QCX") 
@@ -138,6 +147,7 @@ contract QCXToken is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, AccessCon
         });
 
         emit SubscriptionPurchased(msg.sender, tier, amount, newExpiresAt, yearly);
+        emit SubscriptionPayment(msg.sender, paymentReceiver, amount, tier, yearly);
         
         // Emit audit event if subscription changed
         if (oldSub.active) {

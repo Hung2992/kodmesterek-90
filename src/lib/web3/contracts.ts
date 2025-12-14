@@ -24,7 +24,8 @@ export const QCX_CONTRACT_ABI = [
   'function yearlyPrices(uint8 tier) view returns (uint256)',
   // Events
   'event SubscriptionPurchased(address indexed user, uint8 tier, uint256 amount, uint256 expiresAt, bool isYearly)',
-  'event SubscriptionUpdated(address indexed user, uint8 oldTier, uint8 newTier, uint256 oldExpiresAt, uint256 newExpiresAt)'
+  'event SubscriptionUpdated(address indexed user, uint8 oldTier, uint8 newTier, uint256 oldExpiresAt, uint256 newExpiresAt)',
+  'event SubscriptionPayment(address indexed user, address indexed receiver, uint256 amount, uint8 tier, bool isYearly)'
 ];
 
 // Payment receiver address (your wallet to receive QCX payments - legacy, now in contract)
