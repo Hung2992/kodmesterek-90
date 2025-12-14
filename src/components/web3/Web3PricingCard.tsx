@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Check, Coins, Loader2 } from 'lucide-react';
+import { Check, Coins, Loader2, ShieldCheck } from 'lucide-react';
 import { useWeb3 } from '@/contexts/Web3Context';
 import { SUBSCRIPTION_PRICES, SubscriptionTier, BillingPeriod, QCX_TOKEN } from '@/lib/web3/config';
 import { cn } from '@/lib/utils';
@@ -19,13 +19,14 @@ const Web3PricingCard: React.FC<Web3PricingCardProps> = ({
   isPopular = false,
   onPaymentSuccess 
 }) => {
-  const { isConnected, connect, payWithQCX, qcxBalance } = useWeb3();
+  const { isConnected, connect, payWithQCX, qcxBalance, needsApproval } = useWeb3();
   const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>('monthly');
   const [isProcessing, setIsProcessing] = useState(false);
 
   const plan = SUBSCRIPTION_PRICES[tier];
   const price = plan[billingPeriod];
   const yearlyDiscount = Math.round((1 - (plan.yearly / (plan.monthly * 12))) * 100);
+  const requiresApproval = isConnected && needsApproval(tier, billingPeriod);
 
   const handlePayment = async () => {
     if (!isConnected) {
@@ -86,6 +87,14 @@ const Web3PricingCard: React.FC<Web3PricingCardProps> = ({
           <p className="text-sm text-muted-foreground mt-1">
             {billingPeriod === 'monthly' ? '/hó' : '/év'}
           </p>
+          
+          {/* Approval required badge */}
+          {requiresApproval && hasEnoughBalance && (
+            <Badge variant="outline" className="mt-2 gap-1">
+              <ShieldCheck className="h-3 w-3" />
+              Jóváhagyás szükséges
+            </Badge>
+          )}
         </div>
 
         <ul className="space-y-3">
@@ -117,6 +126,11 @@ const Web3PricingCard: React.FC<Web3PricingCardProps> = ({
             </>
           ) : !hasEnoughBalance ? (
             'Nincs elég QCX'
+          ) : requiresApproval ? (
+            <>
+              <ShieldCheck className="h-4 w-4" />
+              Jóváhagyás + Fizetés
+            </>
           ) : (
             <>
               <Coins className="h-4 w-4" />

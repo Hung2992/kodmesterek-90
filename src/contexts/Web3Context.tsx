@@ -11,12 +11,14 @@ interface Web3ContextType {
   chainId: number | null;
   balance: string;
   qcxBalance: string;
+  qcxAllowance: string;
+  needsApproval: (tier: SubscriptionTier, period: BillingPeriod) => boolean;
   connect: () => Promise<void>;
   disconnect: () => void;
   switchToPolygon: () => Promise<void>;
   payWithQCX: (tier: SubscriptionTier, period: BillingPeriod) => Promise<string | null>;
   approveQCX: (amount: string) => Promise<boolean>;
-  getAllowance: () => Promise<string>;
+  refreshAllowance: () => Promise<void>;
 }
 
 const Web3Context = createContext<Web3ContextType | null>(null);
@@ -39,10 +41,17 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
   const [chainId, setChainId] = useState<number | null>(null);
   const [balance, setBalance] = useState('0');
   const [qcxBalance, setQcxBalance] = useState('0');
+  const [qcxAllowance, setQcxAllowance] = useState('0');
   const [provider, setProvider] = useState<BrowserProvider | null>(null);
   const [signer, setSigner] = useState<JsonRpcSigner | null>(null);
 
   const isConnected = !!address;
+
+  // Check if approval is needed for a specific tier/period
+  const needsApproval = useCallback((tier: SubscriptionTier, period: BillingPeriod): boolean => {
+    const price = SUBSCRIPTION_PRICES[tier][period];
+    return parseFloat(qcxAllowance) < price;
+  }, [qcxAllowance]);
 
   const updateBalances = useCallback(async (addr: string, prov: BrowserProvider) => {
     try {
@@ -50,11 +59,15 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
       const maticBalance = await prov.getBalance(addr);
       setBalance(formatEther(maticBalance));
 
-      // Get QCX balance if token address is set
+      // Get QCX balance and allowance if token address is set
       if (QCX_TOKEN.address !== '0x0000000000000000000000000000000000000000') {
         const tokenContract = new Contract(QCX_TOKEN.address, ERC20_ABI, prov);
         const tokenBalance = await tokenContract.balanceOf(addr);
         setQcxBalance(formatEther(tokenBalance));
+        
+        // Get allowance for the QCX contract (spender = contract itself for purchaseSubscription)
+        const allowance = await tokenContract.allowance(addr, QCX_TOKEN.address);
+        setQcxAllowance(formatEther(allowance));
       }
     } catch (error) {
       console.error('Error fetching balances:', error);
@@ -144,25 +157,24 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
     }
   }, []);
 
-  // Get current allowance for the QCX contract
-  const getAllowance = useCallback(async (): Promise<string> => {
-    if (!provider || !address) return '0';
+  // Refresh allowance manually
+  const refreshAllowance = useCallback(async () => {
+    if (!provider || !address) return;
     
     if (QCX_TOKEN.address === '0x0000000000000000000000000000000000000000') {
-      return '0';
+      return;
     }
 
     try {
       const tokenContract = new Contract(QCX_TOKEN.address, ERC20_ABI, provider);
       const allowance = await tokenContract.allowance(address, QCX_TOKEN.address);
-      return formatEther(allowance);
+      setQcxAllowance(formatEther(allowance));
     } catch (error) {
-      console.error('Error getting allowance:', error);
-      return '0';
+      console.error('Error refreshing allowance:', error);
     }
   }, [provider, address]);
 
-  // Approve QCX tokens for the contract
+  // Approve QCX tokens for the contract (manual approval)
   const approveQCX = useCallback(async (amount: string): Promise<boolean> => {
     if (!signer || !address) {
       toast.error('Wallet nincs csatlakoztatva');
@@ -180,10 +192,14 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
       const tokenContract = new Contract(QCX_TOKEN.address, ERC20_ABI, signer);
       const amountWei = parseEther(amount);
       
+      // Approve the QCX contract (which is both token and subscription manager)
       const tx = await tokenContract.approve(QCX_TOKEN.address, amountWei);
       
       toast.loading('Jóváhagyás feldolgozása...', { id: 'approve' });
       await tx.wait();
+      
+      // Refresh allowance after approval
+      await refreshAllowance();
       
       toast.success('Jóváhagyás sikeres!', { id: 'approve' });
       return true;
@@ -195,7 +211,7 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
       });
       return false;
     }
-  }, [signer, address]);
+  }, [signer, address, refreshAllowance]);
 
   const payWithQCX = useCallback(async (tier: SubscriptionTier, period: BillingPeriod): Promise<string | null> => {
     if (!signer || !address) {
@@ -226,14 +242,17 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
         return null;
       }
 
-      // Check allowance
+      // Check allowance - only approve if needed
       const currentAllowance = await tokenContract.allowance(address, QCX_TOKEN.address);
       if (currentAllowance < amount) {
         toast.loading('Jóváhagyás szükséges...', { id: 'payment' });
         
-        // Request approval first
+        // Request approval for exact amount needed
         const approveTx = await tokenContract.approve(QCX_TOKEN.address, amount);
         await approveTx.wait();
+        
+        // Update allowance state
+        await refreshAllowance();
         
         toast.success('Jóváhagyás sikeres!', { id: 'payment' });
       }
@@ -255,7 +274,7 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
         description: `${price} QCX - ${SUBSCRIPTION_PRICES[tier].name} ${period === 'monthly' ? 'havi' : 'éves'}`
       });
 
-      // Update balances
+      // Update balances and allowance
       await updateBalances(address, provider!);
 
       return receipt.hash;
@@ -267,7 +286,7 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
       });
       return null;
     }
-  }, [signer, address, provider, updateBalances]);
+  }, [signer, address, provider, updateBalances, refreshAllowance]);
 
   // Listen for account and chain changes
   useEffect(() => {
@@ -322,12 +341,14 @@ export const Web3Provider: React.FC<Web3ProviderProps> = ({ children }) => {
       chainId,
       balance,
       qcxBalance,
+      qcxAllowance,
+      needsApproval,
       connect,
       disconnect,
       switchToPolygon,
       payWithQCX,
       approveQCX,
-      getAllowance
+      refreshAllowance
     }}>
       {children}
     </Web3Context.Provider>
