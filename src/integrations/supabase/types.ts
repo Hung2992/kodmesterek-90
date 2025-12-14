@@ -203,6 +203,72 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_transactions: {
+        Row: {
+          amount: number
+          block_number: number | null
+          chain_id: number
+          confirmed_at: string | null
+          created_at: string
+          from_address: string
+          gas_price: number | null
+          gas_used: number | null
+          id: string
+          metadata: Json | null
+          status: string
+          to_address: string
+          token_address: string | null
+          token_decimals: number | null
+          token_symbol: string | null
+          tx_hash: string
+          tx_type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          block_number?: number | null
+          chain_id: number
+          confirmed_at?: string | null
+          created_at?: string
+          from_address: string
+          gas_price?: number | null
+          gas_used?: number | null
+          id?: string
+          metadata?: Json | null
+          status?: string
+          to_address: string
+          token_address?: string | null
+          token_decimals?: number | null
+          token_symbol?: string | null
+          tx_hash: string
+          tx_type?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          block_number?: number | null
+          chain_id?: number
+          confirmed_at?: string | null
+          created_at?: string
+          from_address?: string
+          gas_price?: number | null
+          gas_used?: number | null
+          id?: string
+          metadata?: Json | null
+          status?: string
+          to_address?: string
+          token_address?: string | null
+          token_decimals?: number | null
+          token_symbol?: string | null
+          tx_hash?: string
+          tx_type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           color: string | null
