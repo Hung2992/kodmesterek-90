@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_analysis_audit: {
+        Row: {
+          alerts_count: number
+          analysis_report: Json | null
+          analysis_type: string
+          combined_risk_score: number
+          created_at: string
+          execution_time_ms: number | null
+          fraud_score: number
+          health_score: number
+          id: number
+          transaction_count: number | null
+          triggered_by: string | null
+          user_id: string
+          warnings_count: number
+        }
+        Insert: {
+          alerts_count?: number
+          analysis_report?: Json | null
+          analysis_type: string
+          combined_risk_score?: number
+          created_at?: string
+          execution_time_ms?: number | null
+          fraud_score?: number
+          health_score?: number
+          id?: number
+          transaction_count?: number | null
+          triggered_by?: string | null
+          user_id: string
+          warnings_count?: number
+        }
+        Update: {
+          alerts_count?: number
+          analysis_report?: Json | null
+          analysis_type?: string
+          combined_risk_score?: number
+          created_at?: string
+          execution_time_ms?: number | null
+          fraud_score?: number
+          health_score?: number
+          id?: number
+          transaction_count?: number | null
+          triggered_by?: string | null
+          user_id?: string
+          warnings_count?: number
+        }
+        Relationships: []
+      }
       ai_documents: {
         Row: {
           created_at: string
@@ -269,6 +317,98 @@ export type Database = {
         }
         Relationships: []
       }
+      documentation_exports: {
+        Row: {
+          content: string | null
+          created_at: string | null
+          export_format: string
+          export_type: string
+          file_url: string | null
+          id: string
+          project_id: string
+        }
+        Insert: {
+          content?: string | null
+          created_at?: string | null
+          export_format?: string
+          export_type: string
+          file_url?: string | null
+          id?: string
+          project_id: string
+        }
+        Update: {
+          content?: string | null
+          created_at?: string | null
+          export_format?: string
+          export_type?: string
+          file_url?: string | null
+          id?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "documentation_exports_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "documentation_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      documentation_projects: {
+        Row: {
+          analysis_metadata: Json | null
+          created_at: string | null
+          error_message: string | null
+          file_structure: Json | null
+          generated_architecture: string | null
+          generated_readme: string | null
+          generated_tech_description: string | null
+          id: string
+          repo_name: string | null
+          repo_owner: string | null
+          repo_url: string
+          status: string | null
+          tech_stack: Json | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          analysis_metadata?: Json | null
+          created_at?: string | null
+          error_message?: string | null
+          file_structure?: Json | null
+          generated_architecture?: string | null
+          generated_readme?: string | null
+          generated_tech_description?: string | null
+          id?: string
+          repo_name?: string | null
+          repo_owner?: string | null
+          repo_url: string
+          status?: string | null
+          tech_stack?: Json | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          analysis_metadata?: Json | null
+          created_at?: string | null
+          error_message?: string | null
+          file_structure?: Json | null
+          generated_architecture?: string | null
+          generated_readme?: string | null
+          generated_tech_description?: string | null
+          id?: string
+          repo_name?: string | null
+          repo_owner?: string | null
+          repo_url?: string
+          status?: string | null
+          tech_stack?: Json | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           color: string | null
@@ -414,6 +554,119 @@ export type Database = {
           },
         ]
       }
+      fiat_balances: {
+        Row: {
+          balance: number
+          currency: string
+          reserved: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          balance?: number
+          currency: string
+          reserved?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          currency?: string
+          reserved?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      fiat_ledger: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          description: string | null
+          id: string
+          reference_id: string
+          source: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency: string
+          description?: string | null
+          id?: string
+          reference_id: string
+          source: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          reference_id?: string
+          source?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      fiat_transactions: {
+        Row: {
+          amount: number
+          created_at: string | null
+          currency: string
+          id: string
+          kyc_status_at_time: string | null
+          ledger_entry_id: string | null
+          status: string
+          stripe_intent_id: string | null
+          stripe_status: string | null
+          type: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string | null
+          currency: string
+          id?: string
+          kyc_status_at_time?: string | null
+          ledger_entry_id?: string | null
+          status?: string
+          stripe_intent_id?: string | null
+          stripe_status?: string | null
+          type: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string | null
+          currency?: string
+          id?: string
+          kyc_status_at_time?: string | null
+          ledger_entry_id?: string | null
+          status?: string
+          stripe_intent_id?: string | null
+          stripe_status?: string | null
+          type?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fiat_transactions_ledger_entry_id_fkey"
+            columns: ["ledger_entry_id"]
+            isOneToOne: false
+            referencedRelation: "fiat_ledger"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       financial_institution_audit: {
         Row: {
           changed_by: string | null
@@ -492,6 +745,66 @@ export type Database = {
         }
         Relationships: []
       }
+      kyc_documents: {
+        Row: {
+          created_at: string | null
+          file_path: string
+          id: string
+          mime_type: string | null
+          size: number | null
+          type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          file_path: string
+          id?: string
+          mime_type?: string | null
+          size?: number | null
+          type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          file_path?: string
+          id?: string
+          mime_type?: string | null
+          size?: number | null
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      kyc_profiles: {
+        Row: {
+          created_at: string | null
+          id: string
+          rejection_reason: string | null
+          risk_score: number | null
+          status: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          rejection_reason?: string | null
+          risk_score?: number | null
+          status?: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          rejection_reason?: string | null
+          risk_score?: number | null
+          status?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       missions: {
         Row: {
           created_at: string | null
@@ -528,6 +841,54 @@ export type Database = {
           updated_at?: string | null
           xp_change_reason?: string | null
           xp_reward?: number
+        }
+        Relationships: []
+      }
+      nft_memberships: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          metadata_uri: string | null
+          mint_tx_hash: string | null
+          minted_at: string
+          tier: number
+          tier_name: string
+          token_id: string
+          updated_at: string
+          upgraded_at: string | null
+          user_id: string
+          wallet_address: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          metadata_uri?: string | null
+          mint_tx_hash?: string | null
+          minted_at?: string
+          tier: number
+          tier_name: string
+          token_id: string
+          updated_at?: string
+          upgraded_at?: string | null
+          user_id: string
+          wallet_address: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          metadata_uri?: string | null
+          mint_tx_hash?: string | null
+          minted_at?: string
+          tier?: number
+          tier_name?: string
+          token_id?: string
+          updated_at?: string
+          upgraded_at?: string | null
+          user_id?: string
+          wallet_address?: string
         }
         Relationships: []
       }
@@ -570,6 +931,27 @@ export type Database = {
           tier?: string | null
           updated_at?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      processed_stripe_events: {
+        Row: {
+          event_type: string
+          id: string
+          payload_hash: string | null
+          processed_at: string
+        }
+        Insert: {
+          event_type: string
+          id: string
+          payload_hash?: string | null
+          processed_at?: string
+        }
+        Update: {
+          event_type?: string
+          id?: string
+          payload_hash?: string | null
+          processed_at?: string
         }
         Relationships: []
       }
@@ -764,6 +1146,63 @@ export type Database = {
           ip_hash?: string | null
           last_attempt_at?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      staking_records: {
+        Row: {
+          amount: number
+          created_at: string
+          effective_apy: number
+          end_date: string
+          id: string
+          lock_multiplier: number
+          lock_period: number
+          pool_id: number
+          rewards_claimed: number
+          start_date: string
+          status: string
+          token_symbol: string
+          tx_hash: string | null
+          updated_at: string
+          user_id: string
+          wallet_address: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          effective_apy: number
+          end_date: string
+          id?: string
+          lock_multiplier?: number
+          lock_period: number
+          pool_id: number
+          rewards_claimed?: number
+          start_date?: string
+          status?: string
+          token_symbol: string
+          tx_hash?: string | null
+          updated_at?: string
+          user_id: string
+          wallet_address: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          effective_apy?: number
+          end_date?: string
+          id?: string
+          lock_multiplier?: number
+          lock_period?: number
+          pool_id?: number
+          rewards_claimed?: number
+          start_date?: string
+          status?: string
+          token_symbol?: string
+          tx_hash?: string | null
+          updated_at?: string
+          user_id?: string
+          wallet_address?: string
         }
         Relationships: []
       }
@@ -1066,6 +1505,42 @@ export type Database = {
         }
         Relationships: []
       }
+      user_wallets: {
+        Row: {
+          chain_id: number
+          created_at: string
+          id: string
+          is_primary: boolean
+          nickname: string | null
+          updated_at: string
+          user_id: string
+          verified_at: string | null
+          wallet_address: string
+        }
+        Insert: {
+          chain_id?: number
+          created_at?: string
+          id?: string
+          is_primary?: boolean
+          nickname?: string | null
+          updated_at?: string
+          user_id: string
+          verified_at?: string | null
+          wallet_address: string
+        }
+        Update: {
+          chain_id?: number
+          created_at?: string
+          id?: string
+          is_primary?: boolean
+          nickname?: string | null
+          updated_at?: string
+          user_id?: string
+          verified_at?: string | null
+          wallet_address?: string
+        }
+        Relationships: []
+      }
       user_xp_history: {
         Row: {
           action: string
@@ -1122,6 +1597,18 @@ export type Database = {
           p_xp_amount: number
         }
         Returns: undefined
+      }
+      apply_fiat_ledger_entry: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_description?: string
+          p_reference_id: string
+          p_source: string
+          p_type: string
+          p_user_id: string
+        }
+        Returns: string
       }
       audit_anonymous_policies: {
         Args: never
@@ -1263,6 +1750,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_stripe_event_processed: {
+        Args: { p_event_id: string }
+        Returns: boolean
+      }
       log_audit_action: {
         Args: {
           p_action: string
@@ -1281,6 +1772,18 @@ export type Database = {
       log_blocked_signature_attempt: {
         Args: { p_ip_address: unknown; p_reason: string; p_user_agent: string }
         Returns: undefined
+      }
+      mark_stripe_event_processed: {
+        Args: {
+          p_event_id: string
+          p_event_type: string
+          p_payload_hash?: string
+        }
+        Returns: undefined
+      }
+      recalculate_fiat_balance: {
+        Args: { p_currency: string; p_user_id: string }
+        Returns: number
       }
       revoke_role: {
         Args: {
