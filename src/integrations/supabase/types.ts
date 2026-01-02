@@ -617,11 +617,16 @@ export type Database = {
       fiat_transactions: {
         Row: {
           amount: number
+          amount_completed: number | null
+          amount_requested: number | null
           created_at: string | null
           currency: string
+          failure_reason: string | null
           id: string
+          idempotency_key: string | null
           kyc_status_at_time: string | null
           ledger_entry_id: string | null
+          provider_ref: string | null
           status: string
           stripe_intent_id: string | null
           stripe_status: string | null
@@ -631,11 +636,16 @@ export type Database = {
         }
         Insert: {
           amount: number
+          amount_completed?: number | null
+          amount_requested?: number | null
           created_at?: string | null
           currency: string
+          failure_reason?: string | null
           id?: string
+          idempotency_key?: string | null
           kyc_status_at_time?: string | null
           ledger_entry_id?: string | null
+          provider_ref?: string | null
           status?: string
           stripe_intent_id?: string | null
           stripe_status?: string | null
@@ -645,11 +655,16 @@ export type Database = {
         }
         Update: {
           amount?: number
+          amount_completed?: number | null
+          amount_requested?: number | null
           created_at?: string | null
           currency?: string
+          failure_reason?: string | null
           id?: string
+          idempotency_key?: string | null
           kyc_status_at_time?: string | null
           ledger_entry_id?: string | null
+          provider_ref?: string | null
           status?: string
           stripe_intent_id?: string | null
           stripe_status?: string | null
@@ -805,6 +820,36 @@ export type Database = {
         }
         Relationships: []
       }
+      kyc_tier_limits: {
+        Row: {
+          created_at: string
+          daily_withdraw_limit: number
+          id: string
+          monthly_withdraw_limit: number
+          single_tx_limit: number
+          tier: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          daily_withdraw_limit?: number
+          id?: string
+          monthly_withdraw_limit?: number
+          single_tx_limit?: number
+          tier: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          daily_withdraw_limit?: number
+          id?: string
+          monthly_withdraw_limit?: number
+          single_tx_limit?: number
+          tier?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       missions: {
         Row: {
           created_at: string | null
@@ -889,6 +934,89 @@ export type Database = {
           upgraded_at?: string | null
           user_id?: string
           wallet_address?: string
+        }
+        Relationships: []
+      }
+      organization_members: {
+        Row: {
+          accepted_at: string | null
+          created_at: string | null
+          id: string
+          invited_at: string | null
+          invited_by: string | null
+          organization_id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string | null
+          id?: string
+          invited_at?: string | null
+          invited_by?: string | null
+          organization_id: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string | null
+          id?: string
+          invited_at?: string | null
+          invited_by?: string | null
+          organization_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_members_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizations: {
+        Row: {
+          created_at: string | null
+          custom_domain: string | null
+          id: string
+          is_active: boolean | null
+          logo_url: string | null
+          name: string
+          primary_color: string | null
+          secondary_color: string | null
+          settings: Json | null
+          slug: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          custom_domain?: string | null
+          id?: string
+          is_active?: boolean | null
+          logo_url?: string | null
+          name: string
+          primary_color?: string | null
+          secondary_color?: string | null
+          settings?: Json | null
+          slug: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          custom_domain?: string | null
+          id?: string
+          is_active?: boolean | null
+          logo_url?: string | null
+          name?: string
+          primary_color?: string | null
+          secondary_color?: string | null
+          settings?: Json | null
+          slug?: string
+          updated_at?: string | null
         }
         Relationships: []
       }
@@ -1208,9 +1336,16 @@ export type Database = {
       }
       subscribers: {
         Row: {
+          company: string | null
           created_at: string
           email: string
           id: string
+          interest: string | null
+          message: string | null
+          name: string | null
+          organization_id: string | null
+          role: string | null
+          source: string | null
           stripe_customer_id: string | null
           subscribed: boolean
           subscription_end: string | null
@@ -1219,9 +1354,16 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          company?: string | null
           created_at?: string
           email: string
           id?: string
+          interest?: string | null
+          message?: string | null
+          name?: string | null
+          organization_id?: string | null
+          role?: string | null
+          source?: string | null
           stripe_customer_id?: string | null
           subscribed?: boolean
           subscription_end?: string | null
@@ -1230,9 +1372,16 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          company?: string | null
           created_at?: string
           email?: string
           id?: string
+          interest?: string | null
+          message?: string | null
+          name?: string | null
+          organization_id?: string | null
+          role?: string | null
+          source?: string | null
           stripe_customer_id?: string | null
           subscribed?: boolean
           subscription_end?: string | null
@@ -1240,7 +1389,15 @@ export type Database = {
           updated_at?: string
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "subscribers_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       todo_categories: {
         Row: {
@@ -1610,6 +1767,25 @@ export type Database = {
         }
         Returns: string
       }
+      apply_stripe_chargeback: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_dispute_id: string
+          p_reason?: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
+      apply_stripe_refund: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_refund_id: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
       audit_anonymous_policies: {
         Args: never
         Returns: {
@@ -1645,6 +1821,18 @@ export type Database = {
       cleanup_signature_rate_limits: {
         Args: { p_retention_days?: number }
         Returns: number
+      }
+      complete_withdrawal: {
+        Args: {
+          p_amount_completed?: number
+          p_provider_ref: string
+          p_withdrawal_id: string
+        }
+        Returns: Json
+      }
+      fail_withdrawal: {
+        Args: { p_reason?: string; p_withdrawal_id: string }
+        Returns: Json
       }
       get_audit_logs: {
         Args: {
@@ -1700,6 +1888,7 @@ export type Database = {
           total_blocked: number
         }[]
       }
+      get_user_organizations: { Args: { p_user_id: string }; Returns: string[] }
       get_user_roles: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"][]
@@ -1736,6 +1925,10 @@ export type Database = {
           title: string
         }[]
       }
+      get_user_withdrawal_limits: {
+        Args: { p_currency?: string; p_user_id: string }
+        Returns: Json
+      }
       grant_role: {
         Args: {
           target_role: Database["public"]["Enums"]["app_role"]
@@ -1748,6 +1941,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_org_admin: {
+        Args: { p_org_id: string; p_user_id: string }
         Returns: boolean
       }
       is_stripe_event_processed: {
@@ -1784,6 +1981,15 @@ export type Database = {
       recalculate_fiat_balance: {
         Args: { p_currency: string; p_user_id: string }
         Returns: number
+      }
+      reserve_withdrawal: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_idempotency_key: string
+          p_user_id: string
+        }
+        Returns: Json
       }
       revoke_role: {
         Args: {
