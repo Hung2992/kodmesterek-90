@@ -5,22 +5,23 @@ import { Users, DollarSign, FileText, Bell } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Legend, CartesianGrid, LineChart, Line } from 'recharts';
 
+// 2026 Q1 adatok
 const revenueData = [
-  { name: 'Jan', bevétel: 2400, kiadás: 1400 },
-  { name: 'Feb', bevétel: 1398, kiadás: 980 },
-  { name: 'Mar', bevétel: 9800, kiadás: 4800 },
-  { name: 'Apr', bevétel: 3908, kiadás: 2900 },
-  { name: 'May', bevétel: 4800, kiadás: 3800 },
-  { name: 'Jun', bevétel: 3800, kiadás: 2500 },
+  { name: 'Jan 2026', bevétel: 12500, kiadás: 5400 },
+  { name: 'Feb 2026', bevétel: 14200, kiadás: 6100 },
+  { name: 'Mar 2026', bevétel: 18900, kiadás: 7800 },
+  { name: 'Apr 2026', bevétel: 16800, kiadás: 6900 },
+  { name: 'May 2026', bevétel: 21500, kiadás: 8200 },
+  { name: 'Jun 2026', bevétel: 24800, kiadás: 9100 },
 ];
 
 const contractData = [
-  { name: 'Jan', aktív: 40, lejáró: 24 },
-  { name: 'Feb', aktív: 30, lejáró: 13 },
-  { name: 'Mar', aktív: 20, lejáró: 8 },
-  { name: 'Apr', aktív: 27, lejáró: 12 },
-  { name: 'May', aktív: 18, lejáró: 5 },
-  { name: 'Jun', aktív: 23, lejáró: 9 },
+  { name: 'Jan 2026', aktív: 142, lejáró: 18 },
+  { name: 'Feb 2026', aktív: 156, lejáró: 12 },
+  { name: 'Mar 2026', aktív: 168, lejáró: 8 },
+  { name: 'Apr 2026', aktív: 175, lejáró: 15 },
+  { name: 'May 2026', aktív: 189, lejáró: 11 },
+  { name: 'Jun 2026', aktív: 204, lejáró: 9 },
 ];
 
 // Chart config for the charts
@@ -46,8 +47,8 @@ export function AdminOverview() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">246</div>
-            <p className="text-xs text-muted-foreground">+12% az előző hónaphoz képest</p>
+            <div className="text-2xl font-bold">1,847</div>
+            <p className="text-xs text-muted-foreground">+28% az előző hónaphoz képest (2026 Jan)</p>
           </CardContent>
         </Card>
         
@@ -57,8 +58,8 @@ export function AdminOverview() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">9,432,000 Ft</div>
-            <p className="text-xs text-muted-foreground">+8% az előző hónaphoz képest</p>
+            <div className="text-2xl font-bold">108,700,000 Ft</div>
+            <p className="text-xs text-muted-foreground">+42% YoY növekedés (2026 Q1)</p>
           </CardContent>
         </Card>
         
@@ -68,8 +69,8 @@ export function AdminOverview() {
             <FileText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">142</div>
-            <p className="text-xs text-muted-foreground">23 lejáró szerződés a következő hónapban</p>
+            <div className="text-2xl font-bold">204</div>
+            <p className="text-xs text-muted-foreground">9 lejáró szerződés 2026 februárban</p>
           </CardContent>
         </Card>
         
@@ -79,8 +80,8 @@ export function AdminOverview() {
             <Bell className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">18</div>
-            <p className="text-xs text-muted-foreground">5 sürgős teendő</p>
+            <div className="text-2xl font-bold">34</div>
+            <p className="text-xs text-muted-foreground">8 sürgős teendő</p>
           </CardContent>
         </Card>
       </div>
