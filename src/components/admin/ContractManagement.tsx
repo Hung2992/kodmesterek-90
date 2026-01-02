@@ -7,49 +7,58 @@ import { FileText, Eye, Download, Filter, Plus, AlertTriangle } from 'lucide-rea
 
 const contracts = [
   { 
-    id: "CNT-001", 
-    title: "Szolgáltatási szerződés", 
-    company: "ABC Kft.", 
-    startDate: "2023-01-15", 
-    endDate: "2024-01-14", 
+    id: "CNT-2026-001", 
+    title: "Enterprise Platform Szerződés", 
+    company: "QCX Finance Zrt.", 
+    startDate: "2025-06-01", 
+    endDate: "2027-05-31", 
     status: "Aktív", 
-    value: 1200000 
+    value: 48500000 
   },
   { 
-    id: "CNT-002", 
-    title: "Fejlesztési megállapodás", 
-    company: "Tech Solutions Zrt.", 
-    startDate: "2023-03-01", 
-    endDate: "2023-09-30", 
+    id: "CNT-2026-002", 
+    title: "Blockchain Infrastruktúra", 
+    company: "Web3 Solutions Kft.", 
+    startDate: "2025-09-15", 
+    endDate: "2026-09-14", 
     status: "Aktív", 
-    value: 850000 
+    value: 24800000 
   },
   { 
-    id: "CNT-003", 
-    title: "Licenc megállapodás", 
-    company: "Szoftver Hungary Kft.", 
-    startDate: "2023-02-01", 
-    endDate: "2023-07-31", 
+    id: "CNT-2026-003", 
+    title: "NFT Marketplace Licenc", 
+    company: "Digital Assets Hungary Zrt.", 
+    startDate: "2025-11-01", 
+    endDate: "2026-02-28", 
     status: "Lejáró", 
-    value: 480000 
+    value: 12500000 
   },
   { 
-    id: "CNT-004", 
-    title: "Partneri szerződés", 
-    company: "Partner Solutions Kft.", 
-    startDate: "2022-12-01", 
-    endDate: "2023-11-30", 
+    id: "CNT-2026-004", 
+    title: "DAO Governance Partnerség", 
+    company: "Decentralized Tech Kft.", 
+    startDate: "2025-08-01", 
+    endDate: "2026-07-31", 
     status: "Aktív", 
-    value: 950000 
+    value: 18900000 
   },
   { 
-    id: "CNT-005", 
-    title: "Bérleti szerződés", 
-    company: "Iroda Center Zrt.", 
-    startDate: "2023-01-01", 
-    endDate: "2023-12-31", 
+    id: "CNT-2026-005", 
+    title: "Quantum Security Audit", 
+    company: "CyberShield Europe Zrt.", 
+    startDate: "2026-01-01", 
+    endDate: "2026-12-31", 
     status: "Aktív", 
-    value: 1440000 
+    value: 35200000 
+  },
+  { 
+    id: "CNT-2026-006", 
+    title: "Staking Platform Integráció", 
+    company: "DeFi Connect Kft.", 
+    startDate: "2025-12-01", 
+    endDate: "2026-03-31", 
+    status: "Lejáró", 
+    value: 8700000 
   },
 ];
 
@@ -64,20 +73,20 @@ export function ContractManagement() {
           <CardContent>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-muted-foreground">Aktív szerződések</p>
-                <p className="text-2xl font-bold">18</p>
+                <p className="text-sm text-muted-foreground">Aktív szerződések (2026)</p>
+                <p className="text-2xl font-bold">204</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Lejáró (30 napon belül)</p>
-                <p className="text-2xl font-bold text-amber-500">4</p>
+                <p className="text-sm text-muted-foreground">Lejáró (2026 Q1)</p>
+                <p className="text-2xl font-bold text-amber-500">9</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Teljes szerződéses érték</p>
-                <p className="text-2xl font-bold">24.8M Ft</p>
+                <p className="text-2xl font-bold">148.6M Ft</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Új szerződés (havi)</p>
-                <p className="text-2xl font-bold text-green-600">+3</p>
+                <p className="text-sm text-muted-foreground">Új szerződés (2026 Jan)</p>
+                <p className="text-2xl font-bold text-green-600">+12</p>
               </div>
             </div>
           </CardContent>
