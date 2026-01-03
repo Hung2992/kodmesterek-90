@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { hu } from "date-fns/locale";
+import { AddRevenueDialog } from "./AddRevenueDialog";
 
 interface Payment {
   id: string;
@@ -203,6 +204,7 @@ export function PaymentsManagement() {
               <Download className="h-4 w-4 mr-2" />
               CSV Export
             </Button>
+            <AddRevenueDialog onSuccess={fetchPayments} />
           </div>
 
           {/* Table */}
