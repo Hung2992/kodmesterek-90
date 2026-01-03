@@ -8,6 +8,7 @@ import { FinancialTransactions } from '@/components/admin/FinancialTransactions'
 import { ContractManagement } from '@/components/admin/ContractManagement';
 import { AdminSettings } from '@/components/admin/AdminSettings';
 import { FinancialDashboard } from '@/components/admin/finance/FinancialDashboard';
+import { KvantomZooFinance } from '@/components/admin/finance/KvantomZooFinance';
 import { PdfExportPanel } from '@/components/admin/pdf-export';
 import { LicenseAdminPanel } from '@/components/license-admin/LicenseAdminPanel';
 import { SubscribersManagement, PaymentsManagement } from '@/components/admin/subscriptions';
@@ -37,8 +38,9 @@ const AdminDashboard = () => {
             </div>
             
             <Tabs defaultValue="overview" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-9">
+              <TabsList className="grid w-full grid-cols-10">
                 <TabsTrigger value="overview">Áttekintés</TabsTrigger>
+                <TabsTrigger value="kvantom-zoo">Kvantom-Zoo</TabsTrigger>
                 <TabsTrigger value="users">Felhasználók</TabsTrigger>
                 <TabsTrigger value="subscribers">Előfizetők</TabsTrigger>
                 <TabsTrigger value="payments">Fizetések</TabsTrigger>
@@ -51,6 +53,10 @@ const AdminDashboard = () => {
               
               <TabsContent value="overview" className="space-y-6">
                 <AdminOverview />
+              </TabsContent>
+
+              <TabsContent value="kvantom-zoo" className="space-y-6">
+                <KvantomZooFinance />
               </TabsContent>
               
               <TabsContent value="users" className="space-y-6">
