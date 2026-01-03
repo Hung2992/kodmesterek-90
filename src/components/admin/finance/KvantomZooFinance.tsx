@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,9 +18,11 @@ import {
   Plus, 
   Zap,
   Shield,
-  Activity
+  Activity,
+  FileText,
+  Download
 } from "lucide-react";
-import { format } from "date-fns";
+import { format, startOfMonth, endOfMonth } from "date-fns";
 import { hu } from "date-fns/locale";
 
 interface Transaction {
@@ -86,9 +88,138 @@ export function KvantomZooFinance() {
   const totalIncome = transactions.filter(t => t.amount > 0).reduce((sum, t) => sum + t.amount, 0);
   const totalExpense = transactions.filter(t => t.amount < 0).reduce((sum, t) => sum + Math.abs(t.amount), 0);
   const balance = totalIncome - totalExpense;
-  const thisMonthTransactions = transactions.filter(t => 
-    new Date(t.created_at).getMonth() === new Date().getMonth()
-  );
+  const thisMonthTransactions = transactions.filter(t => {
+    const txDate = new Date(t.created_at);
+    const now = new Date();
+    return txDate.getMonth() === now.getMonth() && txDate.getFullYear() === now.getFullYear();
+  });
+  const thisMonthIncome = thisMonthTransactions.filter(t => t.amount > 0).reduce((sum, t) => sum + t.amount, 0);
+  const thisMonthExpense = thisMonthTransactions.filter(t => t.amount < 0).reduce((sum, t) => sum + Math.abs(t.amount), 0);
+
+  // Add test data on first load if no transactions exist
+  const addTestData = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.from("payments").insert({
+        amount: 500000,
+        currency: "HUF",
+        status: "completed",
+        tier: "Teszt bevétel - Kvantom-Zoo",
+        stripe_payment_intent_id: `kz_test_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["kvantom-zoo-transactions"] });
+      toast({ title: "✅ Teszt adat hozzáadva!", description: "500.000 Ft bevétel rögzítve." });
+    }
+  });
+
+  // Generate PDF Report
+  const generatePdfReport = () => {
+    const now = new Date();
+    const monthName = format(now, "MMMM yyyy", { locale: hu });
+    
+    const reportContent = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Kvantom-Zoo Finance - Havi Riport</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background: #0a0a0a; color: #fff; }
+    .header { text-align: center; margin-bottom: 40px; border-bottom: 2px solid #a855f7; padding-bottom: 20px; }
+    .header h1 { color: #a855f7; font-size: 28px; margin: 0; }
+    .header p { color: #888; margin-top: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+    .stat-card { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 20px; text-align: center; }
+    .stat-card.income { border-color: #22c55e; }
+    .stat-card.expense { border-color: #ef4444; }
+    .stat-card.balance { border-color: #a855f7; }
+    .stat-value { font-size: 24px; font-weight: bold; margin: 10px 0; }
+    .stat-value.green { color: #22c55e; }
+    .stat-value.red { color: #ef4444; }
+    .stat-value.purple { color: #a855f7; }
+    .stat-label { color: #888; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #1a1a1a; border-radius: 12px; overflow: hidden; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #333; }
+    th { background: #252525; color: #a855f7; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .amount-positive { color: #22c55e; }
+    .amount-negative { color: #ef4444; }
+    .footer { text-align: center; margin-top: 40px; color: #666; font-size: 12px; }
+    .logo { font-size: 20px; margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">⚡ Kvantom-Zoo Finance</div>
+    <h1>Havi Pénzügyi Riport</h1>
+    <p>${monthName} • Generálva: ${format(now, "yyyy.MM.dd HH:mm", { locale: hu })}</p>
+  </div>
+  
+  <div class="stats">
+    <div class="stat-card income">
+      <div class="stat-label">Havi bevétel</div>
+      <div class="stat-value green">+${thisMonthIncome.toLocaleString("hu-HU")} Ft</div>
+    </div>
+    <div class="stat-card expense">
+      <div class="stat-label">Havi kiadás</div>
+      <div class="stat-value red">-${thisMonthExpense.toLocaleString("hu-HU")} Ft</div>
+    </div>
+    <div class="stat-card balance">
+      <div class="stat-label">Egyenleg</div>
+      <div class="stat-value purple">${balance.toLocaleString("hu-HU")} Ft</div>
+    </div>
+  </div>
+
+  <h3 style="color: #a855f7; margin-bottom: 16px;">📋 Havi tranzakciók (${thisMonthTransactions.length} db)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Dátum</th>
+        <th>Leírás</th>
+        <th>Összeg</th>
+        <th>Státusz</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${thisMonthTransactions.map(tx => `
+        <tr>
+          <td>${format(new Date(tx.created_at), "yyyy.MM.dd HH:mm", { locale: hu })}</td>
+          <td>${tx.tier || "Tranzakció"}</td>
+          <td class="${tx.amount >= 0 ? 'amount-positive' : 'amount-negative'}">
+            ${tx.amount >= 0 ? "+" : ""}${tx.amount.toLocaleString("hu-HU")} ${tx.currency}
+          </td>
+          <td>${tx.status}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <p>Kvantom-Zoo Finance v1.0 • Belső pénzügyi rendszer</p>
+    <p>Ez a riport automatikusan generálódott. Bizalmas információkat tartalmaz.</p>
+  </div>
+</body>
+</html>
+    `;
+
+    // Create blob and download
+    const blob = new Blob([reportContent], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `kvantom-zoo-riport-${format(now, "yyyy-MM")}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    toast({ 
+      title: "📄 Riport letöltve!", 
+      description: `Havi pénzügyi riport - ${monthName}` 
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -112,13 +243,35 @@ export function KvantomZooFinance() {
           </div>
         </div>
         
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
+        <div className="flex gap-2">
+          {transactions.length === 0 && (
+            <Button 
+              variant="outline" 
+              onClick={() => addTestData.mutate()}
+              disabled={addTestData.isPending}
+              className="border-green-500/30 text-green-400 hover:bg-green-500/10"
+            >
               <Plus className="h-4 w-4 mr-2" />
-              Új tranzakció
+              +500.000 Ft teszt
             </Button>
-          </DialogTrigger>
+          )}
+          
+          <Button 
+            variant="outline" 
+            onClick={generatePdfReport}
+            className="border-purple-500/30 text-purple-400 hover:bg-purple-500/10"
+          >
+            <FileText className="h-4 w-4 mr-2" />
+            PDF Riport
+          </Button>
+
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
+                <Plus className="h-4 w-4 mr-2" />
+                Új tranzakció
+              </Button>
+            </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
@@ -183,7 +336,8 @@ export function KvantomZooFinance() {
               </Button>
             </form>
           </DialogContent>
-        </Dialog>
+          </Dialog>
+        </div>
       </div>
 
       {/* Stats Cards */}
