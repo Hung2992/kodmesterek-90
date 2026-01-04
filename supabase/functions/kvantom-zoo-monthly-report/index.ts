@@ -371,6 +371,27 @@ const generateHtmlReport = (
   `;
 };
 
+// Generate PDF from HTML using a simple base64 Data URI approach
+// Note: For production, consider using a PDF generation service
+const generatePdfContent = (htmlReport: string): string => {
+  // Create a base64-encoded HTML content that can be opened as PDF-like document
+  const encoder = new TextEncoder();
+  const htmlBytes = encoder.encode(htmlReport);
+  const base64Html = btoa(String.fromCharCode(...htmlBytes));
+  return base64Html;
+};
+
+// Calculate report checksum for verification
+const calculateChecksum = (content: string): string => {
+  let hash = 0;
+  for (let i = 0; i < content.length; i++) {
+    const char = content.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash = hash & hash;
+  }
+  return Math.abs(hash).toString(16).toUpperCase().padStart(8, '0');
+};
+
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight
   if (req.method === "OPTIONS") {
@@ -383,17 +404,20 @@ const handler = async (req: Request): Promise<Response> => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
+    const slackWebhookUrl = Deno.env.get("SLACK_WEBHOOK_URL");
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Parse request body for custom options
     let targetEmail = "admin@kvantom-zoo.io";
     let sendEmail = true;
+    let archiveToStorage = true;
 
     try {
       const body = await req.json();
       if (body.email) targetEmail = body.email;
       if (body.sendEmail === false) sendEmail = false;
+      if (body.archiveToStorage === false) archiveToStorage = false;
     } catch {
       // No body or invalid JSON, use defaults
     }
@@ -427,17 +451,78 @@ const handler = async (req: Request): Promise<Response> => {
       monthEnd
     );
 
-    // Store report in export_history
-    const reportFileName = `kvantom-zoo-report-${monthStart.getFullYear()}-${String(monthStart.getMonth() + 1).padStart(2, "0")}.html`;
+    // Calculate checksum for verification
+    const reportChecksum = calculateChecksum(htmlReport);
+    console.log(`🔐 Report checksum: ${reportChecksum}`);
+
+    const yearMonth = `${monthStart.getFullYear()}-${String(monthStart.getMonth() + 1).padStart(2, "0")}`;
+    const htmlFileName = `kvantom-zoo-report-${yearMonth}.html`;
+    const pdfFileName = `kvantom-zoo-report-${yearMonth}.pdf`;
     
+    let storageUrl = "#";
+    let storedToStorage = false;
+
+    // Archive to Supabase Storage
+    if (archiveToStorage) {
+      try {
+        // Check if bucket exists, if not create it
+        const { data: buckets } = await supabase.storage.listBuckets();
+        const reportsBucketExists = buckets?.some(b => b.name === 'reports');
+        
+        if (!reportsBucketExists) {
+          console.log("📁 Creating 'reports' storage bucket...");
+          const { error: createBucketError } = await supabase.storage.createBucket('reports', {
+            public: false,
+            fileSizeLimit: 10485760, // 10MB
+          });
+          if (createBucketError) {
+            console.warn("⚠️ Could not create bucket:", createBucketError.message);
+          }
+        }
+
+        // Upload HTML report
+        const htmlBlob = new Blob([htmlReport], { type: 'text/html' });
+        const htmlPath = `monthly/${yearMonth}/${htmlFileName}`;
+        
+        const { error: uploadError } = await supabase.storage
+          .from('reports')
+          .upload(htmlPath, htmlBlob, {
+            contentType: 'text/html',
+            upsert: true,
+          });
+
+        if (uploadError) {
+          console.warn("⚠️ HTML upload error:", uploadError.message);
+        } else {
+          console.log(`✅ HTML archived to: ${htmlPath}`);
+          storedToStorage = true;
+          
+          // Get signed URL for download (valid for 7 days)
+          const { data: signedUrlData } = await supabase.storage
+            .from('reports')
+            .createSignedUrl(htmlPath, 604800); // 7 days
+          
+          if (signedUrlData?.signedUrl) {
+            storageUrl = signedUrlData.signedUrl;
+          }
+        }
+
+      } catch (storageError: any) {
+        console.warn("⚠️ Storage archiving failed:", storageError.message);
+      }
+    }
+
+    // Store report metadata in export_history
+    const exportId = `kz_report_${Date.now()}`;
     const { error: historyError } = await supabase.from("export_history").insert({
-      export_id: `kz_report_${Date.now()}`,
+      export_id: exportId,
       export_type: "monthly_report",
-      file_name: reportFileName,
-      file_path: `/reports/${reportFileName}`,
+      file_name: htmlFileName,
+      file_path: `/reports/monthly/${yearMonth}/${htmlFileName}`,
       file_size_bytes: new TextEncoder().encode(htmlReport).length,
-      download_url: "#", // Will be updated if stored to storage
+      download_url: storageUrl,
       user_id: "00000000-0000-0000-0000-000000000000", // System user
+      status: "completed",
     });
 
     if (historyError) {
@@ -445,6 +530,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Send email if configured
+    let emailSent = false;
     if (sendEmail && resendApiKey) {
       const resend = new Resend(resendApiKey);
 
@@ -486,10 +572,17 @@ const handler = async (req: Request): Promise<Response> => {
           <p style="color: #888; font-size: 14px; text-align: center;">
             📎 A részletes riport HTML mellékletként csatolva.
           </p>
+          
+          ${storedToStorage ? `
+          <p style="color: #666; font-size: 12px; text-align: center; margin-top: 15px;">
+            📁 A riport archiválva lett a Supabase Storage-be.
+          </p>
+          ` : ''}
 
           <div style="text-align: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid #333; color: #666; font-size: 12px;">
             <p>Kvantom-Zoo Finance v1.0 • Automatikus riport</p>
             <p>Generálva: ${formatDateTime(new Date())}</p>
+            <p style="font-family: monospace; color: #555; font-size: 10px;">Checksum: ${reportChecksum}</p>
           </div>
         </div>
       `;
@@ -502,16 +595,41 @@ const handler = async (req: Request): Promise<Response> => {
           html: emailHtml,
           attachments: [
             {
-              filename: reportFileName,
+              filename: htmlFileName,
               content: Buffer.from(htmlReport).toString("base64"),
             },
           ],
         });
 
         console.log("✅ Email sent successfully:", emailResponse);
+        emailSent = true;
       } catch (emailError: any) {
         console.error("❌ Email sending failed:", emailError);
-        // Don't throw - report generation was successful
+        
+        // Send error notification to Slack if configured
+        if (slackWebhookUrl) {
+          try {
+            await fetch(slackWebhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                text: `❌ Kvantom-Zoo havi riport email küldési hiba: ${emailError.message}`,
+                blocks: [
+                  {
+                    type: "section",
+                    text: {
+                      type: "mrkdwn",
+                      text: `*❌ Kvantom-Zoo Finance - Email hiba*\n\nA havi riport (${monthName}) email küldése sikertelen.\n\n*Hiba:* \`${emailError.message}\`\n*Cél email:* ${targetEmail}`,
+                    },
+                  },
+                ],
+              }),
+            });
+            console.log("📢 Slack notification sent");
+          } catch (slackError) {
+            console.error("❌ Slack notification failed:", slackError);
+          }
+        }
       }
     } else {
       console.log("ℹ️ Email sending skipped (no RESEND_API_KEY or sendEmail=false)");
@@ -521,9 +639,13 @@ const handler = async (req: Request): Promise<Response> => {
       JSON.stringify({
         success: true,
         message: "Monthly report generated successfully",
-        reportMonth: monthStart.toISOString().substring(0, 7),
+        reportMonth: yearMonth,
         transactionCount: transactions?.length || 0,
-        emailSent: sendEmail && !!resendApiKey,
+        emailSent,
+        storedToStorage,
+        storageUrl: storedToStorage ? storageUrl : null,
+        checksum: reportChecksum,
+        exportId,
       }),
       {
         status: 200,
@@ -532,6 +654,31 @@ const handler = async (req: Request): Promise<Response> => {
     );
   } catch (error: any) {
     console.error("❌ Report generation error:", error);
+
+    // Send critical error notification to Slack if configured
+    const slackWebhookUrl = Deno.env.get("SLACK_WEBHOOK_URL");
+    if (slackWebhookUrl) {
+      try {
+        await fetch(slackWebhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: `🚨 Kvantom-Zoo havi riport generálási KRITIKUS HIBA: ${error.message}`,
+            blocks: [
+              {
+                type: "section",
+                text: {
+                  type: "mrkdwn",
+                  text: `*🚨 KRITIKUS HIBA - Kvantom-Zoo Finance*\n\nA havi riport generálása sikertelen.\n\n*Hiba:* \`${error.message}\`\n*Időpont:* ${new Date().toISOString()}`,
+                },
+              },
+            ],
+          }),
+        });
+      } catch {
+        // Ignore Slack errors in error handler
+      }
+    }
 
     return new Response(
       JSON.stringify({
