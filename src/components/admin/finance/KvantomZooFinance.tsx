@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -20,10 +20,11 @@ import {
   Shield,
   Activity,
   FileText,
-  Download
+  Mail
 } from "lucide-react";
 import { format, startOfMonth, endOfMonth } from "date-fns";
 import { hu } from "date-fns/locale";
+import { KvantomZooChart } from "./components/KvantomZooChart";
 
 interface Transaction {
   id: string;
@@ -39,12 +40,38 @@ export function KvantomZooFinance() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isEmailSending, setIsEmailSending] = useState(false);
   const [formData, setFormData] = useState({
     amount: "",
     currency: "HUF",
     type: "income",
     description: ""
   });
+
+  // Trigger email report
+  const triggerEmailReport = async () => {
+    setIsEmailSending(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('kvantom-zoo-monthly-report', {
+        body: { sendEmail: true }
+      });
+      
+      if (error) throw error;
+      
+      toast({ 
+        title: "✉️ Email riport elküldve!", 
+        description: "A havi pénzügyi riport sikeresen generálva és elküldve." 
+      });
+    } catch (error: any) {
+      toast({ 
+        title: "Hiba", 
+        description: error.message || "Nem sikerült elküldeni az email riportot.", 
+        variant: "destructive" 
+      });
+    } finally {
+      setIsEmailSending(false);
+    }
+  };
 
   // Fetch transactions
   const { data: transactions = [], isLoading } = useQuery({
@@ -243,7 +270,7 @@ export function KvantomZooFinance() {
           </div>
         </div>
         
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           {transactions.length === 0 && (
             <Button 
               variant="outline" 
@@ -263,6 +290,16 @@ export function KvantomZooFinance() {
           >
             <FileText className="h-4 w-4 mr-2" />
             PDF Riport
+          </Button>
+
+          <Button 
+            variant="outline" 
+            onClick={triggerEmailReport}
+            disabled={isEmailSending}
+            className="border-blue-500/30 text-blue-400 hover:bg-blue-500/10"
+          >
+            <Mail className="h-4 w-4 mr-2" />
+            {isEmailSending ? "Küldés..." : "Email Riport"}
           </Button>
 
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -398,6 +435,9 @@ export function KvantomZooFinance() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Monthly Chart */}
+      <KvantomZooChart transactions={transactions} />
 
       {/* System Status */}
       <Card className="border-purple-500/20">

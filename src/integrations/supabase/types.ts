@@ -14,6 +14,101 @@ export type Database = {
   }
   public: {
     Tables: {
+      affiliate_programs: {
+        Row: {
+          commission_rate: number
+          commission_type: string | null
+          cookie_days: number | null
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          min_payout: number | null
+          name: string
+          recurring_commission: boolean | null
+          recurring_months: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          commission_rate?: number
+          commission_type?: string | null
+          cookie_days?: number | null
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          min_payout?: number | null
+          name: string
+          recurring_commission?: boolean | null
+          recurring_months?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          commission_rate?: number
+          commission_type?: string | null
+          cookie_days?: number | null
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          min_payout?: number | null
+          name?: string
+          recurring_commission?: boolean | null
+          recurring_months?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      affiliates: {
+        Row: {
+          created_at: string | null
+          id: string
+          paid_earnings: number | null
+          payment_details: Json | null
+          pending_earnings: number | null
+          program_id: string | null
+          referral_code: string
+          status: string | null
+          total_earnings: number | null
+          total_referrals: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          paid_earnings?: number | null
+          payment_details?: Json | null
+          pending_earnings?: number | null
+          program_id?: string | null
+          referral_code: string
+          status?: string | null
+          total_earnings?: number | null
+          total_referrals?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          paid_earnings?: number | null
+          payment_details?: Json | null
+          pending_earnings?: number | null
+          program_id?: string | null
+          referral_code?: string
+          status?: string | null
+          total_earnings?: number | null
+          total_referrals?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "affiliates_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "affiliate_programs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_analysis_audit: {
         Row: {
           alerts_count: number
@@ -250,6 +345,366 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      commissions: {
+        Row: {
+          affiliate_id: string
+          amount: number
+          approved_at: string | null
+          created_at: string | null
+          currency: string | null
+          id: string
+          invoice_id: string | null
+          paid_at: string | null
+          payment_month: number | null
+          payout_id: string | null
+          referral_id: string | null
+          status: string | null
+        }
+        Insert: {
+          affiliate_id: string
+          amount: number
+          approved_at?: string | null
+          created_at?: string | null
+          currency?: string | null
+          id?: string
+          invoice_id?: string | null
+          paid_at?: string | null
+          payment_month?: number | null
+          payout_id?: string | null
+          referral_id?: string | null
+          status?: string | null
+        }
+        Update: {
+          affiliate_id?: string
+          amount?: number
+          approved_at?: string | null
+          created_at?: string | null
+          currency?: string | null
+          id?: string
+          invoice_id?: string | null
+          paid_at?: string | null
+          payment_month?: number | null
+          payout_id?: string | null
+          referral_id?: string | null
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commissions_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commissions_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commissions_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: false
+            referencedRelation: "referrals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contract_alerts: {
+        Row: {
+          contract_id: string
+          created_at: string | null
+          due_date: string | null
+          id: string
+          is_dismissed: boolean | null
+          is_read: boolean | null
+          message: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          contract_id: string
+          created_at?: string | null
+          due_date?: string | null
+          id?: string
+          is_dismissed?: boolean | null
+          is_read?: boolean | null
+          message?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          contract_id?: string
+          created_at?: string | null
+          due_date?: string | null
+          id?: string
+          is_dismissed?: boolean | null
+          is_read?: boolean | null
+          message?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_alerts_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contract_signatures: {
+        Row: {
+          contract_id: string
+          expires_at: string | null
+          id: string
+          ip_address: unknown
+          requested_at: string | null
+          signature_data: string | null
+          signature_hash: string | null
+          signed_at: string | null
+          signer_email: string
+          signer_name: string
+          signer_role: string
+          signer_user_id: string | null
+          status: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          contract_id: string
+          expires_at?: string | null
+          id?: string
+          ip_address?: unknown
+          requested_at?: string | null
+          signature_data?: string | null
+          signature_hash?: string | null
+          signed_at?: string | null
+          signer_email: string
+          signer_name: string
+          signer_role: string
+          signer_user_id?: string | null
+          status?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          contract_id?: string
+          expires_at?: string | null
+          id?: string
+          ip_address?: unknown
+          requested_at?: string | null
+          signature_data?: string | null
+          signature_hash?: string | null
+          signed_at?: string | null
+          signer_email?: string
+          signer_name?: string
+          signer_role?: string
+          signer_user_id?: string | null
+          status?: string | null
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_signatures_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contract_templates: {
+        Row: {
+          content: string
+          created_at: string | null
+          created_by: string
+          description: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          type: Database["public"]["Enums"]["contract_type"]
+          updated_at: string | null
+          variables: Json | null
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          created_by: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          type: Database["public"]["Enums"]["contract_type"]
+          updated_at?: string | null
+          variables?: Json | null
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          created_by?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          type?: Database["public"]["Enums"]["contract_type"]
+          updated_at?: string | null
+          variables?: Json | null
+        }
+        Relationships: []
+      }
+      contract_versions: {
+        Row: {
+          change_summary: string | null
+          content: string
+          contract_id: string
+          created_at: string | null
+          created_by: string
+          id: string
+          variables: Json | null
+          version_number: number
+        }
+        Insert: {
+          change_summary?: string | null
+          content: string
+          contract_id: string
+          created_at?: string | null
+          created_by: string
+          id?: string
+          variables?: Json | null
+          version_number: number
+        }
+        Update: {
+          change_summary?: string | null
+          content?: string
+          contract_id?: string
+          created_at?: string | null
+          created_by?: string
+          id?: string
+          variables?: Json | null
+          version_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_versions_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contracts: {
+        Row: {
+          attachments: Json | null
+          content: string
+          contract_number: string
+          created_at: string | null
+          created_by: string
+          currency: string | null
+          effective_date: string | null
+          expiry_date: string | null
+          id: string
+          notes: string | null
+          party_a_company: string | null
+          party_a_email: string | null
+          party_a_name: string
+          party_a_role: string | null
+          party_a_user_id: string | null
+          party_b_company: string | null
+          party_b_email: string | null
+          party_b_name: string | null
+          party_b_role: string | null
+          party_b_user_id: string | null
+          payment_terms: string | null
+          status: Database["public"]["Enums"]["contract_status"] | null
+          tags: string[] | null
+          template_id: string | null
+          terminated_at: string | null
+          title: string
+          type: Database["public"]["Enums"]["contract_type"]
+          updated_at: string | null
+          value: number | null
+          variables: Json | null
+        }
+        Insert: {
+          attachments?: Json | null
+          content: string
+          contract_number: string
+          created_at?: string | null
+          created_by: string
+          currency?: string | null
+          effective_date?: string | null
+          expiry_date?: string | null
+          id?: string
+          notes?: string | null
+          party_a_company?: string | null
+          party_a_email?: string | null
+          party_a_name: string
+          party_a_role?: string | null
+          party_a_user_id?: string | null
+          party_b_company?: string | null
+          party_b_email?: string | null
+          party_b_name?: string | null
+          party_b_role?: string | null
+          party_b_user_id?: string | null
+          payment_terms?: string | null
+          status?: Database["public"]["Enums"]["contract_status"] | null
+          tags?: string[] | null
+          template_id?: string | null
+          terminated_at?: string | null
+          title: string
+          type: Database["public"]["Enums"]["contract_type"]
+          updated_at?: string | null
+          value?: number | null
+          variables?: Json | null
+        }
+        Update: {
+          attachments?: Json | null
+          content?: string
+          contract_number?: string
+          created_at?: string | null
+          created_by?: string
+          currency?: string | null
+          effective_date?: string | null
+          expiry_date?: string | null
+          id?: string
+          notes?: string | null
+          party_a_company?: string | null
+          party_a_email?: string | null
+          party_a_name?: string
+          party_a_role?: string | null
+          party_a_user_id?: string | null
+          party_b_company?: string | null
+          party_b_email?: string | null
+          party_b_name?: string | null
+          party_b_role?: string | null
+          party_b_user_id?: string | null
+          payment_terms?: string | null
+          status?: Database["public"]["Enums"]["contract_status"] | null
+          tags?: string[] | null
+          template_id?: string | null
+          terminated_at?: string | null
+          title?: string
+          type?: Database["public"]["Enums"]["contract_type"]
+          updated_at?: string | null
+          value?: number | null
+          variables?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contracts_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "contract_templates"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       crypto_transactions: {
         Row: {
@@ -760,6 +1215,96 @@ export type Database = {
         }
         Relationships: []
       }
+      invoices: {
+        Row: {
+          billing_details: Json | null
+          created_at: string | null
+          currency: string
+          discount_amount: number | null
+          due_date: string | null
+          id: string
+          invoice_number: string
+          line_items: Json | null
+          notes: string | null
+          organization_id: string | null
+          paid_at: string | null
+          payment_method:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          status: Database["public"]["Enums"]["invoice_status"]
+          stripe_invoice_id: string | null
+          subscription_id: string | null
+          subtotal: number
+          tax_amount: number | null
+          total: number
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          billing_details?: Json | null
+          created_at?: string | null
+          currency?: string
+          discount_amount?: number | null
+          due_date?: string | null
+          id?: string
+          invoice_number: string
+          line_items?: Json | null
+          notes?: string | null
+          organization_id?: string | null
+          paid_at?: string | null
+          payment_method?:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          status?: Database["public"]["Enums"]["invoice_status"]
+          stripe_invoice_id?: string | null
+          subscription_id?: string | null
+          subtotal?: number
+          tax_amount?: number | null
+          total?: number
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          billing_details?: Json | null
+          created_at?: string | null
+          currency?: string
+          discount_amount?: number | null
+          due_date?: string | null
+          id?: string
+          invoice_number?: string
+          line_items?: Json | null
+          notes?: string | null
+          organization_id?: string | null
+          paid_at?: string | null
+          payment_method?:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          status?: Database["public"]["Enums"]["invoice_status"]
+          stripe_invoice_id?: string | null
+          subscription_id?: string | null
+          subtotal?: number
+          tax_amount?: number | null
+          total?: number
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "user_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       kyc_documents: {
         Row: {
           created_at: string | null
@@ -1020,6 +1565,68 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_alerts: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          is_read: boolean | null
+          is_resolved: boolean | null
+          metadata: Json | null
+          organization_id: string | null
+          related_id: string | null
+          related_type: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          severity: string | null
+          title: string
+          type: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_read?: boolean | null
+          is_resolved?: boolean | null
+          metadata?: Json | null
+          organization_id?: string | null
+          related_id?: string | null
+          related_type?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: string | null
+          title: string
+          type: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_read?: boolean | null
+          is_resolved?: boolean | null
+          metadata?: Json | null
+          organization_id?: string | null
+          related_id?: string | null
+          related_type?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: string | null
+          title?: string
+          type?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_alerts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           amount: number
@@ -1062,6 +1669,77 @@ export type Database = {
         }
         Relationships: []
       }
+      payouts: {
+        Row: {
+          affiliate_id: string | null
+          amount: number
+          created_at: string | null
+          currency: string | null
+          external_reference: string | null
+          failed_reason: string | null
+          fee: number | null
+          id: string
+          net_amount: number
+          payment_details: Json | null
+          payment_method:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          processed_at: string | null
+          scheduled_for: string | null
+          status: Database["public"]["Enums"]["payout_status"] | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          affiliate_id?: string | null
+          amount: number
+          created_at?: string | null
+          currency?: string | null
+          external_reference?: string | null
+          failed_reason?: string | null
+          fee?: number | null
+          id?: string
+          net_amount: number
+          payment_details?: Json | null
+          payment_method?:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          processed_at?: string | null
+          scheduled_for?: string | null
+          status?: Database["public"]["Enums"]["payout_status"] | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          affiliate_id?: string | null
+          amount?: number
+          created_at?: string | null
+          currency?: string | null
+          external_reference?: string | null
+          failed_reason?: string | null
+          fee?: number | null
+          id?: string
+          net_amount?: number
+          payment_details?: Json | null
+          payment_method?:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          processed_at?: string | null
+          scheduled_for?: string | null
+          status?: Database["public"]["Enums"]["payout_status"] | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payouts_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       processed_stripe_events: {
         Row: {
           event_type: string
@@ -1080,6 +1758,45 @@ export type Database = {
           id?: string
           payload_hash?: string | null
           processed_at?: string
+        }
+        Relationships: []
+      }
+      promo_content_history: {
+        Row: {
+          audience: string
+          brand_voice: string | null
+          content: Json
+          content_type: string
+          created_at: string
+          generation_id: string
+          id: string
+          model: string | null
+          platform: string | null
+          user_id: string
+        }
+        Insert: {
+          audience: string
+          brand_voice?: string | null
+          content: Json
+          content_type: string
+          created_at?: string
+          generation_id?: string
+          id?: string
+          model?: string | null
+          platform?: string | null
+          user_id: string
+        }
+        Update: {
+          audience?: string
+          brand_voice?: string | null
+          content?: Json
+          content_type?: string
+          created_at?: string
+          generation_id?: string
+          id?: string
+          model?: string | null
+          platform?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -1210,6 +1927,50 @@ export type Database = {
           window_start?: string
         }
         Relationships: []
+      }
+      referrals: {
+        Row: {
+          affiliate_id: string
+          commission_earned: number | null
+          converted_at: string | null
+          created_at: string | null
+          first_payment_at: string | null
+          id: string
+          lifetime_value: number | null
+          referred_user_id: string
+          status: string | null
+        }
+        Insert: {
+          affiliate_id: string
+          commission_earned?: number | null
+          converted_at?: string | null
+          created_at?: string | null
+          first_payment_at?: string | null
+          id?: string
+          lifetime_value?: number | null
+          referred_user_id: string
+          status?: string | null
+        }
+        Update: {
+          affiliate_id?: string
+          commission_earned?: number | null
+          converted_at?: string | null
+          created_at?: string | null
+          first_payment_at?: string | null
+          id?: string
+          lifetime_value?: number | null
+          referred_user_id?: string
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referrals_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       saved_filters: {
         Row: {
@@ -1398,6 +2159,60 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      subscription_plans: {
+        Row: {
+          created_at: string | null
+          currency: string
+          description: string | null
+          features: Json | null
+          id: string
+          is_active: boolean | null
+          limits: Json | null
+          name: string
+          price_monthly: number
+          price_yearly: number
+          sort_order: number | null
+          stripe_price_id_monthly: string | null
+          stripe_price_id_yearly: string | null
+          tier: Database["public"]["Enums"]["subscription_tier"]
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          currency?: string
+          description?: string | null
+          features?: Json | null
+          id?: string
+          is_active?: boolean | null
+          limits?: Json | null
+          name: string
+          price_monthly?: number
+          price_yearly?: number
+          sort_order?: number | null
+          stripe_price_id_monthly?: string | null
+          stripe_price_id_yearly?: string | null
+          tier: Database["public"]["Enums"]["subscription_tier"]
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          currency?: string
+          description?: string | null
+          features?: Json | null
+          id?: string
+          is_active?: boolean | null
+          limits?: Json | null
+          name?: string
+          price_monthly?: number
+          price_yearly?: number
+          sort_order?: number | null
+          stripe_price_id_monthly?: string | null
+          stripe_price_id_yearly?: string | null
+          tier?: Database["public"]["Enums"]["subscription_tier"]
+          updated_at?: string | null
+        }
+        Relationships: []
       }
       todo_categories: {
         Row: {
@@ -1662,6 +2477,87 @@ export type Database = {
         }
         Relationships: []
       }
+      user_subscriptions: {
+        Row: {
+          billing_cycle: string | null
+          cancel_at_period_end: boolean | null
+          canceled_at: string | null
+          created_at: string | null
+          current_period_end: string
+          current_period_start: string
+          id: string
+          metadata: Json | null
+          organization_id: string | null
+          payment_method:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          plan_id: string | null
+          status: Database["public"]["Enums"]["subscription_status"]
+          stripe_customer_id: string | null
+          stripe_subscription_id: string | null
+          trial_end: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          billing_cycle?: string | null
+          cancel_at_period_end?: boolean | null
+          canceled_at?: string | null
+          created_at?: string | null
+          current_period_end: string
+          current_period_start?: string
+          id?: string
+          metadata?: Json | null
+          organization_id?: string | null
+          payment_method?:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          plan_id?: string | null
+          status?: Database["public"]["Enums"]["subscription_status"]
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          trial_end?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          billing_cycle?: string | null
+          cancel_at_period_end?: boolean | null
+          canceled_at?: string | null
+          created_at?: string | null
+          current_period_end?: string
+          current_period_start?: string
+          id?: string
+          metadata?: Json | null
+          organization_id?: string | null
+          payment_method?:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          plan_id?: string | null
+          status?: Database["public"]["Enums"]["subscription_status"]
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          trial_end?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_subscriptions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_wallets: {
         Row: {
           chain_id: number
@@ -1732,6 +2628,113 @@ export type Database = {
             referencedColumns: ["user_id"]
           },
         ]
+      }
+      wallet_transactions: {
+        Row: {
+          amount: number
+          balance_after: number
+          created_at: string | null
+          currency: string
+          description: string | null
+          external_tx_id: string | null
+          id: string
+          metadata: Json | null
+          payment_method:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          reference_id: string | null
+          reference_type: string | null
+          type: string
+          user_id: string
+          wallet_id: string
+        }
+        Insert: {
+          amount: number
+          balance_after: number
+          created_at?: string | null
+          currency?: string
+          description?: string | null
+          external_tx_id?: string | null
+          id?: string
+          metadata?: Json | null
+          payment_method?:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          reference_id?: string | null
+          reference_type?: string | null
+          type: string
+          user_id: string
+          wallet_id: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number
+          created_at?: string | null
+          currency?: string
+          description?: string | null
+          external_tx_id?: string | null
+          id?: string
+          metadata?: Json | null
+          payment_method?:
+            | Database["public"]["Enums"]["payment_method_type"]
+            | null
+          reference_id?: string | null
+          reference_type?: string | null
+          type?: string
+          user_id?: string
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_transactions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wallets: {
+        Row: {
+          balance: number
+          created_at: string | null
+          currency: string
+          frozen_reason: string | null
+          id: string
+          is_frozen: boolean | null
+          reserved: number
+          total_deposited: number | null
+          total_withdrawn: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          balance?: number
+          created_at?: string | null
+          currency?: string
+          frozen_reason?: string | null
+          id?: string
+          is_frozen?: boolean | null
+          reserved?: number
+          total_deposited?: number | null
+          total_withdrawn?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          created_at?: string | null
+          currency?: string
+          frozen_reason?: string | null
+          id?: string
+          is_frozen?: boolean | null
+          reserved?: number
+          total_deposited?: number | null
+          total_withdrawn?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
     }
     Views: {
@@ -1834,6 +2837,7 @@ export type Database = {
         Args: { p_reason?: string; p_withdrawal_id: string }
         Returns: Json
       }
+      generate_invoice_number: { Args: never; Returns: string }
       get_audit_logs: {
         Args: {
           p_action_filter?: string
@@ -2011,6 +3015,40 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "moderator" | "premium" | "user"
+      contract_status:
+        | "draft"
+        | "pending_signature"
+        | "active"
+        | "expired"
+        | "terminated"
+        | "renewed"
+      contract_type:
+        | "software_development"
+        | "investor"
+        | "partner"
+        | "user_agreement"
+        | "admin_executive"
+      invoice_status:
+        | "draft"
+        | "pending"
+        | "paid"
+        | "overdue"
+        | "canceled"
+        | "refunded"
+      payment_method_type: "stripe" | "crypto" | "bank_transfer"
+      payout_status:
+        | "pending"
+        | "processing"
+        | "completed"
+        | "failed"
+        | "canceled"
+      subscription_status:
+        | "active"
+        | "canceled"
+        | "past_due"
+        | "trialing"
+        | "paused"
+      subscription_tier: "free" | "starter" | "pro" | "enterprise"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2139,6 +3177,45 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "moderator", "premium", "user"],
+      contract_status: [
+        "draft",
+        "pending_signature",
+        "active",
+        "expired",
+        "terminated",
+        "renewed",
+      ],
+      contract_type: [
+        "software_development",
+        "investor",
+        "partner",
+        "user_agreement",
+        "admin_executive",
+      ],
+      invoice_status: [
+        "draft",
+        "pending",
+        "paid",
+        "overdue",
+        "canceled",
+        "refunded",
+      ],
+      payment_method_type: ["stripe", "crypto", "bank_transfer"],
+      payout_status: [
+        "pending",
+        "processing",
+        "completed",
+        "failed",
+        "canceled",
+      ],
+      subscription_status: [
+        "active",
+        "canceled",
+        "past_due",
+        "trialing",
+        "paused",
+      ],
+      subscription_tier: ["free", "starter", "pro", "enterprise"],
     },
   },
 } as const
