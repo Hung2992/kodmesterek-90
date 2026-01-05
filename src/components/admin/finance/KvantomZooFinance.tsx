@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -20,11 +21,24 @@ import {
   Shield,
   Activity,
   FileText,
-  Mail
+  Mail,
+  ArrowRightLeft,
+  Plug,
+  Handshake,
+  BarChart3,
+  RotateCcw
 } from "lucide-react";
 import { format, startOfMonth, endOfMonth } from "date-fns";
 import { hu } from "date-fns/locale";
 import { KvantomZooChart } from "./components/KvantomZooChart";
+import { 
+  PaymentProcessing, 
+  SecurityCompliance, 
+  IntegrationsPanel, 
+  PartnerNetwork, 
+  AnalyticsDashboard, 
+  InvoicingChargeback 
+} from "./kvantom-zoo";
 
 interface Transaction {
   id: string;
@@ -266,7 +280,7 @@ export function KvantomZooFinance() {
             <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               Kvantom-Zoo Finance
             </h2>
-            <p className="text-muted-foreground text-sm">Belső pénzügyi rendszer</p>
+            <p className="text-muted-foreground text-sm">Enterprise pénzügyi platform</p>
           </div>
         </div>
         
@@ -377,138 +391,205 @@ export function KvantomZooFinance() {
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="border-purple-500/20 bg-gradient-to-br from-purple-500/10 to-transparent">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <DollarSign className="h-4 w-4" />
-              Egyenleg
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-2xl font-bold text-purple-400">
-              {balance.toLocaleString("hu-HU")} Ft
-            </p>
-          </CardContent>
-        </Card>
+      {/* Main Tabs - Enterprise Modules */}
+      <Tabs defaultValue="overview" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-7 h-auto p-1">
+          <TabsTrigger value="overview" className="flex flex-col gap-1 py-3">
+            <Zap className="h-4 w-4" />
+            <span className="text-xs">Áttekintés</span>
+          </TabsTrigger>
+          <TabsTrigger value="payments" className="flex flex-col gap-1 py-3">
+            <ArrowRightLeft className="h-4 w-4" />
+            <span className="text-xs">Fizetések</span>
+          </TabsTrigger>
+          <TabsTrigger value="security" className="flex flex-col gap-1 py-3">
+            <Shield className="h-4 w-4" />
+            <span className="text-xs">Compliance</span>
+          </TabsTrigger>
+          <TabsTrigger value="integrations" className="flex flex-col gap-1 py-3">
+            <Plug className="h-4 w-4" />
+            <span className="text-xs">Integrációk</span>
+          </TabsTrigger>
+          <TabsTrigger value="partners" className="flex flex-col gap-1 py-3">
+            <Handshake className="h-4 w-4" />
+            <span className="text-xs">Partnerek</span>
+          </TabsTrigger>
+          <TabsTrigger value="analytics" className="flex flex-col gap-1 py-3">
+            <BarChart3 className="h-4 w-4" />
+            <span className="text-xs">Analytics</span>
+          </TabsTrigger>
+          <TabsTrigger value="invoicing" className="flex flex-col gap-1 py-3">
+            <RotateCcw className="h-4 w-4" />
+            <span className="text-xs">Számlázás</span>
+          </TabsTrigger>
+        </TabsList>
 
-        <Card className="border-green-500/20 bg-gradient-to-br from-green-500/10 to-transparent">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-green-500" />
-              Összes bevétel
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-2xl font-bold text-green-400">
-              +{totalIncome.toLocaleString("hu-HU")} Ft
-            </p>
-          </CardContent>
-        </Card>
+        {/* Overview Tab */}
+        <TabsContent value="overview" className="space-y-6">
+          {/* Stats Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <Card className="border-purple-500/20 bg-gradient-to-br from-purple-500/10 to-transparent">
+              <CardHeader className="pb-2">
+                <CardDescription className="flex items-center gap-2">
+                  <DollarSign className="h-4 w-4" />
+                  Egyenleg
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold text-purple-400">
+                  {balance.toLocaleString("hu-HU")} Ft
+                </p>
+              </CardContent>
+            </Card>
 
-        <Card className="border-red-500/20 bg-gradient-to-br from-red-500/10 to-transparent">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <TrendingDown className="h-4 w-4 text-red-500" />
-              Összes kiadás
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-2xl font-bold text-red-400">
-              -{totalExpense.toLocaleString("hu-HU")} Ft
-            </p>
-          </CardContent>
-        </Card>
+            <Card className="border-green-500/20 bg-gradient-to-br from-green-500/10 to-transparent">
+              <CardHeader className="pb-2">
+                <CardDescription className="flex items-center gap-2">
+                  <TrendingUp className="h-4 w-4 text-green-500" />
+                  Összes bevétel
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold text-green-400">
+                  +{totalIncome.toLocaleString("hu-HU")} Ft
+                </p>
+              </CardContent>
+            </Card>
 
-        <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-transparent">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <Activity className="h-4 w-4 text-blue-500" />
-              Havi tranzakciók
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-2xl font-bold text-blue-400">
-              {thisMonthTransactions.length} db
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+            <Card className="border-red-500/20 bg-gradient-to-br from-red-500/10 to-transparent">
+              <CardHeader className="pb-2">
+                <CardDescription className="flex items-center gap-2">
+                  <TrendingDown className="h-4 w-4 text-red-500" />
+                  Összes kiadás
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold text-red-400">
+                  -{totalExpense.toLocaleString("hu-HU")} Ft
+                </p>
+              </CardContent>
+            </Card>
 
-      {/* Monthly Chart */}
-      <KvantomZooChart transactions={transactions} />
+            <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-transparent">
+              <CardHeader className="pb-2">
+                <CardDescription className="flex items-center gap-2">
+                  <Activity className="h-4 w-4 text-blue-500" />
+                  Havi tranzakciók
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold text-blue-400">
+                  {thisMonthTransactions.length} db
+                </p>
+              </CardContent>
+            </Card>
+          </div>
 
-      {/* System Status */}
-      <Card className="border-purple-500/20">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Shield className="h-5 w-5 text-purple-500" />
-            Rendszer állapot
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="flex items-center gap-4">
-          <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
-            ● Aktív
-          </Badge>
-          <span className="text-muted-foreground text-sm">
-            Kvantom-Zoo Finance v1.0 • Belső rendszer • Biztonságos
-          </span>
-        </CardContent>
-      </Card>
+          {/* Monthly Chart */}
+          <KvantomZooChart transactions={transactions} />
 
-      {/* Transactions Table */}
-      <Card className="border-purple-500/20">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CreditCard className="h-5 w-5 text-purple-500" />
-            Tranzakciók
-          </CardTitle>
-          <CardDescription>Legutóbbi pénzmozgások</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <div className="text-center py-8 text-muted-foreground">Betöltés...</div>
-          ) : transactions.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              Még nincs tranzakció. Kattints az "Új tranzakció" gombra!
-            </div>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Dátum</TableHead>
-                  <TableHead>Leírás</TableHead>
-                  <TableHead>Összeg</TableHead>
-                  <TableHead>Státusz</TableHead>
-                  <TableHead>ID</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {transactions.slice(0, 20).map((tx) => (
-                  <TableRow key={tx.id}>
-                    <TableCell className="text-muted-foreground">
-                      {format(new Date(tx.created_at), "yyyy.MM.dd HH:mm", { locale: hu })}
-                    </TableCell>
-                    <TableCell>{tx.tier || "Tranzakció"}</TableCell>
-                    <TableCell className={tx.amount >= 0 ? "text-green-400" : "text-red-400"}>
-                      {tx.amount >= 0 ? "+" : ""}{tx.amount.toLocaleString("hu-HU")} {tx.currency}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={tx.status === "completed" ? "default" : "secondary"} className="bg-green-500/20 text-green-400">
-                        {tx.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground font-mono">
-                      {tx.stripe_payment_intent_id?.slice(0, 15)}...
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </CardContent>
-      </Card>
+          {/* System Status */}
+          <Card className="border-purple-500/20">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <Shield className="h-5 w-5 text-purple-500" />
+                Rendszer állapot
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-center gap-4">
+              <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
+                ● Aktív
+              </Badge>
+              <span className="text-muted-foreground text-sm">
+                Kvantom-Zoo Finance v2.0 • Enterprise Platform • PCI-DSS Compliant
+              </span>
+            </CardContent>
+          </Card>
+
+          {/* Transactions Table */}
+          <Card className="border-purple-500/20">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CreditCard className="h-5 w-5 text-purple-500" />
+                Tranzakciók
+              </CardTitle>
+              <CardDescription>Legutóbbi pénzmozgások</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <div className="text-center py-8 text-muted-foreground">Betöltés...</div>
+              ) : transactions.length === 0 ? (
+                <div className="text-center py-8 text-muted-foreground">
+                  Még nincs tranzakció. Kattints az "Új tranzakció" gombra!
+                </div>
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Dátum</TableHead>
+                      <TableHead>Leírás</TableHead>
+                      <TableHead>Összeg</TableHead>
+                      <TableHead>Státusz</TableHead>
+                      <TableHead>ID</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {transactions.slice(0, 20).map((tx) => (
+                      <TableRow key={tx.id}>
+                        <TableCell className="text-muted-foreground">
+                          {format(new Date(tx.created_at), "yyyy.MM.dd HH:mm", { locale: hu })}
+                        </TableCell>
+                        <TableCell>{tx.tier || "Tranzakció"}</TableCell>
+                        <TableCell className={tx.amount >= 0 ? "text-green-400" : "text-red-400"}>
+                          {tx.amount >= 0 ? "+" : ""}{tx.amount.toLocaleString("hu-HU")} {tx.currency}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={tx.status === "completed" ? "default" : "secondary"} className="bg-green-500/20 text-green-400">
+                            {tx.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs text-muted-foreground font-mono">
+                          {tx.stripe_payment_intent_id?.slice(0, 15)}...
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Payment Processing Tab */}
+        <TabsContent value="payments">
+          <PaymentProcessing />
+        </TabsContent>
+
+        {/* Security & Compliance Tab */}
+        <TabsContent value="security">
+          <SecurityCompliance />
+        </TabsContent>
+
+        {/* Integrations Tab */}
+        <TabsContent value="integrations">
+          <IntegrationsPanel />
+        </TabsContent>
+
+        {/* Partner Network Tab */}
+        <TabsContent value="partners">
+          <PartnerNetwork />
+        </TabsContent>
+
+        {/* Analytics Dashboard Tab */}
+        <TabsContent value="analytics">
+          <AnalyticsDashboard transactions={transactions} />
+        </TabsContent>
+
+        {/* Invoicing & Chargeback Tab */}
+        <TabsContent value="invoicing">
+          <InvoicingChargeback />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
