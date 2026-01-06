@@ -1,0 +1,69 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1a1a2e', 'primaryTextColor': '#fff', 'primaryBorderColor': '#6366f1', 'lineColor': '#818cf8', 'secondaryColor': '#312e81', 'tertiaryColor': '#1e1b4b', 'background': '#0f0f23', 'mainBkg': '#1a1a2e', 'nodeBorder': '#6366f1', 'clusterBkg': '#1e1b4b', 'clusterBorder': '#4f46e5', 'titleColor': '#a5b4fc', 'edgeLabelBackground':'#312e81'}}}%%
+
+graph TB
+    subgraph PLATFORM["🏦 KVANTOM-ZOO FINANCE PLATFORM"]
+        direction TB
+        
+        subgraph FRONTEND["📱 FRONTEND LAYER"]
+            UI["🖥️ Admin Dashboard<br/>React 18 + TypeScript + Vite"]
+            TABS["📑 Tab Navigation<br/>7 Enterprise Modules"]
+        end
+        
+        subgraph CORE["⚙️ CORE MODULES"]
+            PM["💳 Payment Processing<br/>━━━━━━━━━━━━━━━━<br/>• Card/Bank/Wallet<br/>• Checkout Sessions<br/>• Real-time Status"]
+            SC["🔐 Security & Compliance<br/>━━━━━━━━━━━━━━━━<br/>• PCI-DSS / PCI-SAQ<br/>• GDPR / ISO 27001<br/>• Audit & RBAC"]
+            AD["📊 Analytics Dashboard<br/>━━━━━━━━━━━━━━━━<br/>• Real-time Monitor<br/>• Predictive AI<br/>• KPI Tracking"]
+        end
+        
+        subgraph BUSINESS["💼 BUSINESS MODULES"]
+            INT["🔗 Integrations<br/>━━━━━━━━━━━━━━━━<br/>• ERP: SAP, NAV<br/>• CRM: Salesforce<br/>• Accounting APIs"]
+            PN["🤝 Partner Network<br/>━━━━━━━━━━━━━━━━<br/>• Acquirers<br/>• Banks & PSPs<br/>• Volume Tracking"]
+            IC["🧾 Invoicing & Chargeback<br/>━━━━━━━━━━━━━━━━<br/>• Invoice Management<br/>• Refunds & Disputes<br/>• Auto-reconciliation"]
+        end
+        
+        subgraph BACKEND["🔧 BACKEND SERVICES"]
+            EF["⚡ Supabase Edge Functions<br/>━━━━━━━━━━━━━━━━<br/>• Monthly Reports<br/>• Webhook Handlers<br/>• Email Service"]
+            DB[("🗄️ PostgreSQL Database<br/>━━━━━━━━━━━━━━━━<br/>• Payments<br/>• Export History<br/>• Audit Logs")]
+            ST["📁 Supabase Storage<br/>━━━━━━━━━━━━━━━━<br/>• PDF Reports<br/>• Signed URLs<br/>• 7-day Access"]
+        end
+        
+        subgraph EXTERNAL["🌐 EXTERNAL SERVICES"]
+            STRIPE["💰 Stripe<br/>Payment Gateway"]
+            SLACK["📢 Slack<br/>Notifications"]
+            EMAIL["📧 Resend<br/>Email Delivery"]
+        end
+    end
+    
+    %% Connections
+    UI --> TABS
+    TABS --> PM & SC & AD & INT & PN & IC
+    
+    PM --> DB
+    SC --> DB
+    AD --> DB
+    IC --> DB
+    
+    PM <--> STRIPE
+    EF --> EMAIL
+    EF --> SLACK
+    EF --> ST
+    EF --> DB
+    
+    INT -.->|"Sync Data"| DB
+    PN -.->|"Volume Analytics"| AD
+    IC -.->|"Transaction Ref"| PM
+
+    %% Styling
+    classDef frontend fill:#4f46e5,stroke:#818cf8,color:#fff
+    classDef core fill:#7c3aed,stroke:#a78bfa,color:#fff
+    classDef business fill:#2563eb,stroke:#60a5fa,color:#fff
+    classDef backend fill:#0891b2,stroke:#22d3ee,color:#fff
+    classDef external fill:#059669,stroke:#34d399,color:#fff
+    classDef database fill:#ea580c,stroke:#fb923c,color:#fff
+    
+    class UI,TABS frontend
+    class PM,SC,AD core
+    class INT,PN,IC business
+    class EF,ST backend
+    class DB database
+    class STRIPE,SLACK,EMAIL external
