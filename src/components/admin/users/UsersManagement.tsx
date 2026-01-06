@@ -22,8 +22,8 @@ const sampleUsers: User[] = [
     company: 'QM.AI Kft.',
     position: 'Ügyvezető',
     address: 'Budapest, Példa utca 1.',
-    lastActive: '2023-06-14',
-    createdAt: '2023-01-10'
+    lastActive: '2026-01-05',
+    createdAt: '2025-08-10'
   },
   { 
     id: '2', 
@@ -35,8 +35,8 @@ const sampleUsers: User[] = [
     company: 'QM.AI Kft.',
     position: 'Pénzügyi vezető',
     address: 'Budapest, Példa utca 2.',
-    lastActive: '2023-06-12',
-    createdAt: '2023-01-15'
+    lastActive: '2026-01-04',
+    createdAt: '2025-09-15'
   },
   { 
     id: '3', 
@@ -48,8 +48,8 @@ const sampleUsers: User[] = [
     company: 'QM.AI Kft.',
     position: 'Jogtanácsos',
     address: 'Budapest, Példa utca 3.',
-    lastActive: '2023-06-10',
-    createdAt: '2023-02-01'
+    lastActive: '2026-01-03',
+    createdAt: '2025-10-01'
   },
   { 
     id: '4', 
@@ -58,11 +58,11 @@ const sampleUsers: User[] = [
     role: 'user', 
     status: 'inactive',
     phoneNumber: '+36 20 111 2222',
-    company: 'Partnerválallat Kft.',
+    company: 'Partnervállalat Kft.',
     position: 'Menedzser',
     address: 'Budapest, Másik utca 10.',
-    lastActive: '2023-05-22',
-    createdAt: '2023-03-05'
+    lastActive: '2025-12-22',
+    createdAt: '2025-11-05'
   },
   { 
     id: '5', 
@@ -71,8 +71,8 @@ const sampleUsers: User[] = [
     role: 'user', 
     status: 'pending',
     company: 'Külső Kft.',
-    lastActive: '2023-06-13',
-    createdAt: '2023-06-01'
+    lastActive: '2026-01-06',
+    createdAt: '2025-12-20'
   },
 ];
 

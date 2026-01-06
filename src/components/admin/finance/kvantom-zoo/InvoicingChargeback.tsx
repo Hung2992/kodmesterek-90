@@ -54,19 +54,19 @@ interface Chargeback {
 }
 
 const mockInvoices: Invoice[] = [
-  { id: "inv_001", number: "KZ-2024-0001", customerName: "Tech Solutions Kft.", amount: 450000, currency: "HUF", status: "paid", dueDate: new Date("2024-10-01"), createdAt: new Date("2024-09-15") },
-  { id: "inv_002", number: "KZ-2024-0002", customerName: "Digital Agency Zrt.", amount: 320000, currency: "HUF", status: "sent", dueDate: new Date("2024-10-20"), createdAt: new Date("2024-10-05") },
-  { id: "inv_003", number: "KZ-2024-0003", customerName: "Startup Hub", amount: 180000, currency: "HUF", status: "overdue", dueDate: new Date("2024-10-10"), createdAt: new Date("2024-09-25") },
+  { id: "inv_001", number: "KZ-2026-0001", customerName: "Tech Solutions Kft.", amount: 450000, currency: "HUF", status: "paid", dueDate: new Date("2026-01-15"), createdAt: new Date("2025-12-20") },
+  { id: "inv_002", number: "KZ-2026-0002", customerName: "Digital Agency Zrt.", amount: 320000, currency: "HUF", status: "sent", dueDate: new Date("2026-01-25"), createdAt: new Date("2026-01-05") },
+  { id: "inv_003", number: "KZ-2026-0003", customerName: "Startup Hub", amount: 180000, currency: "HUF", status: "overdue", dueDate: new Date("2026-01-03"), createdAt: new Date("2025-12-18") },
 ];
 
 const mockRefunds: Refund[] = [
-  { id: "ref_001", originalPaymentId: "pay_123", amount: 50000, currency: "HUF", reason: "Szolgáltatás lemondás", status: "processed", requestedAt: new Date("2024-10-10") },
-  { id: "ref_002", originalPaymentId: "pay_456", amount: 25000, currency: "HUF", reason: "Dupla terhelés", status: "pending", requestedAt: new Date("2024-10-14") },
+  { id: "ref_001", originalPaymentId: "pay_123", amount: 50000, currency: "HUF", reason: "Szolgáltatás lemondás", status: "processed", requestedAt: new Date("2026-01-02") },
+  { id: "ref_002", originalPaymentId: "pay_456", amount: 25000, currency: "HUF", reason: "Dupla terhelés", status: "pending", requestedAt: new Date("2026-01-05") },
 ];
 
 const mockChargebacks: Chargeback[] = [
-  { id: "cb_001", paymentId: "pay_789", amount: 85000, currency: "HUF", reason: "Unauthorized transaction", status: "under_review", deadline: new Date("2024-10-25"), createdAt: new Date("2024-10-12") },
-  { id: "cb_002", paymentId: "pay_012", amount: 42000, currency: "HUF", reason: "Product not received", status: "won", deadline: new Date("2024-10-15"), createdAt: new Date("2024-10-01") },
+  { id: "cb_001", paymentId: "pay_789", amount: 85000, currency: "HUF", reason: "Unauthorized transaction", status: "under_review", deadline: new Date("2026-01-20"), createdAt: new Date("2026-01-04") },
+  { id: "cb_002", paymentId: "pay_012", amount: 42000, currency: "HUF", reason: "Product not received", status: "won", deadline: new Date("2026-01-10"), createdAt: new Date("2025-12-28") },
 ];
 
 export function InvoicingChargeback() {

@@ -37,11 +37,11 @@ interface AnalyticsDashboardProps {
   transactions: Transaction[];
 }
 
-// Mock predictive data
+// Mock predictive data - 2026 Q1 előrejelzés
 const predictiveData = [
-  { month: "Nov", actual: null, predicted: 2800000 },
-  { month: "Dec", actual: null, predicted: 3200000 },
-  { month: "Jan", actual: null, predicted: 3500000 },
+  { month: "Feb 2026", actual: null, predicted: 3200000 },
+  { month: "Már 2026", actual: null, predicted: 3500000 },
+  { month: "Ápr 2026", actual: null, predicted: 3800000 },
 ];
 
 const insights = [
@@ -53,12 +53,12 @@ const insights = [
 const COLORS = ['#22c55e', '#ef4444', '#a855f7', '#3b82f6', '#f59e0b'];
 
 export function AnalyticsDashboard({ transactions }: AnalyticsDashboardProps) {
-  // Generate historical data
+  // Generate historical data - 2025 H2 + 2026 Jan
   const historicalData = useMemo(() => {
-    const months = ['Máj', 'Jún', 'Júl', 'Aug', 'Szep', 'Okt'];
+    const months = ['Aug 2025', 'Szep 2025', 'Okt 2025', 'Nov 2025', 'Dec 2025', 'Jan 2026'];
     return months.map((month, i) => ({
       month,
-      actual: 1500000 + Math.random() * 1500000,
+      actual: 1800000 + Math.random() * 1500000 + (i * 150000),
       predicted: null as number | null
     }));
   }, []);

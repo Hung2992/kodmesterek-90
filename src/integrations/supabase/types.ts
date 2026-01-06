@@ -3028,6 +3028,8 @@ export type Database = {
         | "partner"
         | "user_agreement"
         | "admin_executive"
+        | "international_partner"
+        | "founder"
       invoice_status:
         | "draft"
         | "pending"
@@ -3191,6 +3193,8 @@ export const Constants = {
         "partner",
         "user_agreement",
         "admin_executive",
+        "international_partner",
+        "founder",
       ],
       invoice_status: [
         "draft",
