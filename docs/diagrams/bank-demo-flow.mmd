@@ -1,0 +1,67 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e3a5f', 'primaryTextColor': '#fff', 'primaryBorderColor': '#3b82f6', 'lineColor': '#64748b', 'secondaryColor': '#0f172a', 'tertiaryColor': '#f1f5f9'}}}%%
+
+flowchart TB
+    subgraph S1["🖥️ Scene 1: Executive Dashboard"]
+        D1[/"Real-Time Transaction Feed"/]
+        D2["📊 Risk Heatmap"]
+        D3["💰 Liquidity Forecast"]
+        D4["⚠️ Active Alerts: 3"]
+    end
+
+    subgraph S2["🔍 Scene 2: Transaction Analysis"]
+        T1["Transaction #TX-2024-0892"]
+        T2["Amount: €45,000"]
+        T3["Risk Score: 0.92 🔴 HIGH"]
+        T4["AI Confidence: 94%"]
+    end
+
+    subgraph S3["🧠 Scene 3: Explainability Panel"]
+        E1["Why flagged?"]
+        E2["• Unusual amount (+340%)"]
+        E3["• New recipient country"]
+        E4["• Time anomaly (3:42 AM)"]
+        E5["GDPR Art. 22 Compliant ✅"]
+    end
+
+    subgraph S4["✅ Scene 4: Approval Workflow"]
+        A1{"Risk Level: HIGH"}
+        A2["Required Approvers:"]
+        A3["👤 DS Lead"]
+        A4["👤 Compliance Officer"]
+        A5["Decision Logged"]
+    end
+
+    subgraph S5["🔄 Scene 5: Actions"]
+        AC1(["✅ Approve"])
+        AC2(["❌ Reject"])
+        AC3(["⬆️ Escalate"])
+    end
+
+    subgraph S6["🚨 Scene 6: Incident Response"]
+        I1["Model Performance Alert"]
+        I2["Accuracy dropped: 97% → 89%"]
+        I3["🔙 One-Click Rollback"]
+        I4["Previous Model v2.3.1 Restored"]
+    end
+
+    subgraph S7["📋 Scene 7: Audit Trail"]
+        AU1["Full Decision History"]
+        AU2["Export to PDF"]
+        AU3["7-Day Signed URL"]
+        AU4["Regulator-Ready Report"]
+    end
+
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+
+    style S1 fill:#1e3a5f,stroke:#3b82f6,color:#fff
+    style S2 fill:#0f172a,stroke:#f59e0b,color:#fff
+    style S3 fill:#1e3a5f,stroke:#10b981,color:#fff
+    style S4 fill:#0f172a,stroke:#8b5cf6,color:#fff
+    style S5 fill:#1e3a5f,stroke:#3b82f6,color:#fff
+    style S6 fill:#7f1d1d,stroke:#ef4444,color:#fff
+    style S7 fill:#0f172a,stroke:#06b6d4,color:#fff
