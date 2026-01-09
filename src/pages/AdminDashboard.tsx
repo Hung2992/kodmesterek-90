@@ -13,11 +13,16 @@ import { PdfExportPanel } from '@/components/admin/pdf-export';
 import { LicenseAdminPanel } from '@/components/license-admin/LicenseAdminPanel';
 import { SubscribersManagement, PaymentsManagement } from '@/components/admin/subscriptions';
 import { WalletBalanceCard } from '@/components/web3/WalletBalanceCard';
+import { AIGovernancePanel, SecurityDashboard, QuantumAnalytics } from '@/components/admin/quantum';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 /**
- * AdminDashboard - Admin felület kezelőpultja
- * Rendszeradminisztrátorok számára biztosít hozzáférést a felhasználói adatokhoz, 
- * pénzügyi tranzakciókhoz, szerződésekhez, PDF exportáláshoz és rendszerbeállításokhoz.
+ * AdminDashboard - Enterprise Admin Panel
+ * Kvantom szoftver teljes adminisztrációs felülete:
+ * - AI Governance (model management, approvals, audit)
+ * - Security Dashboard (threats, compliance, incidents)
+ * - Quantum Analytics (predictions, risk scoring, anomaly detection)
+ * - Plus minden meglévő modul
  */
 const AdminDashboard = () => {
   return (
@@ -29,8 +34,8 @@ const AdminDashboard = () => {
           <div className="container mx-auto py-6 space-y-6">
             <div className="flex items-start justify-between mb-6">
               <div>
-                <h1 className="text-3xl font-bold mb-1">Admin Vezérlőpult</h1>
-                <p className="text-muted-foreground">Rendszeradminisztráció és felügyelet</p>
+                <h1 className="text-3xl font-bold mb-1">Kvantom Admin Panel</h1>
+                <p className="text-muted-foreground">Enterprise rendszeradminisztráció és felügyelet</p>
               </div>
               <div className="w-80">
                 <WalletBalanceCard compact />
@@ -38,21 +43,39 @@ const AdminDashboard = () => {
             </div>
             
             <Tabs defaultValue="overview" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-10">
-                <TabsTrigger value="overview">Áttekintés</TabsTrigger>
-                <TabsTrigger value="kvantom-zoo">Kvantom-Zoo</TabsTrigger>
-                <TabsTrigger value="users">Felhasználók</TabsTrigger>
-                <TabsTrigger value="subscribers">Előfizetők</TabsTrigger>
-                <TabsTrigger value="payments">Fizetések</TabsTrigger>
-                <TabsTrigger value="license">Licencek</TabsTrigger>
-                <TabsTrigger value="finance">Pénzügyek</TabsTrigger>
-                <TabsTrigger value="pdf">PDF Export</TabsTrigger>
-                <TabsTrigger value="contracts">Szerződések</TabsTrigger>
-                <TabsTrigger value="settings">Beállítások</TabsTrigger>
-              </TabsList>
+              <ScrollArea className="w-full whitespace-nowrap">
+                <TabsList className="inline-flex w-max">
+                  <TabsTrigger value="overview">Áttekintés</TabsTrigger>
+                  <TabsTrigger value="ai-governance" className="text-purple-700">🧠 AI Governance</TabsTrigger>
+                  <TabsTrigger value="security" className="text-red-700">🛡️ Security</TabsTrigger>
+                  <TabsTrigger value="quantum-analytics" className="text-blue-700">📊 Analytics</TabsTrigger>
+                  <TabsTrigger value="kvantom-zoo">Kvantom-Zoo</TabsTrigger>
+                  <TabsTrigger value="users">Felhasználók</TabsTrigger>
+                  <TabsTrigger value="subscribers">Előfizetők</TabsTrigger>
+                  <TabsTrigger value="payments">Fizetések</TabsTrigger>
+                  <TabsTrigger value="license">Licencek</TabsTrigger>
+                  <TabsTrigger value="finance">Pénzügyek</TabsTrigger>
+                  <TabsTrigger value="pdf">PDF Export</TabsTrigger>
+                  <TabsTrigger value="contracts">Szerződések</TabsTrigger>
+                  <TabsTrigger value="settings">Beállítások</TabsTrigger>
+                </TabsList>
+                <ScrollBar orientation="horizontal" />
+              </ScrollArea>
               
               <TabsContent value="overview" className="space-y-6">
                 <AdminOverview />
+              </TabsContent>
+
+              <TabsContent value="ai-governance" className="space-y-6">
+                <AIGovernancePanel />
+              </TabsContent>
+
+              <TabsContent value="security" className="space-y-6">
+                <SecurityDashboard />
+              </TabsContent>
+
+              <TabsContent value="quantum-analytics" className="space-y-6">
+                <QuantumAnalytics />
               </TabsContent>
 
               <TabsContent value="kvantom-zoo" className="space-y-6">
