@@ -14,7 +14,7 @@ import { LicenseAdminPanel } from '@/components/license-admin/LicenseAdminPanel'
 import { SubscribersManagement, PaymentsManagement } from '@/components/admin/subscriptions';
 import { WalletBalanceCard } from '@/components/web3/WalletBalanceCard';
 import { AIGovernancePanel, SecurityDashboard, QuantumAnalytics } from '@/components/admin/quantum';
-import { CompanySettingsPanel } from '@/components/admin/company';
+import { CompanySettingsPanel, CompanySetupWizard, AIDashboard } from '@/components/admin/company';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 /**
@@ -46,8 +46,10 @@ const AdminDashboard = () => {
             <Tabs defaultValue="overview" className="space-y-6">
               <ScrollArea className="w-full whitespace-nowrap">
                 <TabsList className="inline-flex w-max">
-                  <TabsTrigger value="overview">Áttekintés</TabsTrigger>
+                <TabsTrigger value="overview">Áttekintés</TabsTrigger>
                   <TabsTrigger value="company" className="text-indigo-700">🏢 Céges adatok</TabsTrigger>
+                  <TabsTrigger value="company-wizard" className="text-emerald-700">🚀 Cég létrehozás</TabsTrigger>
+                  <TabsTrigger value="ai-dashboard" className="text-pink-700">🤖 AI Dashboard</TabsTrigger>
                   <TabsTrigger value="ai-governance" className="text-purple-700">🧠 AI Governance</TabsTrigger>
                   <TabsTrigger value="security" className="text-red-700">🛡️ Security</TabsTrigger>
                   <TabsTrigger value="quantum-analytics" className="text-blue-700">📊 Analytics</TabsTrigger>
@@ -70,6 +72,17 @@ const AdminDashboard = () => {
 
               <TabsContent value="company" className="space-y-6">
                 <CompanySettingsPanel />
+              </TabsContent>
+
+              <TabsContent value="company-wizard" className="space-y-6">
+                <CompanySetupWizard 
+                  onComplete={(data) => console.log('Company created:', data)}
+                  onCancel={() => console.log('Cancelled')}
+                />
+              </TabsContent>
+
+              <TabsContent value="ai-dashboard" className="space-y-6">
+                <AIDashboard />
               </TabsContent>
 
               <TabsContent value="ai-governance" className="space-y-6">
