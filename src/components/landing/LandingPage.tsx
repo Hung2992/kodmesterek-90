@@ -62,12 +62,12 @@ export const LandingPage: React.FC = () => {
           <div className="max-w-4xl mx-auto text-center mb-12">
             <h1 className="text-4xl font-bold mb-6">Mi a Kvantom?</h1>
             <p className="text-xl text-muted-foreground">
-              Cégirányítási szoftver szerepkör alapú hozzáféréssel. 11 különböző munkaterület, 
-              pénzügyek, szerződések, feladatok, affiliate rendszer, Web3 integráció egy helyen.
+              Komplex cégirányítási és pénzügyi platform. Szerepkörök, szerződések, fizetések, 
+              affiliate rendszer, szervezetek kezelése, Web3 integráció, staking, NFT tagság - egy helyen.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Mit TUD */}
             <Card className="border-green-200 bg-green-50/50">
               <CardHeader>
@@ -77,32 +77,56 @@ export const LandingPage: React.FC = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
-                <p className="font-semibold">Szerepkörök (11 db):</p>
+                <p className="font-semibold">👥 Felhasználók & Szerepkörök (11 db):</p>
                 <p>✓ Super Admin, Admin, Moderátor, HR Manager</p>
                 <p>✓ Könyvelő, Jogász, Marketing, Partner</p>
                 <p>✓ Befektető, Tanácsadó, Kapcsolattartó</p>
+                <p>✓ Felhasználói profilok XP rendszerrel, szintekkel, jelvényekkel</p>
+                <p>✓ Napi streak, heti/havi XP követés</p>
                 
-                <p className="font-semibold pt-3">Pénzügyek:</p>
-                <p>✓ Tranzakciók nyilvántartása</p>
-                <p>✓ Számlázás és fizetések (Stripe, PayPal)</p>
-                <p>✓ Kifizetések kezelése</p>
-                <p>✓ Pénzügyi riportok</p>
+                <p className="font-semibold pt-3">🏢 Szervezetek:</p>
+                <p>✓ Multi-tenant: több szervezet, egyéni branding</p>
+                <p>✓ Saját domain, logó, színek szervezetenként</p>
+                <p>✓ Szervezeti tagok meghívása, szerepkörök</p>
                 
-                <p className="font-semibold pt-3">Szerződések:</p>
-                <p>✓ Szerződés sablonok</p>
-                <p>✓ Digitális aláírás</p>
+                <p className="font-semibold pt-3">💰 Pénzügyek:</p>
+                <p>✓ Fiat tranzakciók (befizetés, kifizetés, egyenleg)</p>
+                <p>✓ Kripto tranzakciók (wallet, chain_id, gas)</p>
+                <p>✓ Stripe & PayPal fizetés (checkout, webhook)</p>
+                <p>✓ Számlák, kifizetések, jutalékok kezelése</p>
+                <p>✓ Fiat ledger (pénzmozgások naplója)</p>
+                <p>✓ Fizetési riasztások</p>
+                
+                <p className="font-semibold pt-3">📄 Szerződések:</p>
+                <p>✓ Szerződés sablonok változókkal</p>
+                <p>✓ Digitális aláírás (IP, user agent, hash)</p>
+                <p>✓ Verziókövetés, változás összefoglaló</p>
                 <p>✓ Lejárati figyelmeztetések</p>
-                <p>✓ Verziókövetés</p>
+                <p>✓ Szerződés típusok (NDA, szolgáltatási, stb.)</p>
                 
-                <p className="font-semibold pt-3">Egyéb:</p>
-                <p>✓ Affiliate/partner program</p>
-                <p>✓ Web3 wallet integráció</p>
-                <p>✓ NFT tagság rendszer</p>
-                <p>✓ Előfizetés kezelés</p>
-                <p>✓ Audit log (ki mit csinált)</p>
-                <p>✓ KYC dokumentumok</p>
-                <p>✓ Naptár és események</p>
-                <p>✓ Teendők kategóriákkal</p>
+                <p className="font-semibold pt-3">🤝 Affiliate / Partner program:</p>
+                <p>✓ Affiliate programok (jutalék %, cookie napok)</p>
+                <p>✓ Referral kódok, konverziók követése</p>
+                <p>✓ Jutalékok számítása, kifizetések</p>
+                <p>✓ Ismétlődő jutalék támogatás</p>
+                
+                <p className="font-semibold pt-3">🔗 Web3 / Kripto:</p>
+                <p>✓ Wallet kezelés (több wallet, több chain)</p>
+                <p>✓ Kripto tranzakciók nyilvántartása</p>
+                <p>✓ NFT tagság rendszer (tier-ek, upgrade)</p>
+                <p>✓ Staking (lock period, APY, rewards)</p>
+                
+                <p className="font-semibold pt-3">📊 Egyéb:</p>
+                <p>✓ Előfizetés kezelés (tervek, Stripe sync)</p>
+                <p>✓ KYC dokumentumok, profilok, tier limitek</p>
+                <p>✓ Audit log (ki mit csinált, mikor)</p>
+                <p>✓ Naptár, események, teendők kategóriákkal</p>
+                <p>✓ AI dokumentumok, javaslatok, elemzések</p>
+                <p>✓ Rate limiting, biztonsági logok</p>
+                <p>✓ Export történet, mentett szűrők</p>
+                <p>✓ Küldetések (missions) XP jutalommal</p>
+                <p>✓ Dokumentáció projektek (GitHub repo elemzés)</p>
+                <p>✓ Promóciós tartalom előzmények</p>
               </CardContent>
             </Card>
 
@@ -115,29 +139,45 @@ export const LandingPage: React.FC = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
-                <p className="font-semibold">Nem helyettesít szakembert:</p>
-                <p>✗ Nem könyvelő - csak nyilvántart</p>
-                <p>✗ Nem ügyvéd - csak tárol szerződéseket</p>
-                <p>✗ Nem HR rendszer - csak alapok</p>
+                <p className="font-semibold">🚫 Nem helyettesít szakembert:</p>
+                <p>✗ Nem könyvelő - nyilvántart, de nem könyvel</p>
+                <p>✗ Nem ügyvéd - tárol szerződéseket, de nem jogi tanács</p>
+                <p>✗ Nem pénzügyi tanácsadó - a kripto döntés a tiéd</p>
                 
-                <p className="font-semibold pt-3">Technikai korlátok:</p>
-                <p>✗ Nincs NAV online számla integráció</p>
-                <p>✗ Nincs Billingo/Számlázz.hu kapcsolat</p>
-                <p>✗ Nincs magyar bankkapcsolat</p>
+                <p className="font-semibold pt-3">🔌 Magyar integrációk (NINCS):</p>
+                <p>✗ Nincs NAV online számla</p>
+                <p>✗ Nincs Billingo / Számlázz.hu</p>
+                <p>✗ Nincs magyar banki API</p>
+                <p>✗ Nincs SZÉP kártya, cafeteria</p>
+                
+                <p className="font-semibold pt-3">💼 HR / Bérszámfejtés (NINCS):</p>
                 <p>✗ Nincs bérszámfejtés</p>
-                <p>✗ Nincs készletkezelés</p>
-                <p>✗ Nincs CRM (ügyfélkezelés)</p>
+                <p>✗ Nincs szabadság kezelés</p>
+                <p>✗ Nincs munkaidő nyilvántartás</p>
+                <p>✗ Nincs teljesítményértékelés</p>
                 
-                <p className="font-semibold pt-3">Amit nem vállalunk:</p>
+                <p className="font-semibold pt-3">📦 Készlet / Webshop (NINCS):</p>
+                <p>✗ Nincs készletkezelés</p>
+                <p>✗ Nincs raktár modul</p>
+                <p>✗ Nincs webshop integráció</p>
+                <p>✗ Nincs szállítás követés</p>
+                
+                <p className="font-semibold pt-3">📞 CRM / Sales (NINCS):</p>
+                <p>✗ Nincs ügyfélkezelés (CRM)</p>
+                <p>✗ Nincs sales pipeline</p>
+                <p>✗ Nincs email marketing</p>
+                <p>✗ Nincs lead tracking</p>
+                
+                <p className="font-semibold pt-3">⚙️ Technikai korlátok:</p>
                 <p>✗ Nem működik offline</p>
                 <p>✗ Nincs mobil app (csak böngésző)</p>
-                <p>✗ Nem skálázódik 1000+ felhasználóra</p>
                 <p>✗ Nincs 24/7 support</p>
+                <p>✗ Web3: csak EVM kompatibilis láncok</p>
                 
-                <p className="font-semibold pt-3">Web3 korlátozások:</p>
-                <p>✗ Csak Ethereum kompatibilis láncok</p>
-                <p>✗ Nem pénzügyi tanácsadás</p>
-                <p>✗ Nem garantált hozam</p>
+                <p className="font-semibold pt-3">⚠️ Amit nem vállalunk:</p>
+                <p>✗ Nem garantálunk hozamot (staking, kripto)</p>
+                <p>✗ Nem vagyunk szabályozottak (crypto)</p>
+                <p>✗ Nem skálázódik 10,000+ felhasználóra</p>
               </CardContent>
             </Card>
           </div>
