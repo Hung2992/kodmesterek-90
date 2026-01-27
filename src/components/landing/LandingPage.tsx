@@ -62,8 +62,8 @@ export const LandingPage: React.FC = () => {
           <div className="max-w-4xl mx-auto text-center mb-12">
             <h1 className="text-4xl font-bold mb-6">Mi a Kvantom?</h1>
             <p className="text-xl text-muted-foreground">
-              A Kvantom egy cégirányítási szoftver. Nyilvántartod benne a pénzügyeket, szerződéseket, 
-              feladatokat, felhasználókat. Nem csinál csodát, de rendet igen.
+              Cégirányítási szoftver szerepkör alapú hozzáféréssel. 11 különböző munkaterület, 
+              pénzügyek, szerződések, feladatok, affiliate rendszer, Web3 integráció egy helyen.
             </p>
           </div>
 
@@ -76,15 +76,33 @@ export const LandingPage: React.FC = () => {
                   Mit TUD a Kvantom
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm">
-                <p>✓ Felhasználók kezelése különböző jogosultságokkal</p>
-                <p>✓ Pénzügyi tranzakciók nyilvántartása</p>
-                <p>✓ Szerződések tárolása és kezelése</p>
-                <p>✓ Egyszerű riportok és kimutatások</p>
-                <p>✓ Teendők és projektek nyomon követése</p>
-                <p>✓ Szerepkör alapú hozzáférés (admin, könyvelő, marketing, stb.)</p>
-                <p>✓ PDF export dokumentumokhoz</p>
-                <p>✓ Alapvető analitika és statisztikák</p>
+              <CardContent className="space-y-2 text-sm">
+                <p className="font-semibold">Szerepkörök (11 db):</p>
+                <p>✓ Super Admin, Admin, Moderátor, HR Manager</p>
+                <p>✓ Könyvelő, Jogász, Marketing, Partner</p>
+                <p>✓ Befektető, Tanácsadó, Kapcsolattartó</p>
+                
+                <p className="font-semibold pt-3">Pénzügyek:</p>
+                <p>✓ Tranzakciók nyilvántartása</p>
+                <p>✓ Számlázás és fizetések (Stripe, PayPal)</p>
+                <p>✓ Kifizetések kezelése</p>
+                <p>✓ Pénzügyi riportok</p>
+                
+                <p className="font-semibold pt-3">Szerződések:</p>
+                <p>✓ Szerződés sablonok</p>
+                <p>✓ Digitális aláírás</p>
+                <p>✓ Lejárati figyelmeztetések</p>
+                <p>✓ Verziókövetés</p>
+                
+                <p className="font-semibold pt-3">Egyéb:</p>
+                <p>✓ Affiliate/partner program</p>
+                <p>✓ Web3 wallet integráció</p>
+                <p>✓ NFT tagság rendszer</p>
+                <p>✓ Előfizetés kezelés</p>
+                <p>✓ Audit log (ki mit csinált)</p>
+                <p>✓ KYC dokumentumok</p>
+                <p>✓ Naptár és események</p>
+                <p>✓ Teendők kategóriákkal</p>
               </CardContent>
             </Card>
 
@@ -96,15 +114,30 @@ export const LandingPage: React.FC = () => {
                   Mit NEM TUD a Kvantom
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm">
-                <p>✗ Nem helyettesíti a könyvelőt vagy az ügyvédet</p>
-                <p>✗ Nem varázsol profitot a semmiből</p>
-                <p>✗ Nem oldja meg automatikusan a problémákat</p>
-                <p>✗ Nem integrálódik minden külső rendszerrel</p>
-                <p>✗ Nem csinál valódi AI döntéseket (csak riportokat)</p>
-                <p>✗ Nem működik internet nélkül</p>
-                <p>✗ Nem képes komplex vállalatirányításra (ERP szintű)</p>
-                <p>✗ Nincs magyar NAV integráció</p>
+              <CardContent className="space-y-2 text-sm">
+                <p className="font-semibold">Nem helyettesít szakembert:</p>
+                <p>✗ Nem könyvelő - csak nyilvántart</p>
+                <p>✗ Nem ügyvéd - csak tárol szerződéseket</p>
+                <p>✗ Nem HR rendszer - csak alapok</p>
+                
+                <p className="font-semibold pt-3">Technikai korlátok:</p>
+                <p>✗ Nincs NAV online számla integráció</p>
+                <p>✗ Nincs Billingo/Számlázz.hu kapcsolat</p>
+                <p>✗ Nincs magyar bankkapcsolat</p>
+                <p>✗ Nincs bérszámfejtés</p>
+                <p>✗ Nincs készletkezelés</p>
+                <p>✗ Nincs CRM (ügyfélkezelés)</p>
+                
+                <p className="font-semibold pt-3">Amit nem vállalunk:</p>
+                <p>✗ Nem működik offline</p>
+                <p>✗ Nincs mobil app (csak böngésző)</p>
+                <p>✗ Nem skálázódik 1000+ felhasználóra</p>
+                <p>✗ Nincs 24/7 support</p>
+                
+                <p className="font-semibold pt-3">Web3 korlátozások:</p>
+                <p>✗ Csak Ethereum kompatibilis láncok</p>
+                <p>✗ Nem pénzügyi tanácsadás</p>
+                <p>✗ Nem garantált hozam</p>
               </CardContent>
             </Card>
           </div>
