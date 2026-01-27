@@ -18,23 +18,36 @@ const Web3Pricing: React.FC = () => {
   const { user } = useAuth();
 
   const handlePaymentSuccess = async (txHash: string, tier: string) => {
-    if (user) {
-      try {
-        await supabase.from('payments').insert({
-          user_id: user.id,
-          amount: 0,
-          currency: 'QCX',
-          status: 'completed',
-          tier: tier,
-          stripe_payment_intent_id: txHash
-        });
-        
-        toast.success('Előfizetés aktiválva!', {
-          description: 'Köszönjük a vásárlást!'
-        });
-      } catch (error) {
-        console.error('Error recording payment:', error);
+    if (!user) {
+      toast.warning('Bejelentkezés szükséges', {
+        description: 'A fizetés rögzítéséhez jelentkezz be!'
+      });
+      return;
+    }
+
+    try {
+      const { error } = await supabase.from('payments').insert({
+        user_id: user.id,
+        amount: 0,
+        currency: 'QCX',
+        status: 'completed',
+        tier: tier,
+        stripe_payment_intent_id: txHash
+      });
+      
+      if (error) {
+        throw error;
       }
+      
+      toast.success('Előfizetés aktiválva!', {
+        description: 'Köszönjük a vásárlást!'
+      });
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Ismeretlen hiba';
+      console.error('Error recording payment:', error);
+      toast.error('Hiba történt', {
+        description: `A fizetés rögzítése sikertelen: ${errorMessage}`
+      });
     }
   };
 
