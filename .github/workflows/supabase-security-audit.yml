@@ -389,3 +389,229 @@ jobs:
           echo ""
           echo "Please fix these issues before merging."
           exit 1
+
+  # ============================================
+  # 7. Daily Security Digest (Scheduled Only)
+  # ============================================
+  daily-digest:
+    name: 📧 Daily Security Digest
+    runs-on: ubuntu-latest
+    needs: [code-quality, dependency-audit, supabase-security, codeql]
+    if: github.event_name == 'schedule' && always()
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect Repository Metrics
+        id: metrics
+        run: |
+          # Count migrations
+          MIGRATION_COUNT=$(find supabase/migrations -name "*.sql" 2>/dev/null | wc -l || echo "0")
+          echo "migration_count=$MIGRATION_COUNT" >> $GITHUB_OUTPUT
+          
+          # Count edge functions
+          EDGE_FUNC_COUNT=$(find supabase/functions -maxdepth 1 -type d 2>/dev/null | tail -n +2 | wc -l || echo "0")
+          echo "edge_func_count=$EDGE_FUNC_COUNT" >> $GITHUB_OUTPUT
+          
+          # Count TypeScript files
+          TS_FILE_COUNT=$(find src -name "*.ts" -o -name "*.tsx" 2>/dev/null | wc -l || echo "0")
+          echo "ts_file_count=$TS_FILE_COUNT" >> $GITHUB_OUTPUT
+          
+          # Get commits in last 24h
+          COMMITS_24H=$(git log --since="24 hours ago" --oneline 2>/dev/null | wc -l || echo "0")
+          echo "commits_24h=$COMMITS_24H" >> $GITHUB_OUTPUT
+          
+          # Get last commit
+          LAST_COMMIT=$(git log -1 --pretty=format:"%h - %s" 2>/dev/null | head -c 60 || echo "No commits")
+          echo "last_commit=$LAST_COMMIT" >> $GITHUB_OUTPUT
+          
+          # Count PRs merged in last 24h (approximate from commits)
+          MERGES_24H=$(git log --since="24 hours ago" --merges --oneline 2>/dev/null | wc -l || echo "0")
+          echo "merges_24h=$MERGES_24H" >> $GITHUB_OUTPUT
+
+      - name: Determine Overall Status
+        id: status
+        run: |
+          if [ "${{ needs.code-quality.result }}" == "success" ] && \
+             [ "${{ needs.dependency-audit.result }}" == "success" ] && \
+             [ "${{ needs.supabase-security.result }}" == "success" ] && \
+             [ "${{ needs.codeql.result }}" == "success" ]; then
+            echo "overall=✅ All Checks Passed" >> $GITHUB_OUTPUT
+            echo "emoji=✅" >> $GITHUB_OUTPUT
+            echo "color=good" >> $GITHUB_OUTPUT
+          elif [ "${{ needs.code-quality.result }}" != "success" ] || \
+               [ "${{ needs.supabase-security.result }}" != "success" ]; then
+            echo "overall=🚨 Critical Issues Found" >> $GITHUB_OUTPUT
+            echo "emoji=🚨" >> $GITHUB_OUTPUT
+            echo "color=danger" >> $GITHUB_OUTPUT
+          else
+            echo "overall=⚠️ Warnings Found" >> $GITHUB_OUTPUT
+            echo "emoji=⚠️" >> $GITHUB_OUTPUT
+            echo "color=warning" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Send Daily Digest to Slack
+        uses: slackapi/slack-github-action@v1.27.0
+        with:
+          payload: |
+            {
+              "text": "${{ steps.status.outputs.emoji }} Daily Security Digest - ${{ github.repository }}",
+              "blocks": [
+                {
+                  "type": "header",
+                  "text": {
+                    "type": "plain_text",
+                    "text": "📊 Daily Security Digest",
+                    "emoji": true
+                  }
+                },
+                {
+                  "type": "context",
+                  "elements": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Repository:* ${{ github.repository }} | *Branch:* ${{ github.ref_name }} | *Date:* $(date -u '+%Y-%m-%d')"
+                    }
+                  ]
+                },
+                {
+                  "type": "divider"
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Overall Status:* ${{ steps.status.outputs.overall }}"
+                  }
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*🔐 Security Check Results*"
+                  }
+                },
+                {
+                  "type": "section",
+                  "fields": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Code Quality:*\n${{ needs.code-quality.result == 'success' && '✅ Passed' || '❌ Failed' }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Dependencies:*\n${{ needs.dependency-audit.result == 'success' && '✅ Passed' || '⚠️ Issues' }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Supabase RLS:*\n${{ needs.supabase-security.result == 'success' && '✅ Passed' || '❌ Failed' }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*CodeQL:*\n${{ needs.codeql.result == 'success' && '✅ Passed' || '⚠️ Issues' }}"
+                    }
+                  ]
+                },
+                {
+                  "type": "divider"
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*📈 24-Hour Activity*"
+                  }
+                },
+                {
+                  "type": "section",
+                  "fields": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Commits:*\n${{ steps.metrics.outputs.commits_24h }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Merges:*\n${{ steps.metrics.outputs.merges_24h }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Migrations:*\n${{ steps.metrics.outputs.migration_count }} total"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Edge Functions:*\n${{ steps.metrics.outputs.edge_func_count }}"
+                    }
+                  ]
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Last Commit:* `${{ steps.metrics.outputs.last_commit }}`"
+                  }
+                },
+                {
+                  "type": "divider"
+                },
+                {
+                  "type": "actions",
+                  "elements": [
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "📋 View Full Report"
+                      },
+                      "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+                    },
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "🔒 Security Tab"
+                      },
+                      "url": "${{ github.server_url }}/${{ github.repository }}/security"
+                    },
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "🗄️ Supabase"
+                      },
+                      "url": "https://supabase.com/dashboard/project/${{ env.SUPABASE_PROJECT_REF }}"
+                    }
+                  ]
+                },
+                {
+                  "type": "context",
+                  "elements": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "🤖 Automated by Supabase Security Pipeline | Next run: tomorrow 02:00 UTC"
+                    }
+                  ]
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
+        continue-on-error: true
+
+      - name: Generate Daily Summary
+        run: |
+          echo "## 📧 Daily Security Digest Generated" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "A comprehensive security digest has been sent to Slack." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### 📈 Repository Metrics" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Commits (24h) | ${{ steps.metrics.outputs.commits_24h }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Merges (24h) | ${{ steps.metrics.outputs.merges_24h }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Total Migrations | ${{ steps.metrics.outputs.migration_count }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Edge Functions | ${{ steps.metrics.outputs.edge_func_count }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| TypeScript Files | ${{ steps.metrics.outputs.ts_file_count }} |" >> $GITHUB_STEP_SUMMARY
