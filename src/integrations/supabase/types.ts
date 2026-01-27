@@ -706,6 +706,341 @@ export type Database = {
           },
         ]
       }
+      crm_activities: {
+        Row: {
+          activity_type: string
+          assigned_to: string | null
+          completed_at: string | null
+          contact_id: string | null
+          created_at: string | null
+          created_by: string
+          deal_id: string | null
+          description: string | null
+          duration_minutes: number | null
+          id: string
+          is_completed: boolean | null
+          lead_id: string | null
+          organization_id: string | null
+          outcome: string | null
+          scheduled_at: string | null
+          subject: string
+          updated_at: string | null
+        }
+        Insert: {
+          activity_type: string
+          assigned_to?: string | null
+          completed_at?: string | null
+          contact_id?: string | null
+          created_at?: string | null
+          created_by: string
+          deal_id?: string | null
+          description?: string | null
+          duration_minutes?: number | null
+          id?: string
+          is_completed?: boolean | null
+          lead_id?: string | null
+          organization_id?: string | null
+          outcome?: string | null
+          scheduled_at?: string | null
+          subject: string
+          updated_at?: string | null
+        }
+        Update: {
+          activity_type?: string
+          assigned_to?: string | null
+          completed_at?: string | null
+          contact_id?: string | null
+          created_at?: string | null
+          created_by?: string
+          deal_id?: string | null
+          description?: string | null
+          duration_minutes?: number | null
+          id?: string
+          is_completed?: boolean | null
+          lead_id?: string | null
+          organization_id?: string | null
+          outcome?: string | null
+          scheduled_at?: string | null
+          subject?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_activities_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_activities_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "crm_deals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_activities_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "crm_leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_activities_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_contacts: {
+        Row: {
+          address: string | null
+          assigned_to: string | null
+          city: string | null
+          company: string | null
+          country: string | null
+          created_at: string | null
+          email: string | null
+          first_name: string
+          id: string
+          job_title: string | null
+          last_contacted_at: string | null
+          last_name: string
+          mobile: string | null
+          notes: string | null
+          organization_id: string | null
+          phone: string | null
+          source: string | null
+          status: string | null
+          tags: string[] | null
+          updated_at: string | null
+        }
+        Insert: {
+          address?: string | null
+          assigned_to?: string | null
+          city?: string | null
+          company?: string | null
+          country?: string | null
+          created_at?: string | null
+          email?: string | null
+          first_name: string
+          id?: string
+          job_title?: string | null
+          last_contacted_at?: string | null
+          last_name: string
+          mobile?: string | null
+          notes?: string | null
+          organization_id?: string | null
+          phone?: string | null
+          source?: string | null
+          status?: string | null
+          tags?: string[] | null
+          updated_at?: string | null
+        }
+        Update: {
+          address?: string | null
+          assigned_to?: string | null
+          city?: string | null
+          company?: string | null
+          country?: string | null
+          created_at?: string | null
+          email?: string | null
+          first_name?: string
+          id?: string
+          job_title?: string | null
+          last_contacted_at?: string | null
+          last_name?: string
+          mobile?: string | null
+          notes?: string | null
+          organization_id?: string | null
+          phone?: string | null
+          source?: string | null
+          status?: string | null
+          tags?: string[] | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_contacts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_deals: {
+        Row: {
+          actual_close_date: string | null
+          assigned_to: string | null
+          competitors: string[] | null
+          contact_id: string | null
+          created_at: string | null
+          currency: string | null
+          description: string | null
+          expected_close_date: string | null
+          id: string
+          lead_id: string | null
+          lost_reason: string | null
+          notes: string | null
+          organization_id: string | null
+          probability: number | null
+          stage: string | null
+          tags: string[] | null
+          title: string
+          updated_at: string | null
+          value: number | null
+          won_reason: string | null
+        }
+        Insert: {
+          actual_close_date?: string | null
+          assigned_to?: string | null
+          competitors?: string[] | null
+          contact_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          description?: string | null
+          expected_close_date?: string | null
+          id?: string
+          lead_id?: string | null
+          lost_reason?: string | null
+          notes?: string | null
+          organization_id?: string | null
+          probability?: number | null
+          stage?: string | null
+          tags?: string[] | null
+          title: string
+          updated_at?: string | null
+          value?: number | null
+          won_reason?: string | null
+        }
+        Update: {
+          actual_close_date?: string | null
+          assigned_to?: string | null
+          competitors?: string[] | null
+          contact_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          description?: string | null
+          expected_close_date?: string | null
+          id?: string
+          lead_id?: string | null
+          lost_reason?: string | null
+          notes?: string | null
+          organization_id?: string | null
+          probability?: number | null
+          stage?: string | null
+          tags?: string[] | null
+          title?: string
+          updated_at?: string | null
+          value?: number | null
+          won_reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_deals_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_deals_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "crm_leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_deals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_leads: {
+        Row: {
+          assigned_to: string | null
+          contact_id: string | null
+          converted_at: string | null
+          converted_to_deal_id: string | null
+          created_at: string | null
+          currency: string | null
+          description: string | null
+          estimated_value: number | null
+          id: string
+          lost_reason: string | null
+          next_follow_up: string | null
+          organization_id: string | null
+          priority: string | null
+          source: string | null
+          status: string | null
+          tags: string[] | null
+          title: string
+          updated_at: string | null
+        }
+        Insert: {
+          assigned_to?: string | null
+          contact_id?: string | null
+          converted_at?: string | null
+          converted_to_deal_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          description?: string | null
+          estimated_value?: number | null
+          id?: string
+          lost_reason?: string | null
+          next_follow_up?: string | null
+          organization_id?: string | null
+          priority?: string | null
+          source?: string | null
+          status?: string | null
+          tags?: string[] | null
+          title: string
+          updated_at?: string | null
+        }
+        Update: {
+          assigned_to?: string | null
+          contact_id?: string | null
+          converted_at?: string | null
+          converted_to_deal_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          description?: string | null
+          estimated_value?: number | null
+          id?: string
+          lost_reason?: string | null
+          next_follow_up?: string | null
+          organization_id?: string | null
+          priority?: string | null
+          source?: string | null
+          status?: string | null
+          tags?: string[] | null
+          title?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_leads_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_leads_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       crypto_transactions: {
         Row: {
           amount: number
@@ -863,6 +1198,152 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      email_campaign_subscribers: {
+        Row: {
+          bounce_reason: string | null
+          campaign_id: string
+          clicked_at: string | null
+          contact_id: string | null
+          created_at: string | null
+          delivered_at: string | null
+          email: string
+          id: string
+          opened_at: string | null
+          sent_at: string | null
+          status: string | null
+        }
+        Insert: {
+          bounce_reason?: string | null
+          campaign_id: string
+          clicked_at?: string | null
+          contact_id?: string | null
+          created_at?: string | null
+          delivered_at?: string | null
+          email: string
+          id?: string
+          opened_at?: string | null
+          sent_at?: string | null
+          status?: string | null
+        }
+        Update: {
+          bounce_reason?: string | null
+          campaign_id?: string
+          clicked_at?: string | null
+          contact_id?: string | null
+          created_at?: string | null
+          delivered_at?: string | null
+          email?: string
+          id?: string
+          opened_at?: string | null
+          sent_at?: string | null
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "email_campaign_subscribers_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "email_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "email_campaign_subscribers_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      email_campaigns: {
+        Row: {
+          bounced_count: number | null
+          click_rate: number | null
+          clicked_count: number | null
+          content: string
+          content_html: string | null
+          created_at: string | null
+          created_by: string
+          delivered_count: number | null
+          from_email: string | null
+          from_name: string | null
+          id: string
+          name: string
+          open_rate: number | null
+          opened_count: number | null
+          organization_id: string | null
+          scheduled_at: string | null
+          sent_at: string | null
+          sent_count: number | null
+          status: string | null
+          subject: string
+          tags: string[] | null
+          total_recipients: number | null
+          unsubscribed_count: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          bounced_count?: number | null
+          click_rate?: number | null
+          clicked_count?: number | null
+          content: string
+          content_html?: string | null
+          created_at?: string | null
+          created_by: string
+          delivered_count?: number | null
+          from_email?: string | null
+          from_name?: string | null
+          id?: string
+          name: string
+          open_rate?: number | null
+          opened_count?: number | null
+          organization_id?: string | null
+          scheduled_at?: string | null
+          sent_at?: string | null
+          sent_count?: number | null
+          status?: string | null
+          subject: string
+          tags?: string[] | null
+          total_recipients?: number | null
+          unsubscribed_count?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          bounced_count?: number | null
+          click_rate?: number | null
+          clicked_count?: number | null
+          content?: string
+          content_html?: string | null
+          created_at?: string | null
+          created_by?: string
+          delivered_count?: number | null
+          from_email?: string | null
+          from_name?: string | null
+          id?: string
+          name?: string
+          open_rate?: number | null
+          opened_count?: number | null
+          organization_id?: string | null
+          scheduled_at?: string | null
+          sent_at?: string | null
+          sent_count?: number | null
+          status?: string | null
+          subject?: string
+          tags?: string[] | null
+          total_recipients?: number | null
+          unsubscribed_count?: number | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "email_campaigns_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       events: {
         Row: {
@@ -1215,6 +1696,226 @@ export type Database = {
         }
         Relationships: []
       }
+      inventory_movements: {
+        Row: {
+          batch_number: string | null
+          created_at: string | null
+          from_warehouse_id: string | null
+          id: string
+          movement_type: string
+          notes: string | null
+          performed_by: string
+          product_id: string
+          quantity: number
+          reason: string | null
+          reference_id: string | null
+          reference_type: string | null
+          to_warehouse_id: string | null
+          warehouse_id: string
+        }
+        Insert: {
+          batch_number?: string | null
+          created_at?: string | null
+          from_warehouse_id?: string | null
+          id?: string
+          movement_type: string
+          notes?: string | null
+          performed_by: string
+          product_id: string
+          quantity: number
+          reason?: string | null
+          reference_id?: string | null
+          reference_type?: string | null
+          to_warehouse_id?: string | null
+          warehouse_id: string
+        }
+        Update: {
+          batch_number?: string | null
+          created_at?: string | null
+          from_warehouse_id?: string | null
+          id?: string
+          movement_type?: string
+          notes?: string | null
+          performed_by?: string
+          product_id?: string
+          quantity?: number
+          reason?: string | null
+          reference_id?: string | null
+          reference_type?: string | null
+          to_warehouse_id?: string | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_movements_from_warehouse_id_fkey"
+            columns: ["from_warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_movements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_movements_to_warehouse_id_fkey"
+            columns: ["to_warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_movements_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_products: {
+        Row: {
+          barcode: string | null
+          category: string | null
+          created_at: string | null
+          currency: string | null
+          description: string | null
+          dimensions_cm: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          max_stock_level: number | null
+          min_stock_level: number | null
+          name: string
+          organization_id: string | null
+          reorder_point: number | null
+          reorder_quantity: number | null
+          sku: string
+          unit: string | null
+          unit_cost: number | null
+          unit_price: number | null
+          updated_at: string | null
+          weight_kg: number | null
+        }
+        Insert: {
+          barcode?: string | null
+          category?: string | null
+          created_at?: string | null
+          currency?: string | null
+          description?: string | null
+          dimensions_cm?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          max_stock_level?: number | null
+          min_stock_level?: number | null
+          name: string
+          organization_id?: string | null
+          reorder_point?: number | null
+          reorder_quantity?: number | null
+          sku: string
+          unit?: string | null
+          unit_cost?: number | null
+          unit_price?: number | null
+          updated_at?: string | null
+          weight_kg?: number | null
+        }
+        Update: {
+          barcode?: string | null
+          category?: string | null
+          created_at?: string | null
+          currency?: string | null
+          description?: string | null
+          dimensions_cm?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          max_stock_level?: number | null
+          min_stock_level?: number | null
+          name?: string
+          organization_id?: string | null
+          reorder_point?: number | null
+          reorder_quantity?: number | null
+          sku?: string
+          unit?: string | null
+          unit_cost?: number | null
+          unit_price?: number | null
+          updated_at?: string | null
+          weight_kg?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_products_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_stock: {
+        Row: {
+          available_quantity: number | null
+          batch_number: string | null
+          created_at: string | null
+          expiry_date: string | null
+          id: string
+          last_counted_at: string | null
+          location_code: string | null
+          product_id: string
+          quantity: number
+          reserved_quantity: number | null
+          updated_at: string | null
+          warehouse_id: string
+        }
+        Insert: {
+          available_quantity?: number | null
+          batch_number?: string | null
+          created_at?: string | null
+          expiry_date?: string | null
+          id?: string
+          last_counted_at?: string | null
+          location_code?: string | null
+          product_id: string
+          quantity?: number
+          reserved_quantity?: number | null
+          updated_at?: string | null
+          warehouse_id: string
+        }
+        Update: {
+          available_quantity?: number | null
+          batch_number?: string | null
+          created_at?: string | null
+          expiry_date?: string | null
+          id?: string
+          last_counted_at?: string | null
+          location_code?: string | null
+          product_id?: string
+          quantity?: number
+          reserved_quantity?: number | null
+          updated_at?: string | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_stock_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_stock_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invoices: {
         Row: {
           billing_details: Json | null
@@ -1394,6 +2095,121 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      leave_balances: {
+        Row: {
+          annual_allowance: number | null
+          carried_over: number | null
+          created_at: string | null
+          id: string
+          organization_id: string | null
+          remaining_days: number | null
+          sick_allowance: number | null
+          updated_at: string | null
+          used_annual: number | null
+          used_sick: number | null
+          user_id: string
+          year: number
+        }
+        Insert: {
+          annual_allowance?: number | null
+          carried_over?: number | null
+          created_at?: string | null
+          id?: string
+          organization_id?: string | null
+          remaining_days?: number | null
+          sick_allowance?: number | null
+          updated_at?: string | null
+          used_annual?: number | null
+          used_sick?: number | null
+          user_id: string
+          year?: number
+        }
+        Update: {
+          annual_allowance?: number | null
+          carried_over?: number | null
+          created_at?: string | null
+          id?: string
+          organization_id?: string | null
+          remaining_days?: number | null
+          sick_allowance?: number | null
+          updated_at?: string | null
+          used_annual?: number | null
+          used_sick?: number | null
+          user_id?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leave_balances_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leave_requests: {
+        Row: {
+          attachment_url: string | null
+          created_at: string | null
+          days_count: number
+          end_date: string
+          id: string
+          leave_type: string
+          organization_id: string | null
+          reason: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          start_date: string
+          status: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          attachment_url?: string | null
+          created_at?: string | null
+          days_count: number
+          end_date: string
+          id?: string
+          leave_type: string
+          organization_id?: string | null
+          reason?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          start_date: string
+          status?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          attachment_url?: string | null
+          created_at?: string | null
+          days_count?: number
+          end_date?: string
+          id?: string
+          leave_type?: string
+          organization_id?: string | null
+          reason?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          start_date?: string
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leave_requests_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       missions: {
         Row: {
@@ -1740,6 +2556,163 @@ export type Database = {
           },
         ]
       }
+      payroll_records: {
+        Row: {
+          bank_reference: string | null
+          base_salary: number
+          bonuses: number | null
+          created_at: string | null
+          currency: string | null
+          deductions: number | null
+          id: string
+          net_pay: number | null
+          notes: string | null
+          organization_id: string | null
+          overtime_hours: number | null
+          overtime_pay: number | null
+          pay_period_end: string
+          pay_period_start: string
+          payment_date: string | null
+          payment_method: string | null
+          status: string | null
+          tax_amount: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          bank_reference?: string | null
+          base_salary: number
+          bonuses?: number | null
+          created_at?: string | null
+          currency?: string | null
+          deductions?: number | null
+          id?: string
+          net_pay?: number | null
+          notes?: string | null
+          organization_id?: string | null
+          overtime_hours?: number | null
+          overtime_pay?: number | null
+          pay_period_end: string
+          pay_period_start: string
+          payment_date?: string | null
+          payment_method?: string | null
+          status?: string | null
+          tax_amount?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          bank_reference?: string | null
+          base_salary?: number
+          bonuses?: number | null
+          created_at?: string | null
+          currency?: string | null
+          deductions?: number | null
+          id?: string
+          net_pay?: number | null
+          notes?: string | null
+          organization_id?: string | null
+          overtime_hours?: number | null
+          overtime_pay?: number | null
+          pay_period_end?: string
+          pay_period_start?: string
+          payment_date?: string | null
+          payment_method?: string | null
+          status?: string | null
+          tax_amount?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payroll_records_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      performance_reviews: {
+        Row: {
+          acknowledged_at: string | null
+          areas_for_improvement: string | null
+          communication_rating: number | null
+          created_at: string | null
+          employee_comments: string | null
+          goals_achieved: string | null
+          goals_next_period: string | null
+          id: string
+          organization_id: string | null
+          overall_rating: number | null
+          performance_rating: number | null
+          review_period_end: string
+          review_period_start: string
+          reviewer_comments: string | null
+          reviewer_id: string
+          status: string | null
+          strengths: string | null
+          submitted_at: string | null
+          teamwork_rating: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          areas_for_improvement?: string | null
+          communication_rating?: number | null
+          created_at?: string | null
+          employee_comments?: string | null
+          goals_achieved?: string | null
+          goals_next_period?: string | null
+          id?: string
+          organization_id?: string | null
+          overall_rating?: number | null
+          performance_rating?: number | null
+          review_period_end: string
+          review_period_start: string
+          reviewer_comments?: string | null
+          reviewer_id: string
+          status?: string | null
+          strengths?: string | null
+          submitted_at?: string | null
+          teamwork_rating?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          acknowledged_at?: string | null
+          areas_for_improvement?: string | null
+          communication_rating?: number | null
+          created_at?: string | null
+          employee_comments?: string | null
+          goals_achieved?: string | null
+          goals_next_period?: string | null
+          id?: string
+          organization_id?: string | null
+          overall_rating?: number | null
+          performance_rating?: number | null
+          review_period_end?: string
+          review_period_start?: string
+          reviewer_comments?: string | null
+          reviewer_id?: string
+          status?: string | null
+          strengths?: string | null
+          submitted_at?: string | null
+          teamwork_rating?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "performance_reviews_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       processed_stripe_events: {
         Row: {
           event_type: string
@@ -2059,6 +3032,120 @@ export type Database = {
         }
         Relationships: []
       }
+      shipments: {
+        Row: {
+          actual_delivery: string | null
+          carrier: string | null
+          created_at: string | null
+          created_by: string
+          currency: string | null
+          destination_address: string
+          destination_city: string | null
+          destination_country: string | null
+          destination_postal_code: string | null
+          dimensions_cm: string | null
+          estimated_delivery: string | null
+          id: string
+          insurance_value: number | null
+          order_reference: string | null
+          organization_id: string | null
+          origin_warehouse_id: string | null
+          package_count: number | null
+          proof_of_delivery_url: string | null
+          recipient_email: string | null
+          recipient_name: string
+          recipient_phone: string | null
+          shipment_number: string
+          shipped_at: string | null
+          shipping_cost: number | null
+          special_instructions: string | null
+          status: string | null
+          tracking_number: string | null
+          tracking_url: string | null
+          updated_at: string | null
+          weight_kg: number | null
+        }
+        Insert: {
+          actual_delivery?: string | null
+          carrier?: string | null
+          created_at?: string | null
+          created_by: string
+          currency?: string | null
+          destination_address: string
+          destination_city?: string | null
+          destination_country?: string | null
+          destination_postal_code?: string | null
+          dimensions_cm?: string | null
+          estimated_delivery?: string | null
+          id?: string
+          insurance_value?: number | null
+          order_reference?: string | null
+          organization_id?: string | null
+          origin_warehouse_id?: string | null
+          package_count?: number | null
+          proof_of_delivery_url?: string | null
+          recipient_email?: string | null
+          recipient_name: string
+          recipient_phone?: string | null
+          shipment_number: string
+          shipped_at?: string | null
+          shipping_cost?: number | null
+          special_instructions?: string | null
+          status?: string | null
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string | null
+          weight_kg?: number | null
+        }
+        Update: {
+          actual_delivery?: string | null
+          carrier?: string | null
+          created_at?: string | null
+          created_by?: string
+          currency?: string | null
+          destination_address?: string
+          destination_city?: string | null
+          destination_country?: string | null
+          destination_postal_code?: string | null
+          dimensions_cm?: string | null
+          estimated_delivery?: string | null
+          id?: string
+          insurance_value?: number | null
+          order_reference?: string | null
+          organization_id?: string | null
+          origin_warehouse_id?: string | null
+          package_count?: number | null
+          proof_of_delivery_url?: string | null
+          recipient_email?: string | null
+          recipient_name?: string
+          recipient_phone?: string | null
+          shipment_number?: string
+          shipped_at?: string | null
+          shipping_cost?: number | null
+          special_instructions?: string | null
+          status?: string | null
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string | null
+          weight_kg?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shipments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shipments_origin_warehouse_id_fkey"
+            columns: ["origin_warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       signature_rate_limit: {
         Row: {
           attempt_count: number
@@ -2267,6 +3354,77 @@ export type Database = {
           updated_at?: string | null
         }
         Relationships: []
+      }
+      time_entries: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          billable: boolean | null
+          break_minutes: number | null
+          created_at: string | null
+          date: string
+          end_time: string | null
+          hourly_rate: number | null
+          id: string
+          notes: string | null
+          organization_id: string | null
+          project_id: string | null
+          start_time: string
+          status: string | null
+          task_description: string | null
+          total_hours: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          billable?: boolean | null
+          break_minutes?: number | null
+          created_at?: string | null
+          date?: string
+          end_time?: string | null
+          hourly_rate?: number | null
+          id?: string
+          notes?: string | null
+          organization_id?: string | null
+          project_id?: string | null
+          start_time: string
+          status?: string | null
+          task_description?: string | null
+          total_hours?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          billable?: boolean | null
+          break_minutes?: number | null
+          created_at?: string | null
+          date?: string
+          end_time?: string | null
+          hourly_rate?: number | null
+          id?: string
+          notes?: string | null
+          organization_id?: string | null
+          project_id?: string | null
+          start_time?: string
+          status?: string | null
+          task_description?: string | null
+          total_hours?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "time_entries_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       todo_categories: {
         Row: {
@@ -2789,6 +3947,62 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      warehouses: {
+        Row: {
+          address: string | null
+          capacity_units: number | null
+          city: string | null
+          code: string | null
+          country: string | null
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          manager_id: string | null
+          name: string
+          notes: string | null
+          organization_id: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          address?: string | null
+          capacity_units?: number | null
+          city?: string | null
+          code?: string | null
+          country?: string | null
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          manager_id?: string | null
+          name: string
+          notes?: string | null
+          organization_id?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          address?: string | null
+          capacity_units?: number | null
+          city?: string | null
+          code?: string | null
+          country?: string | null
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          manager_id?: string | null
+          name?: string
+          notes?: string | null
+          organization_id?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "warehouses_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
