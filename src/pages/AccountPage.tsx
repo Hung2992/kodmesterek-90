@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { User, Mail, Shield, Settings, Trophy, Activity } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { validateDisplayName } from '@/schemas/profile.schema';
 
 const AccountPage: React.FC = () => {
   const { user, signOut } = useAuth();
@@ -19,6 +20,7 @@ const AccountPage: React.FC = () => {
   const [loading, setLoading] = React.useState(true);
   const [saving, setSaving] = React.useState(false);
   const [displayName, setDisplayName] = React.useState('');
+  const [displayNameError, setDisplayNameError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (user) {
@@ -53,8 +55,35 @@ const AccountPage: React.FC = () => {
     }
   };
 
+  // Validate display name on change
+  const handleDisplayNameChange = (value: string) => {
+    setDisplayName(value);
+    
+    // Only validate if there's input
+    if (value.trim()) {
+      const validation = validateDisplayName(value);
+      setDisplayNameError(validation.success ? null : validation.error || null);
+    } else {
+      setDisplayNameError(null);
+    }
+  };
+
   const handleSaveProfile = async () => {
     if (!user) return;
+    
+    // Validate before saving
+    const trimmedName = displayName.trim();
+    if (trimmedName) {
+      const validation = validateDisplayName(trimmedName);
+      if (!validation.success) {
+        toast({
+          title: "Érvénytelen név",
+          description: validation.error,
+          variant: "destructive",
+        });
+        return;
+      }
+    }
     
     setSaving(true);
     try {
@@ -62,13 +91,23 @@ const AccountPage: React.FC = () => {
         .from('user_profiles')
         .upsert({
           user_id: user.id,
-          display_name: displayName,
+          display_name: trimmedName || null,
           updated_at: new Date().toISOString()
         }, {
           onConflict: 'user_id'
         });
 
       if (error) {
+        // Handle database constraint errors
+        if (error.message.includes('display_name_valid')) {
+          toast({
+            title: "Érvénytelen név",
+            description: "A megjelenítendő név 1-50 karakter között kell legyen.",
+            variant: "destructive",
+          });
+          return;
+        }
+        
         toast({
           title: "Hiba történt",
           description: "Nem sikerült menteni a változásokat.",
@@ -209,9 +248,17 @@ const AccountPage: React.FC = () => {
                     <Input
                       id="displayName"
                       value={displayName}
-                      onChange={(e) => setDisplayName(e.target.value)}
+                      onChange={(e) => handleDisplayNameChange(e.target.value)}
                       placeholder="Add meg a neved"
+                      maxLength={50}
+                      className={displayNameError ? 'border-destructive' : ''}
                     />
+                    {displayNameError && (
+                      <p className="text-xs text-destructive">{displayNameError}</p>
+                    )}
+                    <p className="text-xs text-muted-foreground">
+                      Max 50 karakter. Betűk, számok, szóközök, pontok engedélyezettek.
+                    </p>
                   </div>
                   
                   <div className="space-y-2">

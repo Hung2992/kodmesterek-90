@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
 import ProtectedRoute from '@/components/ProtectedRoute';
+import AdminRoute from '@/components/AdminRoute';
 import Index from '@/pages/Index';
 import Auth from '@/pages/Auth';
 import LicensingModel from '@/pages/LicensingModel';
@@ -53,10 +54,11 @@ function App() {
         } />
         <Route path="/style-guide" element={<StyleGuide />} />
         <Route path="/development-manifesto" element={<DevelopmentManifesto />} />
+        {/* Admin route with proper role verification */}
         <Route path="/admin" element={
-          <ProtectedRoute>
+          <AdminRoute>
             <AdminDashboard />
-          </ProtectedRoute>
+          </AdminRoute>
         } />
         <Route path="/license-purchase" element={
           <ProtectedRoute>
