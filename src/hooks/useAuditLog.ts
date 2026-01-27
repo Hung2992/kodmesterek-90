@@ -107,7 +107,11 @@ export const useAuditLog = (): UseAuditLogReturn => {
         entries,
         loading: false,
         error: null,
-        totalCount: entries.length, // TODO: Add count RPC if needed
+        // NOTE: This represents the count of fetched entries, not total in DB.
+        // For proper pagination UX, implement a COUNT(*) OVER() window function
+        // in the RPC or a separate count RPC. Current value is sufficient for
+        // "load more" patterns but not for displaying "X of Y" total counts.
+        totalCount: entries.length,
       });
     } catch (err) {
       console.error('Unexpected error:', err);
