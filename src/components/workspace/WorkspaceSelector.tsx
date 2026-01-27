@@ -12,6 +12,7 @@ import {
   PartnerWorkspace,
   InvestorWorkspace,
   ContactManagerWorkspace,
+  HRManagerWorkspace,
 } from './roles';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -30,12 +31,14 @@ type AppRole =
   | 'advisor' 
   | 'partner' 
   | 'investor' 
-  | 'contact_manager';
+  | 'contact_manager'
+  | 'hr_manager';
 
 const roleWorkspaceMap: Record<AppRole, React.FC> = {
   super_admin: SuperAdminWorkspace,
   admin: AdminWorkspace,
   moderator: ModeratorWorkspace,
+  hr_manager: HRManagerWorkspace,
   marketing: MarketingWorkspace,
   accountant: AccountantWorkspace,
   legal: LegalWorkspace,
@@ -49,6 +52,7 @@ const roleWorkspaceMap: Record<AppRole, React.FC> = {
 const rolePriority: AppRole[] = [
   'super_admin',
   'admin',
+  'hr_manager',
   'moderator',
   'accountant',
   'legal',

@@ -8,3 +8,4 @@ export { AdvisorWorkspace } from './AdvisorWorkspace';
 export { PartnerWorkspace } from './PartnerWorkspace';
 export { InvestorWorkspace } from './InvestorWorkspace';
 export { ContactManagerWorkspace } from './ContactManagerWorkspace';
+export { HRManagerWorkspace } from './HRManagerWorkspace';

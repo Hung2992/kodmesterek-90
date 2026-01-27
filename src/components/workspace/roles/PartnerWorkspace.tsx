@@ -19,9 +19,12 @@ import {
   Mail,
   Calendar,
   Users,
-  Trophy
+  Trophy,
+  Briefcase
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { WorkerCard, ContractList } from '@/components/workforce';
+import { useWorkforce } from '@/hooks/useWorkforce';
 
 /**
  * PartnerWorkspace - Partner cégek munkapanelje
@@ -30,6 +33,7 @@ import { toast } from 'sonner';
  * Fő funkciók: Partnerségi együttműködés, referálások, közös dokumentumok
  */
 export const PartnerWorkspace: React.FC = () => {
+  const { workers, contracts } = useWorkforce();
   const [notifications, setNotifications] = useState<Notification[]>([
     {
       id: '1',
@@ -117,6 +121,7 @@ export const PartnerWorkspace: React.FC = () => {
       <Tabs defaultValue="referrals" className="space-y-4">
         <TabsList>
           <TabsTrigger value="referrals">Referálások</TabsTrigger>
+          <TabsTrigger value="contractors">Alvállalkozók</TabsTrigger>
           <TabsTrigger value="projects">Közös projektek</TabsTrigger>
           <TabsTrigger value="documents">Dokumentumok</TabsTrigger>
           <TabsTrigger value="commissions">Jutalékok</TabsTrigger>
@@ -138,6 +143,26 @@ export const PartnerWorkspace: React.FC = () => {
                 ]}
                 data={referrals}
               />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="contractors">
+          <Card>
+            <CardHeader>
+              <CardTitle>Alvállalkozók</CardTitle>
+              <CardDescription>Partner cégek és alvállalkozók</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {workers.filter(w => w.type === 'contractor').map(worker => (
+                <WorkerCard
+                  key={worker.id}
+                  worker={worker}
+                  compact
+                  onViewProfile={() => toast.info(`Profil: ${worker.firstName} ${worker.lastName}`)}
+                  onContact={() => toast.info(`Email: ${worker.email}`)}
+                />
+              ))}
             </CardContent>
           </Card>
         </TabsContent>

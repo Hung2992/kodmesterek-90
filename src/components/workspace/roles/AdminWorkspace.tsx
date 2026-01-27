@@ -21,10 +21,13 @@ import {
   Mail,
   CheckCircle,
   Clock,
-  AlertCircle
+  AlertCircle,
+  Briefcase
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { WorkerSearch, WorkerCard } from '@/components/workforce';
+import { useWorkforce } from '@/hooks/useWorkforce';
 
 /**
  * AdminWorkspace - Admin felhasználók munkapanelje
@@ -33,6 +36,7 @@ import { toast } from 'sonner';
  * Korlátok: Nem módosíthatja a rendszerbeállításokat, nem törölhet super_admin-t
  */
 export const AdminWorkspace: React.FC = () => {
+  const { filteredWorkers, filter, setFilter } = useWorkforce();
   const [notifications, setNotifications] = useState<Notification[]>([
     {
       id: '1',
@@ -141,6 +145,7 @@ export const AdminWorkspace: React.FC = () => {
         <TabsList>
           <TabsTrigger value="tasks">Feladatok</TabsTrigger>
           <TabsTrigger value="users">Felhasználók</TabsTrigger>
+          <TabsTrigger value="workforce">Munkaerők</TabsTrigger>
           <TabsTrigger value="reports">Jelentések</TabsTrigger>
         </TabsList>
 
@@ -174,6 +179,28 @@ export const AdminWorkspace: React.FC = () => {
               <p className="text-muted-foreground">Felhasználó lista ide kerül...</p>
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="workforce">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-1">
+              <WorkerSearch
+                filter={filter}
+                onFilterChange={setFilter}
+                totalResults={filteredWorkers.length}
+              />
+            </div>
+            <div className="lg:col-span-2 space-y-4">
+              {filteredWorkers.slice(0, 5).map(worker => (
+                <WorkerCard
+                  key={worker.id}
+                  worker={worker}
+                  onViewProfile={() => toast.info(`Profil: ${worker.firstName} ${worker.lastName}`)}
+                  onContact={() => toast.info(`Email: ${worker.email}`)}
+                />
+              ))}
+            </div>
+          </div>
         </TabsContent>
 
         <TabsContent value="reports">

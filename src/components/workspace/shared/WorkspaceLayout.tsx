@@ -11,6 +11,7 @@ import { LucideIcon } from 'lucide-react';
 export interface WorkspaceTab {
   id: string;
   label: string;
+  icon?: LucideIcon;
   content: React.ReactNode;
 }
 
@@ -154,7 +155,8 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
         <Tabs defaultValue={defaultTab || tabs[0]?.id} className="mt-6 space-y-4">
           <TabsList>
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.id} value={tab.id}>
+              <TabsTrigger key={tab.id} value={tab.id} className="gap-1.5">
+                {tab.icon && <tab.icon className="h-4 w-4" />}
                 {tab.label}
               </TabsTrigger>
             ))}
