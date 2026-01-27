@@ -1761,6 +1761,60 @@ export type Database = {
         }
         Relationships: []
       }
+      products: {
+        Row: {
+          category: string
+          clients_count: number | null
+          created_at: string
+          currency: string
+          description: string | null
+          growth_percent: number | null
+          highlights: string[] | null
+          id: string
+          image_url: string | null
+          launch_date: string | null
+          name: string
+          revenue: number
+          status: string
+          updated_at: string
+          website_url: string | null
+        }
+        Insert: {
+          category?: string
+          clients_count?: number | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          growth_percent?: number | null
+          highlights?: string[] | null
+          id?: string
+          image_url?: string | null
+          launch_date?: string | null
+          name: string
+          revenue?: number
+          status?: string
+          updated_at?: string
+          website_url?: string | null
+        }
+        Update: {
+          category?: string
+          clients_count?: number | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          growth_percent?: number | null
+          highlights?: string[] | null
+          id?: string
+          image_url?: string | null
+          launch_date?: string | null
+          name?: string
+          revenue?: number
+          status?: string
+          updated_at?: string
+          website_url?: string | null
+        }
+        Relationships: []
+      }
       promo_content_history: {
         Row: {
           audience: string
