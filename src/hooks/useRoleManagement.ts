@@ -96,12 +96,14 @@ export function useRoleManagement() {
       const rolesData = Array.isArray(data) ? data : [];
       setState(prev => ({
         ...prev,
-        availableRoles: rolesData.map((r: any) => ({
-          role_name: r.role_name,
-          description: r.description,
-          requires_super_admin: r.requires_super_admin,
-          sort_order: r.sort_order,
-        })),
+        availableRoles: [...rolesData]
+          .sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+          .map((r: any) => ({
+            role_name: r.role_name,
+            description: r.description,
+            requires_super_admin: r.requires_super_admin,
+            sort_order: r.sort_order,
+          })),
       }));
     } catch (err) {
       console.error('Error:', err);
