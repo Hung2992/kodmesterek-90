@@ -77,56 +77,70 @@ export const LandingPage: React.FC = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
-                <p className="font-semibold">👥 Felhasználók & Szerepkörök (11 db):</p>
+                <p className="font-semibold">👥 Felhasználók & Szerepkörök (19 db):</p>
                 <p>✓ Super Admin, Admin, Moderátor, HR Manager</p>
                 <p>✓ Könyvelő, Jogász, Marketing, Partner</p>
                 <p>✓ Befektető, Tanácsadó, Kapcsolattartó</p>
+                <p>✓ Sales Manager, Sales Rep, Inventory Manager</p>
+                <p>✓ Warehouse Staff, Logistics</p>
                 <p>✓ Felhasználói profilok XP rendszerrel, szintekkel, jelvényekkel</p>
-                <p>✓ Napi streak, heti/havi XP követés</p>
                 
                 <p className="font-semibold pt-3">🏢 Szervezetek:</p>
                 <p>✓ Multi-tenant: több szervezet, egyéni branding</p>
                 <p>✓ Saját domain, logó, színek szervezetenként</p>
                 <p>✓ Szervezeti tagok meghívása, szerepkörök</p>
                 
+                <p className="font-semibold pt-3">💼 HR Modul:</p>
+                <p>✓ Munkaidő nyilvántartás (be/kilépés, szünetek)</p>
+                <p>✓ Szabadság kezelés (igénylés, jóváhagyás, egyenleg)</p>
+                <p>✓ Teljesítményértékelés (review-k, célok, értékelések)</p>
+                <p>✓ Bérszámfejtés nyilvántartás (bruttó, nettó, levonások)</p>
+                <p>✓ Automatikus szabadságkeret kezelés</p>
+                
+                <p className="font-semibold pt-3">📦 Készlet & Raktár:</p>
+                <p>✓ Raktárak kezelése (helyszínek, kapacitás)</p>
+                <p>✓ Termékek nyilvántartása (SKU, vonalkód, ár)</p>
+                <p>✓ Készletszintek követése (min/max, újrarendelési pont)</p>
+                <p>✓ Készletmozgások (bevét, kiadás, transzfer, selejt)</p>
+                <p>✓ Automatikus készletfrissítés mozgásoknál</p>
+                
+                <p className="font-semibold pt-3">📞 CRM & Sales:</p>
+                <p>✓ Kapcsolatok kezelése (ügyfelek, cégek)</p>
+                <p>✓ Lead-ek követése (forrás, prioritás, státusz)</p>
+                <p>✓ Üzletek/Deal-ek pipeline (szakaszok, értékek)</p>
+                <p>✓ Tevékenységek naplózása (hívások, emailek, meetingek)</p>
+                
+                <p className="font-semibold pt-3">📧 Marketing:</p>
+                <p>✓ Email kampányok (küldés, ütemezés)</p>
+                <p>✓ Kampány statisztikák (megnyitás, kattintás, leiratkozás)</p>
+                <p>✓ Feliratkozók kezelése kampányonként</p>
+                
+                <p className="font-semibold pt-3">🚚 Logisztika:</p>
+                <p>✓ Szállítmányok követése (carrier, tracking number)</p>
+                <p>✓ Szállítási státuszok (pending → delivered)</p>
+                <p>✓ Becsült és tényleges érkezési idők</p>
+                
                 <p className="font-semibold pt-3">💰 Pénzügyek:</p>
                 <p>✓ Fiat tranzakciók (befizetés, kifizetés, egyenleg)</p>
                 <p>✓ Kripto tranzakciók (wallet, chain_id, gas)</p>
                 <p>✓ Stripe & PayPal fizetés (checkout, webhook)</p>
                 <p>✓ Számlák, kifizetések, jutalékok kezelése</p>
-                <p>✓ Fiat ledger (pénzmozgások naplója)</p>
-                <p>✓ Fizetési riasztások</p>
                 
                 <p className="font-semibold pt-3">📄 Szerződések:</p>
                 <p>✓ Szerződés sablonok változókkal</p>
                 <p>✓ Digitális aláírás (IP, user agent, hash)</p>
-                <p>✓ Verziókövetés, változás összefoglaló</p>
-                <p>✓ Lejárati figyelmeztetések</p>
-                <p>✓ Szerződés típusok (NDA, szolgáltatási, stb.)</p>
+                <p>✓ Verziókövetés, lejárati figyelmeztetések</p>
                 
-                <p className="font-semibold pt-3">🤝 Affiliate / Partner program:</p>
-                <p>✓ Affiliate programok (jutalék %, cookie napok)</p>
+                <p className="font-semibold pt-3">🤝 Affiliate / Partner:</p>
                 <p>✓ Referral kódok, konverziók követése</p>
-                <p>✓ Jutalékok számítása, kifizetések</p>
-                <p>✓ Ismétlődő jutalék támogatás</p>
+                <p>✓ Jutalékok számítása, ismétlődő jutalék</p>
                 
                 <p className="font-semibold pt-3">🔗 Web3 / Kripto:</p>
-                <p>✓ Wallet kezelés (több wallet, több chain)</p>
-                <p>✓ Kripto tranzakciók nyilvántartása</p>
-                <p>✓ NFT tagság rendszer (tier-ek, upgrade)</p>
-                <p>✓ Staking (lock period, APY, rewards)</p>
+                <p>✓ Wallet kezelés, NFT tagság, Staking</p>
                 
                 <p className="font-semibold pt-3">📊 Egyéb:</p>
-                <p>✓ Előfizetés kezelés (tervek, Stripe sync)</p>
-                <p>✓ KYC dokumentumok, profilok, tier limitek</p>
-                <p>✓ Audit log (ki mit csinált, mikor)</p>
-                <p>✓ Naptár, események, teendők kategóriákkal</p>
-                <p>✓ AI dokumentumok, javaslatok, elemzések</p>
-                <p>✓ Rate limiting, biztonsági logok</p>
-                <p>✓ Export történet, mentett szűrők</p>
-                <p>✓ Küldetések (missions) XP jutalommal</p>
-                <p>✓ Dokumentáció projektek (GitHub repo elemzés)</p>
-                <p>✓ Promóciós tartalom előzmények</p>
+                <p>✓ Előfizetés kezelés, KYC, Audit log</p>
+                <p>✓ Naptár, események, teendők, AI elemzések</p>
               </CardContent>
             </Card>
 
@@ -143,6 +157,7 @@ export const LandingPage: React.FC = () => {
                 <p>✗ Nem könyvelő - nyilvántart, de nem könyvel</p>
                 <p>✗ Nem ügyvéd - tárol szerződéseket, de nem jogi tanács</p>
                 <p>✗ Nem pénzügyi tanácsadó - a kripto döntés a tiéd</p>
+                <p>✗ Nem HR tanácsadó - támogat, de munkajogi döntés a tiéd</p>
                 
                 <p className="font-semibold pt-3">🔌 Magyar integrációk (NINCS):</p>
                 <p>✗ Nincs NAV online számla</p>
@@ -150,23 +165,24 @@ export const LandingPage: React.FC = () => {
                 <p>✗ Nincs magyar banki API</p>
                 <p>✗ Nincs SZÉP kártya, cafeteria</p>
                 
-                <p className="font-semibold pt-3">💼 HR / Bérszámfejtés (NINCS):</p>
-                <p>✗ Nincs bérszámfejtés</p>
-                <p>✗ Nincs szabadság kezelés</p>
-                <p>✗ Nincs munkaidő nyilvántartás</p>
-                <p>✗ Nincs teljesítményértékelés</p>
+                <p className="font-semibold pt-3">💼 HR korlátok:</p>
+                <p>✗ Nincs automatikus bérszámfejtés (csak nyilvántartás)</p>
+                <p>✗ Nincs magyar TB, SZJA kalkuláció</p>
+                <p>✗ Nincs jelenléti ív / biometrikus beléptetés</p>
                 
-                <p className="font-semibold pt-3">📦 Készlet / Webshop (NINCS):</p>
-                <p>✗ Nincs készletkezelés</p>
-                <p>✗ Nincs raktár modul</p>
-                <p>✗ Nincs webshop integráció</p>
-                <p>✗ Nincs szállítás követés</p>
+                <p className="font-semibold pt-3">📦 Készlet korlátok:</p>
+                <p>✗ Nincs vonalkód olvasó integráció</p>
+                <p>✗ Nincs automatikus beszerzés</p>
+                <p>✗ Nincs webshop szinkronizáció</p>
                 
-                <p className="font-semibold pt-3">📞 CRM / Sales (NINCS):</p>
-                <p>✗ Nincs ügyfélkezelés (CRM)</p>
-                <p>✗ Nincs sales pipeline</p>
-                <p>✗ Nincs email marketing</p>
-                <p>✗ Nincs lead tracking</p>
+                <p className="font-semibold pt-3">📞 CRM korlátok:</p>
+                <p>✗ Nincs automatikus email küldés (csak kampány tervezés)</p>
+                <p>✗ Nincs telefon integráció (VoIP)</p>
+                <p>✗ Nincs social media integráció</p>
+                
+                <p className="font-semibold pt-3">🚚 Logisztika korlátok:</p>
+                <p>✗ Nincs valós idejű GPS követés</p>
+                <p>✗ Nincs futár API integráció (GLS, DPD, stb.)</p>
                 
                 <p className="font-semibold pt-3">⚙️ Technikai korlátok:</p>
                 <p>✗ Nem működik offline</p>
@@ -176,7 +192,6 @@ export const LandingPage: React.FC = () => {
                 
                 <p className="font-semibold pt-3">⚠️ Amit nem vállalunk:</p>
                 <p>✗ Nem garantálunk hozamot (staking, kripto)</p>
-                <p>✗ Nem vagyunk szabályozottak (crypto)</p>
                 <p>✗ Nem skálázódik 10,000+ felhasználóra</p>
               </CardContent>
             </Card>
