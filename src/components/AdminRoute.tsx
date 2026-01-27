@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { supabase } from '@/integrations/supabase/client';
 import { Loader2, ShieldAlert } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -15,53 +14,17 @@ interface AdminRouteProps {
  * 
  * Security layers:
  * 1. Checks if user is authenticated (redirects to /auth if not)
- * 2. Verifies admin role via database (shows access denied if not admin)
+ * 2. Verifies admin role via AuthContext (which fetches from database)
  * 3. Server-side RLS policies remain the ultimate security boundary
+ * 
+ * Note: This is a UX enhancement only - server-side RLS is the real security layer
  */
 const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
-  const { user, loading: authLoading } = useAuth();
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
-  const [checking, setChecking] = useState(true);
+  const { user, loading: authLoading, hasRole, rolesLoading } = useAuth();
   const location = useLocation();
 
-  useEffect(() => {
-    if (!user) {
-      setIsAdmin(false);
-      setChecking(false);
-      return;
-    }
-
-    checkAdminRole();
-  }, [user]);
-
-  const checkAdminRole = async () => {
-    if (!user?.id) return;
-    
-    try {
-      setChecking(true);
-      
-      // Call the get_user_roles function (secured to authenticated users only)
-      const { data, error } = await supabase
-        .rpc('get_user_roles', { _user_id: user.id });
-      
-      if (error) {
-        console.error('Error checking admin role:', error);
-        setIsAdmin(false);
-        return;
-      }
-      
-      // Check if user has admin role
-      setIsAdmin(Array.isArray(data) && data.includes('admin'));
-    } catch (error) {
-      console.error('Error checking admin role:', error);
-      setIsAdmin(false);
-    } finally {
-      setChecking(false);
-    }
-  };
-
-  // Show loading while checking auth or admin status
-  if (authLoading || checking) {
+  // Show loading while checking auth or roles
+  if (authLoading || rolesLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
@@ -78,7 +41,7 @@ const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
   }
 
   // Show access denied if not admin
-  if (!isAdmin) {
+  if (!hasRole('admin')) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-background">
         <Card className="max-w-md w-full">

@@ -18,6 +18,10 @@ interface AuthContextType {
   subscriptionLoading: boolean;
   subscriptionError: string | null;
   refreshSubscription: () => Promise<void>;
+  // Role-based access control
+  userRoles: string[];
+  hasRole: (role: string) => boolean;
+  rolesLoading: boolean;
   // Auth methods
   signUp: (email: string, password: string, metadata?: any) => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
@@ -47,6 +51,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [subscription_end, setSubscriptionEnd] = useState<string | null>(null);
   const [subscriptionLoading, setSubscriptionLoading] = useState<boolean>(true);
   const [subscriptionError, setSubscriptionError] = useState<string | null>(null);
+
+  // Role-based access control state
+  const [userRoles, setUserRoles] = useState<string[]>([]);
+  const [rolesLoading, setRolesLoading] = useState<boolean>(true);
+
+  // Fetch user roles from database
+  const fetchUserRoles = async (userId: string): Promise<void> => {
+    try {
+      setRolesLoading(true);
+      const { data, error } = await supabase
+        .rpc('get_user_roles', { _user_id: userId });
+      
+      if (error) {
+        console.error('Error fetching user roles:', error);
+        setUserRoles([]);
+        return;
+      }
+      
+      setUserRoles(data || []);
+    } catch (error) {
+      console.error('Error fetching user roles:', error);
+      setUserRoles([]);
+    } finally {
+      setRolesLoading(false);
+    }
+  };
+
+  // Check if user has a specific role
+  const hasRole = (role: string): boolean => {
+    return userRoles.includes(role);
+  };
 
   // Fetch subscription data with type safety
   const fetchSubscriptionData = async (userEmail: string): Promise<void> => {
@@ -139,7 +174,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => subscription.unsubscribe();
   }, []);
 
-  // Fetch subscription when user changes
+  // Fetch subscription and roles when user changes
   useEffect(() => {
     if (user?.email) {
       fetchSubscriptionData(user.email);
@@ -150,6 +185,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSubscriptionLoading(false);
     }
   }, [user?.email]);
+
+  // Fetch roles when user ID changes
+  useEffect(() => {
+    if (user?.id) {
+      fetchUserRoles(user.id);
+    } else {
+      setUserRoles([]);
+      setRolesLoading(false);
+    }
+  }, [user?.id]);
 
   // Set up real-time subscription listener
   useEffect(() => {
@@ -333,6 +378,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     subscriptionLoading,
     subscriptionError,
     refreshSubscription,
+    // Role-based access control
+    userRoles,
+    hasRole,
+    rolesLoading,
     // Auth methods
     signUp,
     signIn,

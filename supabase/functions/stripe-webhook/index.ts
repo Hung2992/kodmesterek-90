@@ -8,7 +8,7 @@ const corsHeaders = {
 };
 
 // Helper logging function for debugging
-const logStep = (step: string, details?: any) => {
+const logStep = (step: string, details?: Record<string, unknown>) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
   console.log(`[STRIPE-WEBHOOK] ${step}${detailsStr}`);
 };
@@ -50,8 +50,9 @@ serve(async (req) => {
       event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
       logStep("Webhook signature validated", { eventType: event.type, eventId: event.id });
     } catch (err) {
-      logStep("Webhook signature validation failed", { error: err.message });
-      return new Response(`Webhook signature verification failed: ${err.message}`, { 
+      const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+      logStep("Webhook signature validation failed", { error: errorMessage });
+      return new Response(`Webhook signature verification failed: ${errorMessage}`, { 
         status: 400,
         headers: corsHeaders 
       });
@@ -63,6 +64,57 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
       { auth: { persistSession: false } }
     );
+
+    // =========================================================================
+    // REPLAY ATTACK PROTECTION
+    // Check if this event has already been processed
+    // =========================================================================
+    const { data: existingEvent, error: checkError } = await supabaseClient
+      .from('processed_stripe_events')
+      .select('id')
+      .eq('id', event.id)
+      .maybeSingle();
+
+    if (checkError) {
+      logStep("Error checking for existing event", { error: checkError.message });
+      // Continue processing - better to have duplicates than miss events
+    }
+
+    if (existingEvent) {
+      logStep("Event already processed - potential replay attack blocked", { eventId: event.id });
+      return new Response(JSON.stringify({ 
+        received: true, 
+        duplicate: true,
+        message: 'Event already processed'
+      }), { 
+        status: 200,  // Return 200 to prevent Stripe retry
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
+    }
+
+    // Mark event as being processed BEFORE handling (idempotency)
+    const { error: insertError } = await supabaseClient
+      .from('processed_stripe_events')
+      .insert({ 
+        id: event.id, 
+        event_type: event.type,
+        payload_hash: await hashPayload(body)
+      });
+
+    if (insertError) {
+      // If insert fails due to duplicate, another instance is processing
+      if (insertError.code === '23505') { // Unique violation
+        logStep("Concurrent processing detected", { eventId: event.id });
+        return new Response(JSON.stringify({ 
+          received: true, 
+          message: 'Event is being processed by another instance'
+        }), { 
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+      logStep("Error marking event as processed", { error: insertError.message });
+    }
 
     // Process webhook events
     switch (event.type) {
@@ -294,3 +346,12 @@ serve(async (req) => {
     });
   }
 });
+
+// Helper function to hash payload for integrity checking
+async function hashPayload(payload: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(payload);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').substring(0, 64);
+}
