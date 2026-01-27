@@ -1,7 +1,7 @@
-
 import React, { useState } from 'react';
 import { Send } from 'lucide-react';
 import { EncryptionLevelSelector } from './EncryptionLevelSelector';
+import { toast } from '@/hooks/use-toast';
 
 interface MessageFormProps {
   onSendMessage: (content: string, encryptionLevel: 'high' | 'medium' | 'low') => Promise<void>;
@@ -21,7 +21,13 @@ export function MessageForm({ onSendMessage }: MessageFormProps) {
       await onSendMessage(inputValue, encryptionLevel);
       setInputValue("");
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Ismeretlen hiba';
       console.error('Failed to send message:', error);
+      toast({
+        title: "Üzenetküldés sikertelen",
+        description: errorMessage,
+        variant: "destructive",
+      });
     } finally {
       setIsEncrypting(false);
     }

@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { User, Session } from '@supabase/supabase-js';
+import { User, Session, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { parseSubscriberData, SubscriberData } from '@/schemas/subscriber.schema';
 
 interface AuthContextType {
   user: User | null;
@@ -44,22 +45,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [subscriptionLoading, setSubscriptionLoading] = useState<boolean>(true);
   const [subscriptionError, setSubscriptionError] = useState<string | null>(null);
 
-  // Fetch subscription data
-  const fetchSubscriptionData = async (userEmail: string) => {
+  // Fetch subscription data with type safety
+  const fetchSubscriptionData = async (userEmail: string): Promise<void> => {
     try {
       setSubscriptionLoading(true);
       setSubscriptionError(null);
 
+      // Try edge function first (preferred method)
       const { data: functionData, error: functionError } = await supabase.functions.invoke('check-subscription');
       
       if (!functionError && functionData) {
-        setSubscribed(functionData.subscribed || false);
-        setSubscriptionTier(functionData.subscription_tier);
-        setSubscriptionEnd(functionData.subscription_end);
-        return;
+        const parsed = parseSubscriberData(functionData);
+        if (parsed) {
+          setSubscribed(parsed.subscribed ?? false);
+          setSubscriptionTier(parsed.subscription_tier);
+          setSubscriptionEnd(parsed.subscription_end);
+          return;
+        }
       }
 
-      const { data, error: fetchError } = await (supabase as any)
+      // Fallback: direct query with proper typing
+      const { data, error: fetchError } = await supabase
         .from('subscribers')
         .select('subscribed, subscription_tier, subscription_end')
         .eq('email', userEmail)
@@ -68,21 +74,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (fetchError) {
         console.error('Error fetching subscription data:', fetchError);
         setSubscriptionError('Hiba történt az előfizetési adatok betöltésekor');
+        toast({
+          title: "Előfizetési hiba",
+          description: "Nem sikerült betölteni az előfizetési adatokat",
+          variant: "destructive",
+        });
         return;
       }
 
-      if (data) {
-        setSubscribed(data.subscribed || false);
-        setSubscriptionTier(data.subscription_tier);
-        setSubscriptionEnd(data.subscription_end);
+      const parsed = parseSubscriberData(data);
+      if (parsed) {
+        setSubscribed(parsed.subscribed ?? false);
+        setSubscriptionTier(parsed.subscription_tier);
+        setSubscriptionEnd(parsed.subscription_end);
       } else {
         setSubscribed(false);
         setSubscriptionTier(null);
         setSubscriptionEnd(null);
       }
     } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Váratlan hiba történt';
       console.error('Unexpected error:', err);
-      setSubscriptionError('Váratlan hiba történt');
+      setSubscriptionError(errorMessage);
     } finally {
       setSubscriptionLoading(false);
     }
@@ -149,19 +162,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           table: 'subscribers',
           filter: `email=eq.${user.email}`,
         },
-        (payload) => {
-          console.log('Subscription change detected:', payload);
+        (payload: RealtimePostgresChangesPayload<SubscriberData>) => {
+          console.log('Subscription change detected:', payload.eventType);
           
           if (payload.eventType === 'DELETE') {
             setSubscribed(false);
             setSubscriptionTier(null);
             setSubscriptionEnd(null);
           } else {
-            const newData = payload.new as any;
-            if (newData) {
-              setSubscribed(newData.subscribed || false);
-              setSubscriptionTier(newData.subscription_tier);
-              setSubscriptionEnd(newData.subscription_end);
+            const parsed = parseSubscriberData(payload.new);
+            if (parsed) {
+              setSubscribed(parsed.subscribed ?? false);
+              setSubscriptionTier(parsed.subscription_tier);
+              setSubscriptionEnd(parsed.subscription_end);
             }
           }
         }
