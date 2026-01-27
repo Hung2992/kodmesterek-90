@@ -7,7 +7,7 @@ export const subscriberRowSchema = z.object({
   id: z.string().uuid().optional(),
   email: z.string().email().optional(),
   user_id: z.string().uuid().nullable().optional(),
-  subscribed: z.boolean().nullable().default(false),
+  subscribed: z.boolean().nullable().transform(v => v ?? false),
   subscription_tier: z.string().nullable(),
   subscription_end: z.string().nullable(),
   stripe_customer_id: z.string().nullable().optional(),
@@ -31,7 +31,7 @@ export type SubscriptionStatus = z.infer<typeof subscriptionStatusSchema>;
 // Subscriber data (unified, minimal fields)
 // =============================================
 export const subscriberDataSchema = z.object({
-  subscribed: z.boolean().nullable().default(false),
+  subscribed: z.boolean().nullable().transform(v => v ?? false),
   subscription_tier: z.string().nullable(),
   subscription_end: z.string().nullable(),
 });
