@@ -53,18 +53,23 @@ jobs:
         continue-on-error: true
 
       - name: Check for hardcoded secrets
+        id: secrets-check
         run: |
           echo "🔍 Scanning for hardcoded secrets..."
           # Check for common secret patterns
           if grep -rE "(sk_live_|sk_test_|AKIA[0-9A-Z]{16}|password\s*=\s*['\"][^'\"]+['\"])" --include="*.ts" --include="*.tsx" --include="*.js" src/ supabase/ 2>/dev/null; then
-            echo "⚠️ Potential hardcoded secrets found!"
+            echo "⚠️ CRITICAL: Hardcoded secrets found!"
+            echo "secrets_found=true" >> $GITHUB_OUTPUT
             exit 1
           else
             echo "✅ No hardcoded secrets detected"
+            echo "secrets_found=false" >> $GITHUB_OUTPUT
           fi
 
       - name: Build project
         run: npm run build
+    outputs:
+      secrets_found: ${{ steps.secrets-check.outputs.secrets_found }}
 
   # ============================================
   # 2. Dependency Security Audit
@@ -132,8 +137,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Audit RLS policies
+        id: rls-check
         run: |
           echo "🔍 Auditing Supabase RLS policies..."
+          RLS_MISSING=false
           
           # Check for tables without RLS in migration files
           echo "📋 Checking migration files for RLS enablement..."
@@ -151,12 +158,20 @@ jobs:
               if grep -rq "ALTER TABLE.*$table.*ENABLE ROW LEVEL SECURITY" "$MIGRATION_DIR"; then
                 echo "✅ RLS enabled for: $table"
               else
-                echo "⚠️ RLS may not be enabled for: $table"
+                echo "❌ CRITICAL: RLS not enabled for: $table"
+                RLS_MISSING=true
               fi
             done
           else
             echo "No migrations directory found"
           fi
+          
+          echo "rls_missing=$RLS_MISSING" >> $GITHUB_OUTPUT
+          if [ "$RLS_MISSING" = "true" ]; then
+            exit 1
+          fi
+    outputs:
+      rls_missing: ${{ steps.rls-check.outputs.rls_missing }}
 
       - name: Check edge function security
         run: |
@@ -270,7 +285,18 @@ jobs:
     if: always()
     steps:
       - name: Generate Security Report
+        id: report
         run: |
+          # Determine if there are critical issues
+          CRITICAL_ISSUES=false
+          
+          if [ "${{ needs.code-quality.result }}" != "success" ] || \
+             [ "${{ needs.supabase-security.result }}" != "success" ]; then
+            CRITICAL_ISSUES=true
+          fi
+          
+          echo "critical_issues=$CRITICAL_ISSUES" >> $GITHUB_OUTPUT
+          
           echo "## 🛡️ Security Audit Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Run Date:** $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> $GITHUB_STEP_SUMMARY
@@ -278,13 +304,20 @@ jobs:
           echo "**Branch:** ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           
+          if [ "$CRITICAL_ISSUES" = "true" ]; then
+            echo "### 🚨 CRITICAL SECURITY ISSUES DETECTED" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "> This build contains critical security vulnerabilities that must be fixed before merging." >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+          fi
+          
           echo "### Check Results" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
           echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
-          echo "| Code Quality | ${{ needs.code-quality.result == 'success' && '✅ Passed' || '⚠️ Issues Found' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Code Quality | ${{ needs.code-quality.result == 'success' && '✅ Passed' || '❌ FAILED' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Dependency Audit | ${{ needs.dependency-audit.result == 'success' && '✅ Passed' || '⚠️ Issues Found' }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| Supabase Security | ${{ needs.supabase-security.result == 'success' && '✅ Passed' || '⚠️ Issues Found' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Supabase Security | ${{ needs.supabase-security.result == 'success' && '✅ Passed' || '❌ FAILED' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| CodeQL Analysis | ${{ needs.codeql.result == 'success' && '✅ Passed' || '⚠️ Issues Found' }} |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           
@@ -301,3 +334,58 @@ jobs:
           echo "- [Supabase Dashboard](https://supabase.com/dashboard/project/${{ env.SUPABASE_PROJECT_REF }})" >> $GITHUB_STEP_SUMMARY
           echo "- [Edge Functions](https://supabase.com/dashboard/project/${{ env.SUPABASE_PROJECT_REF }}/functions)" >> $GITHUB_STEP_SUMMARY
           echo "- [RLS Policies](https://supabase.com/dashboard/project/${{ env.SUPABASE_PROJECT_REF }}/auth/policies)" >> $GITHUB_STEP_SUMMARY
+
+      # Slack notification for security issues
+      - name: Send Slack notification on failure
+        if: needs.code-quality.result != 'success' || needs.supabase-security.result != 'success'
+        uses: slackapi/slack-github-action@v1.27.0
+        with:
+          payload: |
+            {
+              "text": "🚨 Security Audit Failed!",
+              "blocks": [
+                {
+                  "type": "header",
+                  "text": {
+                    "type": "plain_text",
+                    "text": "🚨 Security Audit Failed!"
+                  }
+                },
+                {
+                  "type": "section",
+                  "fields": [
+                    {"type": "mrkdwn", "text": "*Repository:*\n${{ github.repository }}"},
+                    {"type": "mrkdwn", "text": "*Branch:*\n${{ github.ref_name }}"},
+                    {"type": "mrkdwn", "text": "*Code Quality:*\n${{ needs.code-quality.result == 'success' && '✅ Passed' || '❌ Failed' }}"},
+                    {"type": "mrkdwn", "text": "*Supabase Security:*\n${{ needs.supabase-security.result == 'success' && '✅ Passed' || '❌ Failed' }}"}
+                  ]
+                },
+                {
+                  "type": "actions",
+                  "elements": [
+                    {
+                      "type": "button",
+                      "text": {"type": "plain_text", "text": "View Run"},
+                      "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+                    }
+                  ]
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
+        continue-on-error: true
+
+      # Fail the workflow on critical issues
+      - name: Fail on critical security issues
+        if: needs.code-quality.result != 'success' || needs.supabase-security.result != 'success'
+        run: |
+          echo "❌ Critical security issues detected!"
+          echo ""
+          echo "The following checks failed:"
+          [ "${{ needs.code-quality.result }}" != "success" ] && echo "  - Code Quality (hardcoded secrets or build failure)"
+          [ "${{ needs.supabase-security.result }}" != "success" ] && echo "  - Supabase Security (RLS not enabled)"
+          echo ""
+          echo "Please fix these issues before merging."
+          exit 1
