@@ -57,10 +57,10 @@ export const LandingPage: React.FC = () => {
       <section id="mi-ez" className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-12">
-            <h1 className="text-4xl font-bold mb-6">Mi ez a szoftver?</h1>
+            <h1 className="text-4xl font-bold mb-6">Mi ez?</h1>
             <p className="text-xl text-muted-foreground">
-              Egy cégirányítási rendszer. Nem mesterséges intelligencia csoda, nem blockchain varázslat. 
-              Egyszerű eszköz, ami segít rendszerezni a céged működését.
+              Szoftver, amiben nyilvántartod a céged dolgait. Ennyi. 
+              Nem forradalmi, nem mesterséges intelligencia, nem blockchain. Egy adatbázis felhasználói felülettel.
             </p>
           </div>
 
@@ -113,9 +113,9 @@ export const LandingPage: React.FC = () => {
               <Card>
                 <CardContent className="pt-6 text-center">
                   <Building2 className="h-10 w-10 mx-auto mb-4 text-primary" />
-                  <h3 className="font-semibold mb-2">Kisvállalkozások</h3>
+                  <h3 className="font-semibold mb-2">Kis cégek</h3>
                   <p className="text-sm text-muted-foreground">
-                    5-50 fős cégek, akiknek kell egy egyszerű rendszer
+                    Akiknek nincs pénzük SAP-ra, de az Excel már kevés
                   </p>
                 </CardContent>
               </Card>
@@ -124,16 +124,16 @@ export const LandingPage: React.FC = () => {
                   <Users className="h-10 w-10 mx-auto mb-4 text-primary" />
                   <h3 className="font-semibold mb-2">Csapatok</h3>
                   <p className="text-sm text-muted-foreground">
-                    Akiknek fontos, hogy mindenki lássa, ki mit csinál
+                    Ahol többen dolgoznak és tudni akarják, ki mit csinált
                   </p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-6 text-center">
                   <Target className="h-10 w-10 mx-auto mb-4 text-primary" />
-                  <h3 className="font-semibold mb-2">Kezdők</h3>
+                  <h3 className="font-semibold mb-2">Akik nem szeretik a bonyolultat</h3>
                   <p className="text-sm text-muted-foreground">
-                    Akik most kezdik szervezni a cégüket és egyszerű megoldást keresnek
+                    Nincs tanfolyam, nincs implementáció, belépsz és használod
                   </p>
                 </CardContent>
               </Card>
@@ -146,9 +146,9 @@ export const LandingPage: React.FC = () => {
       <section id="problémák" className="py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Milyen problémákat old meg?</h2>
+            <h2 className="text-3xl font-bold mb-4">Mire jó?</h2>
             <p className="text-lg text-muted-foreground">
-              Ezek a tipikus gondok, amikben segíthet. De ne várj csodát.
+              Ha ezek a problémáid, lehet, hogy hasznos. Ha nem ezek, valószínűleg nem.
             </p>
           </div>
 
@@ -238,9 +238,9 @@ export const LandingPage: React.FC = () => {
       <section id="partnerek" className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Partnereknek</h2>
+            <h2 className="text-3xl font-bold mb-4">Együttműködés</h2>
             <p className="text-lg text-muted-foreground">
-              Ha szeretnél velünk dolgozni, itt van, amit tudnod kell.
+              Keresünk embereket, akikkel dolgozhatunk. Itt van, mit tudunk adni és mit várunk.
             </p>
           </div>
 
@@ -253,19 +253,20 @@ export const LandingPage: React.FC = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 text-sm">
-                <p><strong>Mit kínálunk:</strong></p>
+                <p><strong>Amit kapnál:</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Működő szoftver, nem csak ötlet</li>
-                  <li>Egyértelmű üzleti modell (előfizetés + licenc)</li>
-                  <li>Kis csapat, alacsony költségek</li>
-                  <li>Magyar piac ismeret</li>
+                  <li>Működő szoftver, nem prezentáció</li>
+                  <li>Előfizetéses modell, nincs varázslat</li>
+                  <li>Kis csapat, olcsón működünk</li>
                 </ul>
-                <p><strong>Mire keresünk befektetőt:</strong></p>
+                <p><strong>Amire kellene a pénz:</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Marketing és értékesítés</li>
-                  <li>Csapat bővítése</li>
-                  <li>Új funkciók fejlesztése</li>
+                  <li>Marketing - mert a szoftver hiába jó, ha nem tudnak róla</li>
+                  <li>Fejlesztés - több ember, gyorsabb haladás</li>
                 </ul>
+                <p className="text-amber-600 text-xs mt-2">
+                  Nem ígérünk 10x megtérülést. Nem tudunk jósolni.
+                </p>
               </CardContent>
             </Card>
 
@@ -338,7 +339,7 @@ export const LandingPage: React.FC = () => {
       <section id="rolunk" className="py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12">Rólunk - A tiszta igazság</h2>
+            <h2 className="text-3xl font-bold text-center mb-12">Kik csináljuk ezt?</h2>
             
             <div className="space-y-8">
               <Card>
@@ -347,36 +348,23 @@ export const LandingPage: React.FC = () => {
                 </CardHeader>
                 <CardContent className="text-muted-foreground space-y-4">
                   <p>
-                    Egy kis magyar csapat, akik szeretnek szoftvert fejleszteni. Nem vagyunk óriásvállalat, 
-                    nincs mögöttünk több millió dolláros befektető. Vannak viszont éveink tapasztalatunk és 
-                    hitünk abban, hogy a kis cégeknek is jár használható szoftver.
+                    Pár ember, aki programoz. Nem startup, nem tech óriás. Nincs befektetőnk, nincs PR csapatunk.
                   </p>
                   <p>
-                    A Kvantom Platformot azért hoztuk létre, mert láttuk, hogy sok kisvállalkozó Excelben 
-                    és papíron nyilvántart mindent, vagy drága, bonyolult rendszereket kell használniuk.
+                    Azért csináljuk ezt, mert sok kis céget látunk küszködni Excel táblákkal, 
+                    miközben a normális szoftverek vagy drágák, vagy bonyolultak.
                   </p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Mit hiszünk?</CardTitle>
+                  <CardTitle>Hogyan gondolkodunk?</CardTitle>
                 </CardHeader>
                 <CardContent className="text-muted-foreground space-y-4">
-                  <p><strong>1. Az őszinteség fontosabb, mint az eladás.</strong></p>
-                  <p className="ml-4">
-                    Inkább mondjuk meg előre, hogy valamit nem tudunk, minthogy utólag derüljön ki.
-                  </p>
-                  
-                  <p><strong>2. Az egyszerűség érték.</strong></p>
-                  <p className="ml-4">
-                    Nem akarunk mindent tudó rendszert. Olyat akarunk, amit meg lehet tanulni egy délután alatt.
-                  </p>
-                  
-                  <p><strong>3. A felhasználó nem hülye.</strong></p>
-                  <p className="ml-4">
-                    Tiszteljük, hogy te is értesz a saját cégeid. Mi csak egy eszközt adunk.
-                  </p>
+                  <p><strong>Nem hazudunk.</strong> Ha valamit nem tud a szoftver, azt mondjuk.</p>
+                  <p><strong>Nem bonyolítunk.</strong> Ami egyszerűen megoldható, azt egyszerűen oldjuk meg.</p>
+                  <p><strong>Nem nézünk le.</strong> Te érted a cégedet, mi csak egy eszközt adunk.</p>
                 </CardContent>
               </Card>
 
