@@ -56,7 +56,10 @@ export const usePermissions = (): UsePermissionsReturn => {
     try {
       setState(prev => ({ ...prev, loading: true, error: null }));
 
-      // If super_admin, no need to fetch - they have all permissions
+      // If super_admin, grant all permissions client-side for UI convenience.
+      // NOTE: This is a frontend optimization only. Backend RPC (has_permission) 
+      // remains the authoritative source of truth and independently validates 
+      // super_admin status on every protected operation.
       if (isSuperAdmin) {
         setState({
           permissions: Object.values(PERMISSIONS) as Permission[],
