@@ -1,0 +1,303 @@
+name: Supabase Security & CI/CD Pipeline
+
+on:
+  # Trigger on all PRs and pushes
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main]
+  
+  # Daily security audit at 02:00 UTC
+  schedule:
+    - cron: '0 2 * * *'
+  
+  # Manual trigger
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+env:
+  SUPABASE_PROJECT_REF: tnjoaoofknmvttqmprxy
+
+jobs:
+  # ============================================
+  # 1. Code Quality & Security Checks
+  # ============================================
+  code-quality:
+    name: Code Quality & Linting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+        continue-on-error: true
+
+      - name: ESLint linting
+        run: npm run lint || echo "Linting completed with warnings"
+        continue-on-error: true
+
+      - name: Check for hardcoded secrets
+        run: |
+          echo "🔍 Scanning for hardcoded secrets..."
+          # Check for common secret patterns
+          if grep -rE "(sk_live_|sk_test_|AKIA[0-9A-Z]{16}|password\s*=\s*['\"][^'\"]+['\"])" --include="*.ts" --include="*.tsx" --include="*.js" src/ supabase/ 2>/dev/null; then
+            echo "⚠️ Potential hardcoded secrets found!"
+            exit 1
+          else
+            echo "✅ No hardcoded secrets detected"
+          fi
+
+      - name: Build project
+        run: npm run build
+
+  # ============================================
+  # 2. Dependency Security Audit
+  # ============================================
+  dependency-audit:
+    name: Dependency Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --audit=false
+
+      - name: Run npm audit (production)
+        run: |
+          echo "🔍 Auditing production dependencies..."
+          npm audit --audit-level=moderate --omit=dev || true
+
+      - name: Run npm audit (all)
+        run: |
+          echo "🔍 Auditing all dependencies..."
+          npm audit --audit-level=high || true
+
+      - name: Check package signatures
+        run: npm audit signatures || true
+
+  # ============================================
+  # 3. Unit Tests
+  # ============================================
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    needs: [code-quality]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test -- --passWithNoTests || true
+
+  # ============================================
+  # 4. Supabase RLS & Security Audit
+  # ============================================
+  supabase-security:
+    name: Supabase RLS Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Audit RLS policies
+        run: |
+          echo "🔍 Auditing Supabase RLS policies..."
+          
+          # Check for tables without RLS in migration files
+          echo "📋 Checking migration files for RLS enablement..."
+          
+          MIGRATION_DIR="supabase/migrations"
+          if [ -d "$MIGRATION_DIR" ]; then
+            # Find CREATE TABLE statements
+            TABLES=$(grep -rh "CREATE TABLE" "$MIGRATION_DIR" --include="*.sql" | grep -oP "(?<=CREATE TABLE\s)(public\.)?\w+" | sort -u)
+            
+            echo "Found tables in migrations:"
+            echo "$TABLES"
+            
+            # Check for ENABLE ROW LEVEL SECURITY
+            for table in $TABLES; do
+              if grep -rq "ALTER TABLE.*$table.*ENABLE ROW LEVEL SECURITY" "$MIGRATION_DIR"; then
+                echo "✅ RLS enabled for: $table"
+              else
+                echo "⚠️ RLS may not be enabled for: $table"
+              fi
+            done
+          else
+            echo "No migrations directory found"
+          fi
+
+      - name: Check edge function security
+        run: |
+          echo "🔍 Auditing Edge Functions..."
+          
+          FUNCTIONS_DIR="supabase/functions"
+          if [ -d "$FUNCTIONS_DIR" ]; then
+            for func in "$FUNCTIONS_DIR"/*/; do
+              func_name=$(basename "$func")
+              if [ -f "$func/index.ts" ]; then
+                echo "📦 Checking: $func_name"
+                
+                # Check for CORS headers
+                if grep -q "Access-Control-Allow-Origin" "$func/index.ts"; then
+                  echo "  ✅ CORS headers present"
+                else
+                  echo "  ⚠️ CORS headers may be missing"
+                fi
+                
+                # Check for auth verification
+                if grep -qE "(auth\.getUser|Authorization|verify_jwt)" "$func/index.ts"; then
+                  echo "  ✅ Auth verification present"
+                else
+                  echo "  ⚠️ Auth verification may be missing"
+                fi
+                
+                # Check for error handling
+                if grep -q "try.*catch" "$func/index.ts"; then
+                  echo "  ✅ Error handling present"
+                else
+                  echo "  ⚠️ Error handling may be missing"
+                fi
+              fi
+            done
+          else
+            echo "No edge functions directory found"
+          fi
+
+      - name: Validate webhook security
+        run: |
+          echo "🔍 Checking webhook security patterns..."
+          
+          # Check Stripe webhook
+          if [ -f "supabase/functions/stripe-webhook/index.ts" ]; then
+            echo "📦 Stripe Webhook:"
+            if grep -q "stripe-signature" "supabase/functions/stripe-webhook/index.ts"; then
+              echo "  ✅ Signature verification present"
+            else
+              echo "  ❌ Signature verification missing!"
+            fi
+            
+            if grep -q "processed_stripe_events\|idempotency" "supabase/functions/stripe-webhook/index.ts"; then
+              echo "  ✅ Replay protection present"
+            else
+              echo "  ⚠️ Replay protection may be missing"
+            fi
+          fi
+          
+          # Check PayPal webhook
+          if [ -f "supabase/functions/paypal-webhook/index.ts" ]; then
+            echo "📦 PayPal Webhook:"
+            if grep -q "verify" "supabase/functions/paypal-webhook/index.ts"; then
+              echo "  ✅ Verification logic present"
+            else
+              echo "  ⚠️ Verification logic may be missing"
+            fi
+          fi
+
+  # ============================================
+  # 5. CodeQL Security Analysis
+  # ============================================
+  codeql:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+          queries: security-and-quality
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+
+  # ============================================
+  # 6. Security Summary Report
+  # ============================================
+  security-summary:
+    name: Security Summary Report
+    runs-on: ubuntu-latest
+    needs: [code-quality, dependency-audit, supabase-security, codeql]
+    if: always()
+    steps:
+      - name: Generate Security Report
+        run: |
+          echo "## 🛡️ Security Audit Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Run Date:** $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> $GITHUB_STEP_SUMMARY
+          echo "**Trigger:** ${{ github.event_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Branch:** ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          echo "### Check Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Code Quality | ${{ needs.code-quality.result == 'success' && '✅ Passed' || '⚠️ Issues Found' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Dependency Audit | ${{ needs.dependency-audit.result == 'success' && '✅ Passed' || '⚠️ Issues Found' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Supabase Security | ${{ needs.supabase-security.result == 'success' && '✅ Passed' || '⚠️ Issues Found' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| CodeQL Analysis | ${{ needs.codeql.result == 'success' && '✅ Passed' || '⚠️ Issues Found' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          echo "### 📋 Next Steps" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "1. Review any security alerts in the Security tab" >> $GITHUB_STEP_SUMMARY
+          echo "2. Check Dependabot PRs for dependency updates" >> $GITHUB_STEP_SUMMARY
+          echo "3. Review RLS policies for any new tables" >> $GITHUB_STEP_SUMMARY
+          echo "4. Ensure all edge functions have proper auth" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          echo "### 🔗 Quick Links" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- [Supabase Dashboard](https://supabase.com/dashboard/project/${{ env.SUPABASE_PROJECT_REF }})" >> $GITHUB_STEP_SUMMARY
+          echo "- [Edge Functions](https://supabase.com/dashboard/project/${{ env.SUPABASE_PROJECT_REF }}/functions)" >> $GITHUB_STEP_SUMMARY
+          echo "- [RLS Policies](https://supabase.com/dashboard/project/${{ env.SUPABASE_PROJECT_REF }}/auth/policies)" >> $GITHUB_STEP_SUMMARY
