@@ -373,6 +373,20 @@ export const LandingPage: React.FC = () => {
 
               <Card>
                 <CardHeader>
+                  <CardTitle>Mire épül?</CardTitle>
+                </CardHeader>
+                <CardContent className="text-muted-foreground space-y-2">
+                  <p><strong>Frontend:</strong> React, TypeScript, Tailwind CSS</p>
+                  <p><strong>Backend:</strong> Supabase (PostgreSQL adatbázis)</p>
+                  <p><strong>Hosting:</strong> Felhőben fut, nem kell szerver</p>
+                  <p className="text-sm pt-2">
+                    Nyílt forráskódú technológiák. Ha egyszer nem tetszünk, az adataidat ki tudod vinni.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
                   <CardTitle>Miért "Kvantom"?</CardTitle>
                 </CardHeader>
                 <CardContent className="text-muted-foreground">
