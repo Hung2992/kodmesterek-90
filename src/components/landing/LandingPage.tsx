@@ -41,7 +41,10 @@ export const LandingPage: React.FC = () => {
               <a href="#problémák">Problémák</a>
             </Button>
             <Button variant="ghost" asChild>
-              <a href="#partnerek">Partnereknek</a>
+              <a href="#partnerek">Együttműködés</a>
+            </Button>
+            <Button variant="ghost" asChild>
+              <a href="#arak">Árak</a>
             </Button>
             <Button variant="ghost" asChild>
               <a href="#rolunk">Rólunk</a>
@@ -398,10 +401,94 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* 5. SZEKCIÓ: Árak */}
+      <section id="arak" className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Mennyibe kerül?</h2>
+            <p className="text-lg text-muted-foreground">
+              Nincs rejtett költség, nincs apróbetűs rész. Ezek az árak.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {/* Ingyenes */}
+            <Card>
+              <CardHeader className="text-center">
+                <CardTitle className="text-xl">Próba</CardTitle>
+                <div className="mt-4">
+                  <span className="text-3xl font-bold">0 Ft</span>
+                  <span className="text-muted-foreground">/hó</span>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <p>✓ 14 nap, korlátlanul</p>
+                <p>✓ Minden funkció elérhető</p>
+                <p>✓ Nincs bankkártya szükséges</p>
+                <p className="text-muted-foreground pt-2">
+                  Utána vagy fizetsz, vagy töröljük az adatokat. Nem zaklatunk.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Alap */}
+            <Card className="border-primary">
+              <CardHeader className="text-center">
+                <CardTitle className="text-xl">Alap</CardTitle>
+                <div className="mt-4">
+                  <span className="text-3xl font-bold">9 900 Ft</span>
+                  <span className="text-muted-foreground">/hó</span>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <p>✓ 5 felhasználó</p>
+                <p>✓ Összes alapfunkció</p>
+                <p>✓ Email támogatás</p>
+                <p>✓ 10 GB tárhely</p>
+                <p className="text-muted-foreground pt-2">
+                  Legtöbb kis cégnek ez elég.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Profi */}
+            <Card>
+              <CardHeader className="text-center">
+                <CardTitle className="text-xl">Csapat</CardTitle>
+                <div className="mt-4">
+                  <span className="text-3xl font-bold">24 900 Ft</span>
+                  <span className="text-muted-foreground">/hó</span>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <p>✓ 20 felhasználó</p>
+                <p>✓ Minden funkció</p>
+                <p>✓ Prioritásos támogatás</p>
+                <p>✓ 50 GB tárhely</p>
+                <p>✓ API hozzáférés</p>
+                <p className="text-muted-foreground pt-2">
+                  Ha többen vagytok vagy több adat kell.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Őszinte megjegyzés */}
+          <div className="mt-8 max-w-2xl mx-auto text-center">
+            <p className="text-sm text-muted-foreground">
+              <strong>Nagyobb cég vagy?</strong> Írj nekünk, megbeszéljük. Nem csinálunk belőle titkot.
+            </p>
+            <p className="text-sm text-muted-foreground mt-2">
+              Az árak ÁFA nélkül értendők. Éves fizetésnél 2 hónap ajándék.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Lábjegyzet */}
       <footer className="py-8 border-t bg-muted/30">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© 2024 Kvantom Platform. Magyar fejlesztés, magyar problémákra.</p>
+          <p>© 2024 Kvantom Platform</p>
           <div className="flex justify-center gap-4 mt-4">
             <Link to="/terms" className="hover:text-primary">ÁSZF</Link>
             <Link to="/privacy" className="hover:text-primary">Adatvédelem</Link>
