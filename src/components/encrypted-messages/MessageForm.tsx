@@ -3,8 +3,10 @@ import { Send } from 'lucide-react';
 import { EncryptionLevelSelector } from './EncryptionLevelSelector';
 import { toast } from '@/hooks/use-toast';
 
+type EncryptionLevel = 'high' | 'medium' | 'low';
+
 interface MessageFormProps {
-  onSendMessage: (content: string, encryptionLevel: 'high' | 'medium' | 'low') => Promise<void>;
+  onSendMessage: (content: string, encryptionLevel: EncryptionLevel) => Promise<void>;
 }
 
 export function MessageForm({ onSendMessage }: MessageFormProps) {

@@ -2,8 +2,11 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
-import { parseSubscriberData, SubscriberData } from '@/schemas/subscriber.schema';
-
+import { 
+  parseSubscriberData, 
+  parseSubscriptionStatus,
+  SubscriberData 
+} from '@/schemas/subscriber.schema';
 interface AuthContextType {
   user: User | null;
   session: Session | null;
@@ -51,13 +54,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSubscriptionLoading(true);
       setSubscriptionError(null);
 
-      // Try edge function first (preferred method)
+      // Try edge function first (preferred method) - use separate schema
       const { data: functionData, error: functionError } = await supabase.functions.invoke('check-subscription');
       
       if (!functionError && functionData) {
-        const parsed = parseSubscriberData(functionData);
+        const parsed = parseSubscriptionStatus(functionData);
         if (parsed) {
-          setSubscribed(parsed.subscribed ?? false);
+          setSubscribed(parsed.subscribed);
           setSubscriptionTier(parsed.subscription_tier);
           setSubscriptionEnd(parsed.subscription_end);
           return;
@@ -162,7 +165,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           table: 'subscribers',
           filter: `email=eq.${user.email}`,
         },
-        (payload: RealtimePostgresChangesPayload<SubscriberData>) => {
+        (payload: RealtimePostgresChangesPayload<Record<string, unknown>>) => {
           console.log('Subscription change detected:', payload.eventType);
           
           if (payload.eventType === 'DELETE') {
@@ -170,6 +173,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             setSubscriptionTier(null);
             setSubscriptionEnd(null);
           } else {
+            // Always parse through Zod for type safety
             const parsed = parseSubscriberData(payload.new);
             if (parsed) {
               setSubscribed(parsed.subscribed ?? false);
