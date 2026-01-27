@@ -15,6 +15,7 @@ import { SubscribersManagement, PaymentsManagement } from '@/components/admin/su
 import { WalletBalanceCard } from '@/components/web3/WalletBalanceCard';
 import { AIGovernancePanel, SecurityDashboard, QuantumAnalytics } from '@/components/admin/quantum';
 import { CompanySettingsPanel, CompanySetupWizard, AIDashboard } from '@/components/admin/company';
+import { RoleManagementPanel } from '@/components/admin/roles';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 /**
@@ -55,6 +56,7 @@ const AdminDashboard = () => {
                   <TabsTrigger value="quantum-analytics" className="text-blue-700">📊 Analytics</TabsTrigger>
                   <TabsTrigger value="kvantom-zoo">Kvantom-Zoo</TabsTrigger>
                   <TabsTrigger value="users">Felhasználók</TabsTrigger>
+                  <TabsTrigger value="roles" className="text-amber-700">🔐 Szerepkörök</TabsTrigger>
                   <TabsTrigger value="subscribers">Előfizetők</TabsTrigger>
                   <TabsTrigger value="payments">Fizetések</TabsTrigger>
                   <TabsTrigger value="license">Licencek</TabsTrigger>
@@ -103,6 +105,10 @@ const AdminDashboard = () => {
               
               <TabsContent value="users" className="space-y-6">
                 <UsersManagement />
+              </TabsContent>
+
+              <TabsContent value="roles" className="space-y-6">
+                <RoleManagementPanel />
               </TabsContent>
 
               <TabsContent value="subscribers" className="space-y-6">
