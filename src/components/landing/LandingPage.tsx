@@ -60,10 +60,10 @@ export const LandingPage: React.FC = () => {
       <section id="mi-ez" className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-12">
-            <h1 className="text-4xl font-bold mb-6">Mi ez?</h1>
+            <h1 className="text-4xl font-bold mb-6">Mi a Kvantom?</h1>
             <p className="text-xl text-muted-foreground">
-              Szoftver, amiben nyilvántartod a céged dolgait. Ennyi. 
-              Nem forradalmi, nem mesterséges intelligencia, nem blockchain. Egy adatbázis felhasználói felülettel.
+              A Kvantom egy cégirányítási szoftver. Nyilvántartod benne a pénzügyeket, szerződéseket, 
+              feladatokat, felhasználókat. Nem csinál csodát, de rendet igen.
             </p>
           </div>
 
@@ -73,7 +73,7 @@ export const LandingPage: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-green-700">
                   <CheckCircle className="h-6 w-6" />
-                  Mit TUD a szoftver
+                  Mit TUD a Kvantom
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
@@ -93,7 +93,7 @@ export const LandingPage: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-red-700">
                   <XCircle className="h-6 w-6" />
-                  Mit NEM TUD a szoftver
+                  Mit NEM TUD a Kvantom
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
@@ -373,14 +373,14 @@ export const LandingPage: React.FC = () => {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Mire épül?</CardTitle>
+                  <CardTitle>Mire épül a Kvantom?</CardTitle>
                 </CardHeader>
                 <CardContent className="text-muted-foreground space-y-2">
                   <p><strong>Frontend:</strong> React, TypeScript, Tailwind CSS</p>
                   <p><strong>Backend:</strong> Supabase (PostgreSQL adatbázis)</p>
                   <p><strong>Hosting:</strong> Felhőben fut, nem kell szerver</p>
                   <p className="text-sm pt-2">
-                    Nyílt forráskódú technológiák. Ha egyszer nem tetszünk, az adataidat ki tudod vinni.
+                    Modern technológia, de a Kvantom az, amit mi építettünk rá. Az adataid a tiéd maradnak.
                   </p>
                 </CardContent>
               </Card>
