@@ -23,6 +23,7 @@ import Web3Pricing from '@/pages/Web3Pricing';
 import TermsOfService from '@/pages/TermsOfService';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import Marketplace from '@/pages/Marketplace';
+import WorkspacePage from '@/pages/WorkspacePage';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
 // Apply the theme provider to the entire application
@@ -80,6 +81,11 @@ function App() {
         <Route path="/terms" element={<TermsOfService />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/marketplace" element={<Marketplace />} />
+        <Route path="/workspace" element={
+          <ProtectedRoute>
+            <WorkspacePage />
+          </ProtectedRoute>
+        } />
         <Route path="/quantum-financial-hierarchy" element={
           <ProtectedRoute>
             <QuantumFinancialHierarchy />

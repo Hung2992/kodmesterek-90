@@ -1,0 +1,10 @@
+export { SuperAdminWorkspace } from './SuperAdminWorkspace';
+export { AdminWorkspace } from './AdminWorkspace';
+export { ModeratorWorkspace } from './ModeratorWorkspace';
+export { MarketingWorkspace } from './MarketingWorkspace';
+export { AccountantWorkspace } from './AccountantWorkspace';
+export { LegalWorkspace } from './LegalWorkspace';
+export { AdvisorWorkspace } from './AdvisorWorkspace';
+export { PartnerWorkspace } from './PartnerWorkspace';
+export { InvestorWorkspace } from './InvestorWorkspace';
+export { ContactManagerWorkspace } from './ContactManagerWorkspace';

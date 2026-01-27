@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import UserMenu from '@/components/UserMenu';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { Crown, Shield, Star, Wallet } from 'lucide-react';
+import { Crown, Shield, Star, Wallet, LayoutGrid } from 'lucide-react';
 
 export function Navbar({ className, ...props }: React.HTMLAttributes<HTMLElement>) {
   const { user, subscribed, subscription_tier } = useAuth();
@@ -59,6 +59,10 @@ export function Navbar({ className, ...props }: React.HTMLAttributes<HTMLElement
             <Link to="/web3-pricing" className="text-sm font-medium hover:text-primary transition-colors flex items-center gap-1">
               <Wallet className="h-4 w-4" />
               Web3
+            </Link>
+            <Link to="/workspace" className="text-sm font-medium text-emerald-600 hover:text-emerald-500 transition-colors flex items-center gap-1">
+              <LayoutGrid className="h-4 w-4" />
+              Workspace
             </Link>
             <Link to="/admin" className="text-sm font-medium text-primary hover:text-primary/80 transition-colors">
               Admin
