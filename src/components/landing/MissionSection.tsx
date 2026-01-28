@@ -27,7 +27,7 @@ export const MissionSection: React.FC = () => {
         {/* Főcím */}
         <div className="max-w-4xl mx-auto text-center mb-16">
           <Badge className="mb-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white border-0 px-4 py-1">
-            🌍 A világ első kvantum-alapú ERP szoftvere
+            🌍 A világ első kvantum-rezisztens (post-quantum) ERP szoftvere
           </Badge>
           <h2 className="text-4xl font-bold mb-6 text-foreground">
             A küldetésünk
@@ -165,11 +165,11 @@ export const MissionSection: React.FC = () => {
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-1">
-                  🔬 Kvantum számítástechnika integráció
+                  🔬 Kvantum-rezisztens védelem
                 </h4>
                 <p className="text-muted-foreground">
                   Post-quantum kriptográfia (CRYSTALS-Kyber, CRYSTALS-Dilithium). 
-                  Az NSA és NIST által javasolt algoritmusok már most beépítve.
+                  NIST által standardizált, az NSA CNSA 2.0 irányelveivel összhangban.
                 </p>
               </div>
             </div>
