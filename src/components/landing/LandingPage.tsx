@@ -19,6 +19,8 @@ import {
 import { AboutSection } from './AboutSection';
 import { MissionSection } from './MissionSection';
 import { SoftwareSection } from './SoftwareSection';
+import { WhyNowSection } from './WhyNowSection';
+import { HeroSection } from './HeroSection';
 
 /**
  * LandingPage - Őszinte, tiszta bemutató oldal
@@ -47,6 +49,9 @@ export const LandingPage: React.FC = () => {
               <a href="#szoftver">Szoftver</a>
             </Button>
             <Button variant="ghost" asChild>
+              <a href="#why-now">Why now?</a>
+            </Button>
+            <Button variant="ghost" asChild>
               <a href="#kuldetes">Küldetés</a>
             </Button>
             <Button variant="ghost" asChild>
@@ -61,6 +66,9 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
       </nav>
+
+      {/* Hero Section - Enterprise punchline */}
+      <HeroSection />
 
       {/* 1. SZEKCIÓ: Mi ez a szoftver */}
       <section id="mi-ez" className="py-20 bg-muted/30">
@@ -441,6 +449,9 @@ export const LandingPage: React.FC = () => {
       <div id="kuldetes">
         <MissionSection />
       </div>
+
+      {/* Why Now? - Kvantum fenyegetés board-szinten */}
+      <WhyNowSection />
 
       {/* Rólunk - részletes bemutatkozás */}
       <div id="rolunk">
