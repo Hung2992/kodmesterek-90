@@ -16,15 +16,21 @@ import {
   Handshake,
   Target
 } from 'lucide-react';
+import { AboutSection } from './AboutSection';
+import { MissionSection } from './MissionSection';
+import { SoftwareSection } from './SoftwareSection';
 
 /**
  * LandingPage - Őszinte, tiszta bemutató oldal
  * 
- * 4 szekció:
+ * Szekciók:
  * 1. Mi ez a szoftver, kinek való
- * 2. Milyen problémákat old meg
- * 3. Partnereknek
- * 4. Bemutatkozás
+ * 2. Részletes szoftver bemutató
+ * 3. Milyen problémákat old meg
+ * 4. Küldetésünk
+ * 5. Partnereknek
+ * 6. Kik vagyunk (About)
+ * 7. Árak
  */
 export const LandingPage: React.FC = () => {
   return (
@@ -38,16 +44,16 @@ export const LandingPage: React.FC = () => {
               <a href="#mi-ez">Mi ez?</a>
             </Button>
             <Button variant="ghost" asChild>
-              <a href="#problémák">Problémák</a>
+              <a href="#szoftver">Szoftver</a>
             </Button>
             <Button variant="ghost" asChild>
-              <a href="#partnerek">Együttműködés</a>
-            </Button>
-            <Button variant="ghost" asChild>
-              <a href="#arak">Árak</a>
+              <a href="#kuldetes">Küldetés</a>
             </Button>
             <Button variant="ghost" asChild>
               <a href="#rolunk">Rólunk</a>
+            </Button>
+            <Button variant="ghost" asChild>
+              <a href="#arak">Árak</a>
             </Button>
             <Button asChild>
               <Link to="/auth">Belépés</Link>
@@ -426,82 +432,20 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. SZEKCIÓ: Bemutatkozás */}
-      <section id="rolunk" className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12">Kik csináljuk ezt?</h2>
-            
-            <div className="space-y-8">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Kik vagyunk?</CardTitle>
-                </CardHeader>
-                <CardContent className="text-muted-foreground space-y-4">
-                  <p>
-                    Pár ember, aki programoz. Nem startup, nem tech óriás. Nincs befektetőnk, nincs PR csapatunk.
-                  </p>
-                  <p>
-                    Azért csináljuk ezt, mert sok kis céget látunk küszködni Excel táblákkal, 
-                    miközben a normális szoftverek vagy drágák, vagy bonyolultak.
-                  </p>
-                </CardContent>
-              </Card>
+      {/* Szoftver részletes bemutató */}
+      <div id="szoftver">
+        <SoftwareSection />
+      </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Hogyan gondolkodunk?</CardTitle>
-                </CardHeader>
-                <CardContent className="text-muted-foreground space-y-4">
-                  <p><strong>Nem hazudunk.</strong> Ha valamit nem tud a szoftver, azt mondjuk.</p>
-                  <p><strong>Nem bonyolítunk.</strong> Ami egyszerűen megoldható, azt egyszerűen oldjuk meg.</p>
-                  <p><strong>Nem nézünk le.</strong> Te érted a cégedet, mi csak egy eszközt adunk.</p>
-                </CardContent>
-              </Card>
+      {/* Küldetés szekció */}
+      <div id="kuldetes">
+        <MissionSection />
+      </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Mire épül a Kvantom?</CardTitle>
-                </CardHeader>
-                <CardContent className="text-muted-foreground space-y-2">
-                  <p><strong>Frontend:</strong> React, TypeScript, Tailwind CSS</p>
-                  <p><strong>Backend:</strong> Supabase (PostgreSQL adatbázis)</p>
-                  <p><strong>Hosting:</strong> Felhőben fut, nem kell szerver</p>
-                  <p className="text-sm pt-2">
-                    Modern technológia, de a Kvantom az, amit mi építettünk rá. Az adataid a tiéd maradnak.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Miért "Kvantom"?</CardTitle>
-                </CardHeader>
-                <CardContent className="text-muted-foreground">
-                  <p>
-                    Mert jól hangzik. Ennyi. Nem használunk kvantum számítógépet, nem vagyunk 
-                    következő generációs technológia. A név maradt, a felfuvalkodottság ment.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-primary/30">
-                <CardHeader>
-                  <CardTitle>Elérhetőség</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  <p><strong>Email:</strong> info@kvantom.hu</p>
-                  <p><strong>Telefon:</strong> +36 1 XXX XXXX (munkanapokon 9-17)</p>
-                  <p><strong>Cím:</strong> Budapest, Magyarország</p>
-                  <p className="text-sm text-muted-foreground mt-4">
-                    Válaszolunk, de ne várj 5 percen belüli reakciót. Dolgozunk is.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Rólunk - részletes bemutatkozás */}
+      <div id="rolunk">
+        <AboutSection />
+      </div>
 
       {/* 5. SZEKCIÓ: Árak */}
       <section id="arak" className="py-20 bg-muted/30">
