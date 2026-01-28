@@ -135,11 +135,14 @@ export const SoftwareSection: React.FC = () => {
       color: "text-indigo-500",
       bgColor: "bg-indigo-500/10",
       features: [
-        "MetaMask & WalletConnect",
-        "NFT alapú jogosultságok",
-        "On-chain audit trail",
-        "Multi-chain (ETH, Polygon, Base)",
-        "Enterprise treasury kezelés"
+        "Wallet auth (MetaMask, WalletConnect)",
+        "On-chain identity & access control",
+        "Immutable audit trail",
+        "Multi-chain (ETH, Polygon, Base, Arbitrum)",
+        "Enterprise treasury & DeFi yield",
+        "Kripto payroll & token vesting",
+        "Smart contract integráció",
+        "IPFS decentralizált tárolás"
       ],
       badge: "Teljes"
     }
@@ -306,7 +309,7 @@ export const SoftwareSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-6 mb-6">
                 <div className="bg-background/50 rounded-lg p-6">
                   <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                     <Shield className="h-5 w-5 text-indigo-400" />
@@ -352,6 +355,57 @@ export const SoftwareSection: React.FC = () => {
                     <li className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
                       Automatikus könyvelési export
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-background/50 rounded-lg p-6">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <Users className="h-5 w-5 text-orange-400" />
+                    Kripto Payroll & Vesting
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-orange-500 rounded-full" />
+                      Bérfizetés kripto-ban (ETH, USDC, USDT)
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-orange-500 rounded-full" />
+                      Token vesting ütemezések
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-orange-500 rounded-full" />
+                      Cliff & linear unlock támogatás
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-orange-500 rounded-full" />
+                      Batch payment gas optimalizáció
+                    </li>
+                  </ul>
+                </div>
+                <div className="bg-background/50 rounded-lg p-6">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <Database className="h-5 w-5 text-cyan-400" />
+                    Smart Contracts & Tárolás
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full" />
+                      Custom smart contract integráció
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full" />
+                      IPFS decentralizált fájltárolás
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full" />
+                      On-chain document hash verification
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full" />
+                      DAO governance integráció
                     </li>
                   </ul>
                 </div>
