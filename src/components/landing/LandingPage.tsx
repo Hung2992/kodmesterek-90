@@ -153,10 +153,10 @@ export const LandingPage: React.FC = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
-                <p className="font-semibold">🚫 Nem helyettesít szakembert:</p>
+                <p className="font-semibold">🚫 Nem helyettesítő szakember:</p>
                 <p>✗ Nem könyvelő - nyilvántart, de nem könyvel</p>
                 <p>✗ Nem ügyvéd - tárol szerződéseket, de nem jogi tanács</p>
-                <p>✗ Nem pénzügyi tanácsadó - a kripto döntés a tiéd</p>
+                <p>✗ Nem pénzügyi tanácsadó - a kripto döntés a tied</p>
                 <p>✗ Nem HR tanácsadó - támogat, de munkajogi döntés a tiéd</p>
                 
                 <p className="font-semibold pt-3">🔌 Magyar integrációk (NINCS):</p>
@@ -165,7 +165,7 @@ export const LandingPage: React.FC = () => {
                 <p>✗ Nincs magyar banki API</p>
                 <p>✗ Nincs SZÉP kártya, cafeteria</p>
                 
-                <p className="font-semibold pt-3">💼 HR korlátok:</p>
+                <p className="font-semibold pt-3">💼 HR kapcsolatok:</p>
                 <p>✗ Nincs automatikus bérszámfejtés (csak nyilvántartás)</p>
                 <p>✗ Nincs magyar TB, SZJA kalkuláció</p>
                 <p>✗ Nincs jelenléti ív / biometrikus beléptetés</p>
@@ -175,24 +175,24 @@ export const LandingPage: React.FC = () => {
                 <p>✗ Nincs automatikus beszerzés</p>
                 <p>✗ Nincs webshop szinkronizáció</p>
                 
-                <p className="font-semibold pt-3">📞 CRM korlátok:</p>
-                <p>✗ Nincs automatikus email küldés (csak kampány tervezés)</p>
+                <p className="font-semibold pt-3">📞 CRM-kapcsolatok:</p>
+                <p>✗ Nincs automatikus tervezés email küldés (csak kampány)</p>
                 <p>✗ Nincs telefon integráció (VoIP)</p>
-                <p>✗ Nincs social media integráció</p>
+                <p>✗ Nincs közösségi média integráció</p>
                 
                 <p className="font-semibold pt-3">🚚 Logisztika korlátok:</p>
                 <p>✗ Nincs valós idejű GPS követés</p>
                 <p>✗ Nincs futár API integráció (GLS, DPD, stb.)</p>
                 
                 <p className="font-semibold pt-3">⚙️ Technikai korlátok:</p>
-                <p>✗ Nem működik offline</p>
+                <p>✗ Nem működök offline</p>
                 <p>✗ Nincs mobil app (csak böngésző)</p>
-                <p>✗ Nincs 24/7 support</p>
+                <p>✗ Nincs 24/7-es ügyfélszolgálat</p>
                 <p>✗ Web3: csak EVM kompatibilis láncok</p>
                 
                 <p className="font-semibold pt-3">⚠️ Amit nem vállalunk:</p>
                 <p>✗ Nem garantálunk hozamot (staking, kripto)</p>
-                <p>✗ Nem skálázódik 10,000+ felhasználóra</p>
+                <p>✗ Nem skálázódik 10 000+ felhasználóra</p>
               </CardContent>
             </Card>
           </div>
