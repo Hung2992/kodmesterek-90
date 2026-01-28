@@ -1,0 +1,286 @@
+import React from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { 
+  Users, 
+  FileText, 
+  Calculator, 
+  Package, 
+  Phone, 
+  Mail, 
+  Truck,
+  Shield,
+  Wallet,
+  Calendar,
+  BarChart3,
+  Settings,
+  Database,
+  Cloud,
+  Code2,
+  Smartphone,
+  Globe
+} from 'lucide-react';
+
+/**
+ * SoftwareSection - Részletes szoftver bemutató
+ * 
+ * Mit tud, hogyan működik, mire épül
+ */
+export const SoftwareSection: React.FC = () => {
+  const modules = [
+    {
+      icon: Users,
+      title: "HR & Munkaerő",
+      color: "text-blue-500",
+      bgColor: "bg-blue-500/10",
+      features: [
+        "Munkaidő nyilvántartás (be/kilépés)",
+        "Szabadságkezelés és jóváhagyás",
+        "Teljesítményértékelések",
+        "Bérszámfejtés nyilvántartás",
+        "Szabadságkeret követés"
+      ],
+      badge: "Teljes"
+    },
+    {
+      icon: Package,
+      title: "Készlet & Raktár",
+      color: "text-amber-500",
+      bgColor: "bg-amber-500/10",
+      features: [
+        "Raktárak kezelése",
+        "Termék nyilvántartás (SKU)",
+        "Készletszintek követése",
+        "Mozgások naplózása",
+        "Min/max riasztások"
+      ],
+      badge: "Teljes"
+    },
+    {
+      icon: Phone,
+      title: "CRM & Sales",
+      color: "text-green-500",
+      bgColor: "bg-green-500/10",
+      features: [
+        "Kapcsolatok kezelése",
+        "Lead tracking",
+        "Üzleti pipeline",
+        "Tevékenység napló",
+        "Konverziók követése"
+      ],
+      badge: "Teljes"
+    },
+    {
+      icon: Mail,
+      title: "Marketing",
+      color: "text-purple-500",
+      bgColor: "bg-purple-500/10",
+      features: [
+        "Email kampányok",
+        "Feliratkozók kezelése",
+        "Kampány statisztikák",
+        "Ütemezett küldés",
+        "A/B tesztelés (hamarosan)"
+      ],
+      badge: "Fejlesztés alatt"
+    },
+    {
+      icon: Truck,
+      title: "Logisztika",
+      color: "text-orange-500",
+      bgColor: "bg-orange-500/10",
+      features: [
+        "Szállítmány tracking",
+        "Carrier kezelés",
+        "Státusz követés",
+        "Várható érkezések",
+        "Szállítási előzmények"
+      ],
+      badge: "Teljes"
+    },
+    {
+      icon: Calculator,
+      title: "Pénzügyek",
+      color: "text-emerald-500",
+      bgColor: "bg-emerald-500/10",
+      features: [
+        "Tranzakció kezelés",
+        "Számlák nyilvántartás",
+        "Fizetések követése",
+        "Jutalékok számítása",
+        "Export funkciók"
+      ],
+      badge: "Teljes"
+    },
+    {
+      icon: FileText,
+      title: "Szerződések",
+      color: "text-cyan-500",
+      bgColor: "bg-cyan-500/10",
+      features: [
+        "Sablon rendszer",
+        "Digitális aláírás",
+        "Verziókezelés",
+        "Lejárati figyelmeztetés",
+        "PDF generálás"
+      ],
+      badge: "Teljes"
+    },
+    {
+      icon: Wallet,
+      title: "Web3 & Kripto",
+      color: "text-indigo-500",
+      bgColor: "bg-indigo-500/10",
+      features: [
+        "Wallet integráció",
+        "NFT tagság",
+        "Staking",
+        "Kripto tranzakciók",
+        "Multi-chain támogatás"
+      ],
+      badge: "Kísérleti"
+    }
+  ];
+
+  return (
+    <section className="py-20 bg-background">
+      <div className="container mx-auto px-4">
+        {/* Főcím */}
+        <div className="max-w-4xl mx-auto text-center mb-16">
+          <h2 className="text-4xl font-bold mb-6 text-foreground">
+            A szoftver részletesen
+          </h2>
+          <p className="text-xl text-muted-foreground">
+            Minden modul, minden funkció - hogy tudd, mire számíthatsz
+          </p>
+        </div>
+
+        {/* Modulok grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+          {modules.map((module, index) => (
+            <Card key={index} className="group hover:shadow-lg transition-all hover:border-primary/30">
+              <CardHeader className="pb-3">
+                <div className="flex items-start justify-between">
+                  <div className={`p-3 rounded-lg ${module.bgColor}`}>
+                    <module.icon className={`h-6 w-6 ${module.color}`} />
+                  </div>
+                  <Badge 
+                    variant={module.badge === "Teljes" ? "default" : "secondary"}
+                    className="text-xs"
+                  >
+                    {module.badge}
+                  </Badge>
+                </div>
+                <CardTitle className="text-lg mt-3">{module.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {module.features.map((feature, fIndex) => (
+                    <li key={fIndex} className="text-sm text-muted-foreground flex items-start gap-2">
+                      <span className={`mt-1.5 w-1.5 h-1.5 rounded-full ${module.bgColor.replace('/10', '')} flex-shrink-0`} />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Technológia stack */}
+        <div className="max-w-4xl mx-auto mb-16">
+          <h3 className="text-2xl font-bold text-center mb-10 text-foreground">
+            Mire épül?
+          </h3>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <Code2 className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h4 className="font-semibold mb-2">Frontend</h4>
+                <p className="text-sm text-muted-foreground">
+                  React, TypeScript, Tailwind CSS. Modern, gyors, megbízható.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <Database className="h-10 w-10 mx-auto mb-4 text-secondary" />
+                <h4 className="font-semibold mb-2">Backend</h4>
+                <p className="text-sm text-muted-foreground">
+                  Supabase (PostgreSQL). Biztonságos, skálázható adatbázis.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <Cloud className="h-10 w-10 mx-auto mb-4 text-accent" />
+                <h4 className="font-semibold mb-2">Infrastruktúra</h4>
+                <p className="text-sm text-muted-foreground">
+                  Felhőben fut, automatikus mentések, 99.9% üzemidő.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Platform támogatás */}
+        <div className="max-w-4xl mx-auto">
+          <h3 className="text-2xl font-bold text-center mb-10 text-foreground">
+            Hol használható?
+          </h3>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card>
+              <CardContent className="pt-6 flex items-center gap-4">
+                <Globe className="h-8 w-8 text-primary" />
+                <div>
+                  <h4 className="font-semibold">Böngésző</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Chrome, Firefox, Safari, Edge - bármelyik modern böngészőben
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="pt-6 flex items-center gap-4">
+                <Smartphone className="h-8 w-8 text-muted-foreground" />
+                <div>
+                  <h4 className="font-semibold text-muted-foreground">Mobil app</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Még nincs natív app - a böngészős verzió reszponzív
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Biztonsági badge-ek */}
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
+            <Badge variant="outline" className="py-2 px-4 text-sm">
+              <Shield className="h-4 w-4 mr-2" />
+              SSL titkosítás
+            </Badge>
+            <Badge variant="outline" className="py-2 px-4 text-sm">
+              <Settings className="h-4 w-4 mr-2" />
+              GDPR megfelelő
+            </Badge>
+            <Badge variant="outline" className="py-2 px-4 text-sm">
+              <BarChart3 className="h-4 w-4 mr-2" />
+              Napi mentés
+            </Badge>
+            <Badge variant="outline" className="py-2 px-4 text-sm">
+              <Calendar className="h-4 w-4 mr-2" />
+              Rendszeres frissítések
+            </Badge>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default SoftwareSection;
