@@ -24,10 +24,11 @@ export const HeroSection: React.FC = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
           {/* Credibility Badge - Enterprise statement */}
+          {/* English credibility badge for international positioning */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 mb-8">
             <Shield className="h-4 w-4 text-purple-400" />
             <span className="text-sm font-mono text-purple-300">
-              Post-quantum cryptography aligned with NIST standards (CNSA 2.0 compatible)
+              Enterprise ERP, secured for a post-quantum world
             </span>
           </div>
 
@@ -83,9 +84,12 @@ export const HeroSection: React.FC = () => {
             </Button>
           </div>
 
-          {/* Trust indicator */}
+          {/* Trust indicator with audit-ready language */}
           <p className="mt-12 text-sm text-muted-foreground">
             🏆 Az elsők között globálisan az ERP kategóriában, akik post-quantum védelmet implementáltak
+          </p>
+          <p className="mt-2 text-xs text-muted-foreground/70 font-mono">
+            Designed with long-term cryptographic resilience in mind
           </p>
         </div>
       </div>
