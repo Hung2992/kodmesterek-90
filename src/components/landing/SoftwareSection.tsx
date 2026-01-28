@@ -259,8 +259,11 @@ export const SoftwareSection: React.FC = () => {
                 <h3 className="text-2xl font-bold text-foreground mb-2">
                   Blockchain-alapú vállalatirányítás
                 </h3>
-                <p className="text-muted-foreground max-w-2xl mx-auto">
+                <p className="text-muted-foreground max-w-2xl mx-auto mb-3">
                   Az első ERP, ami natívan integrálja a Web3 technológiákat - nem utólag csatolva, hanem az architektúra részéként.
+                </p>
+                <p className="text-sm text-muted-foreground/80 max-w-xl mx-auto italic">
+                  A Web3 és kripto funkciók modulárisan, szerepkör-alapon aktiválhatók — klasszikus működés mellett is teljes értékű ERP marad.
                 </p>
               </div>
 
@@ -276,11 +279,11 @@ export const SoftwareSection: React.FC = () => {
                 </div>
                 <div className="text-center p-4">
                   <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-purple-500/20 flex items-center justify-center">
-                    <span className="text-2xl">🎫</span>
+                    <span className="text-2xl">🔐</span>
                   </div>
-                  <h4 className="font-semibold text-foreground mb-2">NFT Jogosultságok</h4>
+                  <h4 className="font-semibold text-foreground mb-2">On-chain Access</h4>
                   <p className="text-sm text-muted-foreground">
-                    Tier-alapú hozzáférés on-chain bizonyítékkal
+                    Identity & access control on-chain bizonyítékkal
                   </p>
                 </div>
                 <div className="text-center p-4">
