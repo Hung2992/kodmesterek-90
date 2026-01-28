@@ -151,13 +151,13 @@ export const SoftwareSection: React.FC = () => {
         {/* Főcím */}
         <div className="max-w-4xl mx-auto text-center mb-16">
           <Badge className="mb-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white border-0 px-4 py-1">
-            ⚛️ Kvantum-biztos architektúra
+            ⚛️ Kvantum-rezisztens architektúra
           </Badge>
           <h2 className="text-4xl font-bold mb-6 text-foreground">
             A szoftver részletesen
           </h2>
           <p className="text-xl text-muted-foreground">
-            A világ első kvantum-rezisztens ERP rendszere - minden modul, minden funkció
+            Kvantum számítástechnikai fenyegetésekre felkészített architektúra - minden modul, minden funkció
           </p>
         </div>
 
@@ -216,7 +216,7 @@ export const SoftwareSection: React.FC = () => {
                   <Lock className="h-10 w-10 mx-auto mb-3 text-purple-400" />
                   <h4 className="font-semibold text-foreground mb-2">CRYSTALS-Kyber</h4>
                   <p className="text-sm text-muted-foreground">
-                    NIST által standardizált post-quantum kulcscsere algoritmus
+                    NIST által standardizált, NSA CNSA 2.0 kompatibilis kulcscsere
                   </p>
                 </div>
                 <div className="text-center p-4">
@@ -235,10 +235,13 @@ export const SoftwareSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-8 text-center">
+              <div className="mt-8 text-center space-y-4">
                 <Badge variant="outline" className="border-purple-500/50 text-purple-300">
-                  🏆 Elsők között a világon ERP kategóriában
+                  🏆 Az elsők között globálisan az ERP kategóriában
                 </Badge>
+                <p className="text-sm text-muted-foreground max-w-xl mx-auto italic">
+                  A Kvantom nem igényel kvantum számítógépet – a védelem klasszikus infrastruktúrán fut, jövőbiztos kriptográfiával.
+                </p>
               </div>
             </CardContent>
           </Card>
