@@ -18,7 +18,10 @@ import {
   Cloud,
   Code2,
   Smartphone,
-  Globe
+  Globe,
+  Atom,
+  Lock,
+  Key
 } from 'lucide-react';
 
 /**
@@ -147,11 +150,14 @@ export const SoftwareSection: React.FC = () => {
       <div className="container mx-auto px-4">
         {/* Főcím */}
         <div className="max-w-4xl mx-auto text-center mb-16">
+          <Badge className="mb-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white border-0 px-4 py-1">
+            ⚛️ Kvantum-biztos architektúra
+          </Badge>
           <h2 className="text-4xl font-bold mb-6 text-foreground">
             A szoftver részletesen
           </h2>
           <p className="text-xl text-muted-foreground">
-            Minden modul, minden funkció - hogy tudd, mire számíthatsz
+            A világ első kvantum-rezisztens ERP rendszere - minden modul, minden funkció
           </p>
         </div>
 
@@ -185,6 +191,57 @@ export const SoftwareSection: React.FC = () => {
               </CardContent>
             </Card>
           ))}
+        </div>
+
+        {/* Kvantum biztonság szekció */}
+        <div className="max-w-5xl mx-auto mb-20">
+          <Card className="bg-gradient-to-br from-purple-900/30 via-card to-blue-900/30 border-purple-500/30 overflow-hidden">
+            <CardContent className="pt-10 pb-10">
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/20 rounded-full mb-4">
+                  <Atom className="h-5 w-5 text-purple-400 animate-spin" style={{ animationDuration: '3s' }} />
+                  <span className="text-sm font-mono text-purple-400">QUANTUM SECURITY</span>
+                </div>
+                <h3 className="text-2xl font-bold text-foreground mb-2">
+                  Miért kvantum-biztonság?
+                </h3>
+                <p className="text-muted-foreground max-w-2xl mx-auto">
+                  A kvantum számítógépek fejlődésével a ma használt RSA és ECC titkosítások sebezhetővé válnak. 
+                  A Kvantom már most felkészült.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-center p-4">
+                  <Lock className="h-10 w-10 mx-auto mb-3 text-purple-400" />
+                  <h4 className="font-semibold text-foreground mb-2">CRYSTALS-Kyber</h4>
+                  <p className="text-sm text-muted-foreground">
+                    NIST által standardizált post-quantum kulcscsere algoritmus
+                  </p>
+                </div>
+                <div className="text-center p-4">
+                  <Key className="h-10 w-10 mx-auto mb-3 text-blue-400" />
+                  <h4 className="font-semibold text-foreground mb-2">CRYSTALS-Dilithium</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Kvantum-rezisztens digitális aláírás minden tranzakcióhoz
+                  </p>
+                </div>
+                <div className="text-center p-4">
+                  <Shield className="h-10 w-10 mx-auto mb-3 text-green-400" />
+                  <h4 className="font-semibold text-foreground mb-2">Hybrid titkosítás</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Klasszikus + post-quantum réteg a maximális védelem érdekében
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8 text-center">
+                <Badge variant="outline" className="border-purple-500/50 text-purple-300">
+                  🏆 Elsők között a világon ERP kategóriában
+                </Badge>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Technológia stack */}

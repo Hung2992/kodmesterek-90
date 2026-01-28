@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { 
   Zap, 
   Lock, 
@@ -8,7 +9,10 @@ import {
   TrendingUp,
   ShieldCheck,
   Layers,
-  BarChart3
+  BarChart3,
+  Atom,
+  Binary,
+  Shield
 } from 'lucide-react';
 
 /**
@@ -22,24 +26,31 @@ export const MissionSection: React.FC = () => {
       <div className="container mx-auto px-4">
         {/* Főcím */}
         <div className="max-w-4xl mx-auto text-center mb-16">
+          <Badge className="mb-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white border-0 px-4 py-1">
+            🌍 A világ első kvantum-alapú ERP szoftvere
+          </Badge>
           <h2 className="text-4xl font-bold mb-6 text-foreground">
             A küldetésünk
           </h2>
           <p className="text-xl text-muted-foreground">
-            Miért létezik a Kvantom és mit akarunk elérni vele
+            Kvantum számítástechnika + vállalatirányítás = a jövő biztonságos alapja
           </p>
         </div>
 
         {/* Fő küldetés statement */}
         <div className="max-w-4xl mx-auto mb-16">
-          <Card className="bg-gradient-to-br from-primary/10 via-card to-secondary/10 border-primary/20">
+          <Card className="bg-gradient-to-br from-purple-900/20 via-card to-blue-900/20 border-purple-500/30">
             <CardContent className="pt-10 pb-10 text-center">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <Cpu className="h-8 w-8 text-purple-500 animate-pulse" />
+                <span className="text-sm font-mono text-purple-400">QUANTUM READY</span>
+              </div>
               <p className="text-2xl md:text-3xl font-semibold text-foreground leading-relaxed">
-                "Minden vállalkozásnak jár egy átlátható, biztonságos és 
-                <span className="text-primary"> megfizethető</span> cégirányítási rendszer."
+                "A kvantum számítógépek 5-10 éven belül feltörik a mai titkosításokat.
+                <span className="text-purple-400"> Mi már ma védünk ellene.</span>"
               </p>
               <p className="text-lg text-muted-foreground mt-6">
-                Nem azért, mert ez a trend. Hanem mert így működik jobban egy cég.
+                A Kvantom az első ERP rendszer, ami kvantum-rezisztens kriptográfiával védi az üzleti adataidat.
               </p>
             </CardContent>
           </Card>
@@ -148,9 +159,24 @@ export const MissionSection: React.FC = () => {
               </div>
             </div>
 
+            <div className="flex items-start gap-4 p-6 rounded-lg bg-gradient-to-r from-purple-900/20 to-blue-900/20 border border-purple-500/30">
+              <div className="p-2 rounded-lg bg-purple-500/20">
+                <Atom className="h-5 w-5 text-purple-400" />
+              </div>
+              <div>
+                <h4 className="font-semibold text-foreground mb-1">
+                  🔬 Kvantum számítástechnika integráció
+                </h4>
+                <p className="text-muted-foreground">
+                  Post-quantum kriptográfia (CRYSTALS-Kyber, CRYSTALS-Dilithium). 
+                  Az NSA és NIST által javasolt algoritmusok már most beépítve.
+                </p>
+              </div>
+            </div>
+
             <div className="flex items-start gap-4 p-6 rounded-lg bg-card border">
-              <div className="p-2 rounded-lg bg-destructive/10">
-                <Cpu className="h-5 w-5 text-destructive" />
+              <div className="p-2 rounded-lg bg-blue-500/10">
+                <Binary className="h-5 w-5 text-blue-500" />
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-1">
