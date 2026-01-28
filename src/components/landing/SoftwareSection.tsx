@@ -131,17 +131,17 @@ export const SoftwareSection: React.FC = () => {
     },
     {
       icon: Wallet,
-      title: "Web3 & Kripto",
+      title: "Web3 & DeFi",
       color: "text-indigo-500",
       bgColor: "bg-indigo-500/10",
       features: [
-        "Wallet integráció",
-        "NFT tagság",
-        "Staking",
-        "Kripto tranzakciók",
-        "Multi-chain támogatás"
+        "MetaMask & WalletConnect",
+        "NFT alapú jogosultságok",
+        "On-chain audit trail",
+        "Multi-chain (ETH, Polygon, Base)",
+        "Enterprise treasury kezelés"
       ],
-      badge: "Kísérleti"
+      badge: "Teljes"
     }
   ];
 
@@ -242,6 +242,122 @@ export const SoftwareSection: React.FC = () => {
                 <p className="text-sm text-muted-foreground max-w-xl mx-auto italic">
                   A Kvantom nem igényel kvantum számítógépet – a védelem klasszikus infrastruktúrán fut, jövőbiztos kriptográfiával.
                 </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Web3 & DeFi szekció */}
+        <div className="max-w-5xl mx-auto mb-20">
+          <Card className="bg-gradient-to-br from-indigo-900/30 via-card to-purple-900/30 border-indigo-500/30 overflow-hidden">
+            <CardContent className="pt-10 pb-10">
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500/20 rounded-full mb-4">
+                  <Wallet className="h-5 w-5 text-indigo-400" />
+                  <span className="text-sm font-mono text-indigo-400">WEB3 NATIVE ERP</span>
+                </div>
+                <h3 className="text-2xl font-bold text-foreground mb-2">
+                  Blockchain-alapú vállalatirányítás
+                </h3>
+                <p className="text-muted-foreground max-w-2xl mx-auto">
+                  Az első ERP, ami natívan integrálja a Web3 technológiákat - nem utólag csatolva, hanem az architektúra részéként.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-4 gap-6 mb-8">
+                <div className="text-center p-4">
+                  <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-orange-500/20 flex items-center justify-center">
+                    <span className="text-2xl">🦊</span>
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">Wallet Login</h4>
+                  <p className="text-sm text-muted-foreground">
+                    MetaMask, WalletConnect, Coinbase Wallet támogatás
+                  </p>
+                </div>
+                <div className="text-center p-4">
+                  <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-purple-500/20 flex items-center justify-center">
+                    <span className="text-2xl">🎫</span>
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">NFT Jogosultságok</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Tier-alapú hozzáférés on-chain bizonyítékkal
+                  </p>
+                </div>
+                <div className="text-center p-4">
+                  <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-blue-500/20 flex items-center justify-center">
+                    <span className="text-2xl">⛓️</span>
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">Multi-Chain</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Ethereum, Polygon, Base, Arbitrum támogatás
+                  </p>
+                </div>
+                <div className="text-center p-4">
+                  <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <span className="text-2xl">🏦</span>
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">Treasury</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Multi-sig treasury kezelés, DeFi yield tracking
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-background/50 rounded-lg p-6">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <Shield className="h-5 w-5 text-indigo-400" />
+                    On-Chain Audit Trail
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                      Kritikus műveletek blockchain-re írása
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                      Immutable szerződés aláírások
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                      Compliance bizonyítékok real-time
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                      Timestamp proof minden tranzakcióhoz
+                    </li>
+                  </ul>
+                </div>
+                <div className="bg-background/50 rounded-lg p-6">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <Calculator className="h-5 w-5 text-green-400" />
+                    Kripto Treasury Management
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+                      Több wallet egyetlen dashboardon
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+                      Real-time portfolio értékelés
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+                      DeFi pozíció tracking (staking, LP)
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+                      Automatikus könyvelési export
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-8 text-center">
+                <Badge variant="outline" className="border-indigo-500/50 text-indigo-300">
+                  🔗 Hybrid Architecture: Web2 megbízhatóság + Web3 transzparencia
+                </Badge>
               </div>
             </CardContent>
           </Card>
