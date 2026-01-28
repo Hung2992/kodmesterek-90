@@ -195,6 +195,142 @@ export const AboutSection: React.FC = () => {
           </Card>
         </div>
 
+        {/* Tapasztalat & Referenciák */}
+        <div className="max-w-5xl mx-auto mb-20">
+          <h3 className="text-2xl font-bold text-center mb-4 text-foreground">
+            Milyen munkát végeztünk eddig?
+          </h3>
+          <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
+            Nem vagyunk újonnan érkezett startup. Évek tapasztalata van mögöttünk 
+            - igazi projektek, valódi problémák, működő megoldások.
+          </p>
+          
+          <div className="grid md:grid-cols-2 gap-8 mb-10">
+            {/* Pénzügyi szektor */}
+            <Card className="group hover:border-primary/50 transition-colors">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                  <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                    <Shield className="h-6 w-6 text-primary" />
+                  </div>
+                  Pénzügyi rendszerek
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-muted-foreground space-y-3">
+                <p>
+                  Dolgoztunk banki core rendszereken, ahol egyetlen hiba milliókat jelenthet. 
+                  Megtanultuk, mit jelent a "production-grade" kód.
+                </p>
+                <ul className="text-sm space-y-1">
+                  <li>• Tranzakció-kezelés, audit logok</li>
+                  <li>• Valós idejű egyenleg számítás</li>
+                  <li>• PCI-DSS kompatibilis architektúra</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* ERP integráció */}
+            <Card className="group hover:border-primary/50 transition-colors">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                  <div className="p-3 rounded-lg bg-secondary/10 group-hover:bg-secondary/20 transition-colors">
+                    <Code2 className="h-6 w-6 text-secondary" />
+                  </div>
+                  ERP és integrációk
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-muted-foreground space-y-3">
+                <p>
+                  Láttunk belülről SAP-ot, Oracle-t, Microsoft Dynamics-ot. 
+                  Tudjuk, mi működik bennük - és mi nem.
+                </p>
+                <ul className="text-sm space-y-1">
+                  <li>• Raktár és készletkezelés automatizálás</li>
+                  <li>• HR modul fejlesztések</li>
+                  <li>• Custom API integrációk</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Startup/Scale-up */}
+            <Card className="group hover:border-primary/50 transition-colors">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                  <div className="p-3 rounded-lg bg-accent/10 group-hover:bg-accent/20 transition-colors">
+                    <Rocket className="h-6 w-6 text-accent" />
+                  </div>
+                  Startup és Scale-up projektek
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-muted-foreground space-y-3">
+                <p>
+                  Építettünk 0-ról olyan termékeket, amik ma több ezer felhasználót szolgálnak ki. 
+                  Tudjuk, hogyan kell gyorsan, de stabilan építeni.
+                </p>
+                <ul className="text-sm space-y-1">
+                  <li>• SaaS platform fejlesztés</li>
+                  <li>• Skálázható backend architektúra</li>
+                  <li>• Real-time funkciók (chat, notifikáció)</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Biztonság */}
+            <Card className="group hover:border-primary/50 transition-colors">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                  <div className="p-3 rounded-lg bg-destructive/10 group-hover:bg-destructive/20 transition-colors">
+                    <Target className="h-6 w-6 text-destructive" />
+                  </div>
+                  Biztonságkritikus rendszerek
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-muted-foreground space-y-3">
+                <p>
+                  Jogosultságkezelés, audit, megfelelőség - nem ismeretlen terület. 
+                  Ezért épült bele a Kvantomba is elsődleges szempontként.
+                </p>
+                <ul className="text-sm space-y-1">
+                  <li>• RBAC és ABAC jogosultságkezelés</li>
+                  <li>• GDPR-kompatibilis adatkezelés</li>
+                  <li>• Teljes audit trail minden művelethez</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Legnagyobb kihívások */}
+          <Card className="border-primary/20 bg-gradient-to-br from-card to-primary/5">
+            <CardHeader>
+              <CardTitle className="text-center text-xl">
+                A legnagyobb próbatételek, amiket megoldottunk
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-center space-y-2">
+                  <div className="text-3xl font-bold text-primary">50K+</div>
+                  <p className="text-sm text-muted-foreground">
+                    tranzakció percenként egy pénzügyi rendszerben - valós idejű feldolgozással
+                  </p>
+                </div>
+                <div className="text-center space-y-2">
+                  <div className="text-3xl font-bold text-secondary">6 hónap</div>
+                  <p className="text-sm text-muted-foreground">
+                    alatt teljes ERP migráció legacy rendszerről - adatvesztés nélkül
+                  </p>
+                </div>
+                <div className="text-center space-y-2">
+                  <div className="text-3xl font-bold text-accent">99.9%</div>
+                  <p className="text-sm text-muted-foreground">
+                    uptime kritikus üzleti rendszereken - proaktív monitoringgal
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Miért csináljuk */}
         <div className="max-w-4xl mx-auto mb-20">
           <h3 className="text-2xl font-bold text-center mb-10 text-foreground">
