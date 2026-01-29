@@ -413,6 +413,208 @@ export type Database = {
           },
         ]
       }
+      company_bank_accounts: {
+        Row: {
+          account_holder_name: string
+          bank_name: string
+          company_id: string
+          created_at: string | null
+          currency: string | null
+          iban: string
+          id: string
+          is_primary: boolean | null
+          is_verified: boolean | null
+          swift_bic: string | null
+          updated_at: string | null
+          verified_at: string | null
+        }
+        Insert: {
+          account_holder_name: string
+          bank_name: string
+          company_id: string
+          created_at?: string | null
+          currency?: string | null
+          iban: string
+          id?: string
+          is_primary?: boolean | null
+          is_verified?: boolean | null
+          swift_bic?: string | null
+          updated_at?: string | null
+          verified_at?: string | null
+        }
+        Update: {
+          account_holder_name?: string
+          bank_name?: string
+          company_id?: string
+          created_at?: string | null
+          currency?: string | null
+          iban?: string
+          id?: string
+          is_primary?: boolean | null
+          is_verified?: boolean | null
+          swift_bic?: string | null
+          updated_at?: string | null
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_bank_accounts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "company_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      company_documents: {
+        Row: {
+          company_id: string
+          created_at: string | null
+          document_type: string
+          expires_at: string | null
+          file_name: string
+          file_path: string
+          file_size: number | null
+          id: string
+          mime_type: string | null
+          rejection_reason: string | null
+          status: string | null
+          updated_at: string | null
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string | null
+          document_type: string
+          expires_at?: string | null
+          file_name: string
+          file_path: string
+          file_size?: number | null
+          id?: string
+          mime_type?: string | null
+          rejection_reason?: string | null
+          status?: string | null
+          updated_at?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string | null
+          document_type?: string
+          expires_at?: string | null
+          file_name?: string
+          file_path?: string
+          file_size?: number | null
+          id?: string
+          mime_type?: string | null
+          rejection_reason?: string | null
+          status?: string | null
+          updated_at?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_documents_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "company_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      company_profiles: {
+        Row: {
+          company_email: string | null
+          company_phone: string | null
+          company_type: string
+          created_at: string | null
+          eu_vat_number: string | null
+          headquarters_address: string | null
+          headquarters_city: string | null
+          headquarters_country: string
+          headquarters_postal_code: string | null
+          id: string
+          is_verified: boolean | null
+          legal_name: string
+          onboarding_completed: boolean | null
+          onboarding_completed_at: string | null
+          onboarding_step: number | null
+          registration_number: string | null
+          representative_email: string | null
+          representative_name: string | null
+          representative_title: string | null
+          tax_number: string | null
+          trade_name: string | null
+          updated_at: string | null
+          user_id: string
+          verification_method: string | null
+          verified_at: string | null
+          verified_by: string | null
+          website: string | null
+        }
+        Insert: {
+          company_email?: string | null
+          company_phone?: string | null
+          company_type?: string
+          created_at?: string | null
+          eu_vat_number?: string | null
+          headquarters_address?: string | null
+          headquarters_city?: string | null
+          headquarters_country?: string
+          headquarters_postal_code?: string | null
+          id?: string
+          is_verified?: boolean | null
+          legal_name: string
+          onboarding_completed?: boolean | null
+          onboarding_completed_at?: string | null
+          onboarding_step?: number | null
+          registration_number?: string | null
+          representative_email?: string | null
+          representative_name?: string | null
+          representative_title?: string | null
+          tax_number?: string | null
+          trade_name?: string | null
+          updated_at?: string | null
+          user_id: string
+          verification_method?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+          website?: string | null
+        }
+        Update: {
+          company_email?: string | null
+          company_phone?: string | null
+          company_type?: string
+          created_at?: string | null
+          eu_vat_number?: string | null
+          headquarters_address?: string | null
+          headquarters_city?: string | null
+          headquarters_country?: string
+          headquarters_postal_code?: string | null
+          id?: string
+          is_verified?: boolean | null
+          legal_name?: string
+          onboarding_completed?: boolean | null
+          onboarding_completed_at?: string | null
+          onboarding_step?: number | null
+          registration_number?: string | null
+          representative_email?: string | null
+          representative_name?: string | null
+          representative_title?: string | null
+          tax_number?: string | null
+          trade_name?: string | null
+          updated_at?: string | null
+          user_id?: string
+          verification_method?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
       contract_alerts: {
         Row: {
           contract_id: string
