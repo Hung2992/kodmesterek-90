@@ -9,6 +9,7 @@ export interface ReputationScore {
   affiliateScore: number;
   daoScore: number;
   tokenScore: number;
+  trustScore: number;
   
   // Detailed breakdown
   breakdown: {
@@ -49,6 +50,24 @@ export interface ReputationScore {
   canTrade: boolean;
   canPropose: boolean;
   canVote: boolean;
+  
+  // Tier-based limits (NEW)
+  payoutLimits: {
+    dailyLimit: number;
+    weeklyLimit: number;
+    monthlyLimit: number;
+    singleTxLimit: number;
+  };
+}
+
+export interface ReputationSnapshot {
+  snapshotId: string;
+  userId: string;
+  totalScore: number;
+  tier: ReputationScore['tier'];
+  breakdown: ReputationScore['breakdown'];
+  createdAt: string;
+  proposalId?: string;
 }
 
 interface ReputationConfig {
@@ -68,6 +87,15 @@ interface ReputationConfig {
     platinum: number;
     diamond: number;
   };
+  
+  // Payout limits per tier (NEW)
+  payoutLimits: {
+    bronze: { daily: number; weekly: number; monthly: number; single: number };
+    silver: { daily: number; weekly: number; monthly: number; single: number };
+    gold: { daily: number; weekly: number; monthly: number; single: number };
+    platinum: { daily: number; weekly: number; monthly: number; single: number };
+    diamond: { daily: number; weekly: number; monthly: number; single: number };
+  };
 }
 
 const DEFAULT_CONFIG: ReputationConfig = {
@@ -83,6 +111,13 @@ const DEFAULT_CONFIG: ReputationConfig = {
     gold: 250,
     platinum: 500,
     diamond: 1000,
+  },
+  payoutLimits: {
+    bronze: { daily: 100, weekly: 500, monthly: 1500, single: 50 },
+    silver: { daily: 500, weekly: 2500, monthly: 7500, single: 250 },
+    gold: { daily: 2000, weekly: 10000, monthly: 30000, single: 1000 },
+    platinum: { daily: 10000, weekly: 50000, monthly: 150000, single: 5000 },
+    diamond: { daily: 50000, weekly: 250000, monthly: 750000, single: 25000 },
   },
 };
 
@@ -115,14 +150,17 @@ const calculateDAOScore = (breakdown: ReputationScore['breakdown']): number => {
 const calculateTokenScore = (breakdown: ReputationScore['breakdown']): number => {
   let score = 0;
   
-  // Token holdings (max 250)
-  score += Math.min(breakdown.qcxBalance / 10, 100);
-  score += Math.min(breakdown.stakedAmount / 5, 100);
+  // Token holdings (max 250) - with diminishing returns
+  const qcxScore = Math.sqrt(breakdown.qcxBalance) * 2;
+  const stakedScore = Math.sqrt(breakdown.stakedAmount) * 2.5;
+  score += Math.min(qcxScore, 100);
+  score += Math.min(stakedScore, 100);
   
   // Badges and NFTs (max 150)
   score += breakdown.badgesEarned * 15;
   score += breakdown.nftTier * 30;
   
+  // Apply soft cap to prevent "buy-in reputation"
   return Math.round(Math.min(score, 400));
 };
 
@@ -176,6 +214,17 @@ const calculateTrustMultiplier = (breakdown: ReputationScore['breakdown']): numb
   return Math.max(0.1, Math.min(2.0, multiplier));
 };
 
+const getPayoutLimits = (tier: ReputationScore['tier'], config: ReputationConfig): ReputationScore['payoutLimits'] => {
+  const tierKey = tier.toLowerCase() as keyof typeof config.payoutLimits;
+  const limits = config.payoutLimits[tierKey];
+  return {
+    dailyLimit: limits.daily,
+    weeklyLimit: limits.weekly,
+    monthlyLimit: limits.monthly,
+    singleTxLimit: limits.single,
+  };
+};
+
 export const useReputationScore = (userId?: string) => {
   const [reputation, setReputation] = useState<ReputationScore | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -201,6 +250,7 @@ export const useReputationScore = (userId?: string) => {
     const tier = determineTier(totalScore, config);
     const riskLevel = determineRiskLevel(breakdown);
     const trustMultiplier = calculateTrustMultiplier(breakdown);
+    const payoutLimits = getPayoutLimits(tier, config);
     
     // Determine capabilities based on score and risk
     const canVote = totalScore >= 10 && riskLevel !== 'critical';
@@ -214,6 +264,7 @@ export const useReputationScore = (userId?: string) => {
       affiliateScore,
       daoScore,
       tokenScore,
+      trustScore,
       breakdown,
       riskLevel,
       trustMultiplier,
@@ -221,8 +272,21 @@ export const useReputationScore = (userId?: string) => {
       canTrade,
       canPropose,
       canVote,
+      payoutLimits,
     };
   }, []);
+
+  const createSnapshot = useCallback((reputation: ReputationScore, proposalId?: string): ReputationSnapshot => {
+    return {
+      snapshotId: `snap_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+      userId: userId || '',
+      totalScore: reputation.totalScore,
+      tier: reputation.tier,
+      breakdown: { ...reputation.breakdown },
+      createdAt: new Date().toISOString(),
+      proposalId,
+    };
+  }, [userId]);
 
   const fetchReputation = useCallback(async () => {
     if (!userId) {
@@ -282,11 +346,42 @@ export const useReputationScore = (userId?: string) => {
     fetchReputation();
   }, [fetchReputation]);
 
+  const getSnapshot = useCallback((proposalId?: string): ReputationSnapshot | null => {
+    if (!reputation) return null;
+    return createSnapshot(reputation, proposalId);
+  }, [reputation, createSnapshot]);
+
+  const checkPayoutEligibility = useCallback((amount: number, period: 'single' | 'daily' | 'weekly' | 'monthly' = 'single'): { eligible: boolean; limit: number; remaining: number } => {
+    if (!reputation) {
+      return { eligible: false, limit: 0, remaining: 0 };
+    }
+    
+    const limitMap = {
+      single: reputation.payoutLimits.singleTxLimit,
+      daily: reputation.payoutLimits.dailyLimit,
+      weekly: reputation.payoutLimits.weeklyLimit,
+      monthly: reputation.payoutLimits.monthlyLimit,
+    };
+    
+    const limit = limitMap[period];
+    // TODO: Fetch actual used amounts from database
+    const used = 0; // Placeholder
+    const remaining = limit - used;
+    
+    return {
+      eligible: amount <= remaining && reputation.riskLevel !== 'critical',
+      limit,
+      remaining,
+    };
+  }, [reputation]);
+
   return {
     reputation,
     isLoading,
     error,
     refresh,
+    getSnapshot,
+    checkPayoutEligibility,
   };
 };
 
