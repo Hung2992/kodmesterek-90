@@ -21,7 +21,9 @@ import {
   Globe,
   Atom,
   Lock,
-  Key
+  Key,
+  FileCheck,
+  TrendingUp
 } from 'lucide-react';
 
 /**
@@ -406,6 +408,83 @@ export const SoftwareSection: React.FC = () => {
                     <li className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 bg-cyan-500 rounded-full" />
                       DAO governance integráció
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-6 mt-6">
+                <div className="bg-background/50 rounded-lg p-6 border border-red-500/20">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <Lock className="h-5 w-5 text-red-400" />
+                    Governance & Risk
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                      Role-based on-chain permissioning
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                      Multi-sig policy enforcement
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                      Emergency pause / circuit breaker
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                      Threshold-based approval flow
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-background/50 rounded-lg p-6 border border-purple-500/20">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <FileCheck className="h-5 w-5 text-purple-400" />
+                    Compliance Bridge
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-purple-500 rounded-full" />
+                      On-chain ↔ Off-chain audit export
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-purple-500 rounded-full" />
+                      PDF / JSON / XBRL formátumok
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-purple-500 rounded-full" />
+                      Jurisdiction-aware timestamping
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-purple-500 rounded-full" />
+                      EU / US / APAC compliance mapping
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-background/50 rounded-lg p-6 border border-amber-500/20">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <TrendingUp className="h-5 w-5 text-amber-400" />
+                    Treasury Advanced
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-amber-500 rounded-full" />
+                      Policy-based rebalancing
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-amber-500 rounded-full" />
+                      Stable/volatile ratio management
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-amber-500 rounded-full" />
+                      Treasury simulation & scenario
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-amber-500 rounded-full" />
+                      Gas & market shock preview
                     </li>
                   </ul>
                 </div>
