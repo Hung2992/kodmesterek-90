@@ -61,6 +61,7 @@
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.3.0",
     "ethers": "^6.16.0",
+    "framer-motion": "^12.29.2",
     "input-otp": "^1.2.4",
     "jest": "^30.0.4",
     "lucide-react": "^0.483.0",

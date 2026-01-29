@@ -24,6 +24,7 @@ import TermsOfService from '@/pages/TermsOfService';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import Marketplace from '@/pages/Marketplace';
 import WorkspacePage from '@/pages/WorkspacePage';
+import CompanyOnboarding from '@/pages/CompanyOnboarding';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
 // Apply the theme provider to the entire application
@@ -89,6 +90,11 @@ function App() {
         <Route path="/quantum-financial-hierarchy" element={
           <ProtectedRoute>
             <QuantumFinancialHierarchy />
+          </ProtectedRoute>
+        } />
+        <Route path="/company/onboarding" element={
+          <ProtectedRoute>
+            <CompanyOnboarding />
           </ProtectedRoute>
         } />
         <Route path="/license-success" element={<LicenseSuccess />} />
