@@ -1,0 +1,92 @@
+graph TB
+    subgraph "WEB3 ENTERPRISE STACK"
+        direction TB
+        
+        subgraph "Layer 1: Infrastructure"
+            CHAIN[Multi-Chain]
+            CHAIN --> ETH[Ethereum]
+            CHAIN --> POLY[Polygon]
+            CHAIN --> BASE[Base]
+            CHAIN --> ARB[Arbitrum]
+            
+            STORAGE[Decentralized Storage]
+            STORAGE --> IPFS[IPFS]
+            STORAGE --> HASH[On-chain Hash]
+        end
+        
+        subgraph "Layer 2: Smart Contracts"
+            SC[Contract Layer]
+            SC --> TOKEN[QCX Token]
+            SC --> NFT[NFT Membership]
+            SC --> VEST[Vesting Contracts]
+            SC --> DAO[DAO Governance]
+            SC --> MULTI[Multi-sig Treasury]
+        end
+        
+        subgraph "Layer 3: Financial Operations"
+            FIN[Finance Module]
+            FIN --> PAYROLL[Crypto Payroll]
+            FIN --> TREASURY[Treasury Mgmt]
+            FIN --> DEFI[DeFi Yield]
+            FIN --> REBAL[Policy Rebalancing]
+            
+            PAYROLL --> BATCH[Batch Payments]
+            PAYROLL --> CLIFF[Cliff/Linear Unlock]
+            
+            TREASURY --> WALLET[Multi-Wallet]
+            TREASURY --> SIM[Simulation Engine]
+        end
+        
+        subgraph "Layer 4: Governance & Risk"
+            GOV[Governance Engine]
+            GOV --> RBAC[On-chain RBAC]
+            GOV --> MSIG[Multi-sig Policy]
+            GOV --> PAUSE[Circuit Breaker]
+            GOV --> THRESH[Threshold Approval]
+        end
+        
+        subgraph "Layer 5: Identity & Access"
+            IAM[Identity Bridge]
+            IAM --> SSO[SSO + Wallet Link]
+            IAM --> DID[Verifiable Credentials]
+            IAM --> SYNC[Permission Sync]
+        end
+        
+        subgraph "Layer 6: Compliance & Audit"
+            COMP[Compliance Layer]
+            COMP --> AUDIT[Immutable Audit Trail]
+            COMP --> EXPORT[PDF/JSON/XBRL Export]
+            COMP --> JURIS[Jurisdiction Mapping]
+            COMP --> INSUR[Insurance Hooks]
+            
+            AUDIT --> TS[Timestamp Proof]
+            AUDIT --> SIG[Digital Signatures]
+        end
+        
+        subgraph "Layer 7: ERP Integration"
+            ERP[Kvantom ERP Core]
+            ERP --> HR[HR Module]
+            ERP --> INV[Inventory]
+            ERP --> CRM[CRM]
+            ERP --> FIN2[Finance]
+            ERP --> LEGAL[Contracts]
+        end
+    end
+    
+    %% Cross-layer connections
+    SC --> FIN
+    FIN --> GOV
+    GOV --> IAM
+    IAM --> COMP
+    COMP --> ERP
+    CHAIN --> SC
+    STORAGE --> AUDIT
+    
+    %% Styling
+    style CHAIN fill:#6366F1,stroke:#4338CA,color:#fff
+    style SC fill:#8B5CF6,stroke:#6D28D9,color:#fff
+    style FIN fill:#10B981,stroke:#047857,color:#fff
+    style GOV fill:#EF4444,stroke:#B91C1C,color:#fff
+    style IAM fill:#3B82F6,stroke:#1E40AF,color:#fff
+    style COMP fill:#A855F7,stroke:#7C3AED,color:#fff
+    style ERP fill:#F59E0B,stroke:#D97706,color:#fff

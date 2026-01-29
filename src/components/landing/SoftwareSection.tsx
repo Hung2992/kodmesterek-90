@@ -490,9 +490,184 @@ export const SoftwareSection: React.FC = () => {
                 </div>
               </div>
 
+              <div className="grid md:grid-cols-2 gap-6 mt-6">
+                <div className="bg-background/50 rounded-lg p-6 border border-blue-500/20">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <Key className="h-5 w-5 text-blue-400" />
+                    Access & Identity Bridge
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
+                      On-chain ↔ Corporate IAM szinkron
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
+                      SSO + Web3 wallet linking
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
+                      Verifiable Credentials (DID)
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
+                      Session-aware permission sync
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-background/50 rounded-lg p-6 border border-pink-500/20">
+                  <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <Shield className="h-5 w-5 text-pink-400" />
+                    Insurance & Liability
+                  </h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-pink-500 rounded-full" />
+                      Smart contract audit integráció
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-pink-500 rounded-full" />
+                      On-chain insurance hooks (Nexus, Unslashed)
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-pink-500 rounded-full" />
+                      Liability event logging
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-pink-500 rounded-full" />
+                      Risk transfer dokumentáció
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
               <div className="mt-8 text-center">
                 <Badge variant="outline" className="border-indigo-500/50 text-indigo-300">
                   🔗 Hybrid Architecture: Web2 megbízhatóság + Web3 transzparencia
+                </Badge>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* DAO → Kft. Compliance Use Case */}
+        <div className="max-w-5xl mx-auto mb-16">
+          <Card className="bg-gradient-to-br from-emerald-950/50 to-teal-950/30 border-emerald-500/30">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-3 rounded-xl bg-emerald-500/20">
+                  <FileText className="h-8 w-8 text-emerald-400" />
+                </div>
+                <div>
+                  <CardTitle className="text-2xl text-foreground">
+                    Use Case: DAO → Kft. Compliance Bridge
+                  </CardTitle>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Magyar jogi kontextusban működő DAO struktúra
+                  </p>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-3 gap-6 mb-6">
+                <div className="bg-background/50 rounded-lg p-5">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-2xl">🏛️</span>
+                    <h4 className="font-semibold text-foreground">Jogi wrapper</h4>
+                  </div>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• DAO mint Kft. "digitális melléklet"</li>
+                    <li>• Alapító okirat ↔ Smart contract link</li>
+                    <li>• Cégjegyzékbe bejegyezhető struktúra</li>
+                    <li>• NAV-kompatibilis tranzakció export</li>
+                  </ul>
+                </div>
+
+                <div className="bg-background/50 rounded-lg p-5">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-2xl">⚖️</span>
+                    <h4 className="font-semibold text-foreground">Governance mapping</h4>
+                  </div>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• Token voting → Taggyűlési szavazat</li>
+                    <li>• Multi-sig → Együttes aláírási jog</li>
+                    <li>• Proposal → Napirendi pont</li>
+                    <li>• On-chain quorum = jogi határozatképesség</li>
+                  </ul>
+                </div>
+
+                <div className="bg-background/50 rounded-lg p-5">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-2xl">📊</span>
+                    <h4 className="font-semibold text-foreground">Pénzügyi compliance</h4>
+                  </div>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• Kripto → HUF árfolyam naplózás</li>
+                    <li>• Éves beszámoló generálás</li>
+                    <li>• ÁFA és SZJA kalkuláció</li>
+                    <li>• MNB jelentési export</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="bg-emerald-500/10 rounded-lg p-4 border border-emerald-500/20">
+                <p className="text-sm text-emerald-300 text-center">
+                  <strong>Eredmény:</strong> Jogi szempontból érvényes magyar Kft., ami on-chain governance-szel működik, 
+                  teljes audit trail-lel és NAV-kompatibilis reporting-gel.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Web3 Architektúra Diagram */}
+        <div className="max-w-5xl mx-auto mb-16">
+          <Card className="bg-gradient-to-br from-slate-950/50 to-zinc-950/30 border-slate-500/30">
+            <CardHeader>
+              <CardTitle className="text-2xl text-center text-foreground">
+                Web3 Enterprise Architektúra
+              </CardTitle>
+              <p className="text-sm text-muted-foreground text-center">
+                7 rétegű enterprise stack: infrastruktúrától az ERP integrációig
+              </p>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-7 gap-2 mb-6">
+                {[
+                  { layer: "L1", name: "Infra", color: "bg-indigo-500", items: ["ETH", "Polygon", "IPFS"] },
+                  { layer: "L2", name: "Contracts", color: "bg-purple-500", items: ["QCX", "NFT", "DAO"] },
+                  { layer: "L3", name: "Finance", color: "bg-emerald-500", items: ["Payroll", "Treasury", "DeFi"] },
+                  { layer: "L4", name: "Governance", color: "bg-red-500", items: ["RBAC", "Multi-sig", "Pause"] },
+                  { layer: "L5", name: "Identity", color: "bg-blue-500", items: ["SSO", "DID", "Sync"] },
+                  { layer: "L6", name: "Compliance", color: "bg-violet-500", items: ["Audit", "Export", "Insurance"] },
+                  { layer: "L7", name: "ERP", color: "bg-amber-500", items: ["HR", "CRM", "Finance"] }
+                ].map((layer, idx) => (
+                  <div key={idx} className="text-center">
+                    <div className={`${layer.color} rounded-t-lg py-2 px-1`}>
+                      <span className="text-xs font-bold text-white">{layer.layer}</span>
+                    </div>
+                    <div className="bg-background/50 rounded-b-lg py-3 px-2 border border-t-0 border-slate-700">
+                      <p className="text-xs font-semibold text-foreground mb-2">{layer.name}</p>
+                      <div className="space-y-1">
+                        {layer.items.map((item, i) => (
+                          <p key={i} className="text-[10px] text-muted-foreground">{item}</p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+                <span className="w-8 h-[2px] bg-gradient-to-r from-indigo-500 to-amber-500" />
+                <span>Data Flow: L1 → L7</span>
+                <span className="w-8 h-[2px] bg-gradient-to-r from-amber-500 to-indigo-500" />
+              </div>
+
+              <div className="mt-4 text-center">
+                <Badge variant="outline" className="text-xs border-slate-500/50 text-slate-400">
+                  📐 Teljes architektúra diagram: docs/diagrams/web3-architecture.mmd
                 </Badge>
               </div>
             </CardContent>
