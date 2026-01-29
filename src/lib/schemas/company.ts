@@ -164,6 +164,17 @@ export type CompanyDocument = z.infer<typeof CompanyDocumentSchema>;
 // =====================================================
 // FULL COMPANY PROFILE SCHEMA
 // =====================================================
+// Verification status enum
+export const VerificationStatusEnum = z.enum(['pending', 'in_review', 'verified', 'rejected']);
+export type VerificationStatus = z.infer<typeof VerificationStatusEnum>;
+
+export const VERIFICATION_STATUS_LABELS: Record<VerificationStatus, string> = {
+  pending: 'Ellenőrzésre vár',
+  in_review: 'Ellenőrzés alatt',
+  verified: 'Hitelesítve',
+  rejected: 'Elutasítva',
+};
+
 export const CompanyProfileSchema = z.object({
   id: z.string().uuid(),
   user_id: z.string().uuid(),
@@ -171,7 +182,7 @@ export const CompanyProfileSchema = z.object({
   // Basic info (Step 1)
   legal_name: z.string(),
   trade_name: z.string().nullable(),
-  company_type: z.string(),
+  company_type: CompanyTypeEnum.or(z.string()), // Accept enum or string for DB compatibility
   tax_number: z.string().nullable(),
   eu_vat_number: z.string().nullable(),
   registration_number: z.string().nullable(),
