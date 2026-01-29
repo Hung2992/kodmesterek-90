@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -7,13 +7,22 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Separator } from '@/components/ui/separator';
-import { Mail, Lock, Github, Eye, EyeOff, User } from 'lucide-react';
-
+import { Mail, Lock, Github, Eye, EyeOff, User, ShieldCheck } from 'lucide-react';
+import TurnstileWidget, { TurnstileWidgetRef } from '@/components/auth/TurnstileWidget';
+import { useTurnstile } from '@/hooks/useTurnstile';
+import { toast } from '@/hooks/use-toast';
 const Auth = () => {
   const { user, signIn, signUp, signInWithGoogle, signInWithGitHub, signInWithMicrosoft, signInWithApple } = useAuth();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  
+  // Turnstile CAPTCHA state
+  const turnstileRef = useRef<TurnstileWidgetRef>(null);
+  const { token: captchaToken, setToken: setCaptchaToken, isVerified: isCaptchaVerified, reset: resetCaptcha } = useTurnstile();
+  
+  // Check if CAPTCHA is enabled (production mode)
+  const isCaptchaEnabled = import.meta.env.VITE_TURNSTILE_SITE_KEY !== undefined;
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Sign in form state
@@ -54,6 +63,21 @@ const Auth = () => {
     e.preventDefault();
     
     if (signUpData.password !== signUpData.confirmPassword) {
+      toast({
+        title: "Jelszó hiba",
+        description: "A jelszavak nem egyeznek",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Check CAPTCHA if enabled
+    if (isCaptchaEnabled && !isCaptchaVerified) {
+      toast({
+        title: "CAPTCHA szükséges",
+        description: "Kérjük, igazolja, hogy nem robot",
+        variant: "destructive",
+      });
       return;
     }
     
@@ -62,12 +86,15 @@ const Auth = () => {
     const { error } = await signUp(
       signUpData.email, 
       signUpData.password,
-      { full_name: signUpData.displayName }
+      { full_name: signUpData.displayName },
+      captchaToken || undefined
     );
     
     if (!error) {
       // Stay on auth page to show success message
       setSignUpData({ email: '', password: '', confirmPassword: '', displayName: '' });
+      resetCaptcha();
+      turnstileRef.current?.reset();
     }
     
     setIsLoading(false);
@@ -272,10 +299,38 @@ const Auth = () => {
                     )}
                   </div>
                   
+                  {/* Turnstile CAPTCHA Widget */}
+                  {isCaptchaEnabled && (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <ShieldCheck className="h-4 w-4" />
+                        <span>Bot védelem</span>
+                      </div>
+                      <TurnstileWidget
+                        ref={turnstileRef}
+                        onVerify={setCaptchaToken}
+                        onError={() => {
+                          toast({
+                            title: "CAPTCHA hiba",
+                            description: "A CAPTCHA ellenőrzés sikertelen. Próbáld újra.",
+                            variant: "destructive",
+                          });
+                        }}
+                        onExpire={resetCaptcha}
+                        className="flex justify-center"
+                      />
+                      {isCaptchaVerified && (
+                        <p className="text-sm text-primary flex items-center gap-1">
+                          <ShieldCheck className="h-3 w-3" /> Ellenőrizve
+                        </p>
+                      )}
+                    </div>
+                  )}
+                  
                   <Button 
                     type="submit" 
                     className="w-full" 
-                    disabled={isLoading || signUpData.password !== signUpData.confirmPassword}
+                    disabled={isLoading || signUpData.password !== signUpData.confirmPassword || (isCaptchaEnabled && !isCaptchaVerified)}
                   >
                     {isLoading ? 'Regisztráció...' : 'Regisztráció'}
                   </Button>
