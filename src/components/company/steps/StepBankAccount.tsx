@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2, ArrowRight, ArrowLeft, Building, CreditCard, Trash2 } from 'lucide-react';
+import { Loader2, ArrowRight, ArrowLeft, Building, CreditCard, Trash2, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -12,6 +12,8 @@ import {
   useCreateBankAccount, 
   useDeleteBankAccount 
 } from '@/hooks/useCompany';
+import { useSetPrimaryBankAccount } from '@/hooks/useSetPrimaryBankAccount';
+import { useCompanyPricing } from '@/hooks/useCompanyPricing';
 import { BankAccountSchema, BankAccount } from '@/lib/schemas/company';
 
 interface StepBankAccountProps {
@@ -24,6 +26,8 @@ export function StepBankAccount({ onNext, onBack }: StepBankAccountProps) {
   const { data: bankAccounts, isLoading: accountsLoading } = useCompanyBankAccounts(company?.id);
   const createBankAccount = useCreateBankAccount();
   const deleteBankAccount = useDeleteBankAccount();
+  const setPrimaryBankAccount = useSetPrimaryBankAccount();
+  const { featureFlags, currentTier, tierLabel } = useCompanyPricing();
 
   const form = useForm<BankAccount>({
     resolver: zodResolver(BankAccountSchema),
@@ -87,9 +91,9 @@ export function StepBankAccount({ onNext, onBack }: StepBankAccountProps) {
       {/* Existing Bank Accounts */}
       {hasBankAccount && (
         <div className="space-y-3">
-          <h4 className="font-medium">Meglévő bankszámlák</h4>
+          <h4 className="font-medium">Meglévő bankszámlák ({bankAccounts.length}/{featureFlags.remainingBankAccounts + bankAccounts.length})</h4>
           {bankAccounts.map((account) => (
-            <Card key={account.id} className="border-green-500/20 bg-green-500/5">
+            <Card key={account.id} className="border-primary/20 bg-primary/5">
               <CardContent className="pt-4">
                 <div className="flex items-start justify-between">
                   <div className="space-y-1">
@@ -100,7 +104,7 @@ export function StepBankAccount({ onNext, onBack }: StepBankAccountProps) {
                         <Badge variant="secondary" className="text-xs">Elsődleges</Badge>
                       )}
                       {account.is_verified && (
-                        <Badge variant="outline" className="text-xs text-green-600">Ellenőrzött</Badge>
+                        <Badge variant="outline" className="text-xs border-primary text-primary">Ellenőrzött</Badge>
                       )}
                     </div>
                     <p className="text-sm text-muted-foreground">{account.account_holder_name}</p>
@@ -109,14 +113,31 @@ export function StepBankAccount({ onNext, onBack }: StepBankAccountProps) {
                       <p className="text-xs text-muted-foreground">SWIFT/BIC: {account.swift_bic}</p>
                     )}
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => handleDelete(account.id)}
-                    disabled={deleteBankAccount.isPending}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  <div className="flex gap-1">
+                    {!account.is_primary && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => company?.id && setPrimaryBankAccount.mutate({ 
+                          accountId: account.id, 
+                          companyId: company.id 
+                        })}
+                        disabled={setPrimaryBankAccount.isPending}
+                        title="Elsődlegessé tétel"
+                      >
+                        <Star className="h-4 w-4 text-muted-foreground hover:text-primary" />
+                      </Button>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleDelete(account.id)}
+                      disabled={deleteBankAccount.isPending || account.is_primary}
+                      title={account.is_primary ? 'Elsődleges számla nem törölhető' : 'Törlés'}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -125,18 +146,19 @@ export function StepBankAccount({ onNext, onBack }: StepBankAccountProps) {
       )}
 
       {/* Add Bank Account Form */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <CreditCard className="h-5 w-5" />
-            {hasBankAccount ? 'További bankszámla hozzáadása' : 'Bankszámla hozzáadása'}
-          </CardTitle>
-          <CardDescription>
-            Adja meg a cég bankszámla adatait a pénzügyi műveletek végrehajtásához
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
+      {featureFlags.canAddBankAccount ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <CreditCard className="h-5 w-5" />
+              {hasBankAccount ? 'További bankszámla hozzáadása' : 'Bankszámla hozzáadása'}
+            </CardTitle>
+            <CardDescription>
+              Adja meg a cég bankszámla adatait a pénzügyi műveletek végrehajtásához
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <div className="grid gap-4 md:grid-cols-2">
                 {/* Bank Name */}
@@ -229,6 +251,24 @@ export function StepBankAccount({ onNext, onBack }: StepBankAccountProps) {
           </Form>
         </CardContent>
       </Card>
+      ) : (
+        <Card className="border-yellow-500/30 bg-yellow-50/50 dark:bg-yellow-900/10">
+          <CardContent className="pt-4">
+            <div className="flex items-start gap-3">
+              <CreditCard className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="font-medium text-yellow-800 dark:text-yellow-300">
+                  Bankszámla limit elérve
+                </p>
+                <p className="text-sm text-yellow-700 dark:text-yellow-400 mt-1">
+                  A {tierLabel} csomagban maximum {featureFlags.remainingBankAccounts + (bankAccounts?.length ?? 0)} bankszámla adható hozzá.
+                  További számlákhoz váltson magasabb csomagra.
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Navigation */}
       <div className="flex justify-between">
