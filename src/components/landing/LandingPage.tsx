@@ -21,6 +21,7 @@ import { MissionSection } from './MissionSection';
 import { SoftwareSection } from './SoftwareSection';
 import { WhyNowSection } from './WhyNowSection';
 import { HeroSection } from './HeroSection';
+import KvantomZooSection from './KvantomZooSection';
 
 /**
  * LandingPage - Őszinte, tiszta bemutató oldal
@@ -47,6 +48,9 @@ export const LandingPage: React.FC = () => {
             </Button>
             <Button variant="ghost" asChild>
               <a href="#szoftver">Szoftver</a>
+            </Button>
+            <Button variant="ghost" asChild>
+              <a href="#kvantom-zoo">Kvantom-Zoo</a>
             </Button>
             <Button variant="ghost" asChild>
               <a href="#why-now">Why now?</a>
@@ -439,6 +443,9 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Kvantom-Zoo Affiliate & DAO */}
+      <KvantomZooSection />
 
       {/* Szoftver részletes bemutató */}
       <div id="szoftver">
