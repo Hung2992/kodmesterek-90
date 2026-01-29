@@ -82,6 +82,30 @@ const KvantomZooSection = () => {
     }
   ];
 
+  const strategicFeatures = [
+    {
+      icon: Shield,
+      title: "Reputation Score",
+      description: "Egységes reputációs rendszer affiliate + DAO + token alapon",
+      gradient: "from-green-500/20 to-emerald-500/10",
+      borderColor: "border-green-500/20"
+    },
+    {
+      icon: Wallet,
+      title: "Payout Bridge",
+      description: "QCX → Fiat/Crypto konverzió NAV-kompatibilis számlázással",
+      gradient: "from-cyan-500/20 to-blue-500/10",
+      borderColor: "border-cyan-500/20"
+    },
+    {
+      icon: Target,
+      title: "Governance Roadmap",
+      description: "DAO proposal → Fejlesztési backlog automatikus binding",
+      gradient: "from-violet-500/20 to-purple-500/10",
+      borderColor: "border-violet-500/20"
+    }
+  ];
+
   const tiers = [
     { name: "Bronze", color: "bg-amber-600", benefits: ["Basic voting", "5% fee discount", "1x multiplier"] },
     { name: "Silver", color: "bg-slate-400", benefits: ["Priority support", "15% fee discount", "2x multiplier"] },
@@ -230,6 +254,27 @@ const KvantomZooSection = () => {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Strategic Features - NEW */}
+        <div className="mb-16">
+          <h3 className="text-2xl font-bold text-center mb-8 text-foreground flex items-center justify-center gap-2">
+            <Zap className="h-6 w-6 text-primary" />
+            Stratégiai Infrastruktúra
+          </h3>
+          <div className="grid md:grid-cols-3 gap-6">
+            {strategicFeatures.map((feature, idx) => (
+              <Card key={idx} className={`bg-gradient-to-br ${feature.gradient} ${feature.borderColor} hover:shadow-lg transition-all`}>
+                <CardContent className="py-8 text-center">
+                  <div className="p-4 rounded-full bg-background/50 inline-block mb-4">
+                    <feature.icon className="h-8 w-8 text-primary" />
+                  </div>
+                  <h4 className="text-lg font-bold mb-2">{feature.title}</h4>
+                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
 
         {/* How It Works */}
