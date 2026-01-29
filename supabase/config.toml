@@ -36,6 +36,9 @@ verify_jwt = false
 [functions.kvantom-zoo-monthly-report]
 verify_jwt = false
 
+[functions.qcx-payout-bridge]
+verify_jwt = false
+
 [api]
 enabled = true
 port = 54321
