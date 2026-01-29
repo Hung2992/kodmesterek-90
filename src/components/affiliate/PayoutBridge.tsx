@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Progress } from '@/components/ui/progress';
 import {
   ArrowRight,
   ArrowLeftRight,
@@ -22,7 +23,10 @@ import {
   RefreshCw,
   ExternalLink,
   Shield,
+  TrendingUp,
+  Lock,
 } from 'lucide-react';
+import { useReputationScore } from '@/hooks/useReputationScore';
 
 interface PayoutMethod {
   id: string;
@@ -92,18 +96,33 @@ const mockPayoutHistory = [
   { id: 3, method: 'crypto-eth', amount: 250, qcxAmount: 250, status: 'completed', date: '2024-01-05', txHash: '0xabcd...efgh' },
 ];
 
+const mockUsedLimits = {
+  daily: 150,
+  weekly: 750,
+  monthly: 1750,
+};
+
 const PayoutBridge = () => {
   const [selectedMethod, setSelectedMethod] = useState<string>('crypto-usdc');
   const [amount, setAmount] = useState<string>('');
   const [walletAddress, setWalletAddress] = useState<string>('');
   const [isConverting, setIsConverting] = useState(false);
+  
+  // Get reputation and payout limits
+  const { reputation, checkPayoutEligibility } = useReputationScore('current-user');
 
   const selectedPayoutMethod = payoutMethods.find(m => m.id === selectedMethod);
   const numericAmount = parseFloat(amount) || 0;
   const fee = selectedPayoutMethod ? numericAmount * (selectedPayoutMethod.fee / 100) : 0;
   const netAmount = numericAmount - fee;
+  
+  // Check eligibility with tier-based limits
+  const eligibility = checkPayoutEligibility(numericAmount, 'single');
+  const dailyEligibility = checkPayoutEligibility(numericAmount, 'daily');
 
   const handleConvert = async () => {
+    if (!eligibility.eligible) return;
+    
     setIsConverting(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 2000));
@@ -114,15 +133,20 @@ const PayoutBridge = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'completed':
-        return <Badge className="bg-green-500"><CheckCircle className="h-3 w-3 mr-1" />Teljesítve</Badge>;
+        return <Badge className="bg-green-500/90 hover:bg-green-500"><CheckCircle className="h-3 w-3 mr-1" />Teljesítve</Badge>;
       case 'processing':
-        return <Badge className="bg-blue-500"><Clock className="h-3 w-3 mr-1" />Folyamatban</Badge>;
+        return <Badge className="bg-blue-500/90 hover:bg-blue-500"><Clock className="h-3 w-3 mr-1" />Folyamatban</Badge>;
       case 'failed':
         return <Badge variant="destructive"><AlertTriangle className="h-3 w-3 mr-1" />Sikertelen</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
   };
+
+  // Calculate limit usage percentages
+  const dailyUsagePercent = reputation ? (mockUsedLimits.daily / reputation.payoutLimits.dailyLimit) * 100 : 0;
+  const weeklyUsagePercent = reputation ? (mockUsedLimits.weekly / reputation.payoutLimits.weeklyLimit) * 100 : 0;
+  const monthlyUsagePercent = reputation ? (mockUsedLimits.monthly / reputation.payoutLimits.monthlyLimit) * 100 : 0;
 
   return (
     <div className="space-y-6">
@@ -136,6 +160,59 @@ const PayoutBridge = () => {
           1 QCX = ${mockBalance.exchangeRate.toFixed(4)} USD
         </Badge>
       </div>
+
+      {/* Tier-Based Limits Card */}
+      {reputation && (
+        <Card className="border-primary/20">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Shield className="h-5 w-5 text-primary" />
+              Kifizetési Limitek — {reputation.tier} Tier
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-4 gap-4">
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Egyszeri limit</span>
+                  <span className="font-medium">${reputation.payoutLimits.singleTxLimit}</span>
+                </div>
+                <Progress value={numericAmount > 0 ? Math.min((numericAmount / reputation.payoutLimits.singleTxLimit) * 100, 100) : 0} className="h-2" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Napi ({mockUsedLimits.daily}/${reputation.payoutLimits.dailyLimit})</span>
+                  <span className="font-medium">{dailyUsagePercent.toFixed(0)}%</span>
+                </div>
+                <Progress value={dailyUsagePercent} className="h-2" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Heti ({mockUsedLimits.weekly}/${reputation.payoutLimits.weeklyLimit})</span>
+                  <span className="font-medium">{weeklyUsagePercent.toFixed(0)}%</span>
+                </div>
+                <Progress value={weeklyUsagePercent} className="h-2" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Havi ({mockUsedLimits.monthly}/${reputation.payoutLimits.monthlyLimit})</span>
+                  <span className="font-medium">{monthlyUsagePercent.toFixed(0)}%</span>
+                </div>
+                <Progress value={monthlyUsagePercent} className="h-2" />
+              </div>
+            </div>
+            {!eligibility.eligible && numericAmount > 0 && (
+              <Alert variant="destructive" className="mt-4">
+                <Lock className="h-4 w-4" />
+                <AlertDescription>
+                  Ez az összeg meghaladja a {reputation.tier} tier limitjét (${eligibility.limit}). 
+                  Upgrade-elj magasabb tier-re a nagyobb limitekért.
+                </AlertDescription>
+              </Alert>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Balance Overview */}
       <div className="grid md:grid-cols-3 gap-4">
@@ -172,8 +249,8 @@ const PayoutBridge = () => {
         <Card>
           <CardContent className="py-6">
             <div className="flex items-center gap-4">
-              <div className="p-3 rounded-lg bg-green-500/20">
-                <ArrowLeftRight className="h-6 w-6 text-green-500" />
+              <div className="p-3 rounded-lg bg-primary/20">
+                <TrendingUp className="h-6 w-6 text-primary" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Összesen kifizetett</p>

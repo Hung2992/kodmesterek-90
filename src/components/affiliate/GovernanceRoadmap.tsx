@@ -20,6 +20,8 @@ import {
   TrendingUp,
   Star,
   AlertCircle,
+  Coins,
+  DollarSign,
 } from 'lucide-react';
 
 interface RoadmapItem {
@@ -38,6 +40,19 @@ interface RoadmapItem {
   progress?: number;
   comments: number;
   upvotes: number;
+  // Milestone payout trigger fields (NEW)
+  treasuryAllocation?: number;
+  milestones?: {
+    id: string;
+    name: string;
+    percentage: number;
+    payoutAmount: number;
+    status: 'pending' | 'completed' | 'paid';
+    completedAt?: string;
+    paidAt?: string;
+    txHash?: string;
+  }[];
+  totalPaid?: number;
 }
 
 const mockRoadmapItems: RoadmapItem[] = [
@@ -57,6 +72,15 @@ const mockRoadmapItems: RoadmapItem[] = [
     progress: 65,
     comments: 24,
     upvotes: 156,
+    // Milestone payout data
+    treasuryAllocation: 5000,
+    totalPaid: 2500,
+    milestones: [
+      { id: 'm1', name: 'Design Complete', percentage: 25, payoutAmount: 1250, status: 'paid', completedAt: '2024-01-10', paidAt: '2024-01-11', txHash: '0xabc123...' },
+      { id: 'm2', name: 'Backend Implementation', percentage: 25, payoutAmount: 1250, status: 'paid', completedAt: '2024-01-18', paidAt: '2024-01-19', txHash: '0xdef456...' },
+      { id: 'm3', name: 'Frontend Integration', percentage: 25, payoutAmount: 1250, status: 'pending' },
+      { id: 'm4', name: 'Testing & Launch', percentage: 25, payoutAmount: 1250, status: 'pending' },
+    ],
   },
   {
     id: '2',
@@ -202,8 +226,49 @@ const GovernanceRoadmap = () => {
 
               {item.votesFor !== undefined && (
                 <div className="flex items-center gap-4 text-sm mb-3">
-                  <span className="text-green-500">👍 {item.votesFor}</span>
-                  <span className="text-red-500">👎 {item.votesAgainst}</span>
+                  <span className="text-green-600 dark:text-green-400">👍 {item.votesFor}</span>
+                  <span className="text-red-600 dark:text-red-400">👎 {item.votesAgainst}</span>
+                </div>
+              )}
+
+              {/* Milestone Payout Section (NEW) */}
+              {item.milestones && item.milestones.length > 0 && (
+                <div className="mb-3 p-3 rounded-lg bg-muted/50 border border-border/50">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2 text-sm font-medium">
+                      <Coins className="h-4 w-4 text-primary" />
+                      Treasury: ${item.treasuryAllocation?.toLocaleString()}
+                    </div>
+                    <Badge variant="outline" className="text-xs">
+                      ${item.totalPaid?.toLocaleString() || 0} kifizetve
+                    </Badge>
+                  </div>
+                  <div className="space-y-1">
+                    {item.milestones.map((milestone) => (
+                      <div key={milestone.id} className="flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-2">
+                          {milestone.status === 'paid' ? (
+                            <CheckCircle className="h-3 w-3 text-green-500" />
+                          ) : milestone.status === 'completed' ? (
+                            <Clock className="h-3 w-3 text-yellow-500" />
+                          ) : (
+                            <div className="h-3 w-3 rounded-full border border-muted-foreground/30" />
+                          )}
+                          <span className={milestone.status === 'paid' ? 'line-through text-muted-foreground' : ''}>
+                            {milestone.name}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-muted-foreground">${milestone.payoutAmount}</span>
+                          {milestone.txHash && (
+                            <Button variant="ghost" size="icon" className="h-4 w-4 p-0">
+                              <ExternalLink className="h-3 w-3" />
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 
@@ -218,6 +283,12 @@ const GovernanceRoadmap = () => {
                   <div className="flex items-center gap-1">
                     <Users className="h-3 w-3" />
                     {item.assignedTeam}
+                  </div>
+                )}
+                {item.treasuryAllocation && (
+                  <div className="flex items-center gap-1 text-primary">
+                    <DollarSign className="h-3 w-3" />
+                    {item.treasuryAllocation.toLocaleString()}
                   </div>
                 )}
                 <div className="flex items-center gap-1">
