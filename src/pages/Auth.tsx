@@ -21,8 +21,9 @@ const Auth = () => {
   const turnstileRef = useRef<TurnstileWidgetRef>(null);
   const { token: captchaToken, setToken: setCaptchaToken, isVerified: isCaptchaVerified, reset: resetCaptcha } = useTurnstile();
   
-  // Check if CAPTCHA is enabled (production mode)
-  const isCaptchaEnabled = import.meta.env.VITE_TURNSTILE_SITE_KEY !== undefined;
+  // Fail-closed: CAPTCHA required in production, optional in dev
+  const isProd = import.meta.env.PROD;
+  const isCaptchaEnabled = isProd && !!import.meta.env.VITE_TURNSTILE_SITE_KEY;
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Sign in form state
@@ -90,11 +91,13 @@ const Auth = () => {
       captchaToken || undefined
     );
     
+    // Always reset CAPTCHA after attempt (token is one-time use)
+    resetCaptcha();
+    turnstileRef.current?.reset();
+    
     if (!error) {
       // Stay on auth page to show success message
       setSignUpData({ email: '', password: '', confirmPassword: '', displayName: '' });
-      resetCaptcha();
-      turnstileRef.current?.reset();
     }
     
     setIsLoading(false);
