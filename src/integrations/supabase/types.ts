@@ -3201,6 +3201,277 @@ export type Database = {
           },
         ]
       }
+      revenue_reports: {
+        Row: {
+          calculated_fee: number
+          confirmed_at: string | null
+          confirmed_by: string | null
+          contract_id: string
+          created_at: string
+          declaration_notes: string | null
+          declared_at: string | null
+          declared_revenue: number | null
+          id: string
+          min_fee_applied: boolean
+          platform_revenue: number
+          platform_transactions_count: number
+          report_month: string
+          status: string
+          stripe_last_sync: string | null
+          stripe_revenue: number
+          total_revenue: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          calculated_fee?: number
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          contract_id: string
+          created_at?: string
+          declaration_notes?: string | null
+          declared_at?: string | null
+          declared_revenue?: number | null
+          id?: string
+          min_fee_applied?: boolean
+          platform_revenue?: number
+          platform_transactions_count?: number
+          report_month: string
+          status?: string
+          stripe_last_sync?: string | null
+          stripe_revenue?: number
+          total_revenue?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          calculated_fee?: number
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          contract_id?: string
+          created_at?: string
+          declaration_notes?: string | null
+          declared_at?: string | null
+          declared_revenue?: number | null
+          id?: string
+          min_fee_applied?: boolean
+          platform_revenue?: number
+          platform_transactions_count?: number
+          report_month?: string
+          status?: string
+          stripe_last_sync?: string | null
+          stripe_revenue?: number
+          total_revenue?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revenue_reports_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "revenue_share_contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      revenue_share_contracts: {
+        Row: {
+          acceptance_ip: unknown
+          acceptance_user_agent: string | null
+          contract_number: string
+          created_at: string
+          effective_from: string
+          effective_until: string | null
+          id: string
+          min_monthly_fee: number | null
+          revenue_share_percentage: number
+          signature_contract_id: string | null
+          status: string
+          stripe_connect_account_id: string | null
+          stripe_connect_status: string | null
+          terms_accepted_at: string | null
+          terms_version: string | null
+          tier: string
+          tier_display_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          acceptance_ip?: unknown
+          acceptance_user_agent?: string | null
+          contract_number: string
+          created_at?: string
+          effective_from?: string
+          effective_until?: string | null
+          id?: string
+          min_monthly_fee?: number | null
+          revenue_share_percentage?: number
+          signature_contract_id?: string | null
+          status?: string
+          stripe_connect_account_id?: string | null
+          stripe_connect_status?: string | null
+          terms_accepted_at?: string | null
+          terms_version?: string | null
+          tier: string
+          tier_display_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          acceptance_ip?: unknown
+          acceptance_user_agent?: string | null
+          contract_number?: string
+          created_at?: string
+          effective_from?: string
+          effective_until?: string | null
+          id?: string
+          min_monthly_fee?: number | null
+          revenue_share_percentage?: number
+          signature_contract_id?: string | null
+          status?: string
+          stripe_connect_account_id?: string | null
+          stripe_connect_status?: string | null
+          terms_accepted_at?: string | null
+          terms_version?: string | null
+          tier?: string
+          tier_display_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revenue_share_contracts_signature_contract_id_fkey"
+            columns: ["signature_contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      revenue_share_payments: {
+        Row: {
+          amount: number
+          contract_id: string
+          created_at: string
+          currency: string
+          due_date: string
+          failure_reason: string | null
+          id: string
+          paid_at: string | null
+          payment_method: string
+          report_id: string
+          retry_count: number
+          status: string
+          stripe_invoice_id: string | null
+          stripe_payment_intent_id: string | null
+          stripe_transfer_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          contract_id: string
+          created_at?: string
+          currency?: string
+          due_date: string
+          failure_reason?: string | null
+          id?: string
+          paid_at?: string | null
+          payment_method: string
+          report_id: string
+          retry_count?: number
+          status?: string
+          stripe_invoice_id?: string | null
+          stripe_payment_intent_id?: string | null
+          stripe_transfer_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          contract_id?: string
+          created_at?: string
+          currency?: string
+          due_date?: string
+          failure_reason?: string | null
+          id?: string
+          paid_at?: string | null
+          payment_method?: string
+          report_id?: string
+          retry_count?: number
+          status?: string
+          stripe_invoice_id?: string | null
+          stripe_payment_intent_id?: string | null
+          stripe_transfer_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revenue_share_payments_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "revenue_share_contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revenue_share_payments_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "revenue_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      revenue_share_tiers: {
+        Row: {
+          api_access: boolean
+          created_at: string
+          description: string | null
+          display_name: string
+          features: Json
+          id: string
+          is_active: boolean
+          max_storage_gb: number | null
+          max_users: number | null
+          min_monthly_fee: number | null
+          priority_support: boolean
+          revenue_share_percentage: number
+          updated_at: string
+        }
+        Insert: {
+          api_access?: boolean
+          created_at?: string
+          description?: string | null
+          display_name: string
+          features?: Json
+          id: string
+          is_active?: boolean
+          max_storage_gb?: number | null
+          max_users?: number | null
+          min_monthly_fee?: number | null
+          priority_support?: boolean
+          revenue_share_percentage?: number
+          updated_at?: string
+        }
+        Update: {
+          api_access?: boolean
+          created_at?: string
+          description?: string | null
+          display_name?: string
+          features?: Json
+          id?: string
+          is_active?: boolean
+          max_storage_gb?: number | null
+          max_users?: number | null
+          min_monthly_fee?: number | null
+          priority_support?: boolean
+          revenue_share_percentage?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       saved_filters: {
         Row: {
           created_at: string | null
@@ -4270,6 +4541,10 @@ export type Database = {
           table_name: string
         }[]
       }
+      calculate_revenue_share_fee: {
+        Args: { p_contract_id: string; p_month: string }
+        Returns: number
+      }
       check_rate_limit: {
         Args: {
           p_action: string
@@ -4302,6 +4577,10 @@ export type Database = {
           p_withdrawal_id: string
         }
         Returns: Json
+      }
+      ensure_monthly_revenue_report: {
+        Args: { p_contract_id: string; p_month?: string }
+        Returns: string
       }
       fail_withdrawal: {
         Args: { p_reason?: string; p_withdrawal_id: string }
