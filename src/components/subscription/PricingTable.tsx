@@ -3,9 +3,11 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Check, Crown, Loader2, Shield, Star, Zap } from 'lucide-react';
+import { Check, Crown, Loader2, Shield, Star, Zap, Users, Percent } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { RevenueSharePricingTable } from './RevenueSharePricingTable';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 interface PricingPlan {
   id: string;
@@ -20,7 +22,8 @@ interface PricingPlan {
   icon: React.ReactNode;
 }
 
-const plans: PricingPlan[] = [
+// Egyéni előfizetéses csomagok (fix áras)
+const fixedPlans: PricingPlan[] = [
   {
     id: 'free',
     name: 'Ingyenes',
@@ -52,41 +55,6 @@ const plans: PricingPlan[] = [
     ],
     icon: <Zap className="h-6 w-6" />,
   },
-  {
-    id: 'premium',
-    name: 'Premium',
-    description: 'Professzionális használatra',
-    price: 7990,
-    currency: 'HUF',
-    interval: 'hónap',
-    recommended: true,
-    features: [
-      'Korlátlan blueprint',
-      'Összes géptípus + béta funkciók',
-      'Prioritásos támogatás',
-      'API hozzáférés',
-      'Csapat kollaboráció',
-      'Haladó analytics'
-    ],
-    icon: <Crown className="h-6 w-6" />,
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    description: 'Vállalatoknak',
-    price: 19990,
-    currency: 'HUF',
-    interval: 'hónap',
-    features: [
-      'Minden Premium funkció',
-      'Dedikált ügyfélkezelő',
-      'Egyedi integráció',
-      'On-premise telepítés',
-      'SLA garancia',
-      'Egyedi számlázás'
-    ],
-    icon: <Star className="h-6 w-6" />,
-  }
 ];
 
 interface PricingTableProps {
@@ -172,85 +140,108 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
   };
 
   return (
-    <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 ${className}`}>
-      {plans.map((plan) => {
-        const isCurrent = getCurrentPlan(plan);
-        const isLoading = loadingPlan === plan.id;
-        
-        return (
-          <Card 
-            key={plan.id} 
-            className={`relative ${
-              plan.recommended 
-                ? 'border-primary shadow-lg scale-105' 
-                : isCurrent 
-                ? 'border-green-500 bg-green-50 dark:bg-green-950' 
-                : ''
-            }`}
-          >
-            {plan.recommended && (
-              <Badge 
-                className="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground"
-              >
-                Ajánlott
-              </Badge>
-            )}
-            
-            {isCurrent && (
-              <Badge 
-                className="absolute -top-2 right-4 bg-green-500 text-white"
-              >
-                Aktív
-              </Badge>
-            )}
+    <div className={`space-y-8 ${className}`}>
+      <Tabs defaultValue="contract" className="w-full">
+        <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
+          <TabsTrigger value="contract" className="gap-2">
+            <Percent className="h-4 w-4" />
+            Szerződés alapú
+          </TabsTrigger>
+          <TabsTrigger value="subscription" className="gap-2">
+            <Zap className="h-4 w-4" />
+            Fix előfizetés
+          </TabsTrigger>
+        </TabsList>
 
-            <CardHeader className="text-center">
-              <div className="flex justify-center mb-4 text-primary">
-                {plan.icon}
-              </div>
-              <CardTitle className="text-xl">{plan.name}</CardTitle>
-              <CardDescription>{plan.description}</CardDescription>
-              <div className="mt-4">
-                <span className="text-3xl font-bold">
-                  {plan.price === 0 ? 'Ingyenes' : formatPrice(plan.price)}
-                </span>
-                {plan.price > 0 && (
-                  <span className="text-muted-foreground">/{plan.interval}</span>
-                )}
-              </div>
-            </CardHeader>
+        <TabsContent value="contract" className="mt-8">
+          <div className="text-center mb-6">
+            <h3 className="text-lg font-semibold mb-2">Csapat & Pro csomagok</h3>
+            <p className="text-muted-foreground">
+              Bevétel-alapú díjazás: a havi bevétel 10%-a. Szerződés szükséges.
+            </p>
+          </div>
+          <RevenueSharePricingTable />
+        </TabsContent>
 
-            <CardContent>
-              <ul className="space-y-2">
-                {plan.features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
+        <TabsContent value="subscription" className="mt-8">
+          <div className="text-center mb-6">
+            <h3 className="text-lg font-semibold mb-2">Egyéni előfizetés</h3>
+            <p className="text-muted-foreground">
+              Fix havi díjak egyéni felhasználóknak
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            {fixedPlans.map((plan) => {
+              const isCurrent = getCurrentPlan(plan);
+              const isLoading = loadingPlan === plan.id;
+              
+              return (
+                <Card 
+                  key={plan.id} 
+                  className={`relative ${
+                    isCurrent 
+                    ? 'border-primary bg-primary/5' 
+                    : ''
+                  }`}
+                >
+                  {isCurrent && (
+                    <Badge 
+                      className="absolute -top-2 right-4"
+                    >
+                      Aktív
+                    </Badge>
+                  )}
 
-            <CardFooter>
-              <Button
-                className="w-full"
-                variant={isCurrent ? "outline" : plan.recommended ? "default" : "outline"}
-                onClick={() => handleSubscribe(plan)}
-                disabled={isButtonDisabled(plan)}
-              >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Feldolgozás...
-                  </>
-                ) : (
-                  getButtonText(plan)
-                )}
-              </Button>
-            </CardFooter>
-          </Card>
-        );
-      })}
+                  <CardHeader className="text-center">
+                    <div className="flex justify-center mb-4 text-primary">
+                      {plan.icon}
+                    </div>
+                    <CardTitle className="text-xl">{plan.name}</CardTitle>
+                    <CardDescription>{plan.description}</CardDescription>
+                    <div className="mt-4">
+                      <span className="text-3xl font-bold">
+                        {plan.price === 0 ? 'Ingyenes' : formatPrice(plan.price)}
+                      </span>
+                      {plan.price > 0 && (
+                        <span className="text-muted-foreground">/{plan.interval}</span>
+                      )}
+                    </div>
+                  </CardHeader>
+
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {plan.features.map((feature, index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                          <span className="text-sm">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+
+                  <CardFooter>
+                    <Button
+                      className="w-full"
+                      variant={isCurrent ? "outline" : "default"}
+                      onClick={() => handleSubscribe(plan)}
+                      disabled={isButtonDisabled(plan)}
+                    >
+                      {isLoading ? (
+                        <>
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          Feldolgozás...
+                        </>
+                      ) : (
+                        getButtonText(plan)
+                      )}
+                    </Button>
+                  </CardFooter>
+                </Card>
+              );
+            })}
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 };
