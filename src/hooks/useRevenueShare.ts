@@ -29,6 +29,10 @@ export interface RevenueShareContract {
   terms_version: string | null;
   effective_from: string;
   effective_until: string | null;
+  // Trial period
+  trial_months: number;
+  trial_ends_at: string | null;
+  // Stripe
   stripe_connect_account_id: string | null;
   stripe_connect_status: 'not_connected' | 'pending' | 'active' | 'restricted';
   created_at: string;
