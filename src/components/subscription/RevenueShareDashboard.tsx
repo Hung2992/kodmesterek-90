@@ -173,8 +173,34 @@ export const RevenueShareDashboard: React.FC<RevenueShareDashboardProps> = ({ cl
     .filter(p => p.status === 'pending' || p.status === 'processing')
     .reduce((sum, p) => sum + p.amount, 0);
 
+  // Check if in trial period
+  const isInTrial = contract.trial_ends_at 
+    ? new Date() < new Date(contract.trial_ends_at) 
+    : false;
+  const trialEndsAt = contract.trial_ends_at ? parseISO(contract.trial_ends_at) : null;
+
   return (
     <div className={`space-y-6 ${className}`}>
+      {/* Trial Period Banner */}
+      {isInTrial && trialEndsAt && (
+        <Card className="border-accent bg-accent/10">
+          <CardContent className="py-4">
+            <div className="flex items-center gap-3">
+              <Clock className="h-5 w-5 text-accent-foreground" />
+              <div>
+                <p className="font-semibold text-accent-foreground">
+                  🎉 Próbaidőszak aktív!
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {contract.trial_months} hónapos próbaidő alatt a 0 bevétel = 0 Ft díj (nincs minimum).
+                  Lejár: {format(trialEndsAt, 'yyyy. MMMM d.', { locale: hu })}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Summary Cards */}
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
@@ -200,9 +226,11 @@ export const RevenueShareDashboard: React.FC<RevenueShareDashboardProps> = ({ cl
           <CardContent>
             <div className="text-xl font-bold">{contract.revenue_share_percentage}%</div>
             <p className="text-sm text-muted-foreground">
-              {contract.min_monthly_fee 
-                ? `Min: ${formatPrice(contract.min_monthly_fee)}` 
-                : 'Nincs minimum'}
+              {isInTrial 
+                ? '🎁 Próbaidő: nincs minimum' 
+                : contract.min_monthly_fee 
+                  ? `Min: ${formatPrice(contract.min_monthly_fee)}` 
+                  : 'Nincs minimum'}
             </p>
           </CardContent>
         </Card>

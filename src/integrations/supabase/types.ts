@@ -3294,6 +3294,8 @@ export type Database = {
           terms_version: string | null
           tier: string
           tier_display_name: string
+          trial_ends_at: string | null
+          trial_months: number
           updated_at: string
           user_id: string
         }
@@ -3315,6 +3317,8 @@ export type Database = {
           terms_version?: string | null
           tier: string
           tier_display_name: string
+          trial_ends_at?: string | null
+          trial_months?: number
           updated_at?: string
           user_id: string
         }
@@ -3336,6 +3340,8 @@ export type Database = {
           terms_version?: string | null
           tier?: string
           tier_display_name?: string
+          trial_ends_at?: string | null
+          trial_months?: number
           updated_at?: string
           user_id?: string
         }

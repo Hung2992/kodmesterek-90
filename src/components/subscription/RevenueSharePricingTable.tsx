@@ -280,11 +280,21 @@ export const RevenueSharePricingTable: React.FC<RevenueSharePricingTableProps> =
                 A {selectedTier?.display_name} csomag szerződés alapú, bevételi részesedés modellben működik.
                 A havi díj a teljes bevétel {selectedTier?.revenue_share_percentage}%-a.
                 {selectedTier?.min_monthly_fee && (
-                  <> A minimum havi díj {formatPrice(selectedTier.min_monthly_fee)}.</>
+                  <> A minimum havi díj {formatPrice(selectedTier.min_monthly_fee)} (próbaidő után érvényes).</>
                 )}
               </p>
 
-              <h4 className="font-semibold mt-4">2. Bevétel jelentése</h4>
+              <h4 className="font-semibold mt-4 text-primary">🎁 2. Próbaidőszak (5 hónap)</h4>
+              <p className="bg-accent/10 p-3 rounded-md border border-accent/30">
+                Az első <strong>5 hónap próbaidőszak</strong> alatt nincs minimum díj:
+              </p>
+              <ul className="list-disc pl-6 space-y-1">
+                <li><strong>0 Ft bevétel = 0 Ft díj</strong> (próbaidő alatt)</li>
+                <li>Ha van bevétel, csak a 10% vonódik le</li>
+                <li>Próbaidő után: minimum díj érvénybe lép</li>
+              </ul>
+
+              <h4 className="font-semibold mt-4">3. Bevétel jelentése</h4>
               <p>
                 A bevételt három módon lehet meghatározni:
               </p>
@@ -294,7 +304,7 @@ export const RevenueSharePricingTable: React.FC<RevenueSharePricingTableProps> =
                 <li>Manuális bevallás havonta</li>
               </ul>
 
-              <h4 className="font-semibold mt-4">3. Fizetési feltételek</h4>
+              <h4 className="font-semibold mt-4">4. Fizetési feltételek</h4>
               <p>
                 A díj a következő hónap 10. napjáig esedékes. Fizetés történhet:
               </p>
@@ -304,12 +314,12 @@ export const RevenueSharePricingTable: React.FC<RevenueSharePricingTableProps> =
                 <li>Számla alapján</li>
               </ul>
 
-              <h4 className="font-semibold mt-4">4. Szerződés időtartama</h4>
+              <h4 className="font-semibold mt-4">5. Szerződés időtartama</h4>
               <p>
                 A szerződés határozatlan időre szól, bármelyik fél 30 napos felmondási idővel megszüntetheti.
               </p>
 
-              <h4 className="font-semibold mt-4">5. Szolgáltatások</h4>
+              <h4 className="font-semibold mt-4">6. Szolgáltatások</h4>
               <p>
                 A csomaghoz tartozó szolgáltatások a szerződés aláírását követően azonnal elérhetők.
               </p>
