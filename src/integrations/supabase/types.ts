@@ -4551,6 +4551,14 @@ export type Database = {
         Args: { p_contract_id: string; p_month: string }
         Returns: number
       }
+      calculate_revenue_share_fee_only: {
+        Args: { p_contract_id: string; p_month: string }
+        Returns: {
+          fee: number
+          in_trial: boolean
+          min_applied: boolean
+        }[]
+      }
       check_rate_limit: {
         Args: {
           p_action: string

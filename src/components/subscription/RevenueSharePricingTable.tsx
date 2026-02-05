@@ -284,14 +284,15 @@ export const RevenueSharePricingTable: React.FC<RevenueSharePricingTableProps> =
                 )}
               </p>
 
-              <h4 className="font-semibold mt-4 text-primary">🎁 2. Próbaidőszak (5 hónap)</h4>
-              <p className="bg-accent/10 p-3 rounded-md border border-accent/30">
-                Az első <strong>5 hónap próbaidőszak</strong> alatt nincs minimum díj:
+              <h4 className="font-semibold mt-4 text-primary">🎁 2. Próbaidőszak</h4>
+              <p className="bg-primary/5 p-3 rounded-md border border-primary/30">
+                Az első <strong>próbaidőszak</strong> alatt nincs minimum díj kötelezettség:
               </p>
               <ul className="list-disc pl-6 space-y-1">
                 <li><strong>0 Ft bevétel = 0 Ft díj</strong> (próbaidő alatt)</li>
-                <li>Ha van bevétel, csak a 10% vonódik le</li>
-                <li>Próbaidő után: minimum díj érvénybe lép</li>
+                <li>Ha van bevétel, csak a {selectedTier?.revenue_share_percentage ?? 10}% vonódik le</li>
+                <li>Próbaidő után: minimum díj érvénybe lép (ha van beállítva)</li>
+                <li>A próbaidő hossza a szerződésben kerül meghatározásra</li>
               </ul>
 
               <h4 className="font-semibold mt-4">3. Bevétel jelentése</h4>
