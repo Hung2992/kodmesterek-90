@@ -36,8 +36,9 @@ import {
   PenLine,
   Receipt,
   Percent,
+  Gift,
 } from 'lucide-react';
-import { format, parseISO } from 'date-fns';
+import { format, parseISO, startOfMonth, isBefore, differenceInDays } from 'date-fns';
 import { hu } from 'date-fns/locale';
 
 interface RevenueShareDashboardProps {
@@ -173,29 +174,39 @@ export const RevenueShareDashboard: React.FC<RevenueShareDashboardProps> = ({ cl
     .filter(p => p.status === 'pending' || p.status === 'processing')
     .reduce((sum, p) => sum + p.amount, 0);
 
-  // Check if in trial period
-  const isInTrial = contract.trial_ends_at 
-    ? new Date() < new Date(contract.trial_ends_at) 
-    : false;
+  // Check if in trial period (month-level comparison to match backend logic)
+  // Trial applies to the entire month if trial_ends_at falls within that month
   const trialEndsAt = contract.trial_ends_at ? parseISO(contract.trial_ends_at) : null;
+  const isInTrial = trialEndsAt
+    ? isBefore(startOfMonth(new Date()), startOfMonth(trialEndsAt)) || 
+      startOfMonth(new Date()).getTime() === startOfMonth(trialEndsAt).getTime()
+    : false;
+  const daysUntilTrialEnd = trialEndsAt && isInTrial 
+    ? differenceInDays(trialEndsAt, new Date()) 
+    : null;
 
   return (
     <div className={`space-y-6 ${className}`}>
       {/* Trial Period Banner */}
       {isInTrial && trialEndsAt && (
-        <Card className="border-accent bg-accent/10">
+        <Card className="border-primary/30 bg-primary/5">
           <CardContent className="py-4">
             <div className="flex items-center gap-3">
-              <Clock className="h-5 w-5 text-accent-foreground" />
-              <div>
-                <p className="font-semibold text-accent-foreground">
+              <Gift className="h-5 w-5 text-primary" />
+              <div className="flex-1">
+                <p className="font-semibold text-primary">
                   🎉 Próbaidőszak aktív!
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {contract.trial_months} hónapos próbaidő alatt a 0 bevétel = 0 Ft díj (nincs minimum).
+                  {contract.trial_months} hónapos próbaidő alatt a 0 bevétel = 0 Ft díj (minimum nem alkalmazott).
                   Lejár: {format(trialEndsAt, 'yyyy. MMMM d.', { locale: hu })}
                 </p>
               </div>
+              {daysUntilTrialEnd !== null && daysUntilTrialEnd <= 30 && (
+                <Badge variant="outline" className="border-primary/50 text-primary">
+                  {daysUntilTrialEnd} nap van hátra
+                </Badge>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -227,10 +238,10 @@ export const RevenueShareDashboard: React.FC<RevenueShareDashboardProps> = ({ cl
             <div className="text-xl font-bold">{contract.revenue_share_percentage}%</div>
             <p className="text-sm text-muted-foreground">
               {isInTrial 
-                ? '🎁 Próbaidő: nincs minimum' 
+                ? 'Próbaidő alatt: minimum nem alkalmazott' 
                 : contract.min_monthly_fee 
-                  ? `Min: ${formatPrice(contract.min_monthly_fee)}` 
-                  : 'Nincs minimum'}
+                  ? `Minimum: ${formatPrice(contract.min_monthly_fee)}` 
+                  : 'Minimum díj nincs beállítva'}
             </p>
           </CardContent>
         </Card>
