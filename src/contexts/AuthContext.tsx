@@ -268,14 +268,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const signUp = async (email: string, password: string, metadata?: any, captchaToken?: string) => {
     const redirectUrl = `${window.location.origin}/`;
     
+    // Build options - only include captchaToken if it's actually provided
+    const options: any = {
+      emailRedirectTo: redirectUrl,
+      data: metadata,
+    };
+    
+    // Only add captchaToken if CAPTCHA is enabled and token exists
+    if (captchaToken) {
+      options.captchaToken = captchaToken;
+    }
+    
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: {
-        emailRedirectTo: redirectUrl,
-        data: metadata,
-        captchaToken: captchaToken, // Turnstile CAPTCHA token for bot protection
-      }
+      options,
     });
 
     if (error) {
