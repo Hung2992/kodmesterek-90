@@ -30,6 +30,10 @@ interface AuthContextType {
   signInWithGitHub: () => Promise<{ error: any }>;
   signInWithMicrosoft: () => Promise<{ error: any }>;
   signInWithApple: () => Promise<{ error: any }>;
+  // Password reset & Magic link
+  resetPassword: (email: string) => Promise<{ error: any }>;
+  updatePassword: (newPassword: string) => Promise<{ error: any }>;
+  signInWithMagicLink: (email: string) => Promise<{ error: any }>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -416,6 +420,79 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { error };
   };
 
+  // Password reset - sends reset email
+  const resetPassword = async (email: string) => {
+    const redirectUrl = `${window.location.origin}/auth?mode=reset`;
+    
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: redirectUrl,
+    });
+
+    if (error) {
+      toast({
+        title: "Jelszó visszaállítás sikertelen",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Email elküldve!",
+        description: "Ellenőrizd az email fiókodat a visszaállító linkért.",
+      });
+    }
+
+    return { error };
+  };
+
+  // Update password - for authenticated users or after reset
+  const updatePassword = async (newPassword: string) => {
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword,
+    });
+
+    if (error) {
+      toast({
+        title: "Jelszó módosítás sikertelen",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Jelszó sikeresen módosítva!",
+        description: "Mostantól az új jelszóval jelentkezhetsz be.",
+      });
+    }
+
+    return { error };
+  };
+
+  // Magic link - passwordless login
+  const signInWithMagicLink = async (email: string) => {
+    const redirectUrl = `${window.location.origin}/`;
+    
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo: redirectUrl,
+      },
+    });
+
+    if (error) {
+      toast({
+        title: "Magic link küldés sikertelen",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Magic link elküldve!",
+        description: "Ellenőrizd az email fiókodat a bejelentkezési linkért.",
+      });
+    }
+
+    return { error };
+  };
+
   const value = {
     user,
     session,
@@ -439,6 +516,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     signInWithGitHub,
     signInWithMicrosoft,
     signInWithApple,
+    // Password reset & Magic link
+    resetPassword,
+    updatePassword,
+    signInWithMagicLink,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

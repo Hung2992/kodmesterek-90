@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,15 +7,24 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Separator } from '@/components/ui/separator';
-import { Mail, Lock, Github, Eye, EyeOff, User, ShieldCheck } from 'lucide-react';
+import { Mail, Lock, Github, Eye, EyeOff, User, ShieldCheck, Sparkles, ArrowLeft, KeyRound } from 'lucide-react';
 import TurnstileWidget, { TurnstileWidgetRef } from '@/components/auth/TurnstileWidget';
 import { useTurnstile } from '@/hooks/useTurnstile';
 import { toast } from '@/hooks/use-toast';
+
 const Auth = () => {
-  const { user, signIn, signUp, signInWithGoogle, signInWithGitHub, signInWithMicrosoft, signInWithApple } = useAuth();
+  const { user, signIn, signUp, signInWithGoogle, signInWithGitHub, signInWithMicrosoft, signInWithApple, resetPassword, updatePassword, signInWithMagicLink } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  
+  // Check URL params for password reset mode
+  const mode = searchParams.get('mode');
+  const isResetMode = mode === 'reset';
+  
+  // View states: 'main' | 'forgot' | 'magic' | 'newPassword'
+  const [view, setView] = useState<'main' | 'forgot' | 'magic' | 'newPassword'>(isResetMode ? 'newPassword' : 'main');
   
   // Turnstile CAPTCHA state
   const turnstileRef = useRef<TurnstileWidgetRef>(null);
@@ -39,13 +48,22 @@ const Auth = () => {
     confirmPassword: '',
     displayName: ''
   });
+  
+  // Forgot password / Magic link email
+  const [resetEmail, setResetEmail] = useState('');
+  
+  // New password form
+  const [newPasswordData, setNewPasswordData] = useState({
+    password: '',
+    confirmPassword: ''
+  });
 
-  // Redirect if already authenticated
+  // Redirect if already authenticated (except during password reset)
   useEffect(() => {
-    if (user) {
+    if (user && !isResetMode) {
       navigate('/');
     }
-  }, [user, navigate]);
+  }, [user, navigate, isResetMode]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,6 +145,69 @@ const Auth = () => {
     setIsLoading(false);
   };
 
+  // Handle forgot password
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    
+    const { error } = await resetPassword(resetEmail);
+    
+    if (!error) {
+      setResetEmail('');
+      setView('main');
+    }
+    
+    setIsLoading(false);
+  };
+
+  // Handle magic link
+  const handleMagicLink = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    
+    const { error } = await signInWithMagicLink(resetEmail);
+    
+    if (!error) {
+      setResetEmail('');
+    }
+    
+    setIsLoading(false);
+  };
+
+  // Handle new password submit
+  const handleNewPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (newPasswordData.password !== newPasswordData.confirmPassword) {
+      toast({
+        title: "Jelszó hiba",
+        description: "A jelszavak nem egyeznek",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (newPasswordData.password.length < 6) {
+      toast({
+        title: "Jelszó túl rövid",
+        description: "A jelszónak legalább 6 karakteresnek kell lennie",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    setIsLoading(true);
+    
+    const { error } = await updatePassword(newPasswordData.password);
+    
+    if (!error) {
+      setNewPasswordData({ password: '', confirmPassword: '' });
+      navigate('/');
+    }
+    
+    setIsLoading(false);
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5 p-4">
       <div className="w-full max-w-md">
@@ -140,18 +221,196 @@ const Auth = () => {
         </div>
 
         <Card className="w-full shadow-lg border-primary/10">
-          <CardHeader className="space-y-1">
-            <CardTitle className="text-2xl text-center">Hitelesítés</CardTitle>
-            <CardDescription className="text-center">
-              Jelentkezz be vagy regisztrálj a folytatáshoz
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Tabs defaultValue="signin" className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="signin">Bejelentkezés</TabsTrigger>
-                <TabsTrigger value="signup">Regisztráció</TabsTrigger>
-              </TabsList>
+          {/* Forgot Password View */}
+          {view === 'forgot' && (
+            <>
+              <CardHeader className="space-y-1">
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setView('main')}
+                  className="w-fit -ml-2 mb-2"
+                >
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Vissza
+                </Button>
+                <CardTitle className="text-2xl text-center">Elfelejtett jelszó</CardTitle>
+                <CardDescription className="text-center">
+                  Add meg az email címedet és küldünk egy visszaállító linket
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleForgotPassword} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="reset-email">Email cím</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        id="reset-email"
+                        type="email"
+                        placeholder="pelda@email.com"
+                        value={resetEmail}
+                        onChange={(e) => setResetEmail(e.target.value)}
+                        className="pl-10"
+                        required
+                      />
+                    </div>
+                  </div>
+                  
+                  <Button type="submit" className="w-full" disabled={isLoading}>
+                    <KeyRound className="h-4 w-4 mr-2" />
+                    {isLoading ? 'Küldés...' : 'Visszaállító link küldése'}
+                  </Button>
+                </form>
+              </CardContent>
+            </>
+          )}
+
+          {/* Magic Link View */}
+          {view === 'magic' && (
+            <>
+              <CardHeader className="space-y-1">
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setView('main')}
+                  className="w-fit -ml-2 mb-2"
+                >
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Vissza
+                </Button>
+                <CardTitle className="text-2xl text-center">Magic Link bejelentkezés</CardTitle>
+                <CardDescription className="text-center">
+                  Jelszó nélküli bejelentkezés email linkkel
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleMagicLink} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="magic-email">Email cím</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        id="magic-email"
+                        type="email"
+                        placeholder="pelda@email.com"
+                        value={resetEmail}
+                        onChange={(e) => setResetEmail(e.target.value)}
+                        className="pl-10"
+                        required
+                      />
+                    </div>
+                  </div>
+                  
+                  <Button type="submit" className="w-full" disabled={isLoading}>
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    {isLoading ? 'Küldés...' : 'Magic Link küldése'}
+                  </Button>
+                </form>
+              </CardContent>
+            </>
+          )}
+
+          {/* New Password View (after reset link clicked) */}
+          {view === 'newPassword' && (
+            <>
+              <CardHeader className="space-y-1">
+                <CardTitle className="text-2xl text-center">Új jelszó beállítása</CardTitle>
+                <CardDescription className="text-center">
+                  Adj meg egy új, biztonságos jelszót
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleNewPassword} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="new-password">Új jelszó</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        id="new-password"
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Minimum 6 karakter"
+                        value={newPasswordData.password}
+                        onChange={(e) => setNewPasswordData({ ...newPasswordData, password: e.target.value })}
+                        className="pl-10 pr-10"
+                        minLength={6}
+                        required
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        {showPassword ? (
+                          <EyeOff className="h-4 w-4 text-muted-foreground" />
+                        ) : (
+                          <Eye className="h-4 w-4 text-muted-foreground" />
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="confirm-new-password">Jelszó megerősítése</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        id="confirm-new-password"
+                        type={showConfirmPassword ? "text" : "password"}
+                        placeholder="Jelszó ismétlése"
+                        value={newPasswordData.confirmPassword}
+                        onChange={(e) => setNewPasswordData({ ...newPasswordData, confirmPassword: e.target.value })}
+                        className="pl-10 pr-10"
+                        required
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      >
+                        {showConfirmPassword ? (
+                          <EyeOff className="h-4 w-4 text-muted-foreground" />
+                        ) : (
+                          <Eye className="h-4 w-4 text-muted-foreground" />
+                        )}
+                      </Button>
+                    </div>
+                    {newPasswordData.password !== newPasswordData.confirmPassword && newPasswordData.confirmPassword && (
+                      <p className="text-sm text-destructive">A jelszavak nem egyeznek</p>
+                    )}
+                  </div>
+                  
+                  <Button 
+                    type="submit" 
+                    className="w-full" 
+                    disabled={isLoading || newPasswordData.password !== newPasswordData.confirmPassword}
+                  >
+                    {isLoading ? 'Mentés...' : 'Jelszó mentése'}
+                  </Button>
+                </form>
+              </CardContent>
+            </>
+          )}
+
+          {/* Main Auth View */}
+          {view === 'main' && (
+            <>
+              <CardHeader className="space-y-1">
+                <CardTitle className="text-2xl text-center">Hitelesítés</CardTitle>
+                <CardDescription className="text-center">
+                  Jelentkezz be vagy regisztrálj a folytatáshoz
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Tabs defaultValue="signin" className="w-full">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="signin">Bejelentkezés</TabsTrigger>
+                    <TabsTrigger value="signup">Regisztráció</TabsTrigger>
+                  </TabsList>
               
               <TabsContent value="signin" className="space-y-4 mt-6">
                 <form onSubmit={handleSignIn} className="space-y-4">
@@ -417,9 +676,30 @@ const Auth = () => {
                   </svg>
                   Apple
                 </Button>
+                </div>
+                
+                {/* Password-free options */}
+                <div className="mt-4 flex flex-col gap-2">
+                  <Button 
+                    variant="link" 
+                    onClick={() => setView('forgot')}
+                    className="text-sm text-muted-foreground"
+                  >
+                    Elfelejtetted a jelszavad?
+                  </Button>
+                  <Button 
+                    variant="link" 
+                    onClick={() => setView('magic')}
+                    className="text-sm text-muted-foreground"
+                  >
+                    <Sparkles className="h-3 w-3 mr-1" />
+                    Jelszó nélküli bejelentkezés
+                  </Button>
+                </div>
               </div>
-            </div>
-          </CardContent>
+              </CardContent>
+            </>
+          )}
         </Card>
       </div>
     </div>
