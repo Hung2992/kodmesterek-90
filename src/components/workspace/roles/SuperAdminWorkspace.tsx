@@ -19,12 +19,20 @@ import {
   RefreshCw,
   Lock,
   AlertTriangle,
-  Server
+  Server,
+  CreditCard,
+  Eye
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useActivityTracker } from '@/lib/activity';
 import { useFeatureFlag, Feature } from '@/lib/features';
 import { usePermissionEngine } from '@/lib/permissions/engine';
+import {
+  UserManagementPanel,
+  SystemConfigPanel,
+  SubscriptionManagementPanel,
+  AuditSecurityPanel
+} from './super-admin';
 
 /**
  * SuperAdminWorkspace - A Super Admin teljes rendszerfelügyeleti munkapanelje
@@ -174,51 +182,22 @@ export const SuperAdminWorkspace: React.FC = () => {
     {
       id: 'users',
       label: 'Felhasználók',
-      content: (
-        <Card>
-          <CardHeader>
-            <CardTitle>Felhasználó kezelés</CardTitle>
-            <CardDescription>Teljes felhasználói adatbázis áttekintése</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Felhasználó kezelés panel ide kerül...</p>
-          </CardContent>
-        </Card>
-      ),
+      content: <UserManagementPanel />,
+    },
+    {
+      id: 'subscriptions',
+      label: 'Előfizetések',
+      content: <SubscriptionManagementPanel />,
     },
     {
       id: 'security',
-      label: 'Biztonság',
-      content: (
-        <Card>
-          <CardHeader>
-            <CardTitle>Biztonsági központ</CardTitle>
-            <CardDescription>Fenyegetések és biztonsági beállítások</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Biztonsági panel ide kerül...</p>
-          </CardContent>
-        </Card>
-      ),
+      label: 'Audit & Biztonság',
+      content: <AuditSecurityPanel />,
     },
     {
       id: 'system',
       label: 'Rendszer',
-      content: (
-        <Card>
-          <CardHeader>
-            <CardTitle>Rendszer beállítások</CardTitle>
-            <CardDescription>Globális konfiguráció és karbantartás</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Feature flag="advanced_analytics" fallback={
-              <p className="text-muted-foreground">Alap rendszer beállítások...</p>
-            }>
-              <p className="text-muted-foreground">Haladó rendszer beállítások (Feature Flag aktív)...</p>
-            </Feature>
-          </CardContent>
-        </Card>
-      ),
+      content: <SystemConfigPanel />,
     },
   ];
 
