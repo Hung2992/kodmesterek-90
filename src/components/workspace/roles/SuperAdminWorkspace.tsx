@@ -32,7 +32,8 @@ import {
   SystemConfigPanel,
   SubscriptionManagementPanel,
   AuditSecurityPanel,
-  RolePreviewPanel
+  RolePreviewPanel,
+  CompanyManagementPanel
 } from './super-admin';
 
 /**
@@ -179,6 +180,11 @@ export const SuperAdminWorkspace: React.FC = () => {
           </CardContent>
         </Card>
       ),
+    },
+    {
+      id: 'companies',
+      label: 'Cégek',
+      content: <CompanyManagementPanel />,
     },
     {
       id: 'roles',
