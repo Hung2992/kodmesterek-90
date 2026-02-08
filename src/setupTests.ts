@@ -2,10 +2,11 @@
 import '@testing-library/jest-dom';
 
 // Mock IntersectionObserver with proper interface
-global.IntersectionObserver = class IntersectionObserver implements IntersectionObserver {
+class MockIntersectionObserver {
   readonly root: Document | Element | null = null;
   readonly rootMargin: string = '';
   readonly thresholds: ReadonlyArray<number> = [];
+  readonly scrollMargin: string = '';
   
   constructor(_callback: IntersectionObserverCallback, _options?: IntersectionObserverInit) {}
   
@@ -15,7 +16,9 @@ global.IntersectionObserver = class IntersectionObserver implements Intersection
   takeRecords(): IntersectionObserverEntry[] {
     return [];
   }
-};
+}
+
+global.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
 
 // Mock ResizeObserver with proper interface
 global.ResizeObserver = class ResizeObserver implements ResizeObserver {
