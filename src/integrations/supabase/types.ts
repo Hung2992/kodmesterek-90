@@ -413,6 +413,59 @@ export type Database = {
           },
         ]
       }
+      company_audit_events: {
+        Row: {
+          actor_display_name: string | null
+          actor_id: string | null
+          actor_role: string | null
+          company_id: string
+          created_at: string
+          event_type: Database["public"]["Enums"]["company_audit_event_type"]
+          id: string
+          ip_address: unknown
+          metadata: Json | null
+          new_values: Json | null
+          old_values: Json | null
+          user_agent: string | null
+        }
+        Insert: {
+          actor_display_name?: string | null
+          actor_id?: string | null
+          actor_role?: string | null
+          company_id: string
+          created_at?: string
+          event_type: Database["public"]["Enums"]["company_audit_event_type"]
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          new_values?: Json | null
+          old_values?: Json | null
+          user_agent?: string | null
+        }
+        Update: {
+          actor_display_name?: string | null
+          actor_id?: string | null
+          actor_role?: string | null
+          company_id?: string
+          created_at?: string
+          event_type?: Database["public"]["Enums"]["company_audit_event_type"]
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          new_values?: Json | null
+          old_values?: Json | null
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_audit_events_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "company_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       company_bank_accounts: {
         Row: {
           account_holder_name: string
@@ -4737,6 +4790,16 @@ export type Database = {
         Args: { p_ip_address: unknown; p_reason: string; p_user_agent: string }
         Returns: undefined
       }
+      log_company_audit_event: {
+        Args: {
+          _company_id: string
+          _event_type: Database["public"]["Enums"]["company_audit_event_type"]
+          _metadata?: Json
+          _new_values?: Json
+          _old_values?: Json
+        }
+        Returns: string
+      }
       mark_stripe_event_processed: {
         Args: {
           p_event_id: string
@@ -4791,6 +4854,17 @@ export type Database = {
         | "warehouse_staff"
         | "logistics"
         | "marketing"
+      company_audit_event_type:
+        | "verification_granted"
+        | "verification_revoked"
+        | "profile_updated"
+        | "document_uploaded"
+        | "document_verified"
+        | "document_rejected"
+        | "bank_account_added"
+        | "bank_account_verified"
+        | "onboarding_started"
+        | "onboarding_completed"
       contract_status:
         | "draft"
         | "pending_signature"
@@ -4968,6 +5042,18 @@ export const Constants = {
         "warehouse_staff",
         "logistics",
         "marketing",
+      ],
+      company_audit_event_type: [
+        "verification_granted",
+        "verification_revoked",
+        "profile_updated",
+        "document_uploaded",
+        "document_verified",
+        "document_rejected",
+        "bank_account_added",
+        "bank_account_verified",
+        "onboarding_started",
+        "onboarding_completed",
       ],
       contract_status: [
         "draft",
