@@ -426,6 +426,7 @@ export type Database = {
           metadata: Json | null
           new_values: Json | null
           old_values: Json | null
+          organization_id: string | null
           user_agent: string | null
         }
         Insert: {
@@ -440,6 +441,7 @@ export type Database = {
           metadata?: Json | null
           new_values?: Json | null
           old_values?: Json | null
+          organization_id?: string | null
           user_agent?: string | null
         }
         Update: {
@@ -454,6 +456,7 @@ export type Database = {
           metadata?: Json | null
           new_values?: Json | null
           old_values?: Json | null
+          organization_id?: string | null
           user_agent?: string | null
         }
         Relationships: [
@@ -462,6 +465,13 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "company_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_audit_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -595,6 +605,7 @@ export type Database = {
           onboarding_completed: boolean | null
           onboarding_completed_at: string | null
           onboarding_step: number | null
+          organization_id: string | null
           registration_number: string | null
           representative_email: string | null
           representative_name: string | null
@@ -624,6 +635,7 @@ export type Database = {
           onboarding_completed?: boolean | null
           onboarding_completed_at?: string | null
           onboarding_step?: number | null
+          organization_id?: string | null
           registration_number?: string | null
           representative_email?: string | null
           representative_name?: string | null
@@ -653,6 +665,7 @@ export type Database = {
           onboarding_completed?: boolean | null
           onboarding_completed_at?: string | null
           onboarding_step?: number | null
+          organization_id?: string | null
           registration_number?: string | null
           representative_email?: string | null
           representative_name?: string | null
@@ -666,7 +679,15 @@ export type Database = {
           verified_by?: string | null
           website?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "company_profiles_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       contract_alerts: {
         Row: {
