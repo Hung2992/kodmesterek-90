@@ -173,7 +173,8 @@ export function CompanyManagementPanel() {
     companyId: string,
     eventType: 'verification_granted' | 'verification_revoked' | 'profile_updated' | 'document_uploaded' | 'document_verified' | 'document_rejected' | 'bank_account_added' | 'bank_account_verified' | 'onboarding_started' | 'onboarding_completed',
     oldValues?: Record<string, unknown>,
-    newValues?: Record<string, unknown>
+    newValues?: Record<string, unknown>,
+    metadata?: Record<string, unknown>
   ) => {
     try {
       await supabase.rpc('log_company_audit_event', {
@@ -181,7 +182,7 @@ export function CompanyManagementPanel() {
         _event_type: eventType,
         _old_values: oldValues ? JSON.parse(JSON.stringify(oldValues)) : null,
         _new_values: newValues ? JSON.parse(JSON.stringify(newValues)) : null,
-        _metadata: null,
+        _metadata: metadata ? JSON.parse(JSON.stringify(metadata)) : null,
       });
     } catch (err) {
       console.error('Failed to log audit event:', err);
@@ -268,6 +269,8 @@ export function CompanyManagementPanel() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error('Not authenticated');
 
+      const bulkId = crypto.randomUUID();
+
       for (const companyId of companyIds) {
         const company = companies?.find(c => c.id === companyId);
         if (company?.is_verified) continue;
@@ -288,7 +291,8 @@ export function CompanyManagementPanel() {
           companyId,
           'verification_granted',
           { is_verified: false },
-          { is_verified: true }
+          { is_verified: true },
+          { bulk_id: bulkId, bulk_count: companyIds.length, source: 'bulk_action' }
         );
       }
     },
@@ -309,6 +313,8 @@ export function CompanyManagementPanel() {
   // Bulk revoke mutation
   const bulkRevoke = useMutation({
     mutationFn: async (companyIds: string[]) => {
+      const bulkId = crypto.randomUUID();
+
       for (const companyId of companyIds) {
         const company = companies?.find(c => c.id === companyId);
         if (!company?.is_verified) continue;
@@ -328,7 +334,8 @@ export function CompanyManagementPanel() {
           companyId,
           'verification_revoked',
           { is_verified: true },
-          { is_verified: false }
+          { is_verified: false },
+          { bulk_id: bulkId, bulk_count: companyIds.length, source: 'bulk_action' }
         );
       }
     },
@@ -871,7 +878,7 @@ export function CompanyManagementPanel() {
               </TabsContent>
 
               <TabsContent value="audit">
-                <CompanyAuditTimeline companyId={selectedCompany.id} />
+                <CompanyAuditTimeline companyId={selectedCompany.id} companyName={selectedCompany.legal_name} />
               </TabsContent>
             </Tabs>
           )}

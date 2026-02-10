@@ -5,3 +5,5 @@ export { AuditSecurityPanel } from './AuditSecurityPanel';
 export { RolePreviewPanel } from './RolePreviewPanel';
 export { CompanyManagementPanel } from './CompanyManagementPanel';
 export { CompanyAuditTimeline } from './CompanyAuditTimeline';
+export { AuditDiffViewer } from './AuditDiffViewer';
+export { AuditExportControls } from './AuditExportControls';
