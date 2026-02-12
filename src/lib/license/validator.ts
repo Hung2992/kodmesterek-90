@@ -128,10 +128,9 @@ function handleValidationFailure(cached: LicenseData | null): LicenseStatus {
  * Licenc státusz ellenőrzése localStorage token alapján
  */
 export async function checkCurrentLicenseStatus(): Promise<LicenseStatus> {
-  const token = localStorage.getItem('LICENSE_TOKEN');
+  const token = sessionStorage.getItem('LICENSE_TOKEN');
   
   if (!token) {
-    console.log('🔍 No license token found in localStorage');
     return 'invalid';
   }
   
@@ -142,14 +141,12 @@ export async function checkCurrentLicenseStatus(): Promise<LicenseStatus> {
  * Licenc token mentése localStorage-ba
  */
 export function storeLicenseToken(token: string): void {
-  localStorage.setItem('LICENSE_TOKEN', token);
-  console.log('💾 License token stored in localStorage');
+  sessionStorage.setItem('LICENSE_TOKEN', token);
 }
 
 /**
  * Licenc token törlése
  */
 export function clearLicenseToken(): void {
-  localStorage.removeItem('LICENSE_TOKEN');
-  console.log('🗑️ License token cleared from localStorage');
+  sessionStorage.removeItem('LICENSE_TOKEN');
 }

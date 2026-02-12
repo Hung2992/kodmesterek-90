@@ -104,26 +104,62 @@ export function CompanySettingsPanel() {
     swift: "",
   });
 
-  // Load saved data from localStorage (or could be from Supabase)
+  // Load saved data from Supabase
   useEffect(() => {
-    const savedCompany = localStorage.getItem("kvantom_company_data");
-    const savedBank = localStorage.getItem("kvantom_bank_data");
-    
-    if (savedCompany) {
+    const loadData = async () => {
+      setIsLoading(true);
       try {
-        setCompanyData(JSON.parse(savedCompany));
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+
+        // Load company profile
+        const { data: profile } = await supabase
+          .from('company_profiles')
+          .select('*')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (profile) {
+          setCompanyData({
+            name: profile.legal_name || "",
+            shortName: profile.trade_name || "",
+            taxNumber: profile.tax_number || "",
+            euVatNumber: profile.eu_vat_number || "",
+            registrationNumber: profile.registration_number || "",
+            address: profile.headquarters_address || "",
+            city: profile.headquarters_city || "",
+            postalCode: profile.headquarters_postal_code || "",
+            country: profile.headquarters_country || "Magyarország",
+            phone: profile.company_phone || "",
+            email: profile.company_email || "",
+            website: profile.website || "",
+            ceoName: profile.representative_name || "",
+          });
+
+          // Load bank account
+          const { data: bank } = await supabase
+            .from('company_bank_accounts')
+            .select('*')
+            .eq('company_id', profile.id)
+            .eq('is_primary', true)
+            .maybeSingle();
+
+          if (bank) {
+            setBankData({
+              bankName: bank.bank_name || "",
+              accountNumber: bank.account_holder_name || "",
+              iban: bank.iban || "",
+              swift: bank.swift_bic || "",
+            });
+          }
+        }
       } catch (e) {
-        console.error("Failed to parse company data");
+        console.error("Failed to load company data from database");
+      } finally {
+        setIsLoading(false);
       }
-    }
-    
-    if (savedBank) {
-      try {
-        setBankData(JSON.parse(savedBank));
-      } catch (e) {
-        console.error("Failed to parse bank data");
-      }
-    }
+    };
+    loadData();
   }, []);
 
   const validateCompanyData = (): boolean => {
@@ -176,9 +212,45 @@ export function CompanySettingsPanel() {
 
     setIsSaving(true);
     try {
-      // Save to localStorage
-      localStorage.setItem("kvantom_company_data", JSON.stringify(companyData));
-      
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Not authenticated");
+
+      const profilePayload = {
+        legal_name: companyData.name,
+        trade_name: companyData.shortName || null,
+        tax_number: companyData.taxNumber || null,
+        eu_vat_number: companyData.euVatNumber || null,
+        registration_number: companyData.registrationNumber || null,
+        headquarters_address: companyData.address || null,
+        headquarters_city: companyData.city || null,
+        headquarters_postal_code: companyData.postalCode || null,
+        headquarters_country: companyData.country || "Magyarország",
+        company_phone: companyData.phone || null,
+        company_email: companyData.email || null,
+        website: companyData.website || null,
+        representative_name: companyData.ceoName || null,
+        user_id: user.id,
+      };
+
+      const { data: existing } = await supabase
+        .from('company_profiles')
+        .select('id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (existing) {
+        const { error } = await supabase
+          .from('company_profiles')
+          .update(profilePayload)
+          .eq('id', existing.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase
+          .from('company_profiles')
+          .insert(profilePayload);
+        if (error) throw error;
+      }
+
       toast({
         title: "✅ Céges adatok mentve!",
         description: "A céges információk sikeresen frissítve.",
@@ -206,9 +278,54 @@ export function CompanySettingsPanel() {
 
     setIsSaving(true);
     try {
-      // Save to localStorage
-      localStorage.setItem("kvantom_bank_data", JSON.stringify(bankData));
-      
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Not authenticated");
+
+      // Get company profile ID
+      const { data: profile } = await supabase
+        .from('company_profiles')
+        .select('id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (!profile) {
+        toast({
+          title: "Hiba",
+          description: "Először mentse el a céges adatokat",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      const bankPayload = {
+        company_id: profile.id,
+        bank_name: bankData.bankName,
+        account_holder_name: bankData.accountNumber,
+        iban: bankData.iban || "",
+        swift_bic: bankData.swift || null,
+        is_primary: true,
+      };
+
+      const { data: existingBank } = await supabase
+        .from('company_bank_accounts')
+        .select('id')
+        .eq('company_id', profile.id)
+        .eq('is_primary', true)
+        .maybeSingle();
+
+      if (existingBank) {
+        const { error } = await supabase
+          .from('company_bank_accounts')
+          .update(bankPayload)
+          .eq('id', existingBank.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase
+          .from('company_bank_accounts')
+          .insert(bankPayload);
+        if (error) throw error;
+      }
+
       toast({
         title: "✅ Banki adatok mentve!",
         description: "A bankszámla információk sikeresen frissítve.",
