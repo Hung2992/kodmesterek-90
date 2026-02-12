@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -173,16 +174,48 @@ export function CompanySetupWizard({ onComplete, onCancel }: CompanySetupWizardP
   const handleComplete = async () => {
     setIsSubmitting(true);
     try {
-      // Save to localStorage for now (can be replaced with Supabase)
-      const companyDataToSave = {
-        ...data.company,
-        ...data.tax,
-        ...data.address,
-      };
-      const bankDataToSave = data.bank;
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Not authenticated");
 
-      localStorage.setItem("kvantom_company_data", JSON.stringify(companyDataToSave));
-      localStorage.setItem("kvantom_bank_data", JSON.stringify(bankDataToSave));
+      // Save company profile to Supabase
+      const profilePayload = {
+        user_id: user.id,
+        legal_name: data.company.name,
+        trade_name: data.company.shortName || null,
+        representative_name: data.company.ceoName || null,
+        tax_number: data.tax.taxNumber || null,
+        eu_vat_number: data.tax.euVatNumber || null,
+        registration_number: data.tax.registrationNumber || null,
+        headquarters_address: data.address.address || null,
+        headquarters_city: data.address.city || null,
+        headquarters_postal_code: data.address.postalCode || null,
+        headquarters_country: data.address.country || "Magyarország",
+        onboarding_completed: true,
+        onboarding_completed_at: new Date().toISOString(),
+      };
+
+      const { data: profile, error: profileError } = await supabase
+        .from('company_profiles')
+        .insert(profilePayload)
+        .select('id')
+        .single();
+
+      if (profileError) throw profileError;
+
+      // Save bank account
+      if (data.bank.bankName && data.bank.accountNumber) {
+        const { error: bankError } = await supabase
+          .from('company_bank_accounts')
+          .insert({
+            company_id: profile.id,
+            bank_name: data.bank.bankName,
+            account_holder_name: data.bank.accountNumber,
+            iban: data.bank.iban || "",
+            swift_bic: data.bank.swift || null,
+            is_primary: true,
+          });
+        if (bankError) throw bankError;
+      }
 
       toast({
         title: "✅ Cég sikeresen létrehozva!",
