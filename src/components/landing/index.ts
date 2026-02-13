@@ -6,4 +6,6 @@ export { WhyNowSection } from './WhyNowSection';
 export { HeroSection } from './HeroSection';
 export { default as KvantomZooSection } from './KvantomZooSection';
 export { ServicesSection } from './ServicesSection';
+export { WhyUsSection } from './WhyUsSection';
+export { ClosingCTASection } from './ClosingCTASection';
 export { default } from './LandingPage';

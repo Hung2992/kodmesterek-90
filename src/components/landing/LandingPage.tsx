@@ -22,6 +22,8 @@ import { SoftwareSection } from './SoftwareSection';
 import { WhyNowSection } from './WhyNowSection';
 import { HeroSection } from './HeroSection';
 import { ServicesSection } from './ServicesSection';
+import { WhyUsSection } from './WhyUsSection';
+import { ClosingCTASection } from './ClosingCTASection';
 import KvantomZooSection from './KvantomZooSection';
 
 /**
@@ -452,6 +454,9 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Miért minket? - Differenciálás */}
+      <WhyUsSection />
+
       {/* Kvantom-Zoo Affiliate & DAO */}
       <KvantomZooSection />
 
@@ -557,10 +562,13 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Záró CTA */}
+      <ClosingCTASection />
+
       {/* Lábjegyzet */}
       <footer className="py-8 border-t bg-muted/30">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© 2024 Kvantom Platform</p>
+          <p>© 2025 Kvantom Platform</p>
           <div className="flex justify-center gap-4 mt-4">
             <Link to="/terms" className="hover:text-primary">ÁSZF</Link>
             <Link to="/privacy" className="hover:text-primary">Adatvédelem</Link>

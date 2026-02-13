@@ -101,7 +101,7 @@ export const ServicesSection: React.FC = () => {
             Mit fejlesztünk?
           </h2>
           <p className="text-xl text-muted-foreground">
-            Mindent. Weboldalaktól a komplex vállalatirányításig — kvantum-rezisztens biztonsággal. 
+            Mindent. Weboldalaktól a komplex vállalatirányításig. 
             Nincs amit ne tudnánk megépíteni.
           </p>
         </div>
@@ -146,7 +146,7 @@ export const ServicesSection: React.FC = () => {
                   </h3>
                   <p className="text-muted-foreground">
                     Ha létezik a világon, meg tudjuk csinálni. Weboldal, webshop, webapp, mobilapp, 
-                    számlázó, ERP, CRM, bármi — és mindez kvantum technológia alapú biztonsággal. 
+                    számlázó, ERP, CRM, bármi. 
                     Nem ígérünk lehetetlent, de amit vállalunk, azt megcsináljuk.
                   </p>
                 </div>
