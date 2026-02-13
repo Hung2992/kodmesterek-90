@@ -34,8 +34,8 @@ export const AboutSection: React.FC = () => {
             Kik vagyunk valójában?
           </h2>
           <p className="text-xl text-muted-foreground">
-            Kvantum technológia alapú szoftverfejlesztő csapat. Weboldalaktól a komplex vállalatirányításig 
-            mindent megépítünk — tisztán, őszintén, kapu nélkül.
+            Nem egy startup pitch. Nem egy marketingszöveg. 
+            Egyszerűen az igazság arról, hogy kik vagyunk és mit csinálunk.
           </p>
         </div>
 
