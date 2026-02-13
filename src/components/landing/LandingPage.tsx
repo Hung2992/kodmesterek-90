@@ -21,6 +21,7 @@ import { MissionSection } from './MissionSection';
 import { SoftwareSection } from './SoftwareSection';
 import { WhyNowSection } from './WhyNowSection';
 import { HeroSection } from './HeroSection';
+import { ServicesSection } from './ServicesSection';
 import KvantomZooSection from './KvantomZooSection';
 
 /**
@@ -43,6 +44,9 @@ export const LandingPage: React.FC = () => {
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <span className="text-xl font-bold">Kvantom Platform</span>
           <div className="flex gap-4">
+            <Button variant="ghost" asChild>
+              <a href="#szolgaltatasok">Szolgáltatások</a>
+            </Button>
             <Button variant="ghost" asChild>
               <a href="#mi-ez">Mi ez?</a>
             </Button>
@@ -71,8 +75,11 @@ export const LandingPage: React.FC = () => {
         </div>
       </nav>
 
-      {/* Hero Section - Enterprise punchline */}
+      {/* Hero Section */}
       <HeroSection />
+
+      {/* Szolgáltatások - Mit fejlesztünk */}
+      <ServicesSection />
 
       {/* 1. SZEKCIÓ: Mi ez a szoftver */}
       <section id="mi-ez" className="py-20 bg-muted/30">
@@ -80,8 +87,9 @@ export const LandingPage: React.FC = () => {
           <div className="max-w-4xl mx-auto text-center mb-12">
             <h1 className="text-4xl font-bold mb-6">Mi a Kvantom?</h1>
             <p className="text-xl text-muted-foreground">
-              Komplex cégirányítási és pénzügyi platform. Szerepkörök, szerződések, fizetések, 
-              affiliate rendszer, szervezetek kezelése, Web3 integráció, staking, NFT tagság - egy helyen.
+              Kvantum technológia alapú szoftverfejlesztő cég. Weboldalakat, webshopokat, web appokat, 
+              mobilalkalmazásokat, számlázó rendszereket, vállalatirányítási szoftvereket — és bármi mást 
+              építünk, ami szoftverrel megoldható. Egy helyen, kvantum-biztosan.
             </p>
           </div>
 

@@ -34,8 +34,8 @@ export const AboutSection: React.FC = () => {
             Kik vagyunk valójában?
           </h2>
           <p className="text-xl text-muted-foreground">
-            Nem egy startup pitch. Nem egy marketingszöveg. 
-            Egyszerűen az igazság arról, hogy miért és hogyan csináljuk ezt.
+            Kvantum technológia alapú szoftverfejlesztő csapat. Weboldalaktól a komplex vállalatirányításig 
+            mindent megépítünk — tisztán, őszintén, kapu nélkül.
           </p>
         </div>
 
@@ -50,17 +50,18 @@ export const AboutSection: React.FC = () => {
             </CardHeader>
             <CardContent className="space-y-6 text-muted-foreground">
               <p className="text-lg">
-                Éveken át dolgoztunk különböző cégeknél. Láttuk, ahogy a kis vállalkozások 
-                küzdenek: Excel táblázatok százai, elveszett szerződések, zűrzavar a jogosultságokban, 
-                senki nem tudja, ki miért felelős.
+                Éveken át dolgoztunk különböző cégeknél, fejlesztettünk mindenféle szoftvert: weboldalakat, 
+                webshopokat, mobil appokat, számlázó rendszereket, ERP-ket. Láttuk, ahogy a kis vállalkozások 
+                küzdenek a szétszórt eszközökkel és a gyenge biztonsággal.
               </p>
               <p className="text-lg">
-                A nagy ERP rendszerek? Drágák. Bonyolultak. Hónapokig tart bevezetni őket, 
-                és a végén még mindig nem azt csinálják, amit akarsz.
+                Azt mondtuk: <strong className="text-foreground">csináljunk mindent egy helyen, 
+                kvantum technológia alapú biztonsággal</strong>. 
+                Nem ígérünk csodát, de amit vállalunk, azt megépítjük.
               </p>
               <p className="text-lg">
-                Azt mondtuk: <strong className="text-foreground">legyen egy normális eszköz, ami nem hazudik</strong>. 
-                Ami nem ígér csodát, de működik. Ami olcsó, de nem gagyi.
+                Weboldal kell? Megcsináljuk. Webshop? Megcsináljuk. Számlázó? App? ERP? 
+                <strong className="text-foreground"> Bármilyen szoftver — megcsináljuk.</strong>
               </p>
               <p className="text-lg font-semibold text-foreground">
                 Így született a Kvantom.

@@ -6,13 +6,15 @@ import {
   Shield, 
   Atom,
   ArrowRight,
-  CheckCircle
+  CheckCircle,
+  Globe,
+  Code2
 } from 'lucide-react';
 
 /**
- * HeroSection - Enterprise-ready hero befektetőknek és döntéshozóknak
+ * HeroSection - Kvantom technológia alapú szoftverfejlesztés
  * 
- * Punchline + credibility badge + CTA
+ * Tiszta marketing: weboldalak, webshopok, appok, számlázás, minden szoftver
  */
 export const HeroSection: React.FC = () => {
   return (
@@ -23,48 +25,47 @@ export const HeroSection: React.FC = () => {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
-          {/* Credibility Badge - Enterprise statement */}
-          {/* English credibility badge for international positioning */}
+          {/* Credibility Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 mb-8">
-            <Shield className="h-4 w-4 text-purple-400" />
+            <Atom className="h-4 w-4 text-purple-400" />
             <span className="text-sm font-mono text-purple-300">
-              Enterprise ERP, secured for a post-quantum world
+              Kvantum technológia alapú szoftverfejlesztés
             </span>
           </div>
 
-          {/* Fő headline - befektetői punchline */}
+          {/* Fő headline */}
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            <span className="text-foreground">Az üzleti adataid</span>
+            <span className="text-foreground">Minden szoftver.</span>
             <br />
             <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-              kvantum-biztosak
+              Kvantum-biztosan.
             </span>
           </h1>
 
           {/* Sub-headline */}
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            A világ első <strong className="text-foreground">kvantum-rezisztens ERP rendszere</strong>.
-            <br className="hidden md:block" />
-            Compliance-ready, jövőbiztos vállalatirányítás.
+            Weboldalak, webshopok, web appok, mobilalkalmazások, számlázó rendszerek, 
+            vállalatirányítás — <strong className="text-foreground">bármilyen szoftver</strong>, 
+            kvantum-rezisztens biztonsággal.
           </p>
 
           {/* Value props */}
-          <div className="flex flex-wrap justify-center gap-4 mb-10">
+          <div className="flex flex-wrap justify-center gap-3 mb-10">
             <Badge variant="outline" className="py-2 px-4 text-sm border-muted-foreground/30">
-              <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-              NIST standardizált
+              <Globe className="h-4 w-4 mr-2 text-blue-500" />
+              Weboldalak & Webshopok
             </Badge>
             <Badge variant="outline" className="py-2 px-4 text-sm border-muted-foreground/30">
-              <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-              NSA CNSA 2.0
+              <Code2 className="h-4 w-4 mr-2 text-green-500" />
+              Web & Mobil Appok
             </Badge>
             <Badge variant="outline" className="py-2 px-4 text-sm border-muted-foreground/30">
-              <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-              Hybrid titkosítás
+              <CheckCircle className="h-4 w-4 mr-2 text-emerald-500" />
+              Számlázás & ERP
             </Badge>
             <Badge variant="outline" className="py-2 px-4 text-sm border-muted-foreground/30">
-              <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-              GDPR megfelelő
+              <Shield className="h-4 w-4 mr-2 text-purple-500" />
+              Kvantum-biztonság
             </Badge>
           </div>
 
@@ -77,19 +78,19 @@ export const HeroSection: React.FC = () => {
               </Link>
             </Button>
             <Button size="lg" variant="outline" className="border-purple-500/30 hover:bg-purple-500/10" asChild>
-              <a href="#why-now">
+              <a href="#szolgaltatasok">
                 <Atom className="mr-2 h-5 w-5 text-purple-400" />
-                Miért most?
+                Mit csinálunk?
               </a>
             </Button>
           </div>
 
-          {/* Trust indicator with audit-ready language */}
+          {/* Trust indicator */}
           <p className="mt-12 text-sm text-muted-foreground">
-            🏆 Az elsők között globálisan az ERP kategóriában, akik post-quantum védelmet implementáltak
+            🛡️ Kvantum technológia alapú szoftverfejlesztés — weboldalaktól a komplex vállalatirányításig
           </p>
           <p className="mt-2 text-xs text-muted-foreground/70 font-mono">
-            Designed with long-term cryptographic resilience in mind
+            Post-quantum security · NIST standardized · Enterprise-grade
           </p>
         </div>
       </div>
