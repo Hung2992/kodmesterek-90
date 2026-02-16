@@ -334,6 +334,48 @@ export type Database = {
         }
         Relationships: []
       }
+      analytics_snapshots: {
+        Row: {
+          compare_enabled: boolean | null
+          content_hash: string
+          created_at: string
+          date_from: string | null
+          date_to: string | null
+          growth_data: Json | null
+          id: string
+          period_label: string
+          summary: Json
+          user_id: string
+          version: string
+        }
+        Insert: {
+          compare_enabled?: boolean | null
+          content_hash: string
+          created_at?: string
+          date_from?: string | null
+          date_to?: string | null
+          growth_data?: Json | null
+          id?: string
+          period_label: string
+          summary: Json
+          user_id: string
+          version?: string
+        }
+        Update: {
+          compare_enabled?: boolean | null
+          content_hash?: string
+          created_at?: string
+          date_from?: string | null
+          date_to?: string | null
+          growth_data?: Json | null
+          id?: string
+          period_label?: string
+          summary?: Json
+          user_id?: string
+          version?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
@@ -4803,6 +4845,47 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      snapshot_verification_logs: {
+        Row: {
+          caller_user_id: string
+          created_at: string
+          id: string
+          recomputed_hash: string
+          result: string
+          snapshot_id: string
+          stored_hash: string
+          verified_at: string
+        }
+        Insert: {
+          caller_user_id: string
+          created_at?: string
+          id?: string
+          recomputed_hash: string
+          result: string
+          snapshot_id: string
+          stored_hash: string
+          verified_at?: string
+        }
+        Update: {
+          caller_user_id?: string
+          created_at?: string
+          id?: string
+          recomputed_hash?: string
+          result?: string
+          snapshot_id?: string
+          stored_hash?: string
+          verified_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snapshot_verification_logs_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "analytics_snapshots"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       staking_records: {
         Row: {
