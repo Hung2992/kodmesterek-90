@@ -3513,6 +3513,7 @@ export type Database = {
           posted_at: string | null
           posted_by: string | null
           reference: string | null
+          reversal_of: string | null
           reversed_by: string | null
         }
         Insert: {
@@ -3526,6 +3527,7 @@ export type Database = {
           posted_at?: string | null
           posted_by?: string | null
           reference?: string | null
+          reversal_of?: string | null
           reversed_by?: string | null
         }
         Update: {
@@ -3539,9 +3541,17 @@ export type Database = {
           posted_at?: string | null
           posted_by?: string | null
           reference?: string | null
+          reversal_of?: string | null
           reversed_by?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "journal_entries_reversal_of_fkey"
+            columns: ["reversal_of"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "journal_entries_reversed_by_fkey"
             columns: ["reversed_by"]
