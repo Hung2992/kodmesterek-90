@@ -4402,6 +4402,35 @@ export type Database = {
           },
         ]
       }
+      platform_bank_account_currencies: {
+        Row: {
+          bank_account_id: string
+          created_at: string
+          currency_code: string
+          id: string
+        }
+        Insert: {
+          bank_account_id: string
+          created_at?: string
+          currency_code: string
+          id?: string
+        }
+        Update: {
+          bank_account_id?: string
+          created_at?: string
+          currency_code?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "platform_bank_account_currencies_bank_account_id_fkey"
+            columns: ["bank_account_id"]
+            isOneToOne: false
+            referencedRelation: "platform_bank_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       platform_bank_accounts: {
         Row: {
           account_holder_name: string
@@ -4409,6 +4438,7 @@ export type Database = {
           account_type: string
           bank_name: string
           created_at: string
+          created_by: string | null
           currency: string[]
           iban: string | null
           id: string
@@ -4417,6 +4447,7 @@ export type Database = {
           notes: string | null
           swift_bic: string | null
           updated_at: string
+          updated_by: string | null
         }
         Insert: {
           account_holder_name: string
@@ -4424,6 +4455,7 @@ export type Database = {
           account_type: string
           bank_name: string
           created_at?: string
+          created_by?: string | null
           currency?: string[]
           iban?: string | null
           id?: string
@@ -4432,6 +4464,7 @@ export type Database = {
           notes?: string | null
           swift_bic?: string | null
           updated_at?: string
+          updated_by?: string | null
         }
         Update: {
           account_holder_name?: string
@@ -4439,6 +4472,7 @@ export type Database = {
           account_type?: string
           bank_name?: string
           created_at?: string
+          created_by?: string | null
           currency?: string[]
           iban?: string | null
           id?: string
@@ -4447,6 +4481,7 @@ export type Database = {
           notes?: string | null
           swift_bic?: string | null
           updated_at?: string
+          updated_by?: string | null
         }
         Relationships: []
       }
@@ -7614,6 +7649,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      masked_account_number: { Args: { full_number: string }; Returns: string }
       mint_tokens: {
         Args: {
           p_amount: number
