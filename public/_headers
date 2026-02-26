@@ -1,0 +1,37 @@
+/*
+  # === STRICT TRANSPORT SECURITY (HSTS) ===
+  # Preload-ready: 2 éves max-age, includeSubDomains
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+  # === CONTENT SECURITY POLICY (CSP) — Military-grade ===
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.gpteng.co https://challenges.cloudflare.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co https://lovable.dev; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.gpteng.co https://api.lovable.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+
+  # === ANTI-CLICKJACKING ===
+  X-Frame-Options: DENY
+
+  # === MIME-TYPE SNIFFING PREVENTION ===
+  X-Content-Type-Options: nosniff
+
+  # === REFERRER POLICY — Minimális adatszivárgás ===
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # === PERMISSIONS POLICY — Hardcoded hardware lock ===
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), autoplay=(), fullscreen=(self), display-capture=()
+
+  # === CROSS-ORIGIN ISOLATION ===
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Cross-Origin-Resource-Policy: same-origin
+
+  # === CACHE CONTROL — Nincs érzékeny cache ===
+  X-DNS-Prefetch-Control: on
+
+  # === REMOVE SERVER FINGERPRINT ===
+  X-Powered-By: 
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+  Pragma: no-cache
