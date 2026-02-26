@@ -182,6 +182,48 @@ export type Database = {
           },
         ]
       }
+      accounting_periods: {
+        Row: {
+          closed_at: string | null
+          closed_by: string | null
+          closing_balance_snapshot: Json | null
+          created_at: string
+          id: string
+          name: string
+          notes: string | null
+          period_end: string
+          period_start: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          closed_at?: string | null
+          closed_by?: string | null
+          closing_balance_snapshot?: Json | null
+          created_at?: string
+          id?: string
+          name: string
+          notes?: string | null
+          period_end: string
+          period_start: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          closed_at?: string | null
+          closed_by?: string | null
+          closing_balance_snapshot?: Json | null
+          created_at?: string
+          id?: string
+          name?: string
+          notes?: string | null
+          period_end?: string
+          period_start?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       accounting_rules: {
         Row: {
           auto_post: boolean
@@ -3627,11 +3669,13 @@ export type Database = {
           created_by: string | null
           currency: string
           description: string | null
+          entry_hash: string | null
           entry_number: number
           id: string
           posted: boolean
           posted_at: string | null
           posted_by: string | null
+          previous_entry_hash: string | null
           reference: string | null
           reversal_of: string | null
           reversed_by: string | null
@@ -3641,11 +3685,13 @@ export type Database = {
           created_by?: string | null
           currency?: string
           description?: string | null
+          entry_hash?: string | null
           entry_number?: never
           id?: string
           posted?: boolean
           posted_at?: string | null
           posted_by?: string | null
+          previous_entry_hash?: string | null
           reference?: string | null
           reversal_of?: string | null
           reversed_by?: string | null
@@ -3655,11 +3701,13 @@ export type Database = {
           created_by?: string | null
           currency?: string
           description?: string | null
+          entry_hash?: string | null
           entry_number?: never
           id?: string
           posted?: boolean
           posted_at?: string | null
           posted_by?: string | null
+          previous_entry_hash?: string | null
           reference?: string | null
           reversal_of?: string | null
           reversed_by?: string | null
@@ -7660,6 +7708,10 @@ export type Database = {
         Args: { p_retention_days?: number }
         Returns: number
       }
+      close_accounting_period: {
+        Args: { p_period_id: string }
+        Returns: undefined
+      }
       complete_withdrawal: {
         Args: {
           p_amount_completed?: number
@@ -7931,6 +7983,10 @@ export type Database = {
       is_stripe_event_processed: {
         Args: { p_event_id: string }
         Returns: boolean
+      }
+      lock_accounting_period: {
+        Args: { p_period_id: string }
+        Returns: undefined
       }
       log_audit_action: {
         Args: {
