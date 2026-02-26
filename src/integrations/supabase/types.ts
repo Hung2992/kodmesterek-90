@@ -460,6 +460,48 @@ export type Database = {
         }
         Relationships: []
       }
+      badges: {
+        Row: {
+          category: string
+          coin_reward: number
+          created_at: string
+          description: string | null
+          icon_url: string | null
+          id: string
+          is_active: boolean
+          name: string
+          rarity: string
+          requirement_type: string | null
+          requirement_value: number | null
+        }
+        Insert: {
+          category?: string
+          coin_reward?: number
+          created_at?: string
+          description?: string | null
+          icon_url?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          rarity?: string
+          requirement_type?: string | null
+          requirement_value?: number | null
+        }
+        Update: {
+          category?: string
+          coin_reward?: number
+          created_at?: string
+          description?: string | null
+          icon_url?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          rarity?: string
+          requirement_type?: string | null
+          requirement_value?: number | null
+        }
+        Relationships: []
+      }
       billing_cycles: {
         Row: {
           amount: number
@@ -740,6 +782,39 @@ export type Database = {
           id?: string
           name?: string
           updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      coin_transactions: {
+        Row: {
+          amount: number
+          balance_after: number
+          created_at: string
+          description: string | null
+          id: string
+          reference_id: string | null
+          type: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          balance_after?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          reference_id?: string | null
+          type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          reference_id?: string | null
+          type?: string
           user_id?: string
         }
         Relationships: []
@@ -1463,6 +1538,122 @@ export type Database = {
         }
         Relationships: []
       }
+      creator_earnings_summary: {
+        Row: {
+          count: number
+          created_at: string
+          creator_id: string
+          earning_type: string
+          id: string
+          month: string
+          total_amount: number
+        }
+        Insert: {
+          count?: number
+          created_at?: string
+          creator_id: string
+          earning_type: string
+          id?: string
+          month: string
+          total_amount?: number
+        }
+        Update: {
+          count?: number
+          created_at?: string
+          creator_id?: string
+          earning_type?: string
+          id?: string
+          month?: string
+          total_amount?: number
+        }
+        Relationships: []
+      }
+      creator_fund_payouts: {
+        Row: {
+          created_at: string
+          creator_id: string
+          currency: string
+          id: string
+          paid_at: string | null
+          payout_amount: number
+          period_end: string
+          period_start: string
+          status: string
+          total_views: number
+          total_watch_minutes: number
+        }
+        Insert: {
+          created_at?: string
+          creator_id: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          payout_amount?: number
+          period_end: string
+          period_start: string
+          status?: string
+          total_views?: number
+          total_watch_minutes?: number
+        }
+        Update: {
+          created_at?: string
+          creator_id?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          payout_amount?: number
+          period_end?: string
+          period_start?: string
+          status?: string
+          total_views?: number
+          total_watch_minutes?: number
+        }
+        Relationships: []
+      }
+      creator_tips: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          from_user_id: string
+          id: string
+          message: string | null
+          status: string
+          to_user_id: string
+          video_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          from_user_id: string
+          id?: string
+          message?: string | null
+          status?: string
+          to_user_id: string
+          video_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          from_user_id?: string
+          id?: string
+          message?: string | null
+          status?: string
+          to_user_id?: string
+          video_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "creator_tips_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       credit_notes: {
         Row: {
           amount: number
@@ -1954,6 +2145,45 @@ export type Database = {
         }
         Relationships: []
       }
+      daily_challenges: {
+        Row: {
+          challenge_type: string
+          coin_reward: number
+          created_at: string
+          day_of_week: number | null
+          description: string | null
+          id: string
+          is_active: boolean
+          target_count: number
+          title: string
+          xp_reward: number
+        }
+        Insert: {
+          challenge_type: string
+          coin_reward?: number
+          created_at?: string
+          day_of_week?: number | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          target_count?: number
+          title: string
+          xp_reward?: number
+        }
+        Update: {
+          challenge_type?: string
+          coin_reward?: number
+          created_at?: string
+          day_of_week?: number | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          target_count?: number
+          title?: string
+          xp_reward?: number
+        }
+        Relationships: []
+      }
       documentation_exports: {
         Row: {
           content: string | null
@@ -2042,6 +2272,57 @@ export type Database = {
           status?: string | null
           tech_stack?: Json | null
           updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      economic_events: {
+        Row: {
+          amount: number | null
+          created_at: string
+          currency: string | null
+          error_message: string | null
+          event_type: string
+          id: string
+          idempotency_key: string | null
+          payload: Json | null
+          processed_at: string | null
+          reference_id: string | null
+          reference_type: string | null
+          status: string
+          target_user_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount?: number | null
+          created_at?: string
+          currency?: string | null
+          error_message?: string | null
+          event_type: string
+          id?: string
+          idempotency_key?: string | null
+          payload?: Json | null
+          processed_at?: string | null
+          reference_id?: string | null
+          reference_type?: string | null
+          status?: string
+          target_user_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number | null
+          created_at?: string
+          currency?: string | null
+          error_message?: string | null
+          event_type?: string
+          id?: string
+          idempotency_key?: string | null
+          payload?: Json | null
+          processed_at?: string | null
+          reference_id?: string | null
+          reference_type?: string | null
+          status?: string
+          target_user_id?: string | null
           user_id?: string
         }
         Relationships: []
@@ -2618,6 +2899,92 @@ export type Database = {
           target_currency?: string
         }
         Relationships: []
+      }
+      governance_proposals: {
+        Row: {
+          created_at: string
+          creator_id: string
+          description: string | null
+          ends_at: string
+          id: string
+          min_stake: number
+          proposal_type: string
+          starts_at: string
+          status: string
+          title: string
+          total_staked: number
+          votes_against: number
+          votes_for: number
+        }
+        Insert: {
+          created_at?: string
+          creator_id: string
+          description?: string | null
+          ends_at: string
+          id?: string
+          min_stake?: number
+          proposal_type?: string
+          starts_at?: string
+          status?: string
+          title: string
+          total_staked?: number
+          votes_against?: number
+          votes_for?: number
+        }
+        Update: {
+          created_at?: string
+          creator_id?: string
+          description?: string | null
+          ends_at?: string
+          id?: string
+          min_stake?: number
+          proposal_type?: string
+          starts_at?: string
+          status?: string
+          title?: string
+          total_staked?: number
+          votes_against?: number
+          votes_for?: number
+        }
+        Relationships: []
+      }
+      governance_votes: {
+        Row: {
+          created_at: string
+          id: string
+          proposal_id: string
+          staked_amount: number
+          transaction_id: string | null
+          user_id: string
+          vote_type: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          proposal_id: string
+          staked_amount: number
+          transaction_id?: string | null
+          user_id: string
+          vote_type: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          proposal_id?: string
+          staked_amount?: number
+          transaction_id?: string | null
+          user_id?: string
+          vote_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "governance_votes_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "governance_proposals"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       inventory_movements: {
         Row: {
@@ -3352,6 +3719,51 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      live_streams: {
+        Row: {
+          created_at: string
+          description: string | null
+          ended_at: string | null
+          id: string
+          max_viewers: number
+          started_at: string | null
+          status: string
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+          user_id: string
+          viewer_count: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          ended_at?: string | null
+          id?: string
+          max_viewers?: number
+          started_at?: string | null
+          status?: string
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+          viewer_count?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          ended_at?: string | null
+          id?: string
+          max_viewers?: number
+          started_at?: string | null
+          status?: string
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+          viewer_count?: number
+        }
+        Relationships: []
       }
       missions: {
         Row: {
@@ -4262,6 +4674,45 @@ export type Database = {
         }
         Relationships: []
       }
+      referral_rewards: {
+        Row: {
+          cash_reward: number | null
+          coin_reward: number
+          created_at: string
+          credited_at: string | null
+          currency: string
+          id: string
+          referred_id: string
+          referrer_id: string
+          reward_type: string
+          status: string
+        }
+        Insert: {
+          cash_reward?: number | null
+          coin_reward?: number
+          created_at?: string
+          credited_at?: string | null
+          currency?: string
+          id?: string
+          referred_id: string
+          referrer_id: string
+          reward_type?: string
+          status?: string
+        }
+        Update: {
+          cash_reward?: number | null
+          coin_reward?: number
+          created_at?: string
+          credited_at?: string | null
+          currency?: string
+          id?: string
+          referred_id?: string
+          referrer_id?: string
+          reward_type?: string
+          status?: string
+        }
+        Relationships: []
+      }
       referrals: {
         Row: {
           affiliate_id: string
@@ -4665,6 +5116,42 @@ export type Database = {
           priority_support?: boolean
           revenue_share_percentage?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      risk_events: {
+        Row: {
+          action: string
+          context: Json | null
+          created_at: string
+          endpoint: string
+          flags: string[] | null
+          id: string
+          risk_level: string
+          risk_score: number
+          user_id: string
+        }
+        Insert: {
+          action: string
+          context?: Json | null
+          created_at?: string
+          endpoint: string
+          flags?: string[] | null
+          id?: string
+          risk_level: string
+          risk_score: number
+          user_id: string
+        }
+        Update: {
+          action?: string
+          context?: Json | null
+          created_at?: string
+          endpoint?: string
+          flags?: string[] | null
+          id?: string
+          risk_level?: string
+          risk_score?: number
+          user_id?: string
         }
         Relationships: []
       }
@@ -5350,6 +5837,123 @@ export type Database = {
           },
         ]
       }
+      token_access_grants: {
+        Row: {
+          cost: number
+          expires_at: string | null
+          feature_key: string
+          granted_at: string
+          id: string
+          is_active: boolean
+          transaction_id: string | null
+          user_id: string
+        }
+        Insert: {
+          cost: number
+          expires_at?: string | null
+          feature_key: string
+          granted_at?: string
+          id?: string
+          is_active?: boolean
+          transaction_id?: string | null
+          user_id: string
+        }
+        Update: {
+          cost?: number
+          expires_at?: string | null
+          feature_key?: string
+          granted_at?: string
+          id?: string
+          is_active?: boolean
+          transaction_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      token_balances: {
+        Row: {
+          available_balance: number
+          last_transaction_at: string | null
+          locked_balance: number
+          reputation_score: number
+          staked_balance: number
+          total_earned: number
+          total_spent: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          available_balance?: number
+          last_transaction_at?: string | null
+          locked_balance?: number
+          reputation_score?: number
+          staked_balance?: number
+          total_earned?: number
+          total_spent?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          available_balance?: number
+          last_transaction_at?: string | null
+          locked_balance?: number
+          reputation_score?: number
+          staked_balance?: number
+          total_earned?: number
+          total_spent?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      token_ledger: {
+        Row: {
+          amount: number
+          balance_after: number
+          counterparty_id: string | null
+          created_at: string
+          description: string | null
+          entry_type: Database["public"]["Enums"]["token_entry_type"]
+          id: string
+          idempotency_key: string | null
+          metadata: Json | null
+          reference_id: string | null
+          reference_type: string | null
+          transaction_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          balance_after: number
+          counterparty_id?: string | null
+          created_at?: string
+          description?: string | null
+          entry_type: Database["public"]["Enums"]["token_entry_type"]
+          id?: string
+          idempotency_key?: string | null
+          metadata?: Json | null
+          reference_id?: string | null
+          reference_type?: string | null
+          transaction_id: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number
+          counterparty_id?: string | null
+          created_at?: string
+          description?: string | null
+          entry_type?: Database["public"]["Enums"]["token_entry_type"]
+          id?: string
+          idempotency_key?: string | null
+          metadata?: Json | null
+          reference_id?: string | null
+          reference_type?: string | null
+          transaction_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       usage_events: {
         Row: {
           action: Database["public"]["Enums"]["metered_action"]
@@ -5479,6 +6083,82 @@ export type Database = {
         }
         Relationships: []
       }
+      user_badges: {
+        Row: {
+          badge_id: string
+          earned_at: string
+          id: string
+          is_featured: boolean
+          user_id: string
+        }
+        Insert: {
+          badge_id: string
+          earned_at?: string
+          id?: string
+          is_featured?: boolean
+          user_id: string
+        }
+        Update: {
+          badge_id?: string
+          earned_at?: string
+          id?: string
+          is_featured?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_badges_badge_id_fkey"
+            columns: ["badge_id"]
+            isOneToOne: false
+            referencedRelation: "badges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_challenge_progress: {
+        Row: {
+          challenge_id: string
+          completed_at: string | null
+          created_at: string
+          date: string
+          id: string
+          is_completed: boolean
+          progress: number
+          reward_claimed: boolean
+          user_id: string
+        }
+        Insert: {
+          challenge_id: string
+          completed_at?: string | null
+          created_at?: string
+          date?: string
+          id?: string
+          is_completed?: boolean
+          progress?: number
+          reward_claimed?: boolean
+          user_id: string
+        }
+        Update: {
+          challenge_id?: string
+          completed_at?: string | null
+          created_at?: string
+          date?: string
+          id?: string
+          is_completed?: boolean
+          progress?: number
+          reward_claimed?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_challenge_progress_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "daily_challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_consent: {
         Row: {
           analytics_consent: boolean
@@ -5548,6 +6228,60 @@ export type Database = {
           old_value?: boolean | null
           user_agent?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      user_economic_stats: {
+        Row: {
+          created_at: string
+          id: string
+          last_activity_at: string | null
+          total_earned: number
+          total_spent: number
+          transaction_count: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_activity_at?: string | null
+          total_earned?: number
+          total_spent?: number
+          transaction_count?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_activity_at?: string | null
+          total_earned?: number
+          total_spent?: number
+          transaction_count?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_follows: {
+        Row: {
+          created_at: string
+          follower_id: string
+          following_id: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          follower_id: string
+          following_id: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          follower_id?: string
+          following_id?: string
+          id?: string
         }
         Relationships: []
       }
@@ -5794,6 +6528,239 @@ export type Database = {
           },
         ]
       }
+      video_bookmarks: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_bookmarks_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_comments: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          likes_count: number
+          parent_id: string | null
+          updated_at: string
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          likes_count?: number
+          parent_id?: string | null
+          updated_at?: string
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          likes_count?: number
+          parent_id?: string | null
+          updated_at?: string
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "video_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "video_comments_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_likes: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_likes_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_shares: {
+        Row: {
+          created_at: string
+          id: string
+          platform: string | null
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          platform?: string | null
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          platform?: string | null
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_shares_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_watch_events: {
+        Row: {
+          completed: boolean
+          created_at: string
+          id: string
+          user_id: string
+          video_id: string
+          watch_seconds: number
+        }
+        Insert: {
+          completed?: boolean
+          created_at?: string
+          id?: string
+          user_id: string
+          video_id: string
+          watch_seconds?: number
+        }
+        Update: {
+          completed?: boolean
+          created_at?: string
+          id?: string
+          user_id?: string
+          video_id?: string
+          watch_seconds?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_watch_events_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      videos: {
+        Row: {
+          comments_count: number
+          created_at: string
+          description: string | null
+          duration_seconds: number | null
+          hashtags: string[] | null
+          id: string
+          is_public: boolean
+          likes_count: number
+          music_artist: string | null
+          music_title: string | null
+          shares_count: number
+          thumbnail_url: string | null
+          title: string | null
+          updated_at: string
+          user_id: string
+          video_url: string
+          views_count: number
+        }
+        Insert: {
+          comments_count?: number
+          created_at?: string
+          description?: string | null
+          duration_seconds?: number | null
+          hashtags?: string[] | null
+          id?: string
+          is_public?: boolean
+          likes_count?: number
+          music_artist?: string | null
+          music_title?: string | null
+          shares_count?: number
+          thumbnail_url?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id: string
+          video_url: string
+          views_count?: number
+        }
+        Update: {
+          comments_count?: number
+          created_at?: string
+          description?: string | null
+          duration_seconds?: number | null
+          hashtags?: string[] | null
+          id?: string
+          is_public?: boolean
+          likes_count?: number
+          music_artist?: string | null
+          music_title?: string | null
+          shares_count?: number
+          thumbnail_url?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+          video_url?: string
+          views_count?: number
+        }
+        Relationships: []
+      }
       wallet_transactions: {
         Row: {
           amount: number
@@ -5964,8 +6931,99 @@ export type Database = {
           },
         ]
       }
+      withdrawal_requests: {
+        Row: {
+          account_holder_name: string | null
+          bank_name: string | null
+          created_at: string
+          creator_fund_payout_id: string | null
+          exchange_rate: number | null
+          fiat_amount: number | null
+          fiat_currency: string | null
+          hold_ledger_id: string | null
+          iban: string | null
+          id: string
+          idempotency_key: string | null
+          paid_at: string | null
+          payment_reference: string | null
+          rejection_reason: string | null
+          release_ledger_id: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          swift_bic: string | null
+          token_amount: number
+          updated_at: string
+          user_id: string
+          withdrawal_type: string
+        }
+        Insert: {
+          account_holder_name?: string | null
+          bank_name?: string | null
+          created_at?: string
+          creator_fund_payout_id?: string | null
+          exchange_rate?: number | null
+          fiat_amount?: number | null
+          fiat_currency?: string | null
+          hold_ledger_id?: string | null
+          iban?: string | null
+          id?: string
+          idempotency_key?: string | null
+          paid_at?: string | null
+          payment_reference?: string | null
+          rejection_reason?: string | null
+          release_ledger_id?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          swift_bic?: string | null
+          token_amount: number
+          updated_at?: string
+          user_id: string
+          withdrawal_type: string
+        }
+        Update: {
+          account_holder_name?: string | null
+          bank_name?: string | null
+          created_at?: string
+          creator_fund_payout_id?: string | null
+          exchange_rate?: number | null
+          fiat_amount?: number | null
+          fiat_currency?: string | null
+          hold_ledger_id?: string | null
+          iban?: string | null
+          id?: string
+          idempotency_key?: string | null
+          paid_at?: string | null
+          payment_reference?: string | null
+          rejection_reason?: string | null
+          release_ledger_id?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          swift_bic?: string | null
+          token_amount?: number
+          updated_at?: string
+          user_id?: string
+          withdrawal_type?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
+      creator_earnings: {
+        Row: {
+          earned_30d: number | null
+          earned_7d: number | null
+          total_earned: number | null
+          total_tips: number | null
+          user_id: string | null
+        }
+        Relationships: []
+      }
       mv_churn_monthly: {
         Row: {
           churn_month: string | null
@@ -6128,6 +7186,18 @@ export type Database = {
           table_name: string
         }[]
       }
+      burn_tokens: {
+        Args: {
+          p_amount: number
+          p_description?: string
+          p_entry_type: Database["public"]["Enums"]["token_entry_type"]
+          p_idempotency_key?: string
+          p_reference_id?: string
+          p_reference_type?: string
+          p_user_id: string
+        }
+        Returns: string
+      }
       calculate_revenue_share_fee: {
         Args: { p_contract_id: string; p_month: string }
         Returns: number
@@ -6219,6 +7289,7 @@ export type Database = {
         Args: { p_contract_id: string; p_month?: string }
         Returns: string
       }
+      ensure_token_balance: { Args: { p_user_id: string }; Returns: undefined }
       evaluate_and_log_policy: {
         Args: {
           _action: string
@@ -6441,6 +7512,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      hold_tokens_for_withdrawal: {
+        Args: {
+          p_amount: number
+          p_idempotency_key: string
+          p_user_id: string
+          p_withdrawal_id: string
+        }
+        Returns: string
+      }
       is_org_admin: {
         Args: { p_org_id: string; p_user_id: string }
         Returns: boolean
@@ -6486,6 +7566,18 @@ export type Database = {
         }
         Returns: undefined
       }
+      mint_tokens: {
+        Args: {
+          p_amount: number
+          p_description?: string
+          p_entry_type: Database["public"]["Enums"]["token_entry_type"]
+          p_idempotency_key?: string
+          p_reference_id?: string
+          p_reference_type?: string
+          p_user_id: string
+        }
+        Returns: string
+      }
       pay_invoice_from_wallet: {
         Args: { p_invoice_id: string; p_user_id: string }
         Returns: Json
@@ -6496,6 +7588,10 @@ export type Database = {
       }
       recalculate_fiat_balance: {
         Args: { p_currency: string; p_user_id: string }
+        Returns: number
+      }
+      recalculate_token_balance: {
+        Args: { p_user_id: string }
         Returns: number
       }
       record_partial_payment: {
@@ -6528,6 +7624,15 @@ export type Database = {
             Returns: Json
           }
       refresh_revenue_views: { Args: never; Returns: undefined }
+      release_held_tokens: {
+        Args: {
+          p_amount: number
+          p_idempotency_key: string
+          p_user_id: string
+          p_withdrawal_id: string
+        }
+        Returns: string
+      }
       reserve_withdrawal: {
         Args: {
           p_amount: number
@@ -6562,6 +7667,20 @@ export type Database = {
           p_wallet_address: string
         }
         Returns: Json
+      }
+      sum_creator_tips: { Args: { uid: string }; Returns: number }
+      transfer_tokens: {
+        Args: {
+          p_amount: number
+          p_description?: string
+          p_entry_type: Database["public"]["Enums"]["token_entry_type"]
+          p_from_user: string
+          p_idempotency_key?: string
+          p_reference_id?: string
+          p_reference_type?: string
+          p_to_user: string
+        }
+        Returns: string
       }
       transition_subscription: {
         Args: {
@@ -6683,6 +7802,23 @@ export type Database = {
         | "trialing"
         | "paused"
       subscription_tier: "free" | "starter" | "pro" | "enterprise"
+      token_entry_type:
+        | "mint"
+        | "burn"
+        | "transfer"
+        | "tip"
+        | "subscription"
+        | "gift"
+        | "challenge_reward"
+        | "creator_fund"
+        | "referral_bonus"
+        | "purchase"
+        | "refund"
+        | "governance_stake"
+        | "governance_unstake"
+        | "access_unlock"
+        | "fee"
+        | "penalty"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -6918,6 +8054,24 @@ export const Constants = {
         "paused",
       ],
       subscription_tier: ["free", "starter", "pro", "enterprise"],
+      token_entry_type: [
+        "mint",
+        "burn",
+        "transfer",
+        "tip",
+        "subscription",
+        "gift",
+        "challenge_reward",
+        "creator_fund",
+        "referral_bonus",
+        "purchase",
+        "refund",
+        "governance_stake",
+        "governance_unstake",
+        "access_unlock",
+        "fee",
+        "penalty",
+      ],
     },
   },
 } as const
