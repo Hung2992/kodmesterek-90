@@ -4402,6 +4402,54 @@ export type Database = {
           },
         ]
       }
+      platform_bank_accounts: {
+        Row: {
+          account_holder_name: string
+          account_number: string
+          account_type: string
+          bank_name: string
+          created_at: string
+          currency: string[]
+          iban: string | null
+          id: string
+          is_active: boolean
+          is_primary: boolean
+          notes: string | null
+          swift_bic: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_holder_name: string
+          account_number: string
+          account_type: string
+          bank_name: string
+          created_at?: string
+          currency?: string[]
+          iban?: string | null
+          id?: string
+          is_active?: boolean
+          is_primary?: boolean
+          notes?: string | null
+          swift_bic?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_holder_name?: string
+          account_number?: string
+          account_type?: string
+          bank_name?: string
+          created_at?: string
+          currency?: string[]
+          iban?: string | null
+          id?: string
+          is_active?: boolean
+          is_primary?: boolean
+          notes?: string | null
+          swift_bic?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       processed_stripe_events: {
         Row: {
           event_type: string
