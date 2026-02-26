@@ -113,6 +113,126 @@ export type Database = {
         }
         Relationships: []
       }
+      accounting_events: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          error_message: string | null
+          event_type: string
+          id: string
+          idempotency_key: string | null
+          journal_entry_id: string | null
+          metadata: Json | null
+          processed_at: string | null
+          rule_id: string | null
+          source_id: string | null
+          source_table: string | null
+          status: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          error_message?: string | null
+          event_type: string
+          id?: string
+          idempotency_key?: string | null
+          journal_entry_id?: string | null
+          metadata?: Json | null
+          processed_at?: string | null
+          rule_id?: string | null
+          source_id?: string | null
+          source_table?: string | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          error_message?: string | null
+          event_type?: string
+          id?: string
+          idempotency_key?: string | null
+          journal_entry_id?: string | null
+          metadata?: Json | null
+          processed_at?: string | null
+          rule_id?: string | null
+          source_id?: string | null
+          source_table?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accounting_events_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accounting_events_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "accounting_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      accounting_rules: {
+        Row: {
+          auto_post: boolean
+          conditions: Json | null
+          created_at: string
+          created_by: string | null
+          credit_account_code: string
+          currency: string | null
+          debit_account_code: string
+          description_template: string | null
+          event_type: string
+          id: string
+          is_active: boolean
+          name: string
+          priority: number
+          updated_at: string
+        }
+        Insert: {
+          auto_post?: boolean
+          conditions?: Json | null
+          created_at?: string
+          created_by?: string | null
+          credit_account_code: string
+          currency?: string | null
+          debit_account_code: string
+          description_template?: string | null
+          event_type: string
+          id?: string
+          is_active?: boolean
+          name: string
+          priority?: number
+          updated_at?: string
+        }
+        Update: {
+          auto_post?: boolean
+          conditions?: Json | null
+          created_at?: string
+          created_by?: string | null
+          credit_account_code?: string
+          currency?: string | null
+          debit_account_code?: string
+          description_template?: string | null
+          event_type?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          priority?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       affiliate_programs: {
         Row: {
           commission_rate: number
@@ -7552,6 +7672,18 @@ export type Database = {
         Args: { p_admin_id: string; p_payment_id: string }
         Returns: Json
       }
+      create_accounting_event: {
+        Args: {
+          p_amount: number
+          p_currency?: string
+          p_event_type: string
+          p_idempotency_key?: string
+          p_metadata?: Json
+          p_source_id?: string
+          p_source_table?: string
+        }
+        Returns: string
+      }
       detect_privilege_escalation: {
         Args: { _attempted_action: string; _context?: Json; _user_id: string }
         Returns: undefined
@@ -7838,6 +7970,31 @@ export type Database = {
         Returns: undefined
       }
       masked_account_number: { Args: { full_number: string }; Returns: string }
+      match_accounting_rule: {
+        Args: { p_event_type: string; p_metadata?: Json }
+        Returns: {
+          auto_post: boolean
+          conditions: Json | null
+          created_at: string
+          created_by: string | null
+          credit_account_code: string
+          currency: string | null
+          debit_account_code: string
+          description_template: string | null
+          event_type: string
+          id: string
+          is_active: boolean
+          name: string
+          priority: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "accounting_rules"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       mint_tokens: {
         Args: {
           p_amount: number
@@ -7855,6 +8012,10 @@ export type Database = {
         Returns: Json
       }
       post_journal_entry: { Args: { p_entry_id: string }; Returns: undefined }
+      process_accounting_event: {
+        Args: { p_event_id: string }
+        Returns: string
+      }
       process_refund: {
         Args: { p_approved_by?: string; p_refund_request_id: string }
         Returns: Json
