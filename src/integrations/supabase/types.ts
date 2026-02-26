@@ -543,6 +543,7 @@ export type Database = {
           action: string
           actor_display_name: string | null
           audit_hash: string | null
+          audit_sequence: number
           created_at: string
           error_message: string | null
           id: string
@@ -563,6 +564,7 @@ export type Database = {
           action: string
           actor_display_name?: string | null
           audit_hash?: string | null
+          audit_sequence?: never
           created_at?: string
           error_message?: string | null
           id?: string
@@ -583,6 +585,7 @@ export type Database = {
           action?: string
           actor_display_name?: string | null
           audit_hash?: string | null
+          audit_sequence?: never
           created_at?: string
           error_message?: string | null
           id?: string
