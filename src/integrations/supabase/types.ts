@@ -542,6 +542,7 @@ export type Database = {
         Row: {
           action: string
           actor_display_name: string | null
+          audit_hash: string | null
           created_at: string
           error_message: string | null
           id: string
@@ -549,6 +550,7 @@ export type Database = {
           metadata: Json | null
           new_values: Json | null
           old_values: Json | null
+          previous_audit_hash: string | null
           resource_id: string | null
           resource_type: string
           success: boolean
@@ -560,6 +562,7 @@ export type Database = {
         Insert: {
           action: string
           actor_display_name?: string | null
+          audit_hash?: string | null
           created_at?: string
           error_message?: string | null
           id?: string
@@ -567,6 +570,7 @@ export type Database = {
           metadata?: Json | null
           new_values?: Json | null
           old_values?: Json | null
+          previous_audit_hash?: string | null
           resource_id?: string | null
           resource_type: string
           success?: boolean
@@ -578,6 +582,7 @@ export type Database = {
         Update: {
           action?: string
           actor_display_name?: string | null
+          audit_hash?: string | null
           created_at?: string
           error_message?: string | null
           id?: string
@@ -585,6 +590,7 @@ export type Database = {
           metadata?: Json | null
           new_values?: Json | null
           old_values?: Json | null
+          previous_audit_hash?: string | null
           resource_id?: string | null
           resource_type?: string
           success?: boolean
