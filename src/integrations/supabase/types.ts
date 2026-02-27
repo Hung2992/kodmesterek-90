@@ -3008,6 +3008,41 @@ export type Database = {
           },
         ]
       }
+      finality_chain_checkpoints: {
+        Row: {
+          checkpoint_hash: string
+          checkpoint_seal_id: string
+          id: string
+          seals_verified: number
+          verified_at: string
+          verified_by: string | null
+        }
+        Insert: {
+          checkpoint_hash: string
+          checkpoint_seal_id: string
+          id?: string
+          seals_verified: number
+          verified_at?: string
+          verified_by?: string | null
+        }
+        Update: {
+          checkpoint_hash?: string
+          checkpoint_seal_id?: string
+          id?: string
+          seals_verified?: number
+          verified_at?: string
+          verified_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finality_chain_checkpoints_checkpoint_seal_id_fkey"
+            columns: ["checkpoint_seal_id"]
+            isOneToOne: false
+            referencedRelation: "ledger_finality_seal"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       financial_event_stream: {
         Row: {
           actor_id: string | null
@@ -6838,6 +6873,78 @@ export type Database = {
         }
         Relationships: []
       }
+      settlement_validator_signatures: {
+        Row: {
+          epoch_id: string
+          id: string
+          metadata: Json | null
+          signature_hash: string
+          signed_at: string
+          validator_id: string
+        }
+        Insert: {
+          epoch_id: string
+          id?: string
+          metadata?: Json | null
+          signature_hash: string
+          signed_at?: string
+          validator_id: string
+        }
+        Update: {
+          epoch_id?: string
+          id?: string
+          metadata?: Json | null
+          signature_hash?: string
+          signed_at?: string
+          validator_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_validator_signatures_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "settlement_validator_signatures_validator_id_fkey"
+            columns: ["validator_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_validators"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      settlement_validators: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          public_key_hash: string | null
+          user_id: string
+          validator_name: string
+          validator_role: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          public_key_hash?: string | null
+          user_id: string
+          validator_name: string
+          validator_role?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          public_key_hash?: string | null
+          user_id?: string
+          validator_name?: string
+          validator_role?: string
+        }
+        Relationships: []
+      }
       shipments: {
         Row: {
           actual_delivery: string | null
@@ -7582,6 +7689,76 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      transaction_executions: {
+        Row: {
+          amount: number
+          completed_at: string | null
+          created_at: string
+          currency: string
+          epoch_id: string | null
+          error_message: string | null
+          execution_type: string
+          id: string
+          journal_entry_id: string | null
+          seal_id: string | null
+          source_id: string | null
+          source_table: string | null
+          status: string
+        }
+        Insert: {
+          amount: number
+          completed_at?: string | null
+          created_at?: string
+          currency?: string
+          epoch_id?: string | null
+          error_message?: string | null
+          execution_type: string
+          id?: string
+          journal_entry_id?: string | null
+          seal_id?: string | null
+          source_id?: string | null
+          source_table?: string | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          completed_at?: string | null
+          created_at?: string
+          currency?: string
+          epoch_id?: string | null
+          error_message?: string | null
+          execution_type?: string
+          id?: string
+          journal_entry_id?: string | null
+          seal_id?: string | null
+          source_id?: string | null
+          source_table?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transaction_executions_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transaction_executions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transaction_executions_seal_id_fkey"
+            columns: ["seal_id"]
+            isOneToOne: false
+            referencedRelation: "ledger_finality_seal"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       treasury_fx_rates: {
         Row: {
@@ -9629,6 +9806,10 @@ export type Database = {
         Returns: Json
       }
       seal_journal_entry: { Args: { p_entry_id: string }; Returns: string }
+      sign_settlement_epoch: {
+        Args: { p_epoch_id: string; p_validator_id: string }
+        Returns: boolean
+      }
       submit_bank_payment: {
         Args: {
           p_bank_account_from: string
@@ -9696,6 +9877,16 @@ export type Database = {
         Returns: Json
       }
       verify_finality_chain: {
+        Args: never
+        Returns: {
+          broken_at: string
+          chain_valid: boolean
+          details: string
+          first_broken_seal: string
+          total_seals: number
+        }[]
+      }
+      verify_finality_chain_from_checkpoint: {
         Args: never
         Returns: {
           broken_at: string
