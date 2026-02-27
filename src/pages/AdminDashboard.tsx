@@ -14,6 +14,7 @@ import { LicenseAdminPanel } from '@/components/license-admin/LicenseAdminPanel'
 import { SubscribersManagement, PaymentsManagement } from '@/components/admin/subscriptions';
 import { WalletBalanceCard } from '@/components/web3/WalletBalanceCard';
 import { AIGovernancePanel, SecurityDashboard, QuantumAnalytics } from '@/components/admin/quantum';
+import { FinancialAIOSDashboard } from '@/components/admin/financial-ai/FinancialAIOSDashboard';
 import { CompanySettingsPanel, CompanySetupWizard, AIDashboard } from '@/components/admin/company';
 import { RoleManagementPanel } from '@/components/admin/roles';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
@@ -54,6 +55,7 @@ const AdminDashboard = () => {
                   <TabsTrigger value="ai-governance" className="text-purple-700">🧠 AI Governance</TabsTrigger>
                   <TabsTrigger value="security" className="text-red-700">🛡️ Security</TabsTrigger>
                   <TabsTrigger value="quantum-analytics" className="text-blue-700">📊 Analytics</TabsTrigger>
+                  <TabsTrigger value="financial-ai-os" className="text-violet-700">🧬 Financial AI OS</TabsTrigger>
                   <TabsTrigger value="kvantom-zoo">Kvantom-Zoo</TabsTrigger>
                   <TabsTrigger value="users">Felhasználók</TabsTrigger>
                   <TabsTrigger value="roles" className="text-amber-700">🔐 Szerepkörök</TabsTrigger>
@@ -97,6 +99,10 @@ const AdminDashboard = () => {
 
               <TabsContent value="quantum-analytics" className="space-y-6">
                 <QuantumAnalytics />
+              </TabsContent>
+
+              <TabsContent value="financial-ai-os" className="space-y-6">
+                <FinancialAIOSDashboard />
               </TabsContent>
 
               <TabsContent value="kvantom-zoo" className="space-y-6">
