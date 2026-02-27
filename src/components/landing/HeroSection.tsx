@@ -26,10 +26,16 @@ export const HeroSection: React.FC = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
           {/* Credibility Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 mb-4">
             <Atom className="h-4 w-4 text-purple-400" />
             <span className="text-sm font-mono text-purple-300">
-              Kvantum technológia alapú szoftverfejlesztés
+              Kvantom OTP Bank · Stratégiai banki partner
+            </span>
+          </div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 mb-8">
+            <Shield className="h-3.5 w-3.5 text-emerald-400" />
+            <span className="text-xs font-mono text-emerald-300">
+              Powered by OTP Bank · 49% Revenue Partnership · 20% Equity
             </span>
           </div>
 
@@ -87,10 +93,10 @@ export const HeroSection: React.FC = () => {
 
           {/* Trust indicator */}
           <p className="mt-12 text-sm text-muted-foreground">
-            🛡️ Kvantum technológia alapú szoftverfejlesztés — weboldalaktól a komplex vállalatirányításig
+            🏦 Kvantom OTP Bank — Banki szintű szoftverfejlesztés, weboldalaktól a komplex vállalatirányításig
           </p>
           <p className="mt-2 text-xs text-muted-foreground/70 font-mono">
-            Post-quantum security · NIST standardized · Enterprise-grade
+            OTP Bank Strategic Partner · Post-quantum security · Enterprise-grade · Zero-error SLA
           </p>
         </div>
       </div>

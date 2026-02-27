@@ -24,7 +24,8 @@ export const ClosingCTASection: React.FC = () => {
           
           <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
             Mondd el mit akarsz — weboldal, webshop, app, számlázó, bármi. 
-            24 órán belül válaszolunk, ajánlattal.
+            24 órán belül válaszolunk, ajánlattal. 
+            <strong className="text-emerald-400">Ha hiba van, mi fizetünk.</strong>
           </p>
 
           {/* Trust indicators */}
@@ -81,6 +82,9 @@ export const ClosingCTASection: React.FC = () => {
 
           <p className="mt-8 text-sm text-muted-foreground/70">
             Nincs kötelezettség. Nincs rejtett költség. Csak egy beszélgetés.
+          </p>
+          <p className="mt-2 text-xs text-emerald-400/70 font-mono">
+            🏦 Kvantom OTP Bank · Banki partner garancia · Zero-error SLA
           </p>
         </div>
       </div>

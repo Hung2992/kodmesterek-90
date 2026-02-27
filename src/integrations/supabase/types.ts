@@ -7069,6 +7069,136 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_revenue_ledger: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          calculation_hash: string | null
+          created_at: string
+          currency: string
+          id: string
+          invoice_number: string | null
+          notes: string | null
+          paid_at: string | null
+          partner_id: string
+          partner_share_amount: number
+          partner_share_percentage: number
+          payment_reference: string | null
+          period_end: string
+          period_start: string
+          platform_share_amount: number
+          status: string
+          total_platform_revenue: number
+          updated_at: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          calculation_hash?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          invoice_number?: string | null
+          notes?: string | null
+          paid_at?: string | null
+          partner_id: string
+          partner_share_amount?: number
+          partner_share_percentage: number
+          payment_reference?: string | null
+          period_end: string
+          period_start: string
+          platform_share_amount?: number
+          status?: string
+          total_platform_revenue?: number
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          calculation_hash?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          invoice_number?: string | null
+          notes?: string | null
+          paid_at?: string | null
+          partner_id?: string
+          partner_share_amount?: number
+          partner_share_percentage?: number
+          payment_reference?: string | null
+          period_end?: string
+          period_start?: string
+          platform_share_amount?: number
+          status?: string
+          total_platform_revenue?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_revenue_ledger_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_team_members: {
+        Row: {
+          access_level: string
+          created_at: string
+          department: string | null
+          email: string | null
+          full_name: string
+          id: string
+          is_active: boolean
+          joined_at: string
+          left_at: string | null
+          partner_id: string
+          role_title: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          access_level?: string
+          created_at?: string
+          department?: string | null
+          email?: string | null
+          full_name: string
+          id?: string
+          is_active?: boolean
+          joined_at?: string
+          left_at?: string | null
+          partner_id: string
+          role_title?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          access_level?: string
+          created_at?: string
+          department?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          is_active?: boolean
+          joined_at?: string
+          left_at?: string | null
+          partner_id?: string
+          role_title?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_team_members_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payment_alerts: {
         Row: {
           created_at: string | null
@@ -10538,6 +10668,134 @@ export type Database = {
         }
         Relationships: []
       }
+      sla_guarantees: {
+        Row: {
+          applies_to: string | null
+          commitment_value: string
+          compensation_type: string | null
+          created_at: string
+          currency: string | null
+          description: string | null
+          effective_from: string
+          effective_until: string | null
+          guarantee_type: string
+          id: string
+          is_active: boolean
+          max_compensation_amount: number | null
+          penalty_description: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          applies_to?: string | null
+          commitment_value: string
+          compensation_type?: string | null
+          created_at?: string
+          currency?: string | null
+          description?: string | null
+          effective_from?: string
+          effective_until?: string | null
+          guarantee_type: string
+          id?: string
+          is_active?: boolean
+          max_compensation_amount?: number | null
+          penalty_description?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          applies_to?: string | null
+          commitment_value?: string
+          compensation_type?: string | null
+          created_at?: string
+          currency?: string | null
+          description?: string | null
+          effective_from?: string
+          effective_until?: string | null
+          guarantee_type?: string
+          id?: string
+          is_active?: boolean
+          max_compensation_amount?: number | null
+          penalty_description?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      sla_incidents: {
+        Row: {
+          affected_organization_id: string | null
+          affected_user_id: string | null
+          compensated_at: string | null
+          compensation_amount: number | null
+          compensation_currency: string | null
+          compensation_status: string | null
+          created_at: string
+          description: string
+          guarantee_id: string | null
+          id: string
+          incident_hash: string | null
+          incident_type: string
+          reported_by: string | null
+          resolution: string | null
+          resolution_time_minutes: number | null
+          resolved_at: string | null
+          root_cause: string | null
+          severity: string
+          updated_at: string
+        }
+        Insert: {
+          affected_organization_id?: string | null
+          affected_user_id?: string | null
+          compensated_at?: string | null
+          compensation_amount?: number | null
+          compensation_currency?: string | null
+          compensation_status?: string | null
+          created_at?: string
+          description: string
+          guarantee_id?: string | null
+          id?: string
+          incident_hash?: string | null
+          incident_type: string
+          reported_by?: string | null
+          resolution?: string | null
+          resolution_time_minutes?: number | null
+          resolved_at?: string | null
+          root_cause?: string | null
+          severity?: string
+          updated_at?: string
+        }
+        Update: {
+          affected_organization_id?: string | null
+          affected_user_id?: string | null
+          compensated_at?: string | null
+          compensation_amount?: number | null
+          compensation_currency?: string | null
+          compensation_status?: string | null
+          created_at?: string
+          description?: string
+          guarantee_id?: string | null
+          id?: string
+          incident_hash?: string | null
+          incident_type?: string
+          reported_by?: string | null
+          resolution?: string | null
+          resolution_time_minutes?: number | null
+          resolved_at?: string | null
+          root_cause?: string | null
+          severity?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_incidents_guarantee_id_fkey"
+            columns: ["guarantee_id"]
+            isOneToOne: false
+            referencedRelation: "sla_guarantees"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       snapshot_verification_logs: {
         Row: {
           caller_user_id: string
@@ -10633,6 +10891,72 @@ export type Database = {
           updated_at?: string
           user_id?: string
           wallet_address?: string
+        }
+        Relationships: []
+      }
+      strategic_partners: {
+        Row: {
+          bank_account_iban: string | null
+          bank_account_swift: string | null
+          brand_name: string | null
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          contract_end_date: string | null
+          contract_start_date: string | null
+          created_at: string
+          equity_percentage: number
+          id: string
+          metadata: Json | null
+          partner_name: string
+          partner_type: string
+          revenue_share_percentage: number
+          share_count: number
+          status: string
+          total_shares: number
+          updated_at: string
+        }
+        Insert: {
+          bank_account_iban?: string | null
+          bank_account_swift?: string | null
+          brand_name?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          contract_end_date?: string | null
+          contract_start_date?: string | null
+          created_at?: string
+          equity_percentage?: number
+          id?: string
+          metadata?: Json | null
+          partner_name: string
+          partner_type?: string
+          revenue_share_percentage?: number
+          share_count?: number
+          status?: string
+          total_shares?: number
+          updated_at?: string
+        }
+        Update: {
+          bank_account_iban?: string | null
+          bank_account_swift?: string | null
+          brand_name?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          contract_end_date?: string | null
+          contract_start_date?: string | null
+          created_at?: string
+          equity_percentage?: number
+          id?: string
+          metadata?: Json | null
+          partner_name?: string
+          partner_type?: string
+          revenue_share_percentage?: number
+          share_count?: number
+          status?: string
+          total_shares?: number
+          updated_at?: string
         }
         Relationships: []
       }
