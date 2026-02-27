@@ -2292,6 +2292,138 @@ export type Database = {
         }
         Relationships: []
       }
+      banking_integration_adapters: {
+        Row: {
+          activated_at: string | null
+          adapter_name: string
+          adapter_type: string
+          api_auth_method: string | null
+          api_credentials_vault_ref: string | null
+          api_endpoint: string | null
+          avg_processing_time_ms: number | null
+          banking_protocol: string
+          circuit_breaker_config: Json | null
+          compliance_certifications: string[] | null
+          connection_mode: string | null
+          country_code: string | null
+          created_at: string
+          data_residency_compliant: boolean | null
+          deactivated_at: string | null
+          deactivation_reason: string | null
+          error_rate_30d: number | null
+          health_check_endpoint: string | null
+          health_status: string | null
+          id: string
+          institution_type: string | null
+          is_active: boolean | null
+          last_health_check_at: string | null
+          message_format: string | null
+          pci_dss_scope: boolean | null
+          protocol_version: string | null
+          rate_limits: Json | null
+          region: string | null
+          retry_policy: Json | null
+          sandbox_available: boolean | null
+          sandbox_endpoint: string | null
+          sla_config: Json | null
+          supported_currencies: string[] | null
+          supported_message_types: string[] | null
+          supported_operations: string[] | null
+          target_institution: string | null
+          total_messages_received: number | null
+          total_messages_sent: number | null
+          total_value_processed: number | null
+          updated_at: string
+          uptime_30d_pct: number | null
+        }
+        Insert: {
+          activated_at?: string | null
+          adapter_name: string
+          adapter_type?: string
+          api_auth_method?: string | null
+          api_credentials_vault_ref?: string | null
+          api_endpoint?: string | null
+          avg_processing_time_ms?: number | null
+          banking_protocol: string
+          circuit_breaker_config?: Json | null
+          compliance_certifications?: string[] | null
+          connection_mode?: string | null
+          country_code?: string | null
+          created_at?: string
+          data_residency_compliant?: boolean | null
+          deactivated_at?: string | null
+          deactivation_reason?: string | null
+          error_rate_30d?: number | null
+          health_check_endpoint?: string | null
+          health_status?: string | null
+          id?: string
+          institution_type?: string | null
+          is_active?: boolean | null
+          last_health_check_at?: string | null
+          message_format?: string | null
+          pci_dss_scope?: boolean | null
+          protocol_version?: string | null
+          rate_limits?: Json | null
+          region?: string | null
+          retry_policy?: Json | null
+          sandbox_available?: boolean | null
+          sandbox_endpoint?: string | null
+          sla_config?: Json | null
+          supported_currencies?: string[] | null
+          supported_message_types?: string[] | null
+          supported_operations?: string[] | null
+          target_institution?: string | null
+          total_messages_received?: number | null
+          total_messages_sent?: number | null
+          total_value_processed?: number | null
+          updated_at?: string
+          uptime_30d_pct?: number | null
+        }
+        Update: {
+          activated_at?: string | null
+          adapter_name?: string
+          adapter_type?: string
+          api_auth_method?: string | null
+          api_credentials_vault_ref?: string | null
+          api_endpoint?: string | null
+          avg_processing_time_ms?: number | null
+          banking_protocol?: string
+          circuit_breaker_config?: Json | null
+          compliance_certifications?: string[] | null
+          connection_mode?: string | null
+          country_code?: string | null
+          created_at?: string
+          data_residency_compliant?: boolean | null
+          deactivated_at?: string | null
+          deactivation_reason?: string | null
+          error_rate_30d?: number | null
+          health_check_endpoint?: string | null
+          health_status?: string | null
+          id?: string
+          institution_type?: string | null
+          is_active?: boolean | null
+          last_health_check_at?: string | null
+          message_format?: string | null
+          pci_dss_scope?: boolean | null
+          protocol_version?: string | null
+          rate_limits?: Json | null
+          region?: string | null
+          retry_policy?: Json | null
+          sandbox_available?: boolean | null
+          sandbox_endpoint?: string | null
+          sla_config?: Json | null
+          supported_currencies?: string[] | null
+          supported_message_types?: string[] | null
+          supported_operations?: string[] | null
+          target_institution?: string | null
+          total_messages_received?: number | null
+          total_messages_sent?: number | null
+          total_value_processed?: number | null
+          updated_at?: string
+          uptime_30d_pct?: number | null
+        }
+        Relationships: []
+      }
       behavioral_profiles: {
         Row: {
           anomaly_count_30d: number | null
@@ -4980,6 +5112,126 @@ export type Database = {
         }
         Relationships: []
       }
+      cross_border_corridors: {
+        Row: {
+          aml_check_required: boolean | null
+          avg_cost_pct: number | null
+          avg_settlement_time_hours: number | null
+          compliance_requirements: Json | null
+          correspondent_bank_id: string | null
+          corridor_name: string
+          corridor_type: string
+          created_at: string
+          current_daily_volume: number | null
+          current_fx_rate: number | null
+          cut_off_times: Json | null
+          daily_volume_limit: number | null
+          destination_country: string
+          destination_currency: string
+          documentation_required: string[] | null
+          fee_structure: Json | null
+          fx_rate_markup_bps: number | null
+          fx_rate_source: string | null
+          fx_rate_updated_at: string | null
+          id: string
+          intermediary_banks: Json | null
+          is_active: boolean | null
+          max_amount: number | null
+          min_amount: number | null
+          risk_score: number | null
+          sanctions_screening_required: boolean | null
+          settlement_rail: string
+          settlement_time_sla_hours: number | null
+          source_country: string
+          source_currency: string
+          success_rate: number | null
+          suspended_at: string | null
+          suspension_reason: string | null
+          total_transactions: number | null
+          total_volume: number | null
+          updated_at: string
+          value_date_rules: Json | null
+        }
+        Insert: {
+          aml_check_required?: boolean | null
+          avg_cost_pct?: number | null
+          avg_settlement_time_hours?: number | null
+          compliance_requirements?: Json | null
+          correspondent_bank_id?: string | null
+          corridor_name: string
+          corridor_type?: string
+          created_at?: string
+          current_daily_volume?: number | null
+          current_fx_rate?: number | null
+          cut_off_times?: Json | null
+          daily_volume_limit?: number | null
+          destination_country: string
+          destination_currency: string
+          documentation_required?: string[] | null
+          fee_structure?: Json | null
+          fx_rate_markup_bps?: number | null
+          fx_rate_source?: string | null
+          fx_rate_updated_at?: string | null
+          id?: string
+          intermediary_banks?: Json | null
+          is_active?: boolean | null
+          max_amount?: number | null
+          min_amount?: number | null
+          risk_score?: number | null
+          sanctions_screening_required?: boolean | null
+          settlement_rail?: string
+          settlement_time_sla_hours?: number | null
+          source_country: string
+          source_currency: string
+          success_rate?: number | null
+          suspended_at?: string | null
+          suspension_reason?: string | null
+          total_transactions?: number | null
+          total_volume?: number | null
+          updated_at?: string
+          value_date_rules?: Json | null
+        }
+        Update: {
+          aml_check_required?: boolean | null
+          avg_cost_pct?: number | null
+          avg_settlement_time_hours?: number | null
+          compliance_requirements?: Json | null
+          correspondent_bank_id?: string | null
+          corridor_name?: string
+          corridor_type?: string
+          created_at?: string
+          current_daily_volume?: number | null
+          current_fx_rate?: number | null
+          cut_off_times?: Json | null
+          daily_volume_limit?: number | null
+          destination_country?: string
+          destination_currency?: string
+          documentation_required?: string[] | null
+          fee_structure?: Json | null
+          fx_rate_markup_bps?: number | null
+          fx_rate_source?: string | null
+          fx_rate_updated_at?: string | null
+          id?: string
+          intermediary_banks?: Json | null
+          is_active?: boolean | null
+          max_amount?: number | null
+          min_amount?: number | null
+          risk_score?: number | null
+          sanctions_screening_required?: boolean | null
+          settlement_rail?: string
+          settlement_time_sla_hours?: number | null
+          source_country?: string
+          source_currency?: string
+          success_rate?: number | null
+          suspended_at?: string | null
+          suspension_reason?: string | null
+          total_transactions?: number | null
+          total_volume?: number | null
+          updated_at?: string
+          value_date_rules?: Json | null
+        }
+        Relationships: []
+      }
       cross_settlement_transactions: {
         Row: {
           amount: number
@@ -5405,6 +5657,108 @@ export type Database = {
           tech_stack?: Json | null
           updated_at?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      economic_event_stream: {
+        Row: {
+          affected_currencies: string[] | null
+          affected_jurisdictions: string[] | null
+          affected_markets: string[] | null
+          annotated_at: string | null
+          annotated_by: string | null
+          causation_chain: Json | null
+          correlation_id: string | null
+          created_at: string
+          event_category: string
+          event_data: Json
+          event_source: string
+          event_timestamp: string
+          event_type: string
+          human_annotation: Json | null
+          id: string
+          impact_assessment: Json | null
+          ingestion_latency_ms: number | null
+          ingestion_timestamp: string
+          is_retracted: boolean | null
+          market_impact_score: number | null
+          model_predictions: Json | null
+          policy_relevance_score: number | null
+          processed_by_models: string[] | null
+          retraction_reason: string | null
+          severity: string | null
+          source_authority: string | null
+          superseded_by: string | null
+          systemic_risk_delta: number | null
+          triggered_agent_actions: string[] | null
+          triggered_alerts: string[] | null
+          triggered_circuit_breakers: string[] | null
+        }
+        Insert: {
+          affected_currencies?: string[] | null
+          affected_jurisdictions?: string[] | null
+          affected_markets?: string[] | null
+          annotated_at?: string | null
+          annotated_by?: string | null
+          causation_chain?: Json | null
+          correlation_id?: string | null
+          created_at?: string
+          event_category?: string
+          event_data?: Json
+          event_source: string
+          event_timestamp?: string
+          event_type: string
+          human_annotation?: Json | null
+          id?: string
+          impact_assessment?: Json | null
+          ingestion_latency_ms?: number | null
+          ingestion_timestamp?: string
+          is_retracted?: boolean | null
+          market_impact_score?: number | null
+          model_predictions?: Json | null
+          policy_relevance_score?: number | null
+          processed_by_models?: string[] | null
+          retraction_reason?: string | null
+          severity?: string | null
+          source_authority?: string | null
+          superseded_by?: string | null
+          systemic_risk_delta?: number | null
+          triggered_agent_actions?: string[] | null
+          triggered_alerts?: string[] | null
+          triggered_circuit_breakers?: string[] | null
+        }
+        Update: {
+          affected_currencies?: string[] | null
+          affected_jurisdictions?: string[] | null
+          affected_markets?: string[] | null
+          annotated_at?: string | null
+          annotated_by?: string | null
+          causation_chain?: Json | null
+          correlation_id?: string | null
+          created_at?: string
+          event_category?: string
+          event_data?: Json
+          event_source?: string
+          event_timestamp?: string
+          event_type?: string
+          human_annotation?: Json | null
+          id?: string
+          impact_assessment?: Json | null
+          ingestion_latency_ms?: number | null
+          ingestion_timestamp?: string
+          is_retracted?: boolean | null
+          market_impact_score?: number | null
+          model_predictions?: Json | null
+          policy_relevance_score?: number | null
+          processed_by_models?: string[] | null
+          retraction_reason?: string | null
+          severity?: string | null
+          source_authority?: string | null
+          superseded_by?: string | null
+          systemic_risk_delta?: number | null
+          triggered_agent_actions?: string[] | null
+          triggered_alerts?: string[] | null
+          triggered_circuit_breakers?: string[] | null
         }
         Relationships: []
       }
@@ -8216,6 +8570,138 @@ export type Database = {
           },
         ]
       }
+      institutional_onboarding: {
+        Row: {
+          actual_go_live: string | null
+          aml_screening_status: string | null
+          api_credentials_issued: boolean | null
+          assigned_compliance_officer: string | null
+          assigned_relationship_manager: string | null
+          contracted_products: string[] | null
+          contracted_volume_tier: string | null
+          country: string
+          created_at: string
+          document_verification_status: string | null
+          due_diligence_tier: string | null
+          estimated_go_live: string | null
+          id: string
+          institution_lei: string | null
+          institution_name: string
+          institution_swift_bic: string | null
+          institution_type: string
+          kyb_completed_at: string | null
+          kyb_provider: string | null
+          kyb_reference: string | null
+          kyb_status: string | null
+          license_types: string[] | null
+          license_verification_status: string | null
+          license_verified_at: string | null
+          notes: Json | null
+          onboarding_stage: string | null
+          pep_screening_status: string | null
+          pricing_agreement_id: string | null
+          production_access_granted: boolean | null
+          regulatory_status: string | null
+          required_documents: Json | null
+          risk_assessment: Json | null
+          risk_score: number | null
+          sanctions_screening_status: string | null
+          sandbox_access_granted: boolean | null
+          sla_agreement_id: string | null
+          stage_history: Json | null
+          status: string | null
+          submitted_documents: Json | null
+          technical_integration_status: string | null
+          updated_at: string
+        }
+        Insert: {
+          actual_go_live?: string | null
+          aml_screening_status?: string | null
+          api_credentials_issued?: boolean | null
+          assigned_compliance_officer?: string | null
+          assigned_relationship_manager?: string | null
+          contracted_products?: string[] | null
+          contracted_volume_tier?: string | null
+          country: string
+          created_at?: string
+          document_verification_status?: string | null
+          due_diligence_tier?: string | null
+          estimated_go_live?: string | null
+          id?: string
+          institution_lei?: string | null
+          institution_name: string
+          institution_swift_bic?: string | null
+          institution_type?: string
+          kyb_completed_at?: string | null
+          kyb_provider?: string | null
+          kyb_reference?: string | null
+          kyb_status?: string | null
+          license_types?: string[] | null
+          license_verification_status?: string | null
+          license_verified_at?: string | null
+          notes?: Json | null
+          onboarding_stage?: string | null
+          pep_screening_status?: string | null
+          pricing_agreement_id?: string | null
+          production_access_granted?: boolean | null
+          regulatory_status?: string | null
+          required_documents?: Json | null
+          risk_assessment?: Json | null
+          risk_score?: number | null
+          sanctions_screening_status?: string | null
+          sandbox_access_granted?: boolean | null
+          sla_agreement_id?: string | null
+          stage_history?: Json | null
+          status?: string | null
+          submitted_documents?: Json | null
+          technical_integration_status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          actual_go_live?: string | null
+          aml_screening_status?: string | null
+          api_credentials_issued?: boolean | null
+          assigned_compliance_officer?: string | null
+          assigned_relationship_manager?: string | null
+          contracted_products?: string[] | null
+          contracted_volume_tier?: string | null
+          country?: string
+          created_at?: string
+          document_verification_status?: string | null
+          due_diligence_tier?: string | null
+          estimated_go_live?: string | null
+          id?: string
+          institution_lei?: string | null
+          institution_name?: string
+          institution_swift_bic?: string | null
+          institution_type?: string
+          kyb_completed_at?: string | null
+          kyb_provider?: string | null
+          kyb_reference?: string | null
+          kyb_status?: string | null
+          license_types?: string[] | null
+          license_verification_status?: string | null
+          license_verified_at?: string | null
+          notes?: Json | null
+          onboarding_stage?: string | null
+          pep_screening_status?: string | null
+          pricing_agreement_id?: string | null
+          production_access_granted?: boolean | null
+          regulatory_status?: string | null
+          required_documents?: Json | null
+          risk_assessment?: Json | null
+          risk_score?: number | null
+          sanctions_screening_status?: string | null
+          sandbox_access_granted?: boolean | null
+          sla_agreement_id?: string | null
+          stage_history?: Json | null
+          status?: string | null
+          submitted_documents?: Json | null
+          technical_integration_status?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       intelligent_liquidity_routes: {
         Row: {
           agent_id: string | null
@@ -10522,6 +11008,114 @@ export type Database = {
           regime_change_probability?: number | null
           structural_break_detected?: boolean | null
           transmission_mechanism?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      market_data_sovereignty: {
+        Row: {
+          access_tier: string | null
+          asset_class: string
+          audit_trail_enabled: boolean | null
+          avg_latency_ms: number | null
+          circuit_breaker_status: string | null
+          created_at: string
+          data_frequency: string | null
+          data_provider: string
+          data_quality_score: number | null
+          data_residency_region: string | null
+          encryption_at_rest: boolean | null
+          error_rate_24h: number | null
+          failover_activated_at: string | null
+          failover_provider: string | null
+          feed_name: string
+          feed_type: string
+          id: string
+          instrument_id: string | null
+          instrument_symbol: string | null
+          is_active: boolean | null
+          is_stale: boolean | null
+          last_error_at: string | null
+          last_error_details: Json | null
+          latest_timestamp: string | null
+          latest_value: Json | null
+          licensing_terms: Json | null
+          local_storage_policy: string | null
+          provider_tier: string | null
+          redistribution_allowed: boolean | null
+          sovereignty_mode: string | null
+          staleness_threshold_ms: number | null
+          total_data_points_ingested: number | null
+          updated_at: string
+        }
+        Insert: {
+          access_tier?: string | null
+          asset_class: string
+          audit_trail_enabled?: boolean | null
+          avg_latency_ms?: number | null
+          circuit_breaker_status?: string | null
+          created_at?: string
+          data_frequency?: string | null
+          data_provider: string
+          data_quality_score?: number | null
+          data_residency_region?: string | null
+          encryption_at_rest?: boolean | null
+          error_rate_24h?: number | null
+          failover_activated_at?: string | null
+          failover_provider?: string | null
+          feed_name: string
+          feed_type?: string
+          id?: string
+          instrument_id?: string | null
+          instrument_symbol?: string | null
+          is_active?: boolean | null
+          is_stale?: boolean | null
+          last_error_at?: string | null
+          last_error_details?: Json | null
+          latest_timestamp?: string | null
+          latest_value?: Json | null
+          licensing_terms?: Json | null
+          local_storage_policy?: string | null
+          provider_tier?: string | null
+          redistribution_allowed?: boolean | null
+          sovereignty_mode?: string | null
+          staleness_threshold_ms?: number | null
+          total_data_points_ingested?: number | null
+          updated_at?: string
+        }
+        Update: {
+          access_tier?: string | null
+          asset_class?: string
+          audit_trail_enabled?: boolean | null
+          avg_latency_ms?: number | null
+          circuit_breaker_status?: string | null
+          created_at?: string
+          data_frequency?: string | null
+          data_provider?: string
+          data_quality_score?: number | null
+          data_residency_region?: string | null
+          encryption_at_rest?: boolean | null
+          error_rate_24h?: number | null
+          failover_activated_at?: string | null
+          failover_provider?: string | null
+          feed_name?: string
+          feed_type?: string
+          id?: string
+          instrument_id?: string | null
+          instrument_symbol?: string | null
+          is_active?: boolean | null
+          is_stale?: boolean | null
+          last_error_at?: string | null
+          last_error_details?: Json | null
+          latest_timestamp?: string | null
+          latest_value?: Json | null
+          licensing_terms?: Json | null
+          local_storage_policy?: string | null
+          provider_tier?: string | null
+          redistribution_allowed?: boolean | null
+          sovereignty_mode?: string | null
+          staleness_threshold_ms?: number | null
+          total_data_points_ingested?: number | null
           updated_at?: string
         }
         Relationships: []
@@ -13885,6 +14479,123 @@ export type Database = {
           negotiation_topic?: string | null
           outcome_score?: number | null
           regulator?: string | null
+        }
+        Relationships: []
+      }
+      regulatory_network_gateways: {
+        Row: {
+          auth_method: string | null
+          auto_submit: boolean | null
+          avg_processing_time_hours: number | null
+          created_at: string
+          credential_vault_ref: string | null
+          deadline_alert_days: number | null
+          escalation_chain: Json | null
+          framework_version: string | null
+          gateway_name: string
+          gateway_type: string
+          human_review_required: boolean | null
+          id: string
+          is_active: boolean | null
+          last_submission_at: string | null
+          last_submission_reference: string | null
+          last_submission_status: string | null
+          mandatory_fields: Json | null
+          next_deadline: string | null
+          pre_submission_checks: Json | null
+          regulatory_body: string
+          regulatory_body_country: string | null
+          regulatory_feedback: Json | null
+          regulatory_framework: string
+          rejection_count: number | null
+          remediation_tracking: Json | null
+          reporting_format: string | null
+          reporting_frequency: string | null
+          reviewer_roles: string[] | null
+          sandbox_endpoint: string | null
+          sandbox_mode: boolean | null
+          submission_endpoint: string | null
+          submission_method: string | null
+          supported_report_types: string[] | null
+          total_submissions: number | null
+          updated_at: string
+          validation_rules: Json | null
+        }
+        Insert: {
+          auth_method?: string | null
+          auto_submit?: boolean | null
+          avg_processing_time_hours?: number | null
+          created_at?: string
+          credential_vault_ref?: string | null
+          deadline_alert_days?: number | null
+          escalation_chain?: Json | null
+          framework_version?: string | null
+          gateway_name: string
+          gateway_type?: string
+          human_review_required?: boolean | null
+          id?: string
+          is_active?: boolean | null
+          last_submission_at?: string | null
+          last_submission_reference?: string | null
+          last_submission_status?: string | null
+          mandatory_fields?: Json | null
+          next_deadline?: string | null
+          pre_submission_checks?: Json | null
+          regulatory_body: string
+          regulatory_body_country?: string | null
+          regulatory_feedback?: Json | null
+          regulatory_framework: string
+          rejection_count?: number | null
+          remediation_tracking?: Json | null
+          reporting_format?: string | null
+          reporting_frequency?: string | null
+          reviewer_roles?: string[] | null
+          sandbox_endpoint?: string | null
+          sandbox_mode?: boolean | null
+          submission_endpoint?: string | null
+          submission_method?: string | null
+          supported_report_types?: string[] | null
+          total_submissions?: number | null
+          updated_at?: string
+          validation_rules?: Json | null
+        }
+        Update: {
+          auth_method?: string | null
+          auto_submit?: boolean | null
+          avg_processing_time_hours?: number | null
+          created_at?: string
+          credential_vault_ref?: string | null
+          deadline_alert_days?: number | null
+          escalation_chain?: Json | null
+          framework_version?: string | null
+          gateway_name?: string
+          gateway_type?: string
+          human_review_required?: boolean | null
+          id?: string
+          is_active?: boolean | null
+          last_submission_at?: string | null
+          last_submission_reference?: string | null
+          last_submission_status?: string | null
+          mandatory_fields?: Json | null
+          next_deadline?: string | null
+          pre_submission_checks?: Json | null
+          regulatory_body?: string
+          regulatory_body_country?: string | null
+          regulatory_feedback?: Json | null
+          regulatory_framework?: string
+          rejection_count?: number | null
+          remediation_tracking?: Json | null
+          reporting_format?: string | null
+          reporting_frequency?: string | null
+          reviewer_roles?: string[] | null
+          sandbox_endpoint?: string | null
+          sandbox_mode?: boolean | null
+          submission_endpoint?: string | null
+          submission_method?: string | null
+          supported_report_types?: string[] | null
+          total_submissions?: number | null
+          updated_at?: string
+          validation_rules?: Json | null
         }
         Relationships: []
       }
