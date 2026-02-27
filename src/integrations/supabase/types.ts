@@ -4614,6 +4614,123 @@ export type Database = {
         }
         Relationships: []
       }
+      civilization_runtime_compiler: {
+        Row: {
+          a_b_test_design: Json | null
+          blue_green_state: Json | null
+          canary_deployment_config: Json | null
+          compilation_time_ms: number | null
+          compiler_version: string | null
+          confidence_interval: Json | null
+          created_at: string
+          deployment_impact_monitoring: Json | null
+          deployment_plan: Json | null
+          feature_flag_mapping: Json | null
+          id: string
+          intermediate_representation: Json | null
+          monte_carlo_samples: number | null
+          optimization_passes: Json | null
+          parsed_ast: Json | null
+          pipeline_name: string
+          pipeline_type: string
+          post_deployment_validation: Json | null
+          proof_coverage_pct: number | null
+          proof_obligations_generated: Json | null
+          proofs_completed: Json | null
+          proofs_failed: Json | null
+          risk_assessment: Json | null
+          rollback_trigger_conditions: Json | null
+          safety_certificate: Json | null
+          semantic_analysis: Json | null
+          simulation_config: Json | null
+          simulation_result: Json | null
+          source_policy: Json
+          status: string | null
+          stress_test_scenarios: Json | null
+          tail_risk_analysis: Json | null
+          target_runtime: string | null
+          total_pipeline_time_ms: number | null
+          type_checking_result: Json | null
+          updated_at: string
+        }
+        Insert: {
+          a_b_test_design?: Json | null
+          blue_green_state?: Json | null
+          canary_deployment_config?: Json | null
+          compilation_time_ms?: number | null
+          compiler_version?: string | null
+          confidence_interval?: Json | null
+          created_at?: string
+          deployment_impact_monitoring?: Json | null
+          deployment_plan?: Json | null
+          feature_flag_mapping?: Json | null
+          id?: string
+          intermediate_representation?: Json | null
+          monte_carlo_samples?: number | null
+          optimization_passes?: Json | null
+          parsed_ast?: Json | null
+          pipeline_name: string
+          pipeline_type?: string
+          post_deployment_validation?: Json | null
+          proof_coverage_pct?: number | null
+          proof_obligations_generated?: Json | null
+          proofs_completed?: Json | null
+          proofs_failed?: Json | null
+          risk_assessment?: Json | null
+          rollback_trigger_conditions?: Json | null
+          safety_certificate?: Json | null
+          semantic_analysis?: Json | null
+          simulation_config?: Json | null
+          simulation_result?: Json | null
+          source_policy?: Json
+          status?: string | null
+          stress_test_scenarios?: Json | null
+          tail_risk_analysis?: Json | null
+          target_runtime?: string | null
+          total_pipeline_time_ms?: number | null
+          type_checking_result?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          a_b_test_design?: Json | null
+          blue_green_state?: Json | null
+          canary_deployment_config?: Json | null
+          compilation_time_ms?: number | null
+          compiler_version?: string | null
+          confidence_interval?: Json | null
+          created_at?: string
+          deployment_impact_monitoring?: Json | null
+          deployment_plan?: Json | null
+          feature_flag_mapping?: Json | null
+          id?: string
+          intermediate_representation?: Json | null
+          monte_carlo_samples?: number | null
+          optimization_passes?: Json | null
+          parsed_ast?: Json | null
+          pipeline_name?: string
+          pipeline_type?: string
+          post_deployment_validation?: Json | null
+          proof_coverage_pct?: number | null
+          proof_obligations_generated?: Json | null
+          proofs_completed?: Json | null
+          proofs_failed?: Json | null
+          risk_assessment?: Json | null
+          rollback_trigger_conditions?: Json | null
+          safety_certificate?: Json | null
+          semantic_analysis?: Json | null
+          simulation_config?: Json | null
+          simulation_result?: Json | null
+          source_policy?: Json
+          status?: string | null
+          stress_test_scenarios?: Json | null
+          tail_risk_analysis?: Json | null
+          target_runtime?: string | null
+          total_pipeline_time_ms?: number | null
+          type_checking_result?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       civilization_stability_proofs: {
         Row: {
           adaptive_controller_proof: Json | null
@@ -12862,6 +12979,129 @@ export type Database = {
           },
         ]
       }
+      institutional_evolution_guardrails: {
+        Row: {
+          alignment_drift_detector: Json | null
+          arms_race_detection: Json | null
+          co_evolution_tracking: Json | null
+          constitutional_mutation_block: Json | null
+          containment_breach_response: Json | null
+          corrigibility_maintenance: Json | null
+          created_at: string
+          diversity_maintenance_rules: Json | null
+          ethical_invariant_enforcement: Json | null
+          evolution_simulation_before_deploy: boolean | null
+          evolutionary_dead_end_detection: Json | null
+          evolutionary_rollback_capability: Json | null
+          extinction_prevention: Json | null
+          fitness_landscape_map: Json | null
+          forbidden_mutation_zones: Json | null
+          generational_checkpoint_policy: Json | null
+          genetic_drift_detection: Json | null
+          guardrail_name: string
+          guardrail_type: string
+          human_oversight_triggers: Json | null
+          id: string
+          intelligence_explosion_circuit_breaker: Json | null
+          local_optima_escape_strategy: Json | null
+          max_mutation_magnitude: number | null
+          monoculture_risk_detection: Json | null
+          mutation_audit_trail: Json | null
+          mutation_rate_limits: Json | null
+          mutation_revert_conditions: Json | null
+          phylogenetic_audit_log: Json | null
+          recursive_improvement_depth_limit: number | null
+          red_queen_dynamics: Json | null
+          reversibility_requirements: Json | null
+          sandbox_evolution_environment: Json | null
+          self_improvement_speed_limit: number | null
+          speciation_control: Json | null
+          status: string | null
+          updated_at: string
+          value_lock_in_prevention: Json | null
+        }
+        Insert: {
+          alignment_drift_detector?: Json | null
+          arms_race_detection?: Json | null
+          co_evolution_tracking?: Json | null
+          constitutional_mutation_block?: Json | null
+          containment_breach_response?: Json | null
+          corrigibility_maintenance?: Json | null
+          created_at?: string
+          diversity_maintenance_rules?: Json | null
+          ethical_invariant_enforcement?: Json | null
+          evolution_simulation_before_deploy?: boolean | null
+          evolutionary_dead_end_detection?: Json | null
+          evolutionary_rollback_capability?: Json | null
+          extinction_prevention?: Json | null
+          fitness_landscape_map?: Json | null
+          forbidden_mutation_zones?: Json | null
+          generational_checkpoint_policy?: Json | null
+          genetic_drift_detection?: Json | null
+          guardrail_name: string
+          guardrail_type?: string
+          human_oversight_triggers?: Json | null
+          id?: string
+          intelligence_explosion_circuit_breaker?: Json | null
+          local_optima_escape_strategy?: Json | null
+          max_mutation_magnitude?: number | null
+          monoculture_risk_detection?: Json | null
+          mutation_audit_trail?: Json | null
+          mutation_rate_limits?: Json | null
+          mutation_revert_conditions?: Json | null
+          phylogenetic_audit_log?: Json | null
+          recursive_improvement_depth_limit?: number | null
+          red_queen_dynamics?: Json | null
+          reversibility_requirements?: Json | null
+          sandbox_evolution_environment?: Json | null
+          self_improvement_speed_limit?: number | null
+          speciation_control?: Json | null
+          status?: string | null
+          updated_at?: string
+          value_lock_in_prevention?: Json | null
+        }
+        Update: {
+          alignment_drift_detector?: Json | null
+          arms_race_detection?: Json | null
+          co_evolution_tracking?: Json | null
+          constitutional_mutation_block?: Json | null
+          containment_breach_response?: Json | null
+          corrigibility_maintenance?: Json | null
+          created_at?: string
+          diversity_maintenance_rules?: Json | null
+          ethical_invariant_enforcement?: Json | null
+          evolution_simulation_before_deploy?: boolean | null
+          evolutionary_dead_end_detection?: Json | null
+          evolutionary_rollback_capability?: Json | null
+          extinction_prevention?: Json | null
+          fitness_landscape_map?: Json | null
+          forbidden_mutation_zones?: Json | null
+          generational_checkpoint_policy?: Json | null
+          genetic_drift_detection?: Json | null
+          guardrail_name?: string
+          guardrail_type?: string
+          human_oversight_triggers?: Json | null
+          id?: string
+          intelligence_explosion_circuit_breaker?: Json | null
+          local_optima_escape_strategy?: Json | null
+          max_mutation_magnitude?: number | null
+          monoculture_risk_detection?: Json | null
+          mutation_audit_trail?: Json | null
+          mutation_rate_limits?: Json | null
+          mutation_revert_conditions?: Json | null
+          phylogenetic_audit_log?: Json | null
+          recursive_improvement_depth_limit?: number | null
+          red_queen_dynamics?: Json | null
+          reversibility_requirements?: Json | null
+          sandbox_evolution_environment?: Json | null
+          self_improvement_speed_limit?: number | null
+          speciation_control?: Json | null
+          status?: string | null
+          updated_at?: string
+          value_lock_in_prevention?: Json | null
+        }
+        Relationships: []
+      }
       institutional_memory_graph: {
         Row: {
           access_policy: Json | null
@@ -13160,6 +13400,138 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      inter_civilization_protocol: {
+        Row: {
+          active_treaties: Json | null
+          ai_governance_mutual_framework: Json | null
+          ambassador_agent_ids: Json | null
+          arbitration_mechanism: Json | null
+          capital_flow_agreements: Json | null
+          climate_cooperation_framework: Json | null
+          collective_security_pact: Json | null
+          conflict_escalation_ladder: Json | null
+          created_at: string
+          credential_exchange_protocol: Json | null
+          currency_exchange_mechanism: Json | null
+          cyber_warfare_conventions: Json | null
+          de_escalation_protocols: Json | null
+          diplomatic_channel_config: Json | null
+          humanitarian_corridor_rules: Json | null
+          id: string
+          information_sharing_protocol: Json | null
+          intellectual_property_framework: Json | null
+          interoperability_standards: Json | null
+          joint_simulation_capability: Json | null
+          mediation_ai_config: Json | null
+          mutual_defense_obligations: Json | null
+          mutual_recognition_terms: Json | null
+          non_interference_axioms: Json | null
+          nuclear_non_proliferation: Json | null
+          pandemic_response_protocol: Json | null
+          participating_civilizations: Json
+          peacekeeping_protocol: Json | null
+          protocol_name: string
+          protocol_type: string
+          refugee_protocol: Json | null
+          sanctions_framework: Json | null
+          sovereignty_preservation_rules: Json | null
+          space_governance_treaty: Json | null
+          status: string | null
+          tariff_negotiation_engine: Json | null
+          technology_transfer_rules: Json | null
+          trade_protocol: Json | null
+          treaty_compliance_monitor: Json | null
+          treaty_template_library: Json | null
+          updated_at: string
+        }
+        Insert: {
+          active_treaties?: Json | null
+          ai_governance_mutual_framework?: Json | null
+          ambassador_agent_ids?: Json | null
+          arbitration_mechanism?: Json | null
+          capital_flow_agreements?: Json | null
+          climate_cooperation_framework?: Json | null
+          collective_security_pact?: Json | null
+          conflict_escalation_ladder?: Json | null
+          created_at?: string
+          credential_exchange_protocol?: Json | null
+          currency_exchange_mechanism?: Json | null
+          cyber_warfare_conventions?: Json | null
+          de_escalation_protocols?: Json | null
+          diplomatic_channel_config?: Json | null
+          humanitarian_corridor_rules?: Json | null
+          id?: string
+          information_sharing_protocol?: Json | null
+          intellectual_property_framework?: Json | null
+          interoperability_standards?: Json | null
+          joint_simulation_capability?: Json | null
+          mediation_ai_config?: Json | null
+          mutual_defense_obligations?: Json | null
+          mutual_recognition_terms?: Json | null
+          non_interference_axioms?: Json | null
+          nuclear_non_proliferation?: Json | null
+          pandemic_response_protocol?: Json | null
+          participating_civilizations?: Json
+          peacekeeping_protocol?: Json | null
+          protocol_name: string
+          protocol_type?: string
+          refugee_protocol?: Json | null
+          sanctions_framework?: Json | null
+          sovereignty_preservation_rules?: Json | null
+          space_governance_treaty?: Json | null
+          status?: string | null
+          tariff_negotiation_engine?: Json | null
+          technology_transfer_rules?: Json | null
+          trade_protocol?: Json | null
+          treaty_compliance_monitor?: Json | null
+          treaty_template_library?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          active_treaties?: Json | null
+          ai_governance_mutual_framework?: Json | null
+          ambassador_agent_ids?: Json | null
+          arbitration_mechanism?: Json | null
+          capital_flow_agreements?: Json | null
+          climate_cooperation_framework?: Json | null
+          collective_security_pact?: Json | null
+          conflict_escalation_ladder?: Json | null
+          created_at?: string
+          credential_exchange_protocol?: Json | null
+          currency_exchange_mechanism?: Json | null
+          cyber_warfare_conventions?: Json | null
+          de_escalation_protocols?: Json | null
+          diplomatic_channel_config?: Json | null
+          humanitarian_corridor_rules?: Json | null
+          id?: string
+          information_sharing_protocol?: Json | null
+          intellectual_property_framework?: Json | null
+          interoperability_standards?: Json | null
+          joint_simulation_capability?: Json | null
+          mediation_ai_config?: Json | null
+          mutual_defense_obligations?: Json | null
+          mutual_recognition_terms?: Json | null
+          non_interference_axioms?: Json | null
+          nuclear_non_proliferation?: Json | null
+          pandemic_response_protocol?: Json | null
+          participating_civilizations?: Json
+          peacekeeping_protocol?: Json | null
+          protocol_name?: string
+          protocol_type?: string
+          refugee_protocol?: Json | null
+          sanctions_framework?: Json | null
+          sovereignty_preservation_rules?: Json | null
+          space_governance_treaty?: Json | null
+          status?: string | null
+          tariff_negotiation_engine?: Json | null
+          technology_transfer_rules?: Json | null
+          trade_protocol?: Json | null
+          treaty_compliance_monitor?: Json | null
+          treaty_template_library?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       inventory_movements: {
         Row: {
@@ -15865,6 +16237,129 @@ export type Database = {
           staleness_threshold_ms?: number | null
           total_data_points_ingested?: number | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      meta_governance_arbitration: {
+        Row: {
+          accountability_chain: Json | null
+          active_conflicts: Json | null
+          amicus_curiae_protocol: Json | null
+          arbitration_name: string
+          arbitration_type: string
+          certiorari_criteria: Json | null
+          checks_and_balances_matrix: Json | null
+          concurring_opinion_archive: Json | null
+          conflict_detection_rules: Json | null
+          constitutional_amendment_process: Json | null
+          constitutional_court_config: Json | null
+          created_at: string
+          democratic_backsliding_indicators: Json | null
+          dissenting_opinion_archive: Json | null
+          emergency_powers_framework: Json | null
+          goedel_incompleteness_acknowledgment: string | null
+          governance_domains: Json
+          id: string
+          judicial_review_triggers: Json | null
+          jurisdiction_map: Json | null
+          legitimacy_crisis_detection: Json | null
+          meta_meta_governance_limit: number | null
+          ombudsman_ai_config: Json | null
+          power_concentration_detection: Json | null
+          precedent_database: Json | null
+          proportionality_test: Json | null
+          public_interest_litigation: Json | null
+          recursion_depth_current: number | null
+          resolution_history: Json | null
+          separation_of_powers_enforcement: Json | null
+          stare_decisis_rules: Json | null
+          status: string | null
+          subsidiarity_principle: Json | null
+          sunset_clause_enforcement: Json | null
+          supremacy_hierarchy: Json | null
+          transparency_requirements: Json | null
+          updated_at: string
+          whistleblower_protection: Json | null
+        }
+        Insert: {
+          accountability_chain?: Json | null
+          active_conflicts?: Json | null
+          amicus_curiae_protocol?: Json | null
+          arbitration_name: string
+          arbitration_type?: string
+          certiorari_criteria?: Json | null
+          checks_and_balances_matrix?: Json | null
+          concurring_opinion_archive?: Json | null
+          conflict_detection_rules?: Json | null
+          constitutional_amendment_process?: Json | null
+          constitutional_court_config?: Json | null
+          created_at?: string
+          democratic_backsliding_indicators?: Json | null
+          dissenting_opinion_archive?: Json | null
+          emergency_powers_framework?: Json | null
+          goedel_incompleteness_acknowledgment?: string | null
+          governance_domains?: Json
+          id?: string
+          judicial_review_triggers?: Json | null
+          jurisdiction_map?: Json | null
+          legitimacy_crisis_detection?: Json | null
+          meta_meta_governance_limit?: number | null
+          ombudsman_ai_config?: Json | null
+          power_concentration_detection?: Json | null
+          precedent_database?: Json | null
+          proportionality_test?: Json | null
+          public_interest_litigation?: Json | null
+          recursion_depth_current?: number | null
+          resolution_history?: Json | null
+          separation_of_powers_enforcement?: Json | null
+          stare_decisis_rules?: Json | null
+          status?: string | null
+          subsidiarity_principle?: Json | null
+          sunset_clause_enforcement?: Json | null
+          supremacy_hierarchy?: Json | null
+          transparency_requirements?: Json | null
+          updated_at?: string
+          whistleblower_protection?: Json | null
+        }
+        Update: {
+          accountability_chain?: Json | null
+          active_conflicts?: Json | null
+          amicus_curiae_protocol?: Json | null
+          arbitration_name?: string
+          arbitration_type?: string
+          certiorari_criteria?: Json | null
+          checks_and_balances_matrix?: Json | null
+          concurring_opinion_archive?: Json | null
+          conflict_detection_rules?: Json | null
+          constitutional_amendment_process?: Json | null
+          constitutional_court_config?: Json | null
+          created_at?: string
+          democratic_backsliding_indicators?: Json | null
+          dissenting_opinion_archive?: Json | null
+          emergency_powers_framework?: Json | null
+          goedel_incompleteness_acknowledgment?: string | null
+          governance_domains?: Json
+          id?: string
+          judicial_review_triggers?: Json | null
+          jurisdiction_map?: Json | null
+          legitimacy_crisis_detection?: Json | null
+          meta_meta_governance_limit?: number | null
+          ombudsman_ai_config?: Json | null
+          power_concentration_detection?: Json | null
+          precedent_database?: Json | null
+          proportionality_test?: Json | null
+          public_interest_litigation?: Json | null
+          recursion_depth_current?: number | null
+          resolution_history?: Json | null
+          separation_of_powers_enforcement?: Json | null
+          stare_decisis_rules?: Json | null
+          status?: string | null
+          subsidiarity_principle?: Json | null
+          sunset_clause_enforcement?: Json | null
+          supremacy_hierarchy?: Json | null
+          transparency_requirements?: Json | null
+          updated_at?: string
+          whistleblower_protection?: Json | null
         }
         Relationships: []
       }
