@@ -2285,34 +2285,43 @@ export type Database = {
           confidence: number | null
           created_at: string | null
           decision_hash: string | null
+          decision_lineage: Json | null
           decision_type: string | null
           execution_recommendation: Json | null
           id: string
+          model_version: string | null
           required_human_approval: boolean | null
           required_regulatory_notification: boolean | null
           risk_score: number | null
+          rollback_proof: Json | null
         }
         Insert: {
           confidence?: number | null
           created_at?: string | null
           decision_hash?: string | null
+          decision_lineage?: Json | null
           decision_type?: string | null
           execution_recommendation?: Json | null
           id?: string
+          model_version?: string | null
           required_human_approval?: boolean | null
           required_regulatory_notification?: boolean | null
           risk_score?: number | null
+          rollback_proof?: Json | null
         }
         Update: {
           confidence?: number | null
           created_at?: string | null
           decision_hash?: string | null
+          decision_lineage?: Json | null
           decision_type?: string | null
           execution_recommendation?: Json | null
           id?: string
+          model_version?: string | null
           required_human_approval?: boolean | null
           required_regulatory_notification?: boolean | null
           risk_score?: number | null
+          rollback_proof?: Json | null
         }
         Relationships: []
       }
@@ -2646,6 +2655,36 @@ export type Database = {
           rule_name?: string
           rule_type?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      contagion_early_warning_network: {
+        Row: {
+          alert_level: string | null
+          contagion_probability: number | null
+          created_at: string | null
+          id: string
+          propagation_velocity: number | null
+          source_entity: string
+          stress_signal_vector: Json | null
+        }
+        Insert: {
+          alert_level?: string | null
+          contagion_probability?: number | null
+          created_at?: string | null
+          id?: string
+          propagation_velocity?: number | null
+          source_entity: string
+          stress_signal_vector?: Json | null
+        }
+        Update: {
+          alert_level?: string | null
+          contagion_probability?: number | null
+          created_at?: string | null
+          id?: string
+          propagation_velocity?: number | null
+          source_entity?: string
+          stress_signal_vector?: Json | null
         }
         Relationships: []
       }
@@ -3953,6 +3992,39 @@ export type Database = {
           status?: string
           target_user_id?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      economic_shock_simulations: {
+        Row: {
+          affected_entities: Json | null
+          created_at: string | null
+          id: string
+          impact_assessment: Json | null
+          recovery_timeline: Json | null
+          scenario_params: Json
+          shock_type: string
+          simulation_confidence: number | null
+        }
+        Insert: {
+          affected_entities?: Json | null
+          created_at?: string | null
+          id?: string
+          impact_assessment?: Json | null
+          recovery_timeline?: Json | null
+          scenario_params?: Json
+          shock_type: string
+          simulation_confidence?: number | null
+        }
+        Update: {
+          affected_entities?: Json | null
+          created_at?: string | null
+          id?: string
+          impact_assessment?: Json | null
+          recovery_timeline?: Json | null
+          scenario_params?: Json
+          shock_type?: string
+          simulation_confidence?: number | null
         }
         Relationships: []
       }
@@ -8233,28 +8305,37 @@ export type Database = {
       }
       partner_revenue_risk_forecast: {
         Row: {
+          cashflow_volatility: number | null
           created_at: string | null
           failure_probability: number | null
           id: string
+          macro_shock_sensitivity: number | null
           partner_id: string | null
+          payment_delay_distribution: Json | null
           projected_revenue: number | null
           projection_period: string | null
           scenario_model: string | null
         }
         Insert: {
+          cashflow_volatility?: number | null
           created_at?: string | null
           failure_probability?: number | null
           id?: string
+          macro_shock_sensitivity?: number | null
           partner_id?: string | null
+          payment_delay_distribution?: Json | null
           projected_revenue?: number | null
           projection_period?: string | null
           scenario_model?: string | null
         }
         Update: {
+          cashflow_volatility?: number | null
           created_at?: string | null
           failure_probability?: number | null
           id?: string
+          macro_shock_sensitivity?: number | null
           partner_id?: string | null
+          payment_delay_distribution?: Json | null
           projected_revenue?: number | null
           projection_period?: string | null
           scenario_model?: string | null
@@ -10070,6 +10151,75 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      regulatory_ai_memory_ledger: {
+        Row: {
+          ai_strategy: Json | null
+          audit_hash: string | null
+          created_at: string | null
+          decision_context: Json | null
+          id: string
+          legal_constraints: Json | null
+          outcome_effectiveness: number | null
+          regulatory_entity: string | null
+        }
+        Insert: {
+          ai_strategy?: Json | null
+          audit_hash?: string | null
+          created_at?: string | null
+          decision_context?: Json | null
+          id?: string
+          legal_constraints?: Json | null
+          outcome_effectiveness?: number | null
+          regulatory_entity?: string | null
+        }
+        Update: {
+          ai_strategy?: Json | null
+          audit_hash?: string | null
+          created_at?: string | null
+          decision_context?: Json | null
+          id?: string
+          legal_constraints?: Json | null
+          outcome_effectiveness?: number | null
+          regulatory_entity?: string | null
+        }
+        Relationships: []
+      }
+      regulatory_audit_proof_chain: {
+        Row: {
+          created_at: string | null
+          entity_id: string | null
+          entity_type: string
+          id: string
+          merkle_root: string | null
+          previous_merkle_root: string | null
+          proof_payload: Json | null
+          signature_hash: string | null
+          signed_by: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          entity_id?: string | null
+          entity_type: string
+          id?: string
+          merkle_root?: string | null
+          previous_merkle_root?: string | null
+          proof_payload?: Json | null
+          signature_hash?: string | null
+          signed_by?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          entity_id?: string | null
+          entity_type?: string
+          id?: string
+          merkle_root?: string | null
+          previous_merkle_root?: string | null
+          proof_payload?: Json | null
+          signature_hash?: string | null
+          signed_by?: string | null
+        }
+        Relationships: []
       }
       regulatory_intelligence_log: {
         Row: {
