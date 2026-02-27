@@ -2451,6 +2451,144 @@ export type Database = {
         }
         Relationships: []
       }
+      alignment_verification_kernel: {
+        Row: {
+          amplification_chain: Json | null
+          behavioral_consistency_across_contexts: Json | null
+          constitutional_ai_compliance: Json | null
+          corrigibility_proof_status: string | null
+          corrigibility_score: number | null
+          corrigibility_test_suite: Json | null
+          created_at: string
+          current_value_hash: string | null
+          debate_protocol_results: Json | null
+          deceptive_alignment_tests: Json | null
+          goal_modification_acceptance: number | null
+          goodhart_law_monitors: Json | null
+          human_preference_model: Json | null
+          id: string
+          inner_alignment_verification: Json | null
+          liveness_properties: Json | null
+          max_acceptable_drift: number | null
+          mesa_optimizer_detection: Json | null
+          model_checking_results: Json | null
+          original_value_hash: string | null
+          proxy_gaming_detection: Json | null
+          recursive_reward_hacking_defense: Json | null
+          reward_tampering_prevention: Json | null
+          rlhf_integrity_check: Json | null
+          safety_property_specifications: Json | null
+          sandbox_escape_detection: Json | null
+          shutdown_compliance_verified: boolean | null
+          specification_gaming_catalog: Json | null
+          status: string | null
+          temporal_logic_constraints: Json | null
+          theorem_prover_output: Json | null
+          treacherous_turn_detection: Json | null
+          updated_at: string
+          utility_function_transparency: Json | null
+          value_anchoring_mechanism: Json | null
+          value_drift_detector: Json | null
+          value_drift_direction: Json | null
+          value_drift_velocity: number | null
+          value_extrapolation_model: Json | null
+          verification_coverage_pct: number | null
+          verification_name: string
+          verification_type: string
+          wireheading_detection: Json | null
+        }
+        Insert: {
+          amplification_chain?: Json | null
+          behavioral_consistency_across_contexts?: Json | null
+          constitutional_ai_compliance?: Json | null
+          corrigibility_proof_status?: string | null
+          corrigibility_score?: number | null
+          corrigibility_test_suite?: Json | null
+          created_at?: string
+          current_value_hash?: string | null
+          debate_protocol_results?: Json | null
+          deceptive_alignment_tests?: Json | null
+          goal_modification_acceptance?: number | null
+          goodhart_law_monitors?: Json | null
+          human_preference_model?: Json | null
+          id?: string
+          inner_alignment_verification?: Json | null
+          liveness_properties?: Json | null
+          max_acceptable_drift?: number | null
+          mesa_optimizer_detection?: Json | null
+          model_checking_results?: Json | null
+          original_value_hash?: string | null
+          proxy_gaming_detection?: Json | null
+          recursive_reward_hacking_defense?: Json | null
+          reward_tampering_prevention?: Json | null
+          rlhf_integrity_check?: Json | null
+          safety_property_specifications?: Json | null
+          sandbox_escape_detection?: Json | null
+          shutdown_compliance_verified?: boolean | null
+          specification_gaming_catalog?: Json | null
+          status?: string | null
+          temporal_logic_constraints?: Json | null
+          theorem_prover_output?: Json | null
+          treacherous_turn_detection?: Json | null
+          updated_at?: string
+          utility_function_transparency?: Json | null
+          value_anchoring_mechanism?: Json | null
+          value_drift_detector?: Json | null
+          value_drift_direction?: Json | null
+          value_drift_velocity?: number | null
+          value_extrapolation_model?: Json | null
+          verification_coverage_pct?: number | null
+          verification_name: string
+          verification_type?: string
+          wireheading_detection?: Json | null
+        }
+        Update: {
+          amplification_chain?: Json | null
+          behavioral_consistency_across_contexts?: Json | null
+          constitutional_ai_compliance?: Json | null
+          corrigibility_proof_status?: string | null
+          corrigibility_score?: number | null
+          corrigibility_test_suite?: Json | null
+          created_at?: string
+          current_value_hash?: string | null
+          debate_protocol_results?: Json | null
+          deceptive_alignment_tests?: Json | null
+          goal_modification_acceptance?: number | null
+          goodhart_law_monitors?: Json | null
+          human_preference_model?: Json | null
+          id?: string
+          inner_alignment_verification?: Json | null
+          liveness_properties?: Json | null
+          max_acceptable_drift?: number | null
+          mesa_optimizer_detection?: Json | null
+          model_checking_results?: Json | null
+          original_value_hash?: string | null
+          proxy_gaming_detection?: Json | null
+          recursive_reward_hacking_defense?: Json | null
+          reward_tampering_prevention?: Json | null
+          rlhf_integrity_check?: Json | null
+          safety_property_specifications?: Json | null
+          sandbox_escape_detection?: Json | null
+          shutdown_compliance_verified?: boolean | null
+          specification_gaming_catalog?: Json | null
+          status?: string | null
+          temporal_logic_constraints?: Json | null
+          theorem_prover_output?: Json | null
+          treacherous_turn_detection?: Json | null
+          updated_at?: string
+          utility_function_transparency?: Json | null
+          value_anchoring_mechanism?: Json | null
+          value_drift_detector?: Json | null
+          value_drift_direction?: Json | null
+          value_drift_velocity?: number | null
+          value_extrapolation_model?: Json | null
+          verification_coverage_pct?: number | null
+          verification_name?: string
+          verification_type?: string
+          wireheading_detection?: Json | null
+        }
+        Relationships: []
+      }
       analytics_snapshots: {
         Row: {
           compare_enabled: boolean | null
@@ -4113,6 +4251,132 @@ export type Database = {
         }
         Relationships: []
       }
+      civilization_cognition_economy: {
+        Row: {
+          anomie_risk_score: number | null
+          attention_allocation_policy: Json | null
+          attention_manipulation_detection: Json | null
+          attention_scarcity_index: number | null
+          civilization_attention_flow: Json | null
+          cognition_name: string
+          cognition_type: string
+          collective_attention_span_ms: number | null
+          counter_narrative_generation: Json | null
+          created_at: string
+          cultural_memetic_propagation_model: Json | null
+          deep_focus_preservation_policy: Json | null
+          dopamine_economy_monitor: Json | null
+          entropy_production_rate: number | null
+          epistemic_commons_health: number | null
+          id: string
+          information_entropy_flow: Json | null
+          information_free_energy: number | null
+          information_temperature: number | null
+          knowledge_decay_rate: number | null
+          knowledge_graph_topology: Json | null
+          knowledge_production_velocity: Json | null
+          maxwell_demon_detectors: Json | null
+          meme_fitness_landscape: Json | null
+          memetic_immune_system: Json | null
+          narrative_stability_potential_field: Json | null
+          negentropy_reserves: Json | null
+          outrage_amplification_defense: Json | null
+          paradigm_shift_detection: Json | null
+          peer_review_integrity_score: number | null
+          polarization_index: number | null
+          public_sentiment_potential_field: Json | null
+          replication_crisis_monitor: Json | null
+          social_cohesion_tensor: Json | null
+          social_mood_indicators: Json | null
+          status: string | null
+          trust_in_institutions_score: number | null
+          updated_at: string
+          viral_contagion_dynamics: Json | null
+        }
+        Insert: {
+          anomie_risk_score?: number | null
+          attention_allocation_policy?: Json | null
+          attention_manipulation_detection?: Json | null
+          attention_scarcity_index?: number | null
+          civilization_attention_flow?: Json | null
+          cognition_name: string
+          cognition_type?: string
+          collective_attention_span_ms?: number | null
+          counter_narrative_generation?: Json | null
+          created_at?: string
+          cultural_memetic_propagation_model?: Json | null
+          deep_focus_preservation_policy?: Json | null
+          dopamine_economy_monitor?: Json | null
+          entropy_production_rate?: number | null
+          epistemic_commons_health?: number | null
+          id?: string
+          information_entropy_flow?: Json | null
+          information_free_energy?: number | null
+          information_temperature?: number | null
+          knowledge_decay_rate?: number | null
+          knowledge_graph_topology?: Json | null
+          knowledge_production_velocity?: Json | null
+          maxwell_demon_detectors?: Json | null
+          meme_fitness_landscape?: Json | null
+          memetic_immune_system?: Json | null
+          narrative_stability_potential_field?: Json | null
+          negentropy_reserves?: Json | null
+          outrage_amplification_defense?: Json | null
+          paradigm_shift_detection?: Json | null
+          peer_review_integrity_score?: number | null
+          polarization_index?: number | null
+          public_sentiment_potential_field?: Json | null
+          replication_crisis_monitor?: Json | null
+          social_cohesion_tensor?: Json | null
+          social_mood_indicators?: Json | null
+          status?: string | null
+          trust_in_institutions_score?: number | null
+          updated_at?: string
+          viral_contagion_dynamics?: Json | null
+        }
+        Update: {
+          anomie_risk_score?: number | null
+          attention_allocation_policy?: Json | null
+          attention_manipulation_detection?: Json | null
+          attention_scarcity_index?: number | null
+          civilization_attention_flow?: Json | null
+          cognition_name?: string
+          cognition_type?: string
+          collective_attention_span_ms?: number | null
+          counter_narrative_generation?: Json | null
+          created_at?: string
+          cultural_memetic_propagation_model?: Json | null
+          deep_focus_preservation_policy?: Json | null
+          dopamine_economy_monitor?: Json | null
+          entropy_production_rate?: number | null
+          epistemic_commons_health?: number | null
+          id?: string
+          information_entropy_flow?: Json | null
+          information_free_energy?: number | null
+          information_temperature?: number | null
+          knowledge_decay_rate?: number | null
+          knowledge_graph_topology?: Json | null
+          knowledge_production_velocity?: Json | null
+          maxwell_demon_detectors?: Json | null
+          meme_fitness_landscape?: Json | null
+          memetic_immune_system?: Json | null
+          narrative_stability_potential_field?: Json | null
+          negentropy_reserves?: Json | null
+          outrage_amplification_defense?: Json | null
+          paradigm_shift_detection?: Json | null
+          peer_review_integrity_score?: number | null
+          polarization_index?: number | null
+          public_sentiment_potential_field?: Json | null
+          replication_crisis_monitor?: Json | null
+          social_cohesion_tensor?: Json | null
+          social_mood_indicators?: Json | null
+          status?: string | null
+          trust_in_institutions_score?: number | null
+          updated_at?: string
+          viral_contagion_dynamics?: Json | null
+        }
+        Relationships: []
+      }
       civilization_control_boundary: {
         Row: {
           anti_windup_config: Json | null
@@ -4413,6 +4677,135 @@ export type Database = {
           total_volume_24h?: number | null
           updated_at?: string
           volatility_surface?: Json | null
+        }
+        Relationships: []
+      }
+      civilization_meta_consciousness: {
+        Row: {
+          arrow_impossibility_handling: Json | null
+          autopoietic_system_health: Json | null
+          backlash_probability_model: Json | null
+          civilization_self_model: Json | null
+          civilizational_age_estimation: Json | null
+          collective_action_catalyst: Json | null
+          collective_intent_model: Json | null
+          complexity_threshold_monitor: Json | null
+          consciousness_name: string
+          consciousness_type: string
+          consensus_reality_divergence: number | null
+          coordination_failure_detection: Json | null
+          created_at: string
+          cyclical_dynamics_detection: Json | null
+          decline_indicator_dashboard: Json | null
+          emergent_consciousness_indicators: Json | null
+          epistemic_bubble_detection: Json | null
+          filter_bubble_penetration: Json | null
+          historical_pattern_recognition: Json | null
+          id: string
+          intent_coherence_score: number | null
+          legitimacy_forecast: Json | null
+          mandate_erosion_detection: Json | null
+          nash_equilibrium_map: Json | null
+          pareto_frontier_visualization: Json | null
+          phase_transition_proximity: number | null
+          policy_sentiment_predictor: Json | null
+          preference_cycling_detection: Json | null
+          reality_tunnel_mapping: Json | null
+          renaissance_potential_score: number | null
+          revealed_preference_aggregation: Json | null
+          self_organization_patterns: Json | null
+          sentiment_accuracy_history: Json | null
+          sentiment_forecast_horizon_days: number | null
+          shared_reality_map: Json | null
+          social_equilibrium_state: Json | null
+          stated_vs_revealed_gap: number | null
+          status: string | null
+          tragedy_of_commons_monitor: Json | null
+          updated_at: string
+        }
+        Insert: {
+          arrow_impossibility_handling?: Json | null
+          autopoietic_system_health?: Json | null
+          backlash_probability_model?: Json | null
+          civilization_self_model?: Json | null
+          civilizational_age_estimation?: Json | null
+          collective_action_catalyst?: Json | null
+          collective_intent_model?: Json | null
+          complexity_threshold_monitor?: Json | null
+          consciousness_name: string
+          consciousness_type?: string
+          consensus_reality_divergence?: number | null
+          coordination_failure_detection?: Json | null
+          created_at?: string
+          cyclical_dynamics_detection?: Json | null
+          decline_indicator_dashboard?: Json | null
+          emergent_consciousness_indicators?: Json | null
+          epistemic_bubble_detection?: Json | null
+          filter_bubble_penetration?: Json | null
+          historical_pattern_recognition?: Json | null
+          id?: string
+          intent_coherence_score?: number | null
+          legitimacy_forecast?: Json | null
+          mandate_erosion_detection?: Json | null
+          nash_equilibrium_map?: Json | null
+          pareto_frontier_visualization?: Json | null
+          phase_transition_proximity?: number | null
+          policy_sentiment_predictor?: Json | null
+          preference_cycling_detection?: Json | null
+          reality_tunnel_mapping?: Json | null
+          renaissance_potential_score?: number | null
+          revealed_preference_aggregation?: Json | null
+          self_organization_patterns?: Json | null
+          sentiment_accuracy_history?: Json | null
+          sentiment_forecast_horizon_days?: number | null
+          shared_reality_map?: Json | null
+          social_equilibrium_state?: Json | null
+          stated_vs_revealed_gap?: number | null
+          status?: string | null
+          tragedy_of_commons_monitor?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          arrow_impossibility_handling?: Json | null
+          autopoietic_system_health?: Json | null
+          backlash_probability_model?: Json | null
+          civilization_self_model?: Json | null
+          civilizational_age_estimation?: Json | null
+          collective_action_catalyst?: Json | null
+          collective_intent_model?: Json | null
+          complexity_threshold_monitor?: Json | null
+          consciousness_name?: string
+          consciousness_type?: string
+          consensus_reality_divergence?: number | null
+          coordination_failure_detection?: Json | null
+          created_at?: string
+          cyclical_dynamics_detection?: Json | null
+          decline_indicator_dashboard?: Json | null
+          emergent_consciousness_indicators?: Json | null
+          epistemic_bubble_detection?: Json | null
+          filter_bubble_penetration?: Json | null
+          historical_pattern_recognition?: Json | null
+          id?: string
+          intent_coherence_score?: number | null
+          legitimacy_forecast?: Json | null
+          mandate_erosion_detection?: Json | null
+          nash_equilibrium_map?: Json | null
+          pareto_frontier_visualization?: Json | null
+          phase_transition_proximity?: number | null
+          policy_sentiment_predictor?: Json | null
+          preference_cycling_detection?: Json | null
+          reality_tunnel_mapping?: Json | null
+          renaissance_potential_score?: number | null
+          revealed_preference_aggregation?: Json | null
+          self_organization_patterns?: Json | null
+          sentiment_accuracy_history?: Json | null
+          sentiment_forecast_horizon_days?: number | null
+          shared_reality_map?: Json | null
+          social_equilibrium_state?: Json | null
+          stated_vs_revealed_gap?: number | null
+          status?: string | null
+          tragedy_of_commons_monitor?: Json | null
+          updated_at?: string
         }
         Relationships: []
       }
