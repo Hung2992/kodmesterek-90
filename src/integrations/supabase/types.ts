@@ -2827,6 +2827,62 @@ export type Database = {
           },
         ]
       }
+      emergency_halt_events: {
+        Row: {
+          affected_regions: string[] | null
+          created_at: string
+          governance_proposal_id: string | null
+          halt_hash: string | null
+          halt_type: string
+          id: string
+          initiated_by: string
+          is_active: boolean
+          lift_reason: string | null
+          lifted_at: string | null
+          lifted_by: string | null
+          metadata: Json | null
+          reason: string
+        }
+        Insert: {
+          affected_regions?: string[] | null
+          created_at?: string
+          governance_proposal_id?: string | null
+          halt_hash?: string | null
+          halt_type: string
+          id?: string
+          initiated_by: string
+          is_active?: boolean
+          lift_reason?: string | null
+          lifted_at?: string | null
+          lifted_by?: string | null
+          metadata?: Json | null
+          reason: string
+        }
+        Update: {
+          affected_regions?: string[] | null
+          created_at?: string
+          governance_proposal_id?: string | null
+          halt_hash?: string | null
+          halt_type?: string
+          id?: string
+          initiated_by?: string
+          is_active?: boolean
+          lift_reason?: string | null
+          lifted_at?: string | null
+          lifted_by?: string | null
+          metadata?: Json | null
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "emergency_halt_events_governance_proposal_id_fkey"
+            columns: ["governance_proposal_id"]
+            isOneToOne: false
+            referencedRelation: "governance_proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       epoch_finality_proofs: {
         Row: {
           epoch_id: string
@@ -3418,49 +3474,82 @@ export type Database = {
       }
       governance_proposals: {
         Row: {
+          approval_threshold: number
           created_at: string
           creator_id: string
           description: string | null
           ends_at: string
+          executed_at: string | null
+          executed_by: string | null
+          execution_result: Json | null
           id: string
           min_stake: number
+          proposal_hash: string | null
           proposal_type: string
+          quorum_threshold: number
           starts_at: string
           status: string
           title: string
           total_staked: number
+          total_vote_weight: number
+          total_votes_against: number
+          total_votes_for: number
           votes_against: number
           votes_for: number
+          voting_ends_at: string | null
+          voting_starts_at: string | null
         }
         Insert: {
+          approval_threshold?: number
           created_at?: string
           creator_id: string
           description?: string | null
           ends_at: string
+          executed_at?: string | null
+          executed_by?: string | null
+          execution_result?: Json | null
           id?: string
           min_stake?: number
+          proposal_hash?: string | null
           proposal_type?: string
+          quorum_threshold?: number
           starts_at?: string
           status?: string
           title: string
           total_staked?: number
+          total_vote_weight?: number
+          total_votes_against?: number
+          total_votes_for?: number
           votes_against?: number
           votes_for?: number
+          voting_ends_at?: string | null
+          voting_starts_at?: string | null
         }
         Update: {
+          approval_threshold?: number
           created_at?: string
           creator_id?: string
           description?: string | null
           ends_at?: string
+          executed_at?: string | null
+          executed_by?: string | null
+          execution_result?: Json | null
           id?: string
           min_stake?: number
+          proposal_hash?: string | null
           proposal_type?: string
+          quorum_threshold?: number
           starts_at?: string
           status?: string
           title?: string
           total_staked?: number
+          total_vote_weight?: number
+          total_votes_against?: number
+          total_votes_for?: number
           votes_against?: number
           votes_for?: number
+          voting_ends_at?: string | null
+          voting_starts_at?: string | null
         }
         Relationships: []
       }
@@ -9917,6 +10006,15 @@ export type Database = {
           min_applied: boolean
         }[]
       }
+      cast_governance_vote: {
+        Args: {
+          p_direction: string
+          p_proposal_id: string
+          p_reason?: string
+          p_voter_id: string
+        }
+        Returns: Json
+      }
       change_subscription_plan: {
         Args: {
           p_billing_cycle?: string
@@ -10055,6 +10153,18 @@ export type Database = {
       evaluate_policy: {
         Args: { _action: string; _resource: string; _user_id: string }
         Returns: boolean
+      }
+      execute_reserve_movement: {
+        Args: {
+          p_account_type: string
+          p_amount: number
+          p_currency: string
+          p_initiated_by?: string
+          p_movement_type: string
+          p_reference_id?: string
+          p_reference_type?: string
+        }
+        Returns: Json
       }
       fail_withdrawal: {
         Args: { p_reason?: string; p_withdrawal_id: string }
@@ -10338,6 +10448,15 @@ export type Database = {
           p_withdrawal_id: string
         }
         Returns: string
+      }
+      initiate_emergency_halt: {
+        Args: {
+          p_affected_regions?: string[]
+          p_halt_type: string
+          p_initiated_by: string
+          p_reason: string
+        }
+        Returns: Json
       }
       is_org_admin: {
         Args: { p_org_id: string; p_user_id: string }
