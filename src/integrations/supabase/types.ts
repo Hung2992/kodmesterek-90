@@ -1748,9 +1748,12 @@ export type Database = {
           approved_at: string | null
           approved_by: string | null
           brand_text: string
+          co_use_legal_workflow_status: string | null
           created_at: string | null
           expires_at: string | null
+          financial_claim_compliant: boolean | null
           id: string
+          marketing_claim_validated: boolean | null
           requires_legal_approval: boolean | null
         }
         Insert: {
@@ -1759,9 +1762,12 @@ export type Database = {
           approved_at?: string | null
           approved_by?: string | null
           brand_text: string
+          co_use_legal_workflow_status?: string | null
           created_at?: string | null
           expires_at?: string | null
+          financial_claim_compliant?: boolean | null
           id?: string
+          marketing_claim_validated?: boolean | null
           requires_legal_approval?: boolean | null
         }
         Update: {
@@ -1770,9 +1776,12 @@ export type Database = {
           approved_at?: string | null
           approved_by?: string | null
           brand_text?: string
+          co_use_legal_workflow_status?: string | null
           created_at?: string | null
           expires_at?: string | null
+          financial_claim_compliant?: boolean | null
           id?: string
+          marketing_claim_validated?: boolean | null
           requires_legal_approval?: boolean | null
         }
         Relationships: []
@@ -2322,6 +2331,45 @@ export type Database = {
           status?: string
           storage_path?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      compliance_decision_explainability: {
+        Row: {
+          audit_evidence_hash: string | null
+          created_at: string | null
+          decision_id: string | null
+          decision_type: string | null
+          explanation_graph_hash: string | null
+          human_validator_id: string | null
+          id: string
+          model_id: string | null
+          regulatory_reference: string | null
+          validation_status: string | null
+        }
+        Insert: {
+          audit_evidence_hash?: string | null
+          created_at?: string | null
+          decision_id?: string | null
+          decision_type?: string | null
+          explanation_graph_hash?: string | null
+          human_validator_id?: string | null
+          id?: string
+          model_id?: string | null
+          regulatory_reference?: string | null
+          validation_status?: string | null
+        }
+        Update: {
+          audit_evidence_hash?: string | null
+          created_at?: string | null
+          decision_id?: string | null
+          decision_type?: string | null
+          explanation_graph_hash?: string | null
+          human_validator_id?: string | null
+          id?: string
+          model_id?: string | null
+          regulatory_reference?: string | null
+          validation_status?: string | null
         }
         Relationships: []
       }
@@ -6472,6 +6520,36 @@ export type Database = {
         }
         Relationships: []
       }
+      legal_contingency_execution_rules: {
+        Row: {
+          automatic_action: string
+          contingency_priority: number | null
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          legal_approval_required: boolean | null
+          trigger_event: string
+        }
+        Insert: {
+          automatic_action: string
+          contingency_priority?: number | null
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          legal_approval_required?: boolean | null
+          trigger_event: string
+        }
+        Update: {
+          automatic_action?: string
+          contingency_priority?: number | null
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          legal_approval_required?: boolean | null
+          trigger_event?: string
+        }
+        Relationships: []
+      }
       legal_contract_registry: {
         Row: {
           auto_renewal: boolean | null
@@ -6642,6 +6720,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      legal_document_chain: {
+        Row: {
+          created_at: string | null
+          current_hash: string
+          document_id: string | null
+          id: string
+          previous_hash: string | null
+          signature_algorithm: string | null
+          signed_by: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          current_hash: string
+          document_id?: string | null
+          id?: string
+          previous_hash?: string | null
+          signature_algorithm?: string | null
+          signed_by?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          current_hash?: string
+          document_id?: string | null
+          id?: string
+          previous_hash?: string | null
+          signature_algorithm?: string | null
+          signed_by?: string | null
+        }
+        Relationships: []
       }
       legal_evidence_chain: {
         Row: {
@@ -7686,36 +7794,89 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_compliance_exposure: {
+        Row: {
+          adaptive_limit_config: Json | null
+          breach_action: string | null
+          created_at: string | null
+          current_usage: Json | null
+          id: string
+          max_api_requests: number | null
+          max_transaction_volume: number | null
+          partner_id: string | null
+        }
+        Insert: {
+          adaptive_limit_config?: Json | null
+          breach_action?: string | null
+          created_at?: string | null
+          current_usage?: Json | null
+          id?: string
+          max_api_requests?: number | null
+          max_transaction_volume?: number | null
+          partner_id?: string | null
+        }
+        Update: {
+          adaptive_limit_config?: Json | null
+          breach_action?: string | null
+          created_at?: string | null
+          current_usage?: Json | null
+          id?: string
+          max_api_requests?: number | null
+          max_transaction_volume?: number | null
+          partner_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_compliance_exposure_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       partner_compliance_scorecard: {
         Row: {
           assessed_at: string | null
           created_at: string | null
+          financial_weight: number | null
           id: string
           legal_score: number | null
           operational_score: number | null
+          operational_weight: number | null
           overall_readiness_score: number | null
           partner_id: string | null
           regulatory_score: number | null
+          regulatory_weight: number | null
+          reputation_weight: number | null
         }
         Insert: {
           assessed_at?: string | null
           created_at?: string | null
+          financial_weight?: number | null
           id?: string
           legal_score?: number | null
           operational_score?: number | null
+          operational_weight?: number | null
           overall_readiness_score?: number | null
           partner_id?: string | null
           regulatory_score?: number | null
+          regulatory_weight?: number | null
+          reputation_weight?: number | null
         }
         Update: {
           assessed_at?: string | null
           created_at?: string | null
+          financial_weight?: number | null
           id?: string
           legal_score?: number | null
           operational_score?: number | null
+          operational_weight?: number | null
           overall_readiness_score?: number | null
           partner_id?: string | null
           regulatory_score?: number | null
+          regulatory_weight?: number | null
+          reputation_weight?: number | null
         }
         Relationships: [
           {
@@ -7767,6 +7928,44 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "partner_exposure_limits_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_financial_health_monitor: {
+        Row: {
+          alert_level: string | null
+          cashflow_risk_score: number | null
+          default_probability: number | null
+          exposure_trend: Json | null
+          id: string
+          last_checked_at: string | null
+          partner_id: string | null
+        }
+        Insert: {
+          alert_level?: string | null
+          cashflow_risk_score?: number | null
+          default_probability?: number | null
+          exposure_trend?: Json | null
+          id?: string
+          last_checked_at?: string | null
+          partner_id?: string | null
+        }
+        Update: {
+          alert_level?: string | null
+          cashflow_risk_score?: number | null
+          default_probability?: number | null
+          exposure_trend?: Json | null
+          id?: string
+          last_checked_at?: string | null
+          partner_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_financial_health_monitor_partner_id_fkey"
             columns: ["partner_id"]
             isOneToOne: false
             referencedRelation: "strategic_partners"
@@ -9743,6 +9942,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      regulatory_intelligence_log: {
+        Row: {
+          compliance_risk_flag: boolean | null
+          created_at: string | null
+          id: string
+          interaction_type: string | null
+          message_hash: string | null
+          regulator: string | null
+          response_hash: string | null
+          sentiment_score: number | null
+        }
+        Insert: {
+          compliance_risk_flag?: boolean | null
+          created_at?: string | null
+          id?: string
+          interaction_type?: string | null
+          message_hash?: string | null
+          regulator?: string | null
+          response_hash?: string | null
+          sentiment_score?: number | null
+        }
+        Update: {
+          compliance_risk_flag?: boolean | null
+          created_at?: string | null
+          id?: string
+          interaction_type?: string | null
+          message_hash?: string | null
+          regulator?: string | null
+          response_hash?: string | null
+          sentiment_score?: number | null
+        }
+        Relationships: []
       }
       regulatory_notifications: {
         Row: {
