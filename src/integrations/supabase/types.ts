@@ -2598,6 +2598,102 @@ export type Database = {
         }
         Relationships: []
       }
+      autonomous_institutional_economy: {
+        Row: {
+          accountability_framework: Json | null
+          agent_workforce: Json | null
+          autonomy_level: string | null
+          budget_authority: Json | null
+          constitutional_limits: Json | null
+          created_at: string
+          credibility_index: number | null
+          decision_algorithm: string | null
+          democratic_oversight: Json | null
+          emergency_powers: Json | null
+          expenditure_rules: Json | null
+          id: string
+          institution_name: string
+          institution_type: string | null
+          interinstitutional_contracts: Json | null
+          last_policy_action_at: string | null
+          mandate: Json | null
+          performance_kpis: Json | null
+          policy_instruments: Json | null
+          public_trust_score: number | null
+          reserve_requirements: Json | null
+          revenue_streams: Json | null
+          solvency_ratio: number | null
+          status: string | null
+          sunset_clause: Json | null
+          total_assets_managed: number | null
+          total_liabilities: number | null
+          transparency_protocol: Json | null
+          updated_at: string
+        }
+        Insert: {
+          accountability_framework?: Json | null
+          agent_workforce?: Json | null
+          autonomy_level?: string | null
+          budget_authority?: Json | null
+          constitutional_limits?: Json | null
+          created_at?: string
+          credibility_index?: number | null
+          decision_algorithm?: string | null
+          democratic_oversight?: Json | null
+          emergency_powers?: Json | null
+          expenditure_rules?: Json | null
+          id?: string
+          institution_name: string
+          institution_type?: string | null
+          interinstitutional_contracts?: Json | null
+          last_policy_action_at?: string | null
+          mandate?: Json | null
+          performance_kpis?: Json | null
+          policy_instruments?: Json | null
+          public_trust_score?: number | null
+          reserve_requirements?: Json | null
+          revenue_streams?: Json | null
+          solvency_ratio?: number | null
+          status?: string | null
+          sunset_clause?: Json | null
+          total_assets_managed?: number | null
+          total_liabilities?: number | null
+          transparency_protocol?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          accountability_framework?: Json | null
+          agent_workforce?: Json | null
+          autonomy_level?: string | null
+          budget_authority?: Json | null
+          constitutional_limits?: Json | null
+          created_at?: string
+          credibility_index?: number | null
+          decision_algorithm?: string | null
+          democratic_oversight?: Json | null
+          emergency_powers?: Json | null
+          expenditure_rules?: Json | null
+          id?: string
+          institution_name?: string
+          institution_type?: string | null
+          interinstitutional_contracts?: Json | null
+          last_policy_action_at?: string | null
+          mandate?: Json | null
+          performance_kpis?: Json | null
+          policy_instruments?: Json | null
+          public_trust_score?: number | null
+          reserve_requirements?: Json | null
+          revenue_streams?: Json | null
+          solvency_ratio?: number | null
+          status?: string | null
+          sunset_clause?: Json | null
+          total_assets_managed?: number | null
+          total_liabilities?: number | null
+          transparency_protocol?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       badges: {
         Row: {
           category: string
@@ -3803,6 +3899,282 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      civilization_decision_dashboard: {
+        Row: {
+          access_control: Json | null
+          action_tracking: Json | null
+          alert_rules: Json | null
+          automated_reports: Json | null
+          briefing_templates: Json | null
+          causal_maps: Json | null
+          cognitive_load_optimization: Json | null
+          collaboration_spaces: Json | null
+          created_at: string
+          dashboard_name: string
+          dashboard_type: string | null
+          data_sources: Json | null
+          decision_log: Json | null
+          decision_trees: Json | null
+          drill_down_paths: Json | null
+          historical_trends: Json | null
+          id: string
+          information_hierarchy: Json | null
+          kpi_definitions: Json | null
+          last_viewed_at: string | null
+          outcome_attribution: Json | null
+          predictive_overlays: Json | null
+          real_time_feeds: Json | null
+          scenario_comparisons: Json | null
+          stakeholder_views: Json | null
+          status: string | null
+          updated_at: string
+          viewer_count: number | null
+          what_if_engine_config: Json | null
+        }
+        Insert: {
+          access_control?: Json | null
+          action_tracking?: Json | null
+          alert_rules?: Json | null
+          automated_reports?: Json | null
+          briefing_templates?: Json | null
+          causal_maps?: Json | null
+          cognitive_load_optimization?: Json | null
+          collaboration_spaces?: Json | null
+          created_at?: string
+          dashboard_name: string
+          dashboard_type?: string | null
+          data_sources?: Json | null
+          decision_log?: Json | null
+          decision_trees?: Json | null
+          drill_down_paths?: Json | null
+          historical_trends?: Json | null
+          id?: string
+          information_hierarchy?: Json | null
+          kpi_definitions?: Json | null
+          last_viewed_at?: string | null
+          outcome_attribution?: Json | null
+          predictive_overlays?: Json | null
+          real_time_feeds?: Json | null
+          scenario_comparisons?: Json | null
+          stakeholder_views?: Json | null
+          status?: string | null
+          updated_at?: string
+          viewer_count?: number | null
+          what_if_engine_config?: Json | null
+        }
+        Update: {
+          access_control?: Json | null
+          action_tracking?: Json | null
+          alert_rules?: Json | null
+          automated_reports?: Json | null
+          briefing_templates?: Json | null
+          causal_maps?: Json | null
+          cognitive_load_optimization?: Json | null
+          collaboration_spaces?: Json | null
+          created_at?: string
+          dashboard_name?: string
+          dashboard_type?: string | null
+          data_sources?: Json | null
+          decision_log?: Json | null
+          decision_trees?: Json | null
+          drill_down_paths?: Json | null
+          historical_trends?: Json | null
+          id?: string
+          information_hierarchy?: Json | null
+          kpi_definitions?: Json | null
+          last_viewed_at?: string | null
+          outcome_attribution?: Json | null
+          predictive_overlays?: Json | null
+          real_time_feeds?: Json | null
+          scenario_comparisons?: Json | null
+          stakeholder_views?: Json | null
+          status?: string | null
+          updated_at?: string
+          viewer_count?: number | null
+          what_if_engine_config?: Json | null
+        }
+        Relationships: []
+      }
+      civilization_market_layer: {
+        Row: {
+          asset_classes: Json | null
+          circuit_breaker_config: Json | null
+          clearing_protocol: string | null
+          created_at: string
+          cross_market_correlations: Json | null
+          id: string
+          implied_probability_distribution: Json | null
+          information_efficiency_score: number | null
+          liquidity_pools: Json | null
+          manipulation_detection: Json | null
+          market_maker_agents: string[] | null
+          market_microstructure: Json | null
+          market_name: string
+          market_type: string
+          order_book_depth: Json | null
+          price_discovery_mechanism: string | null
+          regulatory_oversight_config: Json | null
+          settlement_finality: string | null
+          status: string | null
+          systemic_risk_contribution: number | null
+          total_open_interest: number | null
+          total_volume_24h: number | null
+          updated_at: string
+          volatility_surface: Json | null
+        }
+        Insert: {
+          asset_classes?: Json | null
+          circuit_breaker_config?: Json | null
+          clearing_protocol?: string | null
+          created_at?: string
+          cross_market_correlations?: Json | null
+          id?: string
+          implied_probability_distribution?: Json | null
+          information_efficiency_score?: number | null
+          liquidity_pools?: Json | null
+          manipulation_detection?: Json | null
+          market_maker_agents?: string[] | null
+          market_microstructure?: Json | null
+          market_name: string
+          market_type?: string
+          order_book_depth?: Json | null
+          price_discovery_mechanism?: string | null
+          regulatory_oversight_config?: Json | null
+          settlement_finality?: string | null
+          status?: string | null
+          systemic_risk_contribution?: number | null
+          total_open_interest?: number | null
+          total_volume_24h?: number | null
+          updated_at?: string
+          volatility_surface?: Json | null
+        }
+        Update: {
+          asset_classes?: Json | null
+          circuit_breaker_config?: Json | null
+          clearing_protocol?: string | null
+          created_at?: string
+          cross_market_correlations?: Json | null
+          id?: string
+          implied_probability_distribution?: Json | null
+          information_efficiency_score?: number | null
+          liquidity_pools?: Json | null
+          manipulation_detection?: Json | null
+          market_maker_agents?: string[] | null
+          market_microstructure?: Json | null
+          market_name?: string
+          market_type?: string
+          order_book_depth?: Json | null
+          price_discovery_mechanism?: string | null
+          regulatory_oversight_config?: Json | null
+          settlement_finality?: string | null
+          status?: string | null
+          systemic_risk_contribution?: number | null
+          total_open_interest?: number | null
+          total_volume_24h?: number | null
+          updated_at?: string
+          volatility_surface?: Json | null
+        }
+        Relationships: []
+      }
+      civilization_mpc_controller: {
+        Row: {
+          adaptive_gain: Json | null
+          constraint_set: Json | null
+          control_domain: string
+          control_horizon_periods: number | null
+          control_inputs: Json | null
+          control_signal_history: Json | null
+          controllability_matrix: Json | null
+          controller_name: string
+          created_at: string
+          disturbance_model: Json | null
+          human_authority_boundary: Json | null
+          id: string
+          kalman_filter_config: Json | null
+          last_optimization_at: string | null
+          lyapunov_function: Json | null
+          model_uncertainty: Json | null
+          objective_function: Json | null
+          observability_matrix: Json | null
+          optimal_trajectory: Json | null
+          prediction_horizon_periods: number | null
+          robustness_margin: number | null
+          solver_time_ms: number | null
+          stability_guarantee: Json | null
+          state_estimation: Json | null
+          state_variables: Json | null
+          status: string | null
+          system_dynamics_model: Json | null
+          tracking_error: Json | null
+          updated_at: string
+          weighting_matrices: Json | null
+        }
+        Insert: {
+          adaptive_gain?: Json | null
+          constraint_set?: Json | null
+          control_domain?: string
+          control_horizon_periods?: number | null
+          control_inputs?: Json | null
+          control_signal_history?: Json | null
+          controllability_matrix?: Json | null
+          controller_name: string
+          created_at?: string
+          disturbance_model?: Json | null
+          human_authority_boundary?: Json | null
+          id?: string
+          kalman_filter_config?: Json | null
+          last_optimization_at?: string | null
+          lyapunov_function?: Json | null
+          model_uncertainty?: Json | null
+          objective_function?: Json | null
+          observability_matrix?: Json | null
+          optimal_trajectory?: Json | null
+          prediction_horizon_periods?: number | null
+          robustness_margin?: number | null
+          solver_time_ms?: number | null
+          stability_guarantee?: Json | null
+          state_estimation?: Json | null
+          state_variables?: Json | null
+          status?: string | null
+          system_dynamics_model?: Json | null
+          tracking_error?: Json | null
+          updated_at?: string
+          weighting_matrices?: Json | null
+        }
+        Update: {
+          adaptive_gain?: Json | null
+          constraint_set?: Json | null
+          control_domain?: string
+          control_horizon_periods?: number | null
+          control_inputs?: Json | null
+          control_signal_history?: Json | null
+          controllability_matrix?: Json | null
+          controller_name?: string
+          created_at?: string
+          disturbance_model?: Json | null
+          human_authority_boundary?: Json | null
+          id?: string
+          kalman_filter_config?: Json | null
+          last_optimization_at?: string | null
+          lyapunov_function?: Json | null
+          model_uncertainty?: Json | null
+          objective_function?: Json | null
+          observability_matrix?: Json | null
+          optimal_trajectory?: Json | null
+          prediction_horizon_periods?: number | null
+          robustness_margin?: number | null
+          solver_time_ms?: number | null
+          stability_guarantee?: Json | null
+          state_estimation?: Json | null
+          state_variables?: Json | null
+          status?: string | null
+          system_dynamics_model?: Json | null
+          tracking_error?: Json | null
+          updated_at?: string
+          weighting_matrices?: Json | null
+        }
+        Relationships: []
       }
       civilization_resilience_matrix: {
         Row: {
@@ -14344,6 +14716,117 @@ export type Database = {
         }
         Relationships: []
       }
+      macro_stabilization_loop: {
+        Row: {
+          actuator_config: Json | null
+          bode_analysis: Json | null
+          cascaded_loops: Json | null
+          created_at: string
+          cross_coupling: Json | null
+          current_value: number | null
+          damping_ratio: number | null
+          dead_zone: Json | null
+          derivative_gain: number | null
+          error_signal: number | null
+          feedback_strength: number | null
+          gain_margin_db: number | null
+          id: string
+          integral_gain: number | null
+          last_sample_at: string | null
+          loop_gain: number | null
+          loop_name: string
+          loop_type: string | null
+          natural_frequency: number | null
+          nyquist_analysis: Json | null
+          oscillation_detected: boolean | null
+          phase_margin_degrees: number | null
+          pid_output: number | null
+          proportional_gain: number | null
+          root_locus: Json | null
+          saturation_limits: Json | null
+          sensor_config: Json | null
+          stability_status: string | null
+          status: string | null
+          target_value: number | null
+          target_variable: string
+          time_delay_periods: number | null
+          transmission_mechanism: Json | null
+          updated_at: string
+        }
+        Insert: {
+          actuator_config?: Json | null
+          bode_analysis?: Json | null
+          cascaded_loops?: Json | null
+          created_at?: string
+          cross_coupling?: Json | null
+          current_value?: number | null
+          damping_ratio?: number | null
+          dead_zone?: Json | null
+          derivative_gain?: number | null
+          error_signal?: number | null
+          feedback_strength?: number | null
+          gain_margin_db?: number | null
+          id?: string
+          integral_gain?: number | null
+          last_sample_at?: string | null
+          loop_gain?: number | null
+          loop_name: string
+          loop_type?: string | null
+          natural_frequency?: number | null
+          nyquist_analysis?: Json | null
+          oscillation_detected?: boolean | null
+          phase_margin_degrees?: number | null
+          pid_output?: number | null
+          proportional_gain?: number | null
+          root_locus?: Json | null
+          saturation_limits?: Json | null
+          sensor_config?: Json | null
+          stability_status?: string | null
+          status?: string | null
+          target_value?: number | null
+          target_variable: string
+          time_delay_periods?: number | null
+          transmission_mechanism?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          actuator_config?: Json | null
+          bode_analysis?: Json | null
+          cascaded_loops?: Json | null
+          created_at?: string
+          cross_coupling?: Json | null
+          current_value?: number | null
+          damping_ratio?: number | null
+          dead_zone?: Json | null
+          derivative_gain?: number | null
+          error_signal?: number | null
+          feedback_strength?: number | null
+          gain_margin_db?: number | null
+          id?: string
+          integral_gain?: number | null
+          last_sample_at?: string | null
+          loop_gain?: number | null
+          loop_name?: string
+          loop_type?: string | null
+          natural_frequency?: number | null
+          nyquist_analysis?: Json | null
+          oscillation_detected?: boolean | null
+          phase_margin_degrees?: number | null
+          pid_output?: number | null
+          proportional_gain?: number | null
+          root_locus?: Json | null
+          saturation_limits?: Json | null
+          sensor_config?: Json | null
+          stability_status?: string | null
+          status?: string | null
+          target_value?: number | null
+          target_variable?: string
+          time_delay_periods?: number | null
+          transmission_mechanism?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       market_data_sovereignty: {
         Row: {
           access_tier: string | null
@@ -22044,6 +22527,102 @@ export type Database = {
           transition_count?: number | null
           witness_count?: number | null
           witness_signatures?: Json | null
+        }
+        Relationships: []
+      }
+      sovereign_treaty_negotiation: {
+        Row: {
+          agreement_draft: Json | null
+          ai_mediator_config: Json | null
+          batna_analysis: Json | null
+          commitment_mechanisms: Json | null
+          concession_history: Json | null
+          created_at: string
+          cultural_adaptation: Json | null
+          current_positions: Json | null
+          deadline_pressure: Json | null
+          dispute_escalation_path: Json | null
+          enforcement_protocol: Json | null
+          fairness_criteria: Json | null
+          human_override_points: Json | null
+          id: string
+          information_asymmetry: Json | null
+          initial_positions: Json | null
+          nash_bargaining_solution: Json | null
+          negotiation_agenda: Json | null
+          negotiation_name: string
+          negotiation_type: string | null
+          pareto_frontier: Json | null
+          party_profiles: Json | null
+          power_asymmetry_index: number | null
+          ratification_status: Json | null
+          round_count: number | null
+          status: string | null
+          trust_building_measures: Json | null
+          updated_at: string
+          zopa_estimate: Json | null
+        }
+        Insert: {
+          agreement_draft?: Json | null
+          ai_mediator_config?: Json | null
+          batna_analysis?: Json | null
+          commitment_mechanisms?: Json | null
+          concession_history?: Json | null
+          created_at?: string
+          cultural_adaptation?: Json | null
+          current_positions?: Json | null
+          deadline_pressure?: Json | null
+          dispute_escalation_path?: Json | null
+          enforcement_protocol?: Json | null
+          fairness_criteria?: Json | null
+          human_override_points?: Json | null
+          id?: string
+          information_asymmetry?: Json | null
+          initial_positions?: Json | null
+          nash_bargaining_solution?: Json | null
+          negotiation_agenda?: Json | null
+          negotiation_name: string
+          negotiation_type?: string | null
+          pareto_frontier?: Json | null
+          party_profiles?: Json | null
+          power_asymmetry_index?: number | null
+          ratification_status?: Json | null
+          round_count?: number | null
+          status?: string | null
+          trust_building_measures?: Json | null
+          updated_at?: string
+          zopa_estimate?: Json | null
+        }
+        Update: {
+          agreement_draft?: Json | null
+          ai_mediator_config?: Json | null
+          batna_analysis?: Json | null
+          commitment_mechanisms?: Json | null
+          concession_history?: Json | null
+          created_at?: string
+          cultural_adaptation?: Json | null
+          current_positions?: Json | null
+          deadline_pressure?: Json | null
+          dispute_escalation_path?: Json | null
+          enforcement_protocol?: Json | null
+          fairness_criteria?: Json | null
+          human_override_points?: Json | null
+          id?: string
+          information_asymmetry?: Json | null
+          initial_positions?: Json | null
+          nash_bargaining_solution?: Json | null
+          negotiation_agenda?: Json | null
+          negotiation_name?: string
+          negotiation_type?: string | null
+          pareto_frontier?: Json | null
+          party_profiles?: Json | null
+          power_asymmetry_index?: number | null
+          ratification_status?: Json | null
+          round_count?: number | null
+          status?: string | null
+          trust_building_measures?: Json | null
+          updated_at?: string
+          zopa_estimate?: Json | null
         }
         Relationships: []
       }
