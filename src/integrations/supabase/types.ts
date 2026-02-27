@@ -7281,6 +7281,159 @@ export type Database = {
         }
         Relationships: []
       }
+      settlement_consensus_votes: {
+        Row: {
+          created_at: string
+          id: string
+          proposal_id: string
+          rejection_reason: string | null
+          stake_at_vote: number
+          validation_checks: Json | null
+          validator_node_id: string
+          vote: string
+          vote_hash: string | null
+          vote_signature: string
+          voting_weight: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          proposal_id: string
+          rejection_reason?: string | null
+          stake_at_vote: number
+          validation_checks?: Json | null
+          validator_node_id: string
+          vote: string
+          vote_hash?: string | null
+          vote_signature: string
+          voting_weight: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          proposal_id?: string
+          rejection_reason?: string | null
+          stake_at_vote?: number
+          validation_checks?: Json | null
+          validator_node_id?: string
+          vote?: string
+          vote_hash?: string | null
+          vote_signature?: string
+          voting_weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_consensus_votes_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epoch_proposals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "settlement_consensus_votes_validator_node_id_fkey"
+            columns: ["validator_node_id"]
+            isOneToOne: false
+            referencedRelation: "validator_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      settlement_epoch_proposals: {
+        Row: {
+          created_at: string
+          current_approval_pct: number
+          epoch_id: string
+          finality_signature: string | null
+          finalized_at: string | null
+          id: string
+          merkle_root: string
+          merkle_tree_depth: number
+          metadata: Json | null
+          previous_proposal_hash: string | null
+          priority: number
+          proposal_hash: string | null
+          proposal_type: string
+          proposer_node_id: string
+          region: string
+          required_quorum_pct: number
+          settlement_currency: string
+          status: string
+          total_settlement_amount: number
+          transaction_count: number
+          transaction_hashes: string[]
+          updated_at: string
+          voting_ends_at: string
+          voting_starts_at: string
+        }
+        Insert: {
+          created_at?: string
+          current_approval_pct?: number
+          epoch_id: string
+          finality_signature?: string | null
+          finalized_at?: string | null
+          id?: string
+          merkle_root: string
+          merkle_tree_depth?: number
+          metadata?: Json | null
+          previous_proposal_hash?: string | null
+          priority?: number
+          proposal_hash?: string | null
+          proposal_type?: string
+          proposer_node_id: string
+          region?: string
+          required_quorum_pct?: number
+          settlement_currency?: string
+          status?: string
+          total_settlement_amount?: number
+          transaction_count?: number
+          transaction_hashes?: string[]
+          updated_at?: string
+          voting_ends_at?: string
+          voting_starts_at?: string
+        }
+        Update: {
+          created_at?: string
+          current_approval_pct?: number
+          epoch_id?: string
+          finality_signature?: string | null
+          finalized_at?: string | null
+          id?: string
+          merkle_root?: string
+          merkle_tree_depth?: number
+          metadata?: Json | null
+          previous_proposal_hash?: string | null
+          priority?: number
+          proposal_hash?: string | null
+          proposal_type?: string
+          proposer_node_id?: string
+          region?: string
+          required_quorum_pct?: number
+          settlement_currency?: string
+          status?: string
+          total_settlement_amount?: number
+          transaction_count?: number
+          transaction_hashes?: string[]
+          updated_at?: string
+          voting_ends_at?: string
+          voting_starts_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_epoch_proposals_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "settlement_epoch_proposals_proposer_node_id_fkey"
+            columns: ["proposer_node_id"]
+            isOneToOne: false
+            referencedRelation: "validator_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       settlement_epochs: {
         Row: {
           created_at: string
@@ -7387,6 +7540,99 @@ export type Database = {
             columns: ["epoch_id"]
             isOneToOne: false
             referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      settlement_finality_proofs: {
+        Row: {
+          aggregated_signature: string
+          audit_trail_hash: string | null
+          created_at: string
+          epoch_id: string
+          finality_reached_at: string
+          finality_type: string
+          id: string
+          merkle_root: string
+          participating_validators: number
+          previous_proof_hash: string | null
+          proof_hash: string
+          proof_sequence: number
+          proposal_id: string
+          quorum_achieved_pct: number
+          regulatory_snapshot: Json | null
+          retention_until: string
+          settlement_currency: string
+          total_active_validators: number
+          total_amount: number
+          total_stake_eligible: number
+          total_stake_voted: number
+          transaction_count: number
+          validator_signatures: Json
+        }
+        Insert: {
+          aggregated_signature: string
+          audit_trail_hash?: string | null
+          created_at?: string
+          epoch_id: string
+          finality_reached_at?: string
+          finality_type?: string
+          id?: string
+          merkle_root: string
+          participating_validators: number
+          previous_proof_hash?: string | null
+          proof_hash: string
+          proof_sequence?: never
+          proposal_id: string
+          quorum_achieved_pct: number
+          regulatory_snapshot?: Json | null
+          retention_until?: string
+          settlement_currency?: string
+          total_active_validators: number
+          total_amount: number
+          total_stake_eligible?: number
+          total_stake_voted?: number
+          transaction_count: number
+          validator_signatures?: Json
+        }
+        Update: {
+          aggregated_signature?: string
+          audit_trail_hash?: string | null
+          created_at?: string
+          epoch_id?: string
+          finality_reached_at?: string
+          finality_type?: string
+          id?: string
+          merkle_root?: string
+          participating_validators?: number
+          previous_proof_hash?: string | null
+          proof_hash?: string
+          proof_sequence?: never
+          proposal_id?: string
+          quorum_achieved_pct?: number
+          regulatory_snapshot?: Json | null
+          retention_until?: string
+          settlement_currency?: string
+          total_active_validators?: number
+          total_amount?: number
+          total_stake_eligible?: number
+          total_stake_voted?: number
+          transaction_count?: number
+          validator_signatures?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_finality_proofs_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "settlement_finality_proofs_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: true
+            referencedRelation: "settlement_epoch_proposals"
             referencedColumns: ["id"]
           },
         ]
@@ -9201,6 +9447,169 @@ export type Database = {
           },
         ]
       }
+      validator_fault_log: {
+        Row: {
+          auto_action: string | null
+          created_at: string
+          epoch_id: string | null
+          evidence: Json | null
+          fault_hash: string | null
+          fault_type: string
+          id: string
+          penalty_applied: number | null
+          penalty_currency: string | null
+          proposal_id: string | null
+          resolution_notes: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          severity: string
+          validator_node_id: string
+        }
+        Insert: {
+          auto_action?: string | null
+          created_at?: string
+          epoch_id?: string | null
+          evidence?: Json | null
+          fault_hash?: string | null
+          fault_type: string
+          id?: string
+          penalty_applied?: number | null
+          penalty_currency?: string | null
+          proposal_id?: string | null
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: string
+          validator_node_id: string
+        }
+        Update: {
+          auto_action?: string | null
+          created_at?: string
+          epoch_id?: string | null
+          evidence?: Json | null
+          fault_hash?: string | null
+          fault_type?: string
+          id?: string
+          penalty_applied?: number | null
+          penalty_currency?: string | null
+          proposal_id?: string | null
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: string
+          validator_node_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "validator_fault_log_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "validator_fault_log_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epoch_proposals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "validator_fault_log_validator_node_id_fkey"
+            columns: ["validator_node_id"]
+            isOneToOne: false
+            referencedRelation: "validator_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      validator_nodes: {
+        Row: {
+          activation_at: string | null
+          created_at: string
+          decommission_at: string | null
+          fault_tolerance_score: number | null
+          id: string
+          last_heartbeat_at: string | null
+          metadata: Json | null
+          node_name: string
+          node_type: string
+          organization_id: string | null
+          public_key: string
+          region: string
+          signing_algorithm: string
+          stake_amount: number
+          stake_currency: string
+          status: string
+          total_faults: number
+          total_validations: number
+          updated_at: string
+          uptime_pct: number | null
+          voting_weight: number
+        }
+        Insert: {
+          activation_at?: string | null
+          created_at?: string
+          decommission_at?: string | null
+          fault_tolerance_score?: number | null
+          id?: string
+          last_heartbeat_at?: string | null
+          metadata?: Json | null
+          node_name: string
+          node_type?: string
+          organization_id?: string | null
+          public_key: string
+          region?: string
+          signing_algorithm?: string
+          stake_amount?: number
+          stake_currency?: string
+          status?: string
+          total_faults?: number
+          total_validations?: number
+          updated_at?: string
+          uptime_pct?: number | null
+          voting_weight?: number
+        }
+        Update: {
+          activation_at?: string | null
+          created_at?: string
+          decommission_at?: string | null
+          fault_tolerance_score?: number | null
+          id?: string
+          last_heartbeat_at?: string | null
+          metadata?: Json | null
+          node_name?: string
+          node_type?: string
+          organization_id?: string | null
+          public_key?: string
+          region?: string
+          signing_algorithm?: string
+          stake_amount?: number
+          stake_currency?: string
+          status?: string
+          total_faults?: number
+          total_validations?: number
+          updated_at?: string
+          uptime_pct?: number | null
+          voting_weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "validator_nodes_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "validator_nodes_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       validator_penalty_events: {
         Row: {
           created_at: string
@@ -10006,6 +10415,17 @@ export type Database = {
           min_applied: boolean
         }[]
       }
+      cast_consensus_vote: {
+        Args: {
+          p_proposal_id: string
+          p_rejection_reason?: string
+          p_validation_checks?: Json
+          p_validator_node_id: string
+          p_vote: string
+          p_vote_signature: string
+        }
+        Returns: Json
+      }
       cast_governance_vote: {
         Args: {
           p_direction: string
@@ -10168,6 +10588,10 @@ export type Database = {
       }
       fail_withdrawal: {
         Args: { p_reason?: string; p_withdrawal_id: string }
+        Returns: Json
+      }
+      finalize_settlement_consensus: {
+        Args: { p_proposal_id: string }
         Returns: Json
       }
       finalize_settlement_epoch: {
@@ -10499,6 +10923,17 @@ export type Database = {
         }
         Returns: string
       }
+      log_validator_fault: {
+        Args: {
+          p_epoch_id?: string
+          p_evidence?: Json
+          p_fault_type: string
+          p_proposal_id?: string
+          p_severity?: string
+          p_validator_node_id: string
+        }
+        Returns: Json
+      }
       mark_stripe_event_processed: {
         Args: {
           p_event_id: string
@@ -10685,6 +11120,20 @@ export type Database = {
           p_wallet_address: string
         }
         Returns: Json
+      }
+      submit_epoch_proposal: {
+        Args: {
+          p_epoch_id: string
+          p_merkle_root: string
+          p_priority?: number
+          p_proposal_type?: string
+          p_proposer_node_id: string
+          p_region?: string
+          p_total_amount: number
+          p_transaction_count: number
+          p_transaction_hashes: string[]
+        }
+        Returns: string
       }
       sum_creator_tips: { Args: { uid: string }; Returns: number }
       transfer_tokens: {
