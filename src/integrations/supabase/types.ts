@@ -2102,6 +2102,60 @@ export type Database = {
           },
         ]
       }
+      compliance_policy_rules: {
+        Row: {
+          auto_reject_on_timeout: boolean | null
+          conditions: Json
+          created_at: string
+          description: string | null
+          escalation_target_roles: string[] | null
+          escalation_timeout_minutes: number | null
+          id: string
+          is_active: boolean
+          priority: number
+          regulatory_reference: string | null
+          required_approvals: number
+          required_roles: string[]
+          rule_name: string
+          rule_type: string
+          updated_at: string
+        }
+        Insert: {
+          auto_reject_on_timeout?: boolean | null
+          conditions?: Json
+          created_at?: string
+          description?: string | null
+          escalation_target_roles?: string[] | null
+          escalation_timeout_minutes?: number | null
+          id?: string
+          is_active?: boolean
+          priority?: number
+          regulatory_reference?: string | null
+          required_approvals?: number
+          required_roles?: string[]
+          rule_name: string
+          rule_type: string
+          updated_at?: string
+        }
+        Update: {
+          auto_reject_on_timeout?: boolean | null
+          conditions?: Json
+          created_at?: string
+          description?: string | null
+          escalation_target_roles?: string[] | null
+          escalation_timeout_minutes?: number | null
+          id?: string
+          is_active?: boolean
+          priority?: number
+          regulatory_reference?: string | null
+          required_approvals?: number
+          required_roles?: string[]
+          rule_name?: string
+          rule_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       contingency_settlement_epochs: {
         Row: {
           contingency_epoch_id: string
@@ -3723,6 +3777,89 @@ export type Database = {
           status?: string
         }
         Relationships: []
+      }
+      execution_safety_contracts: {
+        Row: {
+          action_source: string
+          action_source_id: string
+          audit_proof_hash: string | null
+          created_at: string
+          execution_deadline: string | null
+          governance_decision_id: string | null
+          human_approved_at: string | null
+          human_approver_id: string | null
+          human_rejection_reason: string | null
+          id: string
+          max_value_at_risk: number | null
+          requires_governance_vote: boolean
+          requires_human_approval: boolean
+          requires_simulation_proof: boolean
+          risk_impact_assessment: Json | null
+          rollback_executed: boolean | null
+          rollback_executed_at: string | null
+          rollback_plan: Json | null
+          safety_level: string
+          simulation_proof_id: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          action_source: string
+          action_source_id: string
+          audit_proof_hash?: string | null
+          created_at?: string
+          execution_deadline?: string | null
+          governance_decision_id?: string | null
+          human_approved_at?: string | null
+          human_approver_id?: string | null
+          human_rejection_reason?: string | null
+          id?: string
+          max_value_at_risk?: number | null
+          requires_governance_vote?: boolean
+          requires_human_approval?: boolean
+          requires_simulation_proof?: boolean
+          risk_impact_assessment?: Json | null
+          rollback_executed?: boolean | null
+          rollback_executed_at?: string | null
+          rollback_plan?: Json | null
+          safety_level?: string
+          simulation_proof_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          action_source?: string
+          action_source_id?: string
+          audit_proof_hash?: string | null
+          created_at?: string
+          execution_deadline?: string | null
+          governance_decision_id?: string | null
+          human_approved_at?: string | null
+          human_approver_id?: string | null
+          human_rejection_reason?: string | null
+          id?: string
+          max_value_at_risk?: number | null
+          requires_governance_vote?: boolean
+          requires_human_approval?: boolean
+          requires_simulation_proof?: boolean
+          risk_impact_assessment?: Json | null
+          rollback_executed?: boolean | null
+          rollback_executed_at?: string | null
+          rollback_plan?: Json | null
+          safety_level?: string
+          simulation_proof_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_safety_contracts_simulation_proof_id_fkey"
+            columns: ["simulation_proof_id"]
+            isOneToOne: false
+            referencedRelation: "ai_simulation_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       export_history: {
         Row: {
@@ -6210,6 +6347,80 @@ export type Database = {
         }
         Relationships: []
       }
+      model_governance_reviews: {
+        Row: {
+          attachments: Json | null
+          completed_at: string | null
+          conditions: string[] | null
+          created_at: string
+          data_quality_assessment: Json | null
+          explainability_score: number | null
+          fairness_metrics: Json | null
+          id: string
+          model_id: string
+          next_review_date: string | null
+          performance_assessment: Json | null
+          regulatory_framework: string[] | null
+          review_checklist: Json | null
+          review_notes: string | null
+          review_status: string
+          review_type: string
+          reviewer_id: string | null
+          reviewer_role: string | null
+          risk_assessment: Json | null
+        }
+        Insert: {
+          attachments?: Json | null
+          completed_at?: string | null
+          conditions?: string[] | null
+          created_at?: string
+          data_quality_assessment?: Json | null
+          explainability_score?: number | null
+          fairness_metrics?: Json | null
+          id?: string
+          model_id: string
+          next_review_date?: string | null
+          performance_assessment?: Json | null
+          regulatory_framework?: string[] | null
+          review_checklist?: Json | null
+          review_notes?: string | null
+          review_status?: string
+          review_type: string
+          reviewer_id?: string | null
+          reviewer_role?: string | null
+          risk_assessment?: Json | null
+        }
+        Update: {
+          attachments?: Json | null
+          completed_at?: string | null
+          conditions?: string[] | null
+          created_at?: string
+          data_quality_assessment?: Json | null
+          explainability_score?: number | null
+          fairness_metrics?: Json | null
+          id?: string
+          model_id?: string
+          next_review_date?: string | null
+          performance_assessment?: Json | null
+          regulatory_framework?: string[] | null
+          review_checklist?: Json | null
+          review_notes?: string | null
+          review_status?: string
+          review_type?: string
+          reviewer_id?: string | null
+          reviewer_role?: string | null
+          risk_assessment?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "model_governance_reviews_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "ml_model_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       monetary_flow_physics: {
         Row: {
           computed_by: string | null
@@ -8288,6 +8499,80 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      regulatory_reports: {
+        Row: {
+          compliance_status: string
+          created_at: string
+          governance_summary: Json | null
+          id: string
+          incident_summary: Json | null
+          model_inventory: Json | null
+          previous_report_id: string | null
+          regulator_feedback: Json | null
+          report_data: Json
+          report_framework: string
+          report_hash: string | null
+          report_type: string
+          reporting_period_end: string
+          reporting_period_start: string
+          risk_metrics: Json | null
+          submitted_at: string | null
+          submitted_by: string | null
+          summary: Json | null
+          updated_at: string
+        }
+        Insert: {
+          compliance_status?: string
+          created_at?: string
+          governance_summary?: Json | null
+          id?: string
+          incident_summary?: Json | null
+          model_inventory?: Json | null
+          previous_report_id?: string | null
+          regulator_feedback?: Json | null
+          report_data?: Json
+          report_framework: string
+          report_hash?: string | null
+          report_type: string
+          reporting_period_end: string
+          reporting_period_start: string
+          risk_metrics?: Json | null
+          submitted_at?: string | null
+          submitted_by?: string | null
+          summary?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          compliance_status?: string
+          created_at?: string
+          governance_summary?: Json | null
+          id?: string
+          incident_summary?: Json | null
+          model_inventory?: Json | null
+          previous_report_id?: string | null
+          regulator_feedback?: Json | null
+          report_data?: Json
+          report_framework?: string
+          report_hash?: string | null
+          report_type?: string
+          reporting_period_end?: string
+          reporting_period_start?: string
+          risk_metrics?: Json | null
+          submitted_at?: string | null
+          submitted_by?: string | null
+          summary?: Json | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "regulatory_reports_previous_report_id_fkey"
+            columns: ["previous_report_id"]
+            isOneToOne: false
+            referencedRelation: "regulatory_reports"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reporting_refresh_log: {
         Row: {
