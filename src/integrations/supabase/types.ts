@@ -727,6 +727,108 @@ export type Database = {
           },
         ]
       }
+      agent_civilization_network: {
+        Row: {
+          attack_resistance_score: number | null
+          consensus_algorithm: string | null
+          created_at: string
+          cross_network_bridges: Json | null
+          current_throughput: number | null
+          decentralization_index: number | null
+          economic_model: Json | null
+          fee_schedule: Json | null
+          fork_policy: Json | null
+          governance_model: Json | null
+          id: string
+          incentive_structure: Json | null
+          interoperability_protocols: string[] | null
+          latency_p50_ms: number | null
+          latency_p99_ms: number | null
+          member_agent_ids: string[] | null
+          nakamoto_coefficient: number | null
+          network_capacity: number | null
+          network_health_score: number | null
+          network_name: string
+          network_type: string
+          peak_throughput: number | null
+          protocol_version: string | null
+          security_model: Json | null
+          settlement_finality_ms: number | null
+          status: string | null
+          topology: string | null
+          total_transactions: number | null
+          total_value_routed: number | null
+          updated_at: string
+          upgrade_mechanism: string | null
+        }
+        Insert: {
+          attack_resistance_score?: number | null
+          consensus_algorithm?: string | null
+          created_at?: string
+          cross_network_bridges?: Json | null
+          current_throughput?: number | null
+          decentralization_index?: number | null
+          economic_model?: Json | null
+          fee_schedule?: Json | null
+          fork_policy?: Json | null
+          governance_model?: Json | null
+          id?: string
+          incentive_structure?: Json | null
+          interoperability_protocols?: string[] | null
+          latency_p50_ms?: number | null
+          latency_p99_ms?: number | null
+          member_agent_ids?: string[] | null
+          nakamoto_coefficient?: number | null
+          network_capacity?: number | null
+          network_health_score?: number | null
+          network_name: string
+          network_type?: string
+          peak_throughput?: number | null
+          protocol_version?: string | null
+          security_model?: Json | null
+          settlement_finality_ms?: number | null
+          status?: string | null
+          topology?: string | null
+          total_transactions?: number | null
+          total_value_routed?: number | null
+          updated_at?: string
+          upgrade_mechanism?: string | null
+        }
+        Update: {
+          attack_resistance_score?: number | null
+          consensus_algorithm?: string | null
+          created_at?: string
+          cross_network_bridges?: Json | null
+          current_throughput?: number | null
+          decentralization_index?: number | null
+          economic_model?: Json | null
+          fee_schedule?: Json | null
+          fork_policy?: Json | null
+          governance_model?: Json | null
+          id?: string
+          incentive_structure?: Json | null
+          interoperability_protocols?: string[] | null
+          latency_p50_ms?: number | null
+          latency_p99_ms?: number | null
+          member_agent_ids?: string[] | null
+          nakamoto_coefficient?: number | null
+          network_capacity?: number | null
+          network_health_score?: number | null
+          network_name?: string
+          network_type?: string
+          peak_throughput?: number | null
+          protocol_version?: string | null
+          security_model?: Json | null
+          settlement_finality_ms?: number | null
+          status?: string | null
+          topology?: string | null
+          total_transactions?: number | null
+          total_value_routed?: number | null
+          updated_at?: string
+          upgrade_mechanism?: string | null
+        }
+        Relationships: []
+      }
       agent_coordination_sessions: {
         Row: {
           completed_at: string | null
@@ -3605,6 +3707,99 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      civilizational_intelligence_mesh: {
+        Row: {
+          brier_score: number | null
+          calibration_curve: Json | null
+          climate_impact_vector: Json | null
+          composite_civilization_index: number | null
+          confidence_interval: number | null
+          consumer_agent_ids: string[] | null
+          created_at: string
+          decision_support_output: Json | null
+          demographic_shift_vector: Json | null
+          economic_momentum_vector: Json | null
+          forecast_horizon_days: number | null
+          fusion_algorithm: string | null
+          geopolitical_risk_vector: Json | null
+          id: string
+          input_signals: Json | null
+          intelligence_name: string
+          intelligence_type: string
+          intervention_recommendations: Json | null
+          last_updated_at: string | null
+          prediction: Json | null
+          prediction_accuracy_history: Json | null
+          signal_quality_scores: Json | null
+          signal_weights: Json | null
+          source_domains: string[] | null
+          status: string | null
+          technological_disruption_vector: Json | null
+          tipping_point_proximity: Json | null
+          updated_at: string
+        }
+        Insert: {
+          brier_score?: number | null
+          calibration_curve?: Json | null
+          climate_impact_vector?: Json | null
+          composite_civilization_index?: number | null
+          confidence_interval?: number | null
+          consumer_agent_ids?: string[] | null
+          created_at?: string
+          decision_support_output?: Json | null
+          demographic_shift_vector?: Json | null
+          economic_momentum_vector?: Json | null
+          forecast_horizon_days?: number | null
+          fusion_algorithm?: string | null
+          geopolitical_risk_vector?: Json | null
+          id?: string
+          input_signals?: Json | null
+          intelligence_name: string
+          intelligence_type?: string
+          intervention_recommendations?: Json | null
+          last_updated_at?: string | null
+          prediction?: Json | null
+          prediction_accuracy_history?: Json | null
+          signal_quality_scores?: Json | null
+          signal_weights?: Json | null
+          source_domains?: string[] | null
+          status?: string | null
+          technological_disruption_vector?: Json | null
+          tipping_point_proximity?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          brier_score?: number | null
+          calibration_curve?: Json | null
+          climate_impact_vector?: Json | null
+          composite_civilization_index?: number | null
+          confidence_interval?: number | null
+          consumer_agent_ids?: string[] | null
+          created_at?: string
+          decision_support_output?: Json | null
+          demographic_shift_vector?: Json | null
+          economic_momentum_vector?: Json | null
+          forecast_horizon_days?: number | null
+          fusion_algorithm?: string | null
+          geopolitical_risk_vector?: Json | null
+          id?: string
+          input_signals?: Json | null
+          intelligence_name?: string
+          intelligence_type?: string
+          intervention_recommendations?: Json | null
+          last_updated_at?: string | null
+          prediction?: Json | null
+          prediction_accuracy_history?: Json | null
+          signal_quality_scores?: Json | null
+          signal_weights?: Json | null
+          source_domains?: string[] | null
+          status?: string | null
+          technological_disruption_vector?: Json | null
+          tipping_point_proximity?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       civilizational_risk_monitor: {
         Row: {
@@ -7492,6 +7687,116 @@ export type Database = {
         }
         Relationships: []
       }
+      economic_protocol_evolution: {
+        Row: {
+          a_b_test_results: Json | null
+          adopting_entities: string[] | null
+          adoption_rate: number | null
+          backward_compatible: boolean | null
+          created_at: string
+          deprecation_date: string | null
+          economic_impact_assessment: Json | null
+          evolution_fitness: number | null
+          formal_proof_hash: string | null
+          formal_verification_status: string | null
+          game_theoretic_analysis: Json | null
+          id: string
+          incentive_compatibility: boolean | null
+          mechanism_design_properties: Json | null
+          migration_path: Json | null
+          mutation_candidates: Json | null
+          nash_equilibria: Json | null
+          parent_protocol_id: string | null
+          performance_benchmarks: Json | null
+          protocol_domain: string
+          protocol_name: string
+          security_audit_results: Json | null
+          specification: Json
+          status: string | null
+          strategy_proofness: boolean | null
+          sunset_policy: Json | null
+          updated_at: string
+          version_major: number | null
+          version_minor: number | null
+          version_patch: number | null
+          welfare_theorem_compliance: Json | null
+        }
+        Insert: {
+          a_b_test_results?: Json | null
+          adopting_entities?: string[] | null
+          adoption_rate?: number | null
+          backward_compatible?: boolean | null
+          created_at?: string
+          deprecation_date?: string | null
+          economic_impact_assessment?: Json | null
+          evolution_fitness?: number | null
+          formal_proof_hash?: string | null
+          formal_verification_status?: string | null
+          game_theoretic_analysis?: Json | null
+          id?: string
+          incentive_compatibility?: boolean | null
+          mechanism_design_properties?: Json | null
+          migration_path?: Json | null
+          mutation_candidates?: Json | null
+          nash_equilibria?: Json | null
+          parent_protocol_id?: string | null
+          performance_benchmarks?: Json | null
+          protocol_domain?: string
+          protocol_name: string
+          security_audit_results?: Json | null
+          specification?: Json
+          status?: string | null
+          strategy_proofness?: boolean | null
+          sunset_policy?: Json | null
+          updated_at?: string
+          version_major?: number | null
+          version_minor?: number | null
+          version_patch?: number | null
+          welfare_theorem_compliance?: Json | null
+        }
+        Update: {
+          a_b_test_results?: Json | null
+          adopting_entities?: string[] | null
+          adoption_rate?: number | null
+          backward_compatible?: boolean | null
+          created_at?: string
+          deprecation_date?: string | null
+          economic_impact_assessment?: Json | null
+          evolution_fitness?: number | null
+          formal_proof_hash?: string | null
+          formal_verification_status?: string | null
+          game_theoretic_analysis?: Json | null
+          id?: string
+          incentive_compatibility?: boolean | null
+          mechanism_design_properties?: Json | null
+          migration_path?: Json | null
+          mutation_candidates?: Json | null
+          nash_equilibria?: Json | null
+          parent_protocol_id?: string | null
+          performance_benchmarks?: Json | null
+          protocol_domain?: string
+          protocol_name?: string
+          security_audit_results?: Json | null
+          specification?: Json
+          status?: string | null
+          strategy_proofness?: boolean | null
+          sunset_policy?: Json | null
+          updated_at?: string
+          version_major?: number | null
+          version_minor?: number | null
+          version_patch?: number | null
+          welfare_theorem_compliance?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "economic_protocol_evolution_parent_protocol_id_fkey"
+            columns: ["parent_protocol_id"]
+            isOneToOne: false
+            referencedRelation: "economic_protocol_evolution"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       economic_shock_simulations: {
         Row: {
           affected_entities: Json | null
@@ -10772,6 +11077,101 @@ export type Database = {
           variation_margin?: number | null
         }
         Relationships: []
+      }
+      institutional_evolution_engine: {
+        Row: {
+          adaptation_velocity: number | null
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          crossover_partners: string[] | null
+          environmental_context: Json | null
+          evolution_name: string
+          evolution_type: string
+          extinction_triggers: Json | null
+          fitness_function: Json | null
+          fitness_score: number | null
+          generation: number | null
+          genome: Json
+          governance_approval_required: boolean | null
+          id: string
+          lineage_hash: string | null
+          max_mutation_magnitude: number | null
+          mutation_log: Json | null
+          mutation_rate: number | null
+          parent_institution_id: string | null
+          rollback_genome: Json | null
+          safety_constraints: Json | null
+          selection_pressure: Json | null
+          status: string | null
+          survival_conditions: Json | null
+          updated_at: string
+        }
+        Insert: {
+          adaptation_velocity?: number | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          crossover_partners?: string[] | null
+          environmental_context?: Json | null
+          evolution_name: string
+          evolution_type?: string
+          extinction_triggers?: Json | null
+          fitness_function?: Json | null
+          fitness_score?: number | null
+          generation?: number | null
+          genome?: Json
+          governance_approval_required?: boolean | null
+          id?: string
+          lineage_hash?: string | null
+          max_mutation_magnitude?: number | null
+          mutation_log?: Json | null
+          mutation_rate?: number | null
+          parent_institution_id?: string | null
+          rollback_genome?: Json | null
+          safety_constraints?: Json | null
+          selection_pressure?: Json | null
+          status?: string | null
+          survival_conditions?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          adaptation_velocity?: number | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          crossover_partners?: string[] | null
+          environmental_context?: Json | null
+          evolution_name?: string
+          evolution_type?: string
+          extinction_triggers?: Json | null
+          fitness_function?: Json | null
+          fitness_score?: number | null
+          generation?: number | null
+          genome?: Json
+          governance_approval_required?: boolean | null
+          id?: string
+          lineage_hash?: string | null
+          max_mutation_magnitude?: number | null
+          mutation_log?: Json | null
+          mutation_rate?: number | null
+          parent_institution_id?: string | null
+          rollback_genome?: Json | null
+          safety_constraints?: Json | null
+          selection_pressure?: Json | null
+          status?: string | null
+          survival_conditions?: Json | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "institutional_evolution_engine_parent_institution_id_fkey"
+            columns: ["parent_institution_id"]
+            isOneToOne: false
+            referencedRelation: "institutional_evolution_engine"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       institutional_memory_graph: {
         Row: {
@@ -16563,6 +16963,102 @@ export type Database = {
         }
         Relationships: []
       }
+      protocol_society_governance: {
+        Row: {
+          active_proposals: number | null
+          amendment_history: Json | null
+          constitutional_amendment_threshold: number | null
+          constitutional_hash: string | null
+          created_at: string
+          cultural_genome: Json | null
+          current_epoch: number | null
+          delegation_graph: Json | null
+          dispute_resolution_protocol: Json | null
+          evolution_pressure: Json | null
+          founding_charter: Json | null
+          governance_epochs: Json | null
+          id: string
+          inter_society_treaties: Json | null
+          legitimacy_score: number | null
+          merger_rules: Json | null
+          participation_rate: number | null
+          passed_proposals: number | null
+          power_concentration_gini: number | null
+          quorum_threshold: number | null
+          rejected_proposals: number | null
+          secession_rules: Json | null
+          society_name: string
+          status: string | null
+          supermajority_threshold: number | null
+          total_proposals: number | null
+          total_voting_power: number | null
+          updated_at: string
+          voting_power_distribution: Json | null
+        }
+        Insert: {
+          active_proposals?: number | null
+          amendment_history?: Json | null
+          constitutional_amendment_threshold?: number | null
+          constitutional_hash?: string | null
+          created_at?: string
+          cultural_genome?: Json | null
+          current_epoch?: number | null
+          delegation_graph?: Json | null
+          dispute_resolution_protocol?: Json | null
+          evolution_pressure?: Json | null
+          founding_charter?: Json | null
+          governance_epochs?: Json | null
+          id?: string
+          inter_society_treaties?: Json | null
+          legitimacy_score?: number | null
+          merger_rules?: Json | null
+          participation_rate?: number | null
+          passed_proposals?: number | null
+          power_concentration_gini?: number | null
+          quorum_threshold?: number | null
+          rejected_proposals?: number | null
+          secession_rules?: Json | null
+          society_name: string
+          status?: string | null
+          supermajority_threshold?: number | null
+          total_proposals?: number | null
+          total_voting_power?: number | null
+          updated_at?: string
+          voting_power_distribution?: Json | null
+        }
+        Update: {
+          active_proposals?: number | null
+          amendment_history?: Json | null
+          constitutional_amendment_threshold?: number | null
+          constitutional_hash?: string | null
+          created_at?: string
+          cultural_genome?: Json | null
+          current_epoch?: number | null
+          delegation_graph?: Json | null
+          dispute_resolution_protocol?: Json | null
+          evolution_pressure?: Json | null
+          founding_charter?: Json | null
+          governance_epochs?: Json | null
+          id?: string
+          inter_society_treaties?: Json | null
+          legitimacy_score?: number | null
+          merger_rules?: Json | null
+          participation_rate?: number | null
+          passed_proposals?: number | null
+          power_concentration_gini?: number | null
+          quorum_threshold?: number | null
+          rejected_proposals?: number | null
+          secession_rules?: Json | null
+          society_name?: string
+          status?: string | null
+          supermajority_threshold?: number | null
+          total_proposals?: number | null
+          total_voting_power?: number | null
+          updated_at?: string
+          voting_power_distribution?: Json | null
+        }
+        Relationships: []
+      }
       protocol_validator_governance: {
         Row: {
           blocks_missed: number | null
@@ -20305,6 +20801,111 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      sovereign_adoption_protocol: {
+        Row: {
+          api_access_level: string | null
+          api_endpoints: Json | null
+          audit_frequency: string | null
+          authentication_protocol: string | null
+          compliance_certifications: string[] | null
+          contract_currency: string | null
+          contract_end: string | null
+          contract_start: string | null
+          contract_value: number | null
+          created_at: string
+          data_residency_region: string | null
+          data_sovereignty_policy: Json | null
+          encryption_standard: string | null
+          entity_type: string
+          escalation_contacts: Json | null
+          id: string
+          incident_response_plan: Json | null
+          integration_tier: string | null
+          iso_country_code: string | null
+          jurisdiction: string
+          last_audit_at: string | null
+          last_penetration_test_at: string | null
+          onboarding_checklist: Json | null
+          onboarding_stage: string | null
+          regulatory_framework: string[] | null
+          renewal_terms: Json | null
+          risk_classification: string | null
+          sla_terms: Json | null
+          sovereign_entity_name: string
+          status: string | null
+          technical_requirements: Json | null
+          updated_at: string
+        }
+        Insert: {
+          api_access_level?: string | null
+          api_endpoints?: Json | null
+          audit_frequency?: string | null
+          authentication_protocol?: string | null
+          compliance_certifications?: string[] | null
+          contract_currency?: string | null
+          contract_end?: string | null
+          contract_start?: string | null
+          contract_value?: number | null
+          created_at?: string
+          data_residency_region?: string | null
+          data_sovereignty_policy?: Json | null
+          encryption_standard?: string | null
+          entity_type?: string
+          escalation_contacts?: Json | null
+          id?: string
+          incident_response_plan?: Json | null
+          integration_tier?: string | null
+          iso_country_code?: string | null
+          jurisdiction?: string
+          last_audit_at?: string | null
+          last_penetration_test_at?: string | null
+          onboarding_checklist?: Json | null
+          onboarding_stage?: string | null
+          regulatory_framework?: string[] | null
+          renewal_terms?: Json | null
+          risk_classification?: string | null
+          sla_terms?: Json | null
+          sovereign_entity_name: string
+          status?: string | null
+          technical_requirements?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          api_access_level?: string | null
+          api_endpoints?: Json | null
+          audit_frequency?: string | null
+          authentication_protocol?: string | null
+          compliance_certifications?: string[] | null
+          contract_currency?: string | null
+          contract_end?: string | null
+          contract_start?: string | null
+          contract_value?: number | null
+          created_at?: string
+          data_residency_region?: string | null
+          data_sovereignty_policy?: Json | null
+          encryption_standard?: string | null
+          entity_type?: string
+          escalation_contacts?: Json | null
+          id?: string
+          incident_response_plan?: Json | null
+          integration_tier?: string | null
+          iso_country_code?: string | null
+          jurisdiction?: string
+          last_audit_at?: string | null
+          last_penetration_test_at?: string | null
+          onboarding_checklist?: Json | null
+          onboarding_stage?: string | null
+          regulatory_framework?: string[] | null
+          renewal_terms?: Json | null
+          risk_classification?: string | null
+          sla_terms?: Json | null
+          sovereign_entity_name?: string
+          status?: string | null
+          technical_requirements?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       sovereign_audit_api_registry: {
         Row: {
