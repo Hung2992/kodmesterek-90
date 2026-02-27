@@ -1,0 +1,212 @@
+
+-- Kernel v15: Civilization Superintelligence Trinity
+-- Constitutional AI Compiler + Planetary Resource Control + Epistemic Security
+
+-- 1. Constitutional AI Compiler (Policy → Formal Theorem → Executable Governance)
+CREATE TABLE public.constitutional_ai_compiler (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  constitution_name TEXT NOT NULL,
+  constitution_version TEXT NOT NULL DEFAULT '1.0',
+  source_language TEXT DEFAULT 'natural_law',
+  target_language TEXT DEFAULT 'temporal_logic',
+  compilation_status TEXT DEFAULT 'draft',
+  compiled_at TIMESTAMPTZ DEFAULT NULL,
+  natural_language_articles JSONB NOT NULL DEFAULT '[]',
+  formal_axiom_set JSONB DEFAULT '[]',
+  ethical_primitives JSONB DEFAULT '{}',
+  deontological_rules JSONB DEFAULT '[]',
+  consequentialist_bounds JSONB DEFAULT '{}',
+  virtue_ethics_parameters JSONB DEFAULT '{}',
+  rawlsian_fairness_constraints JSONB DEFAULT '{}',
+  utilitarian_welfare_function JSONB DEFAULT NULL,
+  pareto_optimality_requirements JSONB DEFAULT '[]',
+  rights_enumeration JSONB DEFAULT '[]',
+  duty_correlatives JSONB DEFAULT '[]',
+  liberty_constraints JSONB DEFAULT '{}',
+  power_limitation_axioms JSONB DEFAULT '[]',
+  immunity_guarantees JSONB DEFAULT '[]',
+  amendment_protocol JSONB DEFAULT '{}',
+  amendment_history JSONB DEFAULT '[]',
+  judicial_review_logic JSONB DEFAULT '{}',
+  conflict_resolution_hierarchy JSONB DEFAULT '[]',
+  supremacy_clause JSONB DEFAULT NULL,
+  proof_obligations JSONB DEFAULT '[]',
+  verified_theorems JSONB DEFAULT '[]',
+  unresolved_conjectures JSONB DEFAULT '[]',
+  consistency_check_result BOOLEAN DEFAULT NULL,
+  completeness_assessment JSONB DEFAULT '{}',
+  decidability_analysis JSONB DEFAULT '{}',
+  goedel_limitation_notes TEXT DEFAULT NULL,
+  executable_governance_bytecode JSONB DEFAULT NULL,
+  runtime_interpreter TEXT DEFAULT 'governance_vm',
+  enforcement_hooks JSONB DEFAULT '[]',
+  violation_detection_rules JSONB DEFAULT '[]',
+  sanction_schedule JSONB DEFAULT '{}',
+  mercy_protocol JSONB DEFAULT NULL,
+  status TEXT DEFAULT 'draft',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- 2. Planetary Resource Control Kernel (Energy + Capital + Food + Compute unified control)
+CREATE TABLE public.planetary_resource_control (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  control_name TEXT NOT NULL,
+  control_type TEXT NOT NULL DEFAULT 'multi_resource',
+  resource_taxonomy JSONB NOT NULL DEFAULT '{}',
+  energy_state JSONB DEFAULT '{}',
+  energy_production_capacity NUMERIC DEFAULT 0,
+  energy_consumption_rate NUMERIC DEFAULT 0,
+  renewable_ratio NUMERIC DEFAULT 0,
+  grid_stability_index NUMERIC DEFAULT 0,
+  capital_state JSONB DEFAULT '{}',
+  global_money_supply NUMERIC DEFAULT 0,
+  velocity_of_money NUMERIC DEFAULT 0,
+  capital_allocation_efficiency NUMERIC DEFAULT 0,
+  gini_coefficient NUMERIC DEFAULT 0,
+  food_state JSONB DEFAULT '{}',
+  caloric_production_capacity NUMERIC DEFAULT 0,
+  food_distribution_efficiency NUMERIC DEFAULT 0,
+  nutrition_security_index NUMERIC DEFAULT 0,
+  agricultural_resilience NUMERIC DEFAULT 0,
+  compute_state JSONB DEFAULT '{}',
+  total_compute_flops NUMERIC DEFAULT 0,
+  compute_allocation_policy JSONB DEFAULT '{}',
+  ai_compute_ratio NUMERIC DEFAULT 0,
+  compute_sovereignty_index NUMERIC DEFAULT 0,
+  water_state JSONB DEFAULT '{}',
+  mineral_state JSONB DEFAULT '{}',
+  bandwidth_state JSONB DEFAULT '{}',
+  cross_resource_coupling_matrix JSONB DEFAULT '{}',
+  resource_flow_network JSONB DEFAULT '{}',
+  bottleneck_analysis JSONB DEFAULT '{}',
+  optimal_allocation_solution JSONB DEFAULT NULL,
+  allocation_algorithm TEXT DEFAULT 'convex_optimization',
+  constraint_set JSONB DEFAULT '[]',
+  objective_function JSONB DEFAULT '{}',
+  pareto_frontier JSONB DEFAULT '[]',
+  shadow_prices JSONB DEFAULT '{}',
+  scarcity_signals JSONB DEFAULT '{}',
+  substitution_elasticities JSONB DEFAULT '{}',
+  planetary_boundaries JSONB DEFAULT '{}',
+  carrying_capacity_estimate JSONB DEFAULT '{}',
+  sustainability_score NUMERIC DEFAULT 0,
+  intergenerational_equity_index NUMERIC DEFAULT 0,
+  tragedy_of_commons_mitigation JSONB DEFAULT '{}',
+  control_horizon_years INTEGER DEFAULT 50,
+  discount_rate NUMERIC DEFAULT 0.03,
+  uncertainty_quantification JSONB DEFAULT '{}',
+  scenario_tree JSONB DEFAULT '{}',
+  status TEXT DEFAULT 'active',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- 3. Epistemic Security Layer (Truth infrastructure + misinformation immunity)
+CREATE TABLE public.epistemic_security_layer (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  defense_name TEXT NOT NULL,
+  defense_type TEXT NOT NULL DEFAULT 'multi_layered',
+  information_ecosystem_map JSONB DEFAULT '{}',
+  truth_calibration_engine JSONB DEFAULT '{}',
+  brier_score_aggregate NUMERIC DEFAULT NULL,
+  calibration_curve JSONB DEFAULT '[]',
+  epistemic_trust_network JSONB DEFAULT '{}',
+  source_credibility_scores JSONB DEFAULT '{}',
+  claim_verification_pipeline JSONB DEFAULT '{}',
+  fact_check_automation JSONB DEFAULT '{}',
+  evidence_quality_rubric JSONB DEFAULT '{}',
+  bayesian_belief_network JSONB DEFAULT '{}',
+  prior_distribution_registry JSONB DEFAULT '{}',
+  likelihood_estimation JSONB DEFAULT '{}',
+  posterior_update_log JSONB DEFAULT '[]',
+  misinformation_taxonomy JSONB DEFAULT '{}',
+  disinformation_campaign_detection JSONB DEFAULT '{}',
+  narrative_warfare_defense JSONB DEFAULT '{}',
+  deepfake_detection_config JSONB DEFAULT '{}',
+  synthetic_media_watermarking JSONB DEFAULT '{}',
+  bot_network_detection JSONB DEFAULT '{}',
+  astroturfing_indicators JSONB DEFAULT '{}',
+  information_cascade_breakers JSONB DEFAULT '[]',
+  echo_chamber_detection JSONB DEFAULT '{}',
+  filter_bubble_mitigation JSONB DEFAULT '{}',
+  epistemic_diversity_score NUMERIC DEFAULT 0,
+  cognitive_bias_countermeasures JSONB DEFAULT '{}',
+  strategic_deception_models JSONB DEFAULT '[]',
+  game_theoretic_signaling JSONB DEFAULT '{}',
+  cheap_talk_detection JSONB DEFAULT '{}',
+  costly_signaling_verification JSONB DEFAULT '{}',
+  reputation_staking_protocol JSONB DEFAULT '{}',
+  prediction_market_integration JSONB DEFAULT '{}',
+  knowledge_graph_integrity JSONB DEFAULT '{}',
+  provenance_tracking JSONB DEFAULT '{}',
+  citation_verification JSONB DEFAULT '{}',
+  epistemic_commons_health NUMERIC DEFAULT 0,
+  information_entropy_monitoring JSONB DEFAULT '{}',
+  herd_immunity_threshold NUMERIC DEFAULT 0.7,
+  vaccination_against_misinfo JSONB DEFAULT '{}',
+  status TEXT DEFAULT 'active',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- 4. Civilization Control Stability Boundary (Cross-layer stability governor)
+CREATE TABLE public.civilization_control_boundary (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  boundary_name TEXT NOT NULL,
+  boundary_type TEXT NOT NULL DEFAULT 'stability_envelope',
+  system_eigenvalues JSONB DEFAULT '[]',
+  dominant_eigenvalue NUMERIC DEFAULT NULL,
+  spectral_radius NUMERIC DEFAULT NULL,
+  stability_margin NUMERIC DEFAULT 0,
+  phase_margin_deg NUMERIC DEFAULT NULL,
+  gain_margin_db NUMERIC DEFAULT NULL,
+  nyquist_encirclements INTEGER DEFAULT 0,
+  bode_crossover_freq NUMERIC DEFAULT NULL,
+  cross_layer_coupling_matrix JSONB DEFAULT '{}',
+  layer_latency_constraints JSONB DEFAULT '{}',
+  policy_shock_absorbers JSONB DEFAULT '[]',
+  damping_ratios JSONB DEFAULT '{}',
+  natural_frequencies JSONB DEFAULT '{}',
+  resonance_avoidance_zones JSONB DEFAULT '[]',
+  anti_windup_config JSONB DEFAULT '{}',
+  saturation_limits JSONB DEFAULT '{}',
+  rate_limiters JSONB DEFAULT '{}',
+  dead_zone_compensation JSONB DEFAULT '{}',
+  hierarchical_control_tiers JSONB DEFAULT '{}',
+  strategic_layer_config JSONB DEFAULT '{}',
+  operational_layer_config JSONB DEFAULT '{}',
+  tactical_layer_config JSONB DEFAULT '{}',
+  inter_tier_communication JSONB DEFAULT '{}',
+  cascade_failure_prevention JSONB DEFAULT '[]',
+  circuit_breaker_matrix JSONB DEFAULT '{}',
+  graceful_degradation_plan JSONB DEFAULT '{}',
+  emergency_stabilization_protocol JSONB DEFAULT '{}',
+  constitutional_hard_limits JSONB DEFAULT '{}',
+  immutable_ethical_bounds JSONB DEFAULT '[]',
+  human_agency_protection JSONB DEFAULT '{}',
+  override_authority_chain JSONB DEFAULT '[]',
+  last_stability_check TIMESTAMPTZ DEFAULT NULL,
+  stability_check_interval_sec INTEGER DEFAULT 3600,
+  status TEXT DEFAULT 'active',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Enable RLS
+ALTER TABLE public.constitutional_ai_compiler ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.planetary_resource_control ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.epistemic_security_layer ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.civilization_control_boundary ENABLE ROW LEVEL SECURITY;
+
+-- Admin-only policies
+CREATE POLICY "Admin full access on constitutional_ai_compiler" ON public.constitutional_ai_compiler FOR ALL USING (public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admin full access on planetary_resource_control" ON public.planetary_resource_control FOR ALL USING (public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admin full access on epistemic_security_layer" ON public.epistemic_security_layer FOR ALL USING (public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admin full access on civilization_control_boundary" ON public.civilization_control_boundary FOR ALL USING (public.has_role(auth.uid(), 'admin'));
+
+-- Indexes
+CREATE INDEX idx_constitutional_compiler_status ON public.constitutional_ai_compiler(status);
+CREATE INDEX idx_planetary_resource_status ON public.planetary_resource_control(status);
+CREATE INDEX idx_epistemic_security_status ON public.epistemic_security_layer(status);
+CREATE INDEX idx_control_boundary_status ON public.civilization_control_boundary(status);

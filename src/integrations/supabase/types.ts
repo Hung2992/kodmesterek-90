@@ -4113,6 +4113,132 @@ export type Database = {
         }
         Relationships: []
       }
+      civilization_control_boundary: {
+        Row: {
+          anti_windup_config: Json | null
+          bode_crossover_freq: number | null
+          boundary_name: string
+          boundary_type: string
+          cascade_failure_prevention: Json | null
+          circuit_breaker_matrix: Json | null
+          constitutional_hard_limits: Json | null
+          created_at: string
+          cross_layer_coupling_matrix: Json | null
+          damping_ratios: Json | null
+          dead_zone_compensation: Json | null
+          dominant_eigenvalue: number | null
+          emergency_stabilization_protocol: Json | null
+          gain_margin_db: number | null
+          graceful_degradation_plan: Json | null
+          hierarchical_control_tiers: Json | null
+          human_agency_protection: Json | null
+          id: string
+          immutable_ethical_bounds: Json | null
+          inter_tier_communication: Json | null
+          last_stability_check: string | null
+          layer_latency_constraints: Json | null
+          natural_frequencies: Json | null
+          nyquist_encirclements: number | null
+          operational_layer_config: Json | null
+          override_authority_chain: Json | null
+          phase_margin_deg: number | null
+          policy_shock_absorbers: Json | null
+          rate_limiters: Json | null
+          resonance_avoidance_zones: Json | null
+          saturation_limits: Json | null
+          spectral_radius: number | null
+          stability_check_interval_sec: number | null
+          stability_margin: number | null
+          status: string | null
+          strategic_layer_config: Json | null
+          system_eigenvalues: Json | null
+          tactical_layer_config: Json | null
+          updated_at: string
+        }
+        Insert: {
+          anti_windup_config?: Json | null
+          bode_crossover_freq?: number | null
+          boundary_name: string
+          boundary_type?: string
+          cascade_failure_prevention?: Json | null
+          circuit_breaker_matrix?: Json | null
+          constitutional_hard_limits?: Json | null
+          created_at?: string
+          cross_layer_coupling_matrix?: Json | null
+          damping_ratios?: Json | null
+          dead_zone_compensation?: Json | null
+          dominant_eigenvalue?: number | null
+          emergency_stabilization_protocol?: Json | null
+          gain_margin_db?: number | null
+          graceful_degradation_plan?: Json | null
+          hierarchical_control_tiers?: Json | null
+          human_agency_protection?: Json | null
+          id?: string
+          immutable_ethical_bounds?: Json | null
+          inter_tier_communication?: Json | null
+          last_stability_check?: string | null
+          layer_latency_constraints?: Json | null
+          natural_frequencies?: Json | null
+          nyquist_encirclements?: number | null
+          operational_layer_config?: Json | null
+          override_authority_chain?: Json | null
+          phase_margin_deg?: number | null
+          policy_shock_absorbers?: Json | null
+          rate_limiters?: Json | null
+          resonance_avoidance_zones?: Json | null
+          saturation_limits?: Json | null
+          spectral_radius?: number | null
+          stability_check_interval_sec?: number | null
+          stability_margin?: number | null
+          status?: string | null
+          strategic_layer_config?: Json | null
+          system_eigenvalues?: Json | null
+          tactical_layer_config?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          anti_windup_config?: Json | null
+          bode_crossover_freq?: number | null
+          boundary_name?: string
+          boundary_type?: string
+          cascade_failure_prevention?: Json | null
+          circuit_breaker_matrix?: Json | null
+          constitutional_hard_limits?: Json | null
+          created_at?: string
+          cross_layer_coupling_matrix?: Json | null
+          damping_ratios?: Json | null
+          dead_zone_compensation?: Json | null
+          dominant_eigenvalue?: number | null
+          emergency_stabilization_protocol?: Json | null
+          gain_margin_db?: number | null
+          graceful_degradation_plan?: Json | null
+          hierarchical_control_tiers?: Json | null
+          human_agency_protection?: Json | null
+          id?: string
+          immutable_ethical_bounds?: Json | null
+          inter_tier_communication?: Json | null
+          last_stability_check?: string | null
+          layer_latency_constraints?: Json | null
+          natural_frequencies?: Json | null
+          nyquist_encirclements?: number | null
+          operational_layer_config?: Json | null
+          override_authority_chain?: Json | null
+          phase_margin_deg?: number | null
+          policy_shock_absorbers?: Json | null
+          rate_limiters?: Json | null
+          resonance_avoidance_zones?: Json | null
+          saturation_limits?: Json | null
+          spectral_radius?: number | null
+          stability_check_interval_sec?: number | null
+          stability_margin?: number | null
+          status?: string | null
+          strategic_layer_config?: Json | null
+          system_eigenvalues?: Json | null
+          tactical_layer_config?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       civilization_decision_dashboard: {
         Row: {
           access_control: Json | null
@@ -5925,6 +6051,141 @@ export type Database = {
           rule_name?: string
           rule_type?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      constitutional_ai_compiler: {
+        Row: {
+          amendment_history: Json | null
+          amendment_protocol: Json | null
+          compilation_status: string | null
+          compiled_at: string | null
+          completeness_assessment: Json | null
+          conflict_resolution_hierarchy: Json | null
+          consequentialist_bounds: Json | null
+          consistency_check_result: boolean | null
+          constitution_name: string
+          constitution_version: string
+          created_at: string
+          decidability_analysis: Json | null
+          deontological_rules: Json | null
+          duty_correlatives: Json | null
+          enforcement_hooks: Json | null
+          ethical_primitives: Json | null
+          executable_governance_bytecode: Json | null
+          formal_axiom_set: Json | null
+          goedel_limitation_notes: string | null
+          id: string
+          immunity_guarantees: Json | null
+          judicial_review_logic: Json | null
+          liberty_constraints: Json | null
+          mercy_protocol: Json | null
+          natural_language_articles: Json
+          pareto_optimality_requirements: Json | null
+          power_limitation_axioms: Json | null
+          proof_obligations: Json | null
+          rawlsian_fairness_constraints: Json | null
+          rights_enumeration: Json | null
+          runtime_interpreter: string | null
+          sanction_schedule: Json | null
+          source_language: string | null
+          status: string | null
+          supremacy_clause: Json | null
+          target_language: string | null
+          unresolved_conjectures: Json | null
+          updated_at: string
+          utilitarian_welfare_function: Json | null
+          verified_theorems: Json | null
+          violation_detection_rules: Json | null
+          virtue_ethics_parameters: Json | null
+        }
+        Insert: {
+          amendment_history?: Json | null
+          amendment_protocol?: Json | null
+          compilation_status?: string | null
+          compiled_at?: string | null
+          completeness_assessment?: Json | null
+          conflict_resolution_hierarchy?: Json | null
+          consequentialist_bounds?: Json | null
+          consistency_check_result?: boolean | null
+          constitution_name: string
+          constitution_version?: string
+          created_at?: string
+          decidability_analysis?: Json | null
+          deontological_rules?: Json | null
+          duty_correlatives?: Json | null
+          enforcement_hooks?: Json | null
+          ethical_primitives?: Json | null
+          executable_governance_bytecode?: Json | null
+          formal_axiom_set?: Json | null
+          goedel_limitation_notes?: string | null
+          id?: string
+          immunity_guarantees?: Json | null
+          judicial_review_logic?: Json | null
+          liberty_constraints?: Json | null
+          mercy_protocol?: Json | null
+          natural_language_articles?: Json
+          pareto_optimality_requirements?: Json | null
+          power_limitation_axioms?: Json | null
+          proof_obligations?: Json | null
+          rawlsian_fairness_constraints?: Json | null
+          rights_enumeration?: Json | null
+          runtime_interpreter?: string | null
+          sanction_schedule?: Json | null
+          source_language?: string | null
+          status?: string | null
+          supremacy_clause?: Json | null
+          target_language?: string | null
+          unresolved_conjectures?: Json | null
+          updated_at?: string
+          utilitarian_welfare_function?: Json | null
+          verified_theorems?: Json | null
+          violation_detection_rules?: Json | null
+          virtue_ethics_parameters?: Json | null
+        }
+        Update: {
+          amendment_history?: Json | null
+          amendment_protocol?: Json | null
+          compilation_status?: string | null
+          compiled_at?: string | null
+          completeness_assessment?: Json | null
+          conflict_resolution_hierarchy?: Json | null
+          consequentialist_bounds?: Json | null
+          consistency_check_result?: boolean | null
+          constitution_name?: string
+          constitution_version?: string
+          created_at?: string
+          decidability_analysis?: Json | null
+          deontological_rules?: Json | null
+          duty_correlatives?: Json | null
+          enforcement_hooks?: Json | null
+          ethical_primitives?: Json | null
+          executable_governance_bytecode?: Json | null
+          formal_axiom_set?: Json | null
+          goedel_limitation_notes?: string | null
+          id?: string
+          immunity_guarantees?: Json | null
+          judicial_review_logic?: Json | null
+          liberty_constraints?: Json | null
+          mercy_protocol?: Json | null
+          natural_language_articles?: Json
+          pareto_optimality_requirements?: Json | null
+          power_limitation_axioms?: Json | null
+          proof_obligations?: Json | null
+          rawlsian_fairness_constraints?: Json | null
+          rights_enumeration?: Json | null
+          runtime_interpreter?: string | null
+          sanction_schedule?: Json | null
+          source_language?: string | null
+          status?: string | null
+          supremacy_clause?: Json | null
+          target_language?: string | null
+          unresolved_conjectures?: Json | null
+          updated_at?: string
+          utilitarian_welfare_function?: Json | null
+          verified_theorems?: Json | null
+          violation_detection_rules?: Json | null
+          virtue_ethics_parameters?: Json | null
         }
         Relationships: []
       }
@@ -9443,6 +9704,147 @@ export type Database = {
           termination_notice_days?: number | null
           territory?: string[] | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      epistemic_security_layer: {
+        Row: {
+          astroturfing_indicators: Json | null
+          bayesian_belief_network: Json | null
+          bot_network_detection: Json | null
+          brier_score_aggregate: number | null
+          calibration_curve: Json | null
+          cheap_talk_detection: Json | null
+          citation_verification: Json | null
+          claim_verification_pipeline: Json | null
+          cognitive_bias_countermeasures: Json | null
+          costly_signaling_verification: Json | null
+          created_at: string
+          deepfake_detection_config: Json | null
+          defense_name: string
+          defense_type: string
+          disinformation_campaign_detection: Json | null
+          echo_chamber_detection: Json | null
+          epistemic_commons_health: number | null
+          epistemic_diversity_score: number | null
+          epistemic_trust_network: Json | null
+          evidence_quality_rubric: Json | null
+          fact_check_automation: Json | null
+          filter_bubble_mitigation: Json | null
+          game_theoretic_signaling: Json | null
+          herd_immunity_threshold: number | null
+          id: string
+          information_cascade_breakers: Json | null
+          information_ecosystem_map: Json | null
+          information_entropy_monitoring: Json | null
+          knowledge_graph_integrity: Json | null
+          likelihood_estimation: Json | null
+          misinformation_taxonomy: Json | null
+          narrative_warfare_defense: Json | null
+          posterior_update_log: Json | null
+          prediction_market_integration: Json | null
+          prior_distribution_registry: Json | null
+          provenance_tracking: Json | null
+          reputation_staking_protocol: Json | null
+          source_credibility_scores: Json | null
+          status: string | null
+          strategic_deception_models: Json | null
+          synthetic_media_watermarking: Json | null
+          truth_calibration_engine: Json | null
+          updated_at: string
+          vaccination_against_misinfo: Json | null
+        }
+        Insert: {
+          astroturfing_indicators?: Json | null
+          bayesian_belief_network?: Json | null
+          bot_network_detection?: Json | null
+          brier_score_aggregate?: number | null
+          calibration_curve?: Json | null
+          cheap_talk_detection?: Json | null
+          citation_verification?: Json | null
+          claim_verification_pipeline?: Json | null
+          cognitive_bias_countermeasures?: Json | null
+          costly_signaling_verification?: Json | null
+          created_at?: string
+          deepfake_detection_config?: Json | null
+          defense_name: string
+          defense_type?: string
+          disinformation_campaign_detection?: Json | null
+          echo_chamber_detection?: Json | null
+          epistemic_commons_health?: number | null
+          epistemic_diversity_score?: number | null
+          epistemic_trust_network?: Json | null
+          evidence_quality_rubric?: Json | null
+          fact_check_automation?: Json | null
+          filter_bubble_mitigation?: Json | null
+          game_theoretic_signaling?: Json | null
+          herd_immunity_threshold?: number | null
+          id?: string
+          information_cascade_breakers?: Json | null
+          information_ecosystem_map?: Json | null
+          information_entropy_monitoring?: Json | null
+          knowledge_graph_integrity?: Json | null
+          likelihood_estimation?: Json | null
+          misinformation_taxonomy?: Json | null
+          narrative_warfare_defense?: Json | null
+          posterior_update_log?: Json | null
+          prediction_market_integration?: Json | null
+          prior_distribution_registry?: Json | null
+          provenance_tracking?: Json | null
+          reputation_staking_protocol?: Json | null
+          source_credibility_scores?: Json | null
+          status?: string | null
+          strategic_deception_models?: Json | null
+          synthetic_media_watermarking?: Json | null
+          truth_calibration_engine?: Json | null
+          updated_at?: string
+          vaccination_against_misinfo?: Json | null
+        }
+        Update: {
+          astroturfing_indicators?: Json | null
+          bayesian_belief_network?: Json | null
+          bot_network_detection?: Json | null
+          brier_score_aggregate?: number | null
+          calibration_curve?: Json | null
+          cheap_talk_detection?: Json | null
+          citation_verification?: Json | null
+          claim_verification_pipeline?: Json | null
+          cognitive_bias_countermeasures?: Json | null
+          costly_signaling_verification?: Json | null
+          created_at?: string
+          deepfake_detection_config?: Json | null
+          defense_name?: string
+          defense_type?: string
+          disinformation_campaign_detection?: Json | null
+          echo_chamber_detection?: Json | null
+          epistemic_commons_health?: number | null
+          epistemic_diversity_score?: number | null
+          epistemic_trust_network?: Json | null
+          evidence_quality_rubric?: Json | null
+          fact_check_automation?: Json | null
+          filter_bubble_mitigation?: Json | null
+          game_theoretic_signaling?: Json | null
+          herd_immunity_threshold?: number | null
+          id?: string
+          information_cascade_breakers?: Json | null
+          information_ecosystem_map?: Json | null
+          information_entropy_monitoring?: Json | null
+          knowledge_graph_integrity?: Json | null
+          likelihood_estimation?: Json | null
+          misinformation_taxonomy?: Json | null
+          narrative_warfare_defense?: Json | null
+          posterior_update_log?: Json | null
+          prediction_market_integration?: Json | null
+          prior_distribution_registry?: Json | null
+          provenance_tracking?: Json | null
+          reputation_staking_protocol?: Json | null
+          source_credibility_scores?: Json | null
+          status?: string | null
+          strategic_deception_models?: Json | null
+          synthetic_media_watermarking?: Json | null
+          truth_calibration_engine?: Json | null
+          updated_at?: string
+          vaccination_against_misinfo?: Json | null
         }
         Relationships: []
       }
@@ -18000,6 +18402,165 @@ export type Database = {
           updated_at?: string
           volume_24h?: number | null
           wash_trading_flags?: Json | null
+        }
+        Relationships: []
+      }
+      planetary_resource_control: {
+        Row: {
+          agricultural_resilience: number | null
+          ai_compute_ratio: number | null
+          allocation_algorithm: string | null
+          bandwidth_state: Json | null
+          bottleneck_analysis: Json | null
+          caloric_production_capacity: number | null
+          capital_allocation_efficiency: number | null
+          capital_state: Json | null
+          carrying_capacity_estimate: Json | null
+          compute_allocation_policy: Json | null
+          compute_sovereignty_index: number | null
+          compute_state: Json | null
+          constraint_set: Json | null
+          control_horizon_years: number | null
+          control_name: string
+          control_type: string
+          created_at: string
+          cross_resource_coupling_matrix: Json | null
+          discount_rate: number | null
+          energy_consumption_rate: number | null
+          energy_production_capacity: number | null
+          energy_state: Json | null
+          food_distribution_efficiency: number | null
+          food_state: Json | null
+          gini_coefficient: number | null
+          global_money_supply: number | null
+          grid_stability_index: number | null
+          id: string
+          intergenerational_equity_index: number | null
+          mineral_state: Json | null
+          nutrition_security_index: number | null
+          objective_function: Json | null
+          optimal_allocation_solution: Json | null
+          pareto_frontier: Json | null
+          planetary_boundaries: Json | null
+          renewable_ratio: number | null
+          resource_flow_network: Json | null
+          resource_taxonomy: Json
+          scarcity_signals: Json | null
+          scenario_tree: Json | null
+          shadow_prices: Json | null
+          status: string | null
+          substitution_elasticities: Json | null
+          sustainability_score: number | null
+          total_compute_flops: number | null
+          tragedy_of_commons_mitigation: Json | null
+          uncertainty_quantification: Json | null
+          updated_at: string
+          velocity_of_money: number | null
+          water_state: Json | null
+        }
+        Insert: {
+          agricultural_resilience?: number | null
+          ai_compute_ratio?: number | null
+          allocation_algorithm?: string | null
+          bandwidth_state?: Json | null
+          bottleneck_analysis?: Json | null
+          caloric_production_capacity?: number | null
+          capital_allocation_efficiency?: number | null
+          capital_state?: Json | null
+          carrying_capacity_estimate?: Json | null
+          compute_allocation_policy?: Json | null
+          compute_sovereignty_index?: number | null
+          compute_state?: Json | null
+          constraint_set?: Json | null
+          control_horizon_years?: number | null
+          control_name: string
+          control_type?: string
+          created_at?: string
+          cross_resource_coupling_matrix?: Json | null
+          discount_rate?: number | null
+          energy_consumption_rate?: number | null
+          energy_production_capacity?: number | null
+          energy_state?: Json | null
+          food_distribution_efficiency?: number | null
+          food_state?: Json | null
+          gini_coefficient?: number | null
+          global_money_supply?: number | null
+          grid_stability_index?: number | null
+          id?: string
+          intergenerational_equity_index?: number | null
+          mineral_state?: Json | null
+          nutrition_security_index?: number | null
+          objective_function?: Json | null
+          optimal_allocation_solution?: Json | null
+          pareto_frontier?: Json | null
+          planetary_boundaries?: Json | null
+          renewable_ratio?: number | null
+          resource_flow_network?: Json | null
+          resource_taxonomy?: Json
+          scarcity_signals?: Json | null
+          scenario_tree?: Json | null
+          shadow_prices?: Json | null
+          status?: string | null
+          substitution_elasticities?: Json | null
+          sustainability_score?: number | null
+          total_compute_flops?: number | null
+          tragedy_of_commons_mitigation?: Json | null
+          uncertainty_quantification?: Json | null
+          updated_at?: string
+          velocity_of_money?: number | null
+          water_state?: Json | null
+        }
+        Update: {
+          agricultural_resilience?: number | null
+          ai_compute_ratio?: number | null
+          allocation_algorithm?: string | null
+          bandwidth_state?: Json | null
+          bottleneck_analysis?: Json | null
+          caloric_production_capacity?: number | null
+          capital_allocation_efficiency?: number | null
+          capital_state?: Json | null
+          carrying_capacity_estimate?: Json | null
+          compute_allocation_policy?: Json | null
+          compute_sovereignty_index?: number | null
+          compute_state?: Json | null
+          constraint_set?: Json | null
+          control_horizon_years?: number | null
+          control_name?: string
+          control_type?: string
+          created_at?: string
+          cross_resource_coupling_matrix?: Json | null
+          discount_rate?: number | null
+          energy_consumption_rate?: number | null
+          energy_production_capacity?: number | null
+          energy_state?: Json | null
+          food_distribution_efficiency?: number | null
+          food_state?: Json | null
+          gini_coefficient?: number | null
+          global_money_supply?: number | null
+          grid_stability_index?: number | null
+          id?: string
+          intergenerational_equity_index?: number | null
+          mineral_state?: Json | null
+          nutrition_security_index?: number | null
+          objective_function?: Json | null
+          optimal_allocation_solution?: Json | null
+          pareto_frontier?: Json | null
+          planetary_boundaries?: Json | null
+          renewable_ratio?: number | null
+          resource_flow_network?: Json | null
+          resource_taxonomy?: Json
+          scarcity_signals?: Json | null
+          scenario_tree?: Json | null
+          shadow_prices?: Json | null
+          status?: string | null
+          substitution_elasticities?: Json | null
+          sustainability_score?: number | null
+          total_compute_flops?: number | null
+          tragedy_of_commons_mitigation?: Json | null
+          uncertainty_quantification?: Json | null
+          updated_at?: string
+          velocity_of_money?: number | null
+          water_state?: Json | null
         }
         Relationships: []
       }
