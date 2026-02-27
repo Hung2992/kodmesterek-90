@@ -17,8 +17,8 @@ export function BusinessModel() {
           <li>Minimum: 200.000 Ft/hó/ügyfél</li>
           <li>Max: akár 10M Ft/év/nagyvállalati partner</li>
           <li>Token-alapú díjazás (pl. 1M token = 1M request = 1M)</li>
-          <li><strong>OTP Bank partnerség:</strong> 49% havi/éves bevétel share</li>
-          <li><strong>Equity:</strong> OTP Bank 20% tulajdonrész + 20 delegált</li>
+          <li><strong>Banki partnerség:</strong> 49% havi/éves bevétel share</li>
+          <li><strong>Equity:</strong> Stratégiai partner 20% tulajdonrész + 20 delegált</li>
           <li><strong>SLA garancia:</strong> Hibák ingyen, kár esetén mi fizetünk</li>
         </ul>
       </CardContent>

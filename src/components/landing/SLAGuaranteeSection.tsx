@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Shield, CheckCircle, AlertTriangle, Banknote } from 'lucide-react';
 
 /**
- * SLAGuaranteeSection - Kvantom OTP Bank Zero-Error SLA garancia
+ * SLAGuaranteeSection - Kvantom Platform Zero-Error SLA garancia
  */
 export const SLAGuaranteeSection: React.FC = () => {
   return (
@@ -13,7 +13,7 @@ export const SLAGuaranteeSection: React.FC = () => {
         <div className="max-w-4xl mx-auto text-center mb-12">
           <Badge variant="outline" className="mb-4 border-emerald-500/30 text-emerald-400">
             <Shield className="h-3.5 w-3.5 mr-1" />
-            Kvantom OTP Bank Garancia
+            Kvantom · Bank-Grade Garancia
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
             Zero-Error SLA.{' '}
@@ -41,7 +41,7 @@ export const SLAGuaranteeSection: React.FC = () => {
               <Banknote className="h-10 w-10 text-emerald-400 mx-auto mb-4" />
               <h3 className="text-lg font-bold mb-2">Kártérítési garancia</h3>
               <p className="text-sm text-muted-foreground">
-                Ha a hiba miatt kár keletkezik, a Kvantom OTP Bank fizeti a kompenzációt.
+                Ha a hiba miatt kár keletkezik, a Kvantom Platform fizeti a kompenzációt.
               </p>
             </CardContent>
           </Card>
@@ -59,7 +59,7 @@ export const SLAGuaranteeSection: React.FC = () => {
 
         <div className="text-center mt-8">
           <p className="text-xs text-muted-foreground/60 font-mono">
-            Szerződéses garancia · OTP Bank stratégiai partner · Audit-proof SLA rendszer
+            Szerződéses garancia · Strategic Banking Partner · Audit-proof SLA rendszer
           </p>
         </div>
       </div>
