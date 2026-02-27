@@ -6873,6 +6873,56 @@ export type Database = {
         }
         Relationships: []
       }
+      settlement_liquidity_reservations: {
+        Row: {
+          committed_at: string | null
+          currency: string
+          epoch_id: string
+          id: string
+          metadata: Json | null
+          participant_id: string
+          released_at: string | null
+          reservation_hash: string
+          reserved_amount: number
+          reserved_at: string
+          status: string
+        }
+        Insert: {
+          committed_at?: string | null
+          currency?: string
+          epoch_id: string
+          id?: string
+          metadata?: Json | null
+          participant_id: string
+          released_at?: string | null
+          reservation_hash: string
+          reserved_amount: number
+          reserved_at?: string
+          status?: string
+        }
+        Update: {
+          committed_at?: string | null
+          currency?: string
+          epoch_id?: string
+          id?: string
+          metadata?: Json | null
+          participant_id?: string
+          released_at?: string | null
+          reservation_hash?: string
+          reserved_amount?: number
+          reserved_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_liquidity_reservations_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       settlement_validator_signatures: {
         Row: {
           epoch_id: string
@@ -9281,6 +9331,7 @@ export type Database = {
         Args: { p_closed_by?: string; p_period_month: string }
         Returns: Json
       }
+      commit_epoch_liquidity: { Args: { p_epoch_id: string }; Returns: boolean }
       complete_withdrawal: {
         Args: {
           p_amount_completed?: number
@@ -9774,6 +9825,15 @@ export type Database = {
           p_idempotency_key: string
           p_user_id: string
           p_withdrawal_id: string
+        }
+        Returns: string
+      }
+      reserve_settlement_liquidity: {
+        Args: {
+          p_amount: number
+          p_currency?: string
+          p_epoch_id: string
+          p_participant_id: string
         }
         Returns: string
       }
