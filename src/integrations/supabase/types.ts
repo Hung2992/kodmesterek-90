@@ -676,6 +676,789 @@ export type Database = {
         }
         Relationships: []
       }
+      agent_economic_contracts: {
+        Row: {
+          arbitration_agent_id: string | null
+          auto_renewal: boolean | null
+          breach_count: number | null
+          contract_type: string
+          contract_version: string | null
+          created_at: string
+          dispute_resolution_method: string | null
+          effective_from: string
+          effective_until: string | null
+          escrow_amount: number | null
+          escrow_currency: string | null
+          escrow_release_conditions: Json | null
+          escrow_status: string | null
+          governance_approval_id: string | null
+          id: string
+          last_breach_at: string | null
+          legal_proof_chain_id: string | null
+          party_a_agent_id: string | null
+          party_b_agent_id: string | null
+          penalty_clauses: Json | null
+          performance_score: number | null
+          pricing_terms: Json
+          renewal_terms: Json | null
+          sla_terms: Json | null
+          status: string | null
+          terminated_at: string | null
+          termination_initiated_by: string | null
+          termination_reason: string | null
+          terms: Json
+          total_penalties_applied: number | null
+          total_value_transacted: number | null
+          updated_at: string
+        }
+        Insert: {
+          arbitration_agent_id?: string | null
+          auto_renewal?: boolean | null
+          breach_count?: number | null
+          contract_type?: string
+          contract_version?: string | null
+          created_at?: string
+          dispute_resolution_method?: string | null
+          effective_from?: string
+          effective_until?: string | null
+          escrow_amount?: number | null
+          escrow_currency?: string | null
+          escrow_release_conditions?: Json | null
+          escrow_status?: string | null
+          governance_approval_id?: string | null
+          id?: string
+          last_breach_at?: string | null
+          legal_proof_chain_id?: string | null
+          party_a_agent_id?: string | null
+          party_b_agent_id?: string | null
+          penalty_clauses?: Json | null
+          performance_score?: number | null
+          pricing_terms?: Json
+          renewal_terms?: Json | null
+          sla_terms?: Json | null
+          status?: string | null
+          terminated_at?: string | null
+          termination_initiated_by?: string | null
+          termination_reason?: string | null
+          terms?: Json
+          total_penalties_applied?: number | null
+          total_value_transacted?: number | null
+          updated_at?: string
+        }
+        Update: {
+          arbitration_agent_id?: string | null
+          auto_renewal?: boolean | null
+          breach_count?: number | null
+          contract_type?: string
+          contract_version?: string | null
+          created_at?: string
+          dispute_resolution_method?: string | null
+          effective_from?: string
+          effective_until?: string | null
+          escrow_amount?: number | null
+          escrow_currency?: string | null
+          escrow_release_conditions?: Json | null
+          escrow_status?: string | null
+          governance_approval_id?: string | null
+          id?: string
+          last_breach_at?: string | null
+          legal_proof_chain_id?: string | null
+          party_a_agent_id?: string | null
+          party_b_agent_id?: string | null
+          penalty_clauses?: Json | null
+          performance_score?: number | null
+          pricing_terms?: Json
+          renewal_terms?: Json | null
+          sla_terms?: Json | null
+          status?: string | null
+          terminated_at?: string | null
+          termination_initiated_by?: string | null
+          termination_reason?: string | null
+          terms?: Json
+          total_penalties_applied?: number | null
+          total_value_transacted?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_economic_contracts_arbitration_agent_id_fkey"
+            columns: ["arbitration_agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_economic_contracts_party_a_agent_id_fkey"
+            columns: ["party_a_agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_economic_contracts_party_b_agent_id_fkey"
+            columns: ["party_b_agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agent_economic_settlement: {
+        Row: {
+          audit_hash: string | null
+          contract_id: string | null
+          created_at: string
+          currency: string | null
+          dispute_id: string | null
+          disputed: boolean | null
+          epoch_id: string | null
+          fees: number | null
+          finality_achieved_at: string | null
+          finality_status: string | null
+          gross_amount: number
+          id: string
+          interaction_id: string | null
+          legal_proof_id: string | null
+          net_amount: number
+          netting_applied: boolean | null
+          netting_group_id: string | null
+          netting_savings: number | null
+          payee_agent_id: string | null
+          payer_agent_id: string | null
+          penalties: number | null
+          reconciled_at: string | null
+          reconciliation_discrepancy: number | null
+          reconciliation_status: string | null
+          settled_at: string | null
+          settlement_method: string | null
+          settlement_proof: Json | null
+          settlement_type: string
+          state_ledger_checkpoint_id: string | null
+        }
+        Insert: {
+          audit_hash?: string | null
+          contract_id?: string | null
+          created_at?: string
+          currency?: string | null
+          dispute_id?: string | null
+          disputed?: boolean | null
+          epoch_id?: string | null
+          fees?: number | null
+          finality_achieved_at?: string | null
+          finality_status?: string | null
+          gross_amount?: number
+          id?: string
+          interaction_id?: string | null
+          legal_proof_id?: string | null
+          net_amount?: number
+          netting_applied?: boolean | null
+          netting_group_id?: string | null
+          netting_savings?: number | null
+          payee_agent_id?: string | null
+          payer_agent_id?: string | null
+          penalties?: number | null
+          reconciled_at?: string | null
+          reconciliation_discrepancy?: number | null
+          reconciliation_status?: string | null
+          settled_at?: string | null
+          settlement_method?: string | null
+          settlement_proof?: Json | null
+          settlement_type?: string
+          state_ledger_checkpoint_id?: string | null
+        }
+        Update: {
+          audit_hash?: string | null
+          contract_id?: string | null
+          created_at?: string
+          currency?: string | null
+          dispute_id?: string | null
+          disputed?: boolean | null
+          epoch_id?: string | null
+          fees?: number | null
+          finality_achieved_at?: string | null
+          finality_status?: string | null
+          gross_amount?: number
+          id?: string
+          interaction_id?: string | null
+          legal_proof_id?: string | null
+          net_amount?: number
+          netting_applied?: boolean | null
+          netting_group_id?: string | null
+          netting_savings?: number | null
+          payee_agent_id?: string | null
+          payer_agent_id?: string | null
+          penalties?: number | null
+          reconciled_at?: string | null
+          reconciliation_discrepancy?: number | null
+          reconciliation_status?: string | null
+          settled_at?: string | null
+          settlement_method?: string | null
+          settlement_proof?: Json | null
+          settlement_type?: string
+          state_ledger_checkpoint_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_economic_settlement_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "agent_economic_contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_economic_settlement_interaction_id_fkey"
+            columns: ["interaction_id"]
+            isOneToOne: false
+            referencedRelation: "agent_interaction_protocol"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_economic_settlement_payee_agent_id_fkey"
+            columns: ["payee_agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_economic_settlement_payer_agent_id_fkey"
+            columns: ["payer_agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agent_governance_policies: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          circuit_breaker_config: Json | null
+          compliance_framework: string | null
+          consensus_quorum_pct: number | null
+          created_at: string
+          effective_from: string | null
+          effective_until: string | null
+          enforcement_mode: string | null
+          escalation_chain: Json | null
+          id: string
+          is_active: boolean | null
+          last_violation_at: string | null
+          max_autonomous_decision_value: number | null
+          policy_name: string
+          policy_scope: string
+          policy_type: string
+          rate_limit_rules: Json | null
+          regulatory_reference: string | null
+          require_human_approval_above: number | null
+          require_multi_agent_consensus_above: number | null
+          risk_weight: number | null
+          rules: Json
+          target_agent_classes: string[] | null
+          target_agent_types: string[] | null
+          target_jurisdictions: string[] | null
+          total_enforcements: number | null
+          total_violations: number | null
+          updated_at: string
+          violation_action: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          circuit_breaker_config?: Json | null
+          compliance_framework?: string | null
+          consensus_quorum_pct?: number | null
+          created_at?: string
+          effective_from?: string | null
+          effective_until?: string | null
+          enforcement_mode?: string | null
+          escalation_chain?: Json | null
+          id?: string
+          is_active?: boolean | null
+          last_violation_at?: string | null
+          max_autonomous_decision_value?: number | null
+          policy_name: string
+          policy_scope?: string
+          policy_type?: string
+          rate_limit_rules?: Json | null
+          regulatory_reference?: string | null
+          require_human_approval_above?: number | null
+          require_multi_agent_consensus_above?: number | null
+          risk_weight?: number | null
+          rules?: Json
+          target_agent_classes?: string[] | null
+          target_agent_types?: string[] | null
+          target_jurisdictions?: string[] | null
+          total_enforcements?: number | null
+          total_violations?: number | null
+          updated_at?: string
+          violation_action?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          circuit_breaker_config?: Json | null
+          compliance_framework?: string | null
+          consensus_quorum_pct?: number | null
+          created_at?: string
+          effective_from?: string | null
+          effective_until?: string | null
+          enforcement_mode?: string | null
+          escalation_chain?: Json | null
+          id?: string
+          is_active?: boolean | null
+          last_violation_at?: string | null
+          max_autonomous_decision_value?: number | null
+          policy_name?: string
+          policy_scope?: string
+          policy_type?: string
+          rate_limit_rules?: Json | null
+          regulatory_reference?: string | null
+          require_human_approval_above?: number | null
+          require_multi_agent_consensus_above?: number | null
+          risk_weight?: number | null
+          rules?: Json
+          target_agent_classes?: string[] | null
+          target_agent_types?: string[] | null
+          target_jurisdictions?: string[] | null
+          total_enforcements?: number | null
+          total_violations?: number | null
+          updated_at?: string
+          violation_action?: string | null
+        }
+        Relationships: []
+      }
+      agent_interaction_protocol: {
+        Row: {
+          audit_hash: string | null
+          completed_at: string | null
+          compliance_validated: boolean | null
+          consensus_method: string | null
+          consensus_proof: Json | null
+          consensus_reached: boolean | null
+          correlation_id: string | null
+          created_at: string
+          currency: string | null
+          economic_terms: Json | null
+          error_code: string | null
+          error_details: Json | null
+          governance_checkpoint_id: string | null
+          id: string
+          initiator_agent_id: string | null
+          interaction_type: string
+          latency_ms: number | null
+          message_schema: Json
+          negotiation_rounds: Json | null
+          parent_interaction_id: string | null
+          protocol_version: string | null
+          request_payload: Json
+          responder_agent_id: string | null
+          response_payload: Json | null
+          settled_at: string | null
+          settlement_proof_id: string | null
+          settlement_status: string | null
+          trust_score_delta_initiator: number | null
+          trust_score_delta_responder: number | null
+          value_exchanged: number | null
+        }
+        Insert: {
+          audit_hash?: string | null
+          completed_at?: string | null
+          compliance_validated?: boolean | null
+          consensus_method?: string | null
+          consensus_proof?: Json | null
+          consensus_reached?: boolean | null
+          correlation_id?: string | null
+          created_at?: string
+          currency?: string | null
+          economic_terms?: Json | null
+          error_code?: string | null
+          error_details?: Json | null
+          governance_checkpoint_id?: string | null
+          id?: string
+          initiator_agent_id?: string | null
+          interaction_type?: string
+          latency_ms?: number | null
+          message_schema?: Json
+          negotiation_rounds?: Json | null
+          parent_interaction_id?: string | null
+          protocol_version?: string | null
+          request_payload?: Json
+          responder_agent_id?: string | null
+          response_payload?: Json | null
+          settled_at?: string | null
+          settlement_proof_id?: string | null
+          settlement_status?: string | null
+          trust_score_delta_initiator?: number | null
+          trust_score_delta_responder?: number | null
+          value_exchanged?: number | null
+        }
+        Update: {
+          audit_hash?: string | null
+          completed_at?: string | null
+          compliance_validated?: boolean | null
+          consensus_method?: string | null
+          consensus_proof?: Json | null
+          consensus_reached?: boolean | null
+          correlation_id?: string | null
+          created_at?: string
+          currency?: string | null
+          economic_terms?: Json | null
+          error_code?: string | null
+          error_details?: Json | null
+          governance_checkpoint_id?: string | null
+          id?: string
+          initiator_agent_id?: string | null
+          interaction_type?: string
+          latency_ms?: number | null
+          message_schema?: Json
+          negotiation_rounds?: Json | null
+          parent_interaction_id?: string | null
+          protocol_version?: string | null
+          request_payload?: Json
+          responder_agent_id?: string | null
+          response_payload?: Json | null
+          settled_at?: string | null
+          settlement_proof_id?: string | null
+          settlement_status?: string | null
+          trust_score_delta_initiator?: number | null
+          trust_score_delta_responder?: number | null
+          value_exchanged?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_interaction_protocol_initiator_agent_id_fkey"
+            columns: ["initiator_agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_interaction_protocol_parent_interaction_id_fkey"
+            columns: ["parent_interaction_id"]
+            isOneToOne: false
+            referencedRelation: "agent_interaction_protocol"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_interaction_protocol_responder_agent_id_fkey"
+            columns: ["responder_agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agent_marketplace: {
+        Row: {
+          agent_id: string | null
+          audit_report_url: string | null
+          avg_rating: number | null
+          base_price: number | null
+          category: string
+          created_at: string
+          currency: string | null
+          demo_available: boolean | null
+          description: string | null
+          featured: boolean | null
+          id: string
+          integration_complexity: string | null
+          is_active: boolean | null
+          listing_type: string
+          min_trust_score_required: number | null
+          pricing_model: string
+          published_at: string | null
+          revenue_share_pct: number | null
+          sandbox_endpoint: string | null
+          sla_guarantees: Json | null
+          subcategory: string | null
+          supported_asset_classes: string[] | null
+          supported_jurisdictions: string[] | null
+          title: string
+          total_invocations: number | null
+          total_reviews: number | null
+          total_subscribers: number | null
+          updated_at: string
+          verified: boolean | null
+          volume_discounts: Json | null
+        }
+        Insert: {
+          agent_id?: string | null
+          audit_report_url?: string | null
+          avg_rating?: number | null
+          base_price?: number | null
+          category: string
+          created_at?: string
+          currency?: string | null
+          demo_available?: boolean | null
+          description?: string | null
+          featured?: boolean | null
+          id?: string
+          integration_complexity?: string | null
+          is_active?: boolean | null
+          listing_type?: string
+          min_trust_score_required?: number | null
+          pricing_model?: string
+          published_at?: string | null
+          revenue_share_pct?: number | null
+          sandbox_endpoint?: string | null
+          sla_guarantees?: Json | null
+          subcategory?: string | null
+          supported_asset_classes?: string[] | null
+          supported_jurisdictions?: string[] | null
+          title: string
+          total_invocations?: number | null
+          total_reviews?: number | null
+          total_subscribers?: number | null
+          updated_at?: string
+          verified?: boolean | null
+          volume_discounts?: Json | null
+        }
+        Update: {
+          agent_id?: string | null
+          audit_report_url?: string | null
+          avg_rating?: number | null
+          base_price?: number | null
+          category?: string
+          created_at?: string
+          currency?: string | null
+          demo_available?: boolean | null
+          description?: string | null
+          featured?: boolean | null
+          id?: string
+          integration_complexity?: string | null
+          is_active?: boolean | null
+          listing_type?: string
+          min_trust_score_required?: number | null
+          pricing_model?: string
+          published_at?: string | null
+          revenue_share_pct?: number | null
+          sandbox_endpoint?: string | null
+          sla_guarantees?: Json | null
+          subcategory?: string | null
+          supported_asset_classes?: string[] | null
+          supported_jurisdictions?: string[] | null
+          title?: string
+          total_invocations?: number | null
+          total_reviews?: number | null
+          total_subscribers?: number | null
+          updated_at?: string
+          verified?: boolean | null
+          volume_discounts?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_marketplace_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agent_reputation_ledger: {
+        Row: {
+          accuracy_score: number | null
+          agent_id: string
+          audit_hash: string | null
+          compliance_score: number | null
+          created_at: string
+          decay_factor_applied: number | null
+          dispute_id: string | null
+          dispute_resolution: Json | null
+          disputed: boolean | null
+          economic_efficiency_score: number | null
+          event_source: string
+          event_type: string
+          evidence: Json | null
+          id: string
+          latency_score: number | null
+          peer_review_scores: Json | null
+          reliability_score: number | null
+          reputation_dimensions: Json | null
+          source_contract_id: string | null
+          source_interaction_id: string | null
+          trust_delta: number
+          trust_score_after: number
+          trust_score_before: number
+        }
+        Insert: {
+          accuracy_score?: number | null
+          agent_id: string
+          audit_hash?: string | null
+          compliance_score?: number | null
+          created_at?: string
+          decay_factor_applied?: number | null
+          dispute_id?: string | null
+          dispute_resolution?: Json | null
+          disputed?: boolean | null
+          economic_efficiency_score?: number | null
+          event_source: string
+          event_type: string
+          evidence?: Json | null
+          id?: string
+          latency_score?: number | null
+          peer_review_scores?: Json | null
+          reliability_score?: number | null
+          reputation_dimensions?: Json | null
+          source_contract_id?: string | null
+          source_interaction_id?: string | null
+          trust_delta: number
+          trust_score_after: number
+          trust_score_before: number
+        }
+        Update: {
+          accuracy_score?: number | null
+          agent_id?: string
+          audit_hash?: string | null
+          compliance_score?: number | null
+          created_at?: string
+          decay_factor_applied?: number | null
+          dispute_id?: string | null
+          dispute_resolution?: Json | null
+          disputed?: boolean | null
+          economic_efficiency_score?: number | null
+          event_source?: string
+          event_type?: string
+          evidence?: Json | null
+          id?: string
+          latency_score?: number | null
+          peer_review_scores?: Json | null
+          reliability_score?: number | null
+          reputation_dimensions?: Json | null
+          source_contract_id?: string | null
+          source_interaction_id?: string | null
+          trust_delta?: number
+          trust_score_after?: number
+          trust_score_before?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_reputation_ledger_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_reputation_ledger_source_contract_id_fkey"
+            columns: ["source_contract_id"]
+            isOneToOne: false
+            referencedRelation: "agent_economic_contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_reputation_ledger_source_interaction_id_fkey"
+            columns: ["source_interaction_id"]
+            isOneToOne: false
+            referencedRelation: "agent_interaction_protocol"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agent_swarm_orchestration: {
+        Row: {
+          anomaly_flags: Json | null
+          collective_trust_score: number | null
+          communication_topology: string | null
+          completed_at: string | null
+          conflict_resolution_log: Json | null
+          consensus_state: Json | null
+          coordination_protocol: string | null
+          coordinator_agent_id: string | null
+          created_at: string
+          emergent_behaviors_detected: Json | null
+          governance_policy_ids: string[] | null
+          human_override_count: number | null
+          human_oversight_required: boolean | null
+          id: string
+          max_autonomy_duration_ms: number | null
+          member_agent_ids: string[] | null
+          member_roles: Json | null
+          nash_equilibrium_state: Json | null
+          objective: Json
+          pareto_efficiency: number | null
+          progress_state: Json | null
+          started_at: string | null
+          status: string | null
+          swarm_name: string
+          swarm_type: string
+          task_assignments: Json | null
+          task_decomposition: Json | null
+          total_value_managed: number | null
+          updated_at: string
+        }
+        Insert: {
+          anomaly_flags?: Json | null
+          collective_trust_score?: number | null
+          communication_topology?: string | null
+          completed_at?: string | null
+          conflict_resolution_log?: Json | null
+          consensus_state?: Json | null
+          coordination_protocol?: string | null
+          coordinator_agent_id?: string | null
+          created_at?: string
+          emergent_behaviors_detected?: Json | null
+          governance_policy_ids?: string[] | null
+          human_override_count?: number | null
+          human_oversight_required?: boolean | null
+          id?: string
+          max_autonomy_duration_ms?: number | null
+          member_agent_ids?: string[] | null
+          member_roles?: Json | null
+          nash_equilibrium_state?: Json | null
+          objective?: Json
+          pareto_efficiency?: number | null
+          progress_state?: Json | null
+          started_at?: string | null
+          status?: string | null
+          swarm_name: string
+          swarm_type?: string
+          task_assignments?: Json | null
+          task_decomposition?: Json | null
+          total_value_managed?: number | null
+          updated_at?: string
+        }
+        Update: {
+          anomaly_flags?: Json | null
+          collective_trust_score?: number | null
+          communication_topology?: string | null
+          completed_at?: string | null
+          conflict_resolution_log?: Json | null
+          consensus_state?: Json | null
+          coordination_protocol?: string | null
+          coordinator_agent_id?: string | null
+          created_at?: string
+          emergent_behaviors_detected?: Json | null
+          governance_policy_ids?: string[] | null
+          human_override_count?: number | null
+          human_oversight_required?: boolean | null
+          id?: string
+          max_autonomy_duration_ms?: number | null
+          member_agent_ids?: string[] | null
+          member_roles?: Json | null
+          nash_equilibrium_state?: Json | null
+          objective?: Json
+          pareto_efficiency?: number | null
+          progress_state?: Json | null
+          started_at?: string | null
+          status?: string | null
+          swarm_name?: string
+          swarm_type?: string
+          task_assignments?: Json | null
+          task_decomposition?: Json | null
+          total_value_managed?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_swarm_orchestration_coordinator_agent_id_fkey"
+            columns: ["coordinator_agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agent_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_analysis_audit: {
         Row: {
           alerts_count: number
@@ -1254,6 +2037,129 @@ export type Database = {
           updated_at?: string
           updated_by?: string | null
           value?: string
+        }
+        Relationships: []
+      }
+      autonomous_agent_registry: {
+        Row: {
+          agent_class: string
+          agent_name: string
+          agent_type: string
+          api_endpoint: string | null
+          api_version: string | null
+          avg_latency_ms: number | null
+          capability_manifest: Json
+          certification_level: string | null
+          certified_at: string | null
+          certified_by: string | null
+          compliance_status: string | null
+          created_at: string
+          error_rate_30d: number | null
+          execution_permissions: Json | null
+          health_status: string | null
+          heartbeat_interval_ms: number | null
+          id: string
+          insurance_coverage: Json | null
+          is_active: boolean | null
+          jurisdiction_restrictions: string[] | null
+          last_heartbeat_at: string | null
+          liability_cap: number | null
+          max_autonomous_value: number | null
+          owner_id: string | null
+          owner_type: string
+          protocol_version: string | null
+          rate_limits: Json | null
+          regulatory_classification: string | null
+          reputation_vector: Json | null
+          sandbox_config: Json | null
+          sandboxed: boolean | null
+          suspended_at: string | null
+          suspension_reason: string | null
+          total_actions_executed: number | null
+          total_value_processed: number | null
+          trust_score: number | null
+          trust_tier: string | null
+          updated_at: string
+        }
+        Insert: {
+          agent_class?: string
+          agent_name: string
+          agent_type?: string
+          api_endpoint?: string | null
+          api_version?: string | null
+          avg_latency_ms?: number | null
+          capability_manifest?: Json
+          certification_level?: string | null
+          certified_at?: string | null
+          certified_by?: string | null
+          compliance_status?: string | null
+          created_at?: string
+          error_rate_30d?: number | null
+          execution_permissions?: Json | null
+          health_status?: string | null
+          heartbeat_interval_ms?: number | null
+          id?: string
+          insurance_coverage?: Json | null
+          is_active?: boolean | null
+          jurisdiction_restrictions?: string[] | null
+          last_heartbeat_at?: string | null
+          liability_cap?: number | null
+          max_autonomous_value?: number | null
+          owner_id?: string | null
+          owner_type?: string
+          protocol_version?: string | null
+          rate_limits?: Json | null
+          regulatory_classification?: string | null
+          reputation_vector?: Json | null
+          sandbox_config?: Json | null
+          sandboxed?: boolean | null
+          suspended_at?: string | null
+          suspension_reason?: string | null
+          total_actions_executed?: number | null
+          total_value_processed?: number | null
+          trust_score?: number | null
+          trust_tier?: string | null
+          updated_at?: string
+        }
+        Update: {
+          agent_class?: string
+          agent_name?: string
+          agent_type?: string
+          api_endpoint?: string | null
+          api_version?: string | null
+          avg_latency_ms?: number | null
+          capability_manifest?: Json
+          certification_level?: string | null
+          certified_at?: string | null
+          certified_by?: string | null
+          compliance_status?: string | null
+          created_at?: string
+          error_rate_30d?: number | null
+          execution_permissions?: Json | null
+          health_status?: string | null
+          heartbeat_interval_ms?: number | null
+          id?: string
+          insurance_coverage?: Json | null
+          is_active?: boolean | null
+          jurisdiction_restrictions?: string[] | null
+          last_heartbeat_at?: string | null
+          liability_cap?: number | null
+          max_autonomous_value?: number | null
+          owner_id?: string | null
+          owner_type?: string
+          protocol_version?: string | null
+          rate_limits?: Json | null
+          regulatory_classification?: string | null
+          reputation_vector?: Json | null
+          sandbox_config?: Json | null
+          sandboxed?: boolean | null
+          suspended_at?: string | null
+          suspension_reason?: string | null
+          total_actions_executed?: number | null
+          total_value_processed?: number | null
+          trust_score?: number | null
+          trust_tier?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
