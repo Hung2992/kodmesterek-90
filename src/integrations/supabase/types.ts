@@ -5615,6 +5615,167 @@ export type Database = {
         }
         Relationships: []
       }
+      salary_configs: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          daily_amount: number
+          effective_from: string
+          effective_until: string | null
+          id: string
+          is_active: boolean
+          role: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          daily_amount?: number
+          effective_from?: string
+          effective_until?: string | null
+          id?: string
+          is_active?: boolean
+          role: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          daily_amount?: number
+          effective_from?: string
+          effective_until?: string | null
+          id?: string
+          is_active?: boolean
+          role?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      salary_invoices: {
+        Row: {
+          created_at: string
+          currency: string
+          daily_rate: number
+          id: string
+          invoice_number: string
+          issued_at: string | null
+          journal_entry_id: string | null
+          month: string
+          paid_at: string | null
+          payment_method: string | null
+          payment_reference: string | null
+          status: string
+          total_amount: number
+          updated_at: string
+          user_id: string
+          working_days: number
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          daily_rate: number
+          id?: string
+          invoice_number: string
+          issued_at?: string | null
+          journal_entry_id?: string | null
+          month: string
+          paid_at?: string | null
+          payment_method?: string | null
+          payment_reference?: string | null
+          status?: string
+          total_amount: number
+          updated_at?: string
+          user_id: string
+          working_days: number
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          daily_rate?: number
+          id?: string
+          invoice_number?: string
+          issued_at?: string | null
+          journal_entry_id?: string | null
+          month?: string
+          paid_at?: string | null
+          payment_method?: string | null
+          payment_reference?: string | null
+          status?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+          working_days?: number
+        }
+        Relationships: []
+      }
+      salary_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          id: string
+          invoice_generated_at: string | null
+          invoice_number: string | null
+          journal_entry_id: string | null
+          notes: string | null
+          paid_at: string | null
+          payment_date: string
+          payment_method: string | null
+          payment_reference: string | null
+          salary_config_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          id?: string
+          invoice_generated_at?: string | null
+          invoice_number?: string | null
+          journal_entry_id?: string | null
+          notes?: string | null
+          paid_at?: string | null
+          payment_date: string
+          payment_method?: string | null
+          payment_reference?: string | null
+          salary_config_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          invoice_generated_at?: string | null
+          invoice_number?: string | null
+          journal_entry_id?: string | null
+          notes?: string | null
+          paid_at?: string | null
+          payment_date?: string
+          payment_method?: string | null
+          payment_reference?: string | null
+          salary_config_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "salary_payments_salary_config_id_fkey"
+            columns: ["salary_config_id"]
+            isOneToOne: false
+            referencedRelation: "salary_configs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       saved_filters: {
         Row: {
           created_at: string | null
@@ -7798,6 +7959,10 @@ export type Database = {
         Returns: string
       }
       generate_invoice_number: { Args: never; Returns: string }
+      generate_salary_invoice: {
+        Args: { p_month: string; p_user_id: string }
+        Returns: string
+      }
       get_access_decision_stats: {
         Args: { _hours?: number }
         Returns: {
@@ -8084,6 +8249,7 @@ export type Database = {
         Args: { p_event_id: string }
         Returns: string
       }
+      process_daily_salaries: { Args: never; Returns: Json }
       process_refund: {
         Args: { p_approved_by?: string; p_refund_request_id: string }
         Returns: Json
