@@ -2654,6 +2654,53 @@ export type Database = {
           },
         ]
       }
+      epoch_finality_proofs: {
+        Row: {
+          epoch_id: string
+          id: string
+          merkle_root_transactions: string | null
+          net_positions_hash: string | null
+          proof_generated_at: string
+          proof_generated_by: string | null
+          settlement_root_signature: string
+          total_net_exposure: number
+          total_participants: number
+          validator_set_hash: string
+        }
+        Insert: {
+          epoch_id: string
+          id?: string
+          merkle_root_transactions?: string | null
+          net_positions_hash?: string | null
+          proof_generated_at?: string
+          proof_generated_by?: string | null
+          settlement_root_signature: string
+          total_net_exposure?: number
+          total_participants?: number
+          validator_set_hash: string
+        }
+        Update: {
+          epoch_id?: string
+          id?: string
+          merkle_root_transactions?: string | null
+          net_positions_hash?: string | null
+          proof_generated_at?: string
+          proof_generated_by?: string | null
+          settlement_root_signature?: string
+          total_net_exposure?: number
+          total_participants?: number
+          validator_set_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "epoch_finality_proofs_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: true
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           color: string | null
@@ -6923,6 +6970,50 @@ export type Database = {
           },
         ]
       }
+      settlement_net_positions: {
+        Row: {
+          calculated_at: string
+          currency: string
+          epoch_id: string
+          gross_credit: number
+          gross_debit: number
+          id: string
+          net_exposure_hash: string
+          net_position: number
+          participant_id: string
+        }
+        Insert: {
+          calculated_at?: string
+          currency?: string
+          epoch_id: string
+          gross_credit?: number
+          gross_debit?: number
+          id?: string
+          net_exposure_hash: string
+          net_position?: number
+          participant_id: string
+        }
+        Update: {
+          calculated_at?: string
+          currency?: string
+          epoch_id?: string
+          gross_credit?: number
+          gross_debit?: number
+          id?: string
+          net_exposure_hash?: string
+          net_position?: number
+          participant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_net_positions_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       settlement_validator_signatures: {
         Row: {
           epoch_id: string
@@ -9230,6 +9321,10 @@ export type Database = {
         }
         Returns: Json
       }
+      calculate_epoch_net_positions: {
+        Args: { p_epoch_id: string }
+        Returns: number
+      }
       calculate_payroll_risk_score: {
         Args: { p_payment_id: string }
         Returns: number
@@ -9410,6 +9505,10 @@ export type Database = {
         Returns: string
       }
       generate_credit_note_number: { Args: never; Returns: string }
+      generate_epoch_finality_proof: {
+        Args: { p_epoch_id: string }
+        Returns: string
+      }
       generate_global_invoice: {
         Args: {
           p_buyer_country: string
