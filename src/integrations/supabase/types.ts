@@ -1798,6 +1798,102 @@ export type Database = {
           },
         ]
       }
+      ai_adversarial_defense_network: {
+        Row: {
+          active_threat_actors: Json | null
+          adversarial_training_epochs: number | null
+          anomaly_detection_models: Json | null
+          attack_surface_map: Json | null
+          behavioral_baselines: Json | null
+          blue_team_playbooks: Json | null
+          created_at: string
+          data_integrity_proofs: Json | null
+          deception_layers: Json | null
+          defense_budget_allocation: Json | null
+          defense_name: string
+          defense_type: string
+          drift_detection_config: Json | null
+          false_negative_rate: number | null
+          false_positive_rate: number | null
+          honeypot_configurations: Json | null
+          id: string
+          incident_history: Json | null
+          mean_time_to_detect_ms: number | null
+          mean_time_to_respond_ms: number | null
+          model_poisoning_defense: Json | null
+          purple_team_exercises: Json | null
+          red_team_results: Json | null
+          robustness_score: number | null
+          status: string | null
+          threat_landscape: Json | null
+          updated_at: string
+          vulnerability_registry: Json | null
+          zero_day_response_plan: Json | null
+        }
+        Insert: {
+          active_threat_actors?: Json | null
+          adversarial_training_epochs?: number | null
+          anomaly_detection_models?: Json | null
+          attack_surface_map?: Json | null
+          behavioral_baselines?: Json | null
+          blue_team_playbooks?: Json | null
+          created_at?: string
+          data_integrity_proofs?: Json | null
+          deception_layers?: Json | null
+          defense_budget_allocation?: Json | null
+          defense_name: string
+          defense_type?: string
+          drift_detection_config?: Json | null
+          false_negative_rate?: number | null
+          false_positive_rate?: number | null
+          honeypot_configurations?: Json | null
+          id?: string
+          incident_history?: Json | null
+          mean_time_to_detect_ms?: number | null
+          mean_time_to_respond_ms?: number | null
+          model_poisoning_defense?: Json | null
+          purple_team_exercises?: Json | null
+          red_team_results?: Json | null
+          robustness_score?: number | null
+          status?: string | null
+          threat_landscape?: Json | null
+          updated_at?: string
+          vulnerability_registry?: Json | null
+          zero_day_response_plan?: Json | null
+        }
+        Update: {
+          active_threat_actors?: Json | null
+          adversarial_training_epochs?: number | null
+          anomaly_detection_models?: Json | null
+          attack_surface_map?: Json | null
+          behavioral_baselines?: Json | null
+          blue_team_playbooks?: Json | null
+          created_at?: string
+          data_integrity_proofs?: Json | null
+          deception_layers?: Json | null
+          defense_budget_allocation?: Json | null
+          defense_name?: string
+          defense_type?: string
+          drift_detection_config?: Json | null
+          false_negative_rate?: number | null
+          false_positive_rate?: number | null
+          honeypot_configurations?: Json | null
+          id?: string
+          incident_history?: Json | null
+          mean_time_to_detect_ms?: number | null
+          mean_time_to_respond_ms?: number | null
+          model_poisoning_defense?: Json | null
+          purple_team_exercises?: Json | null
+          red_team_results?: Json | null
+          robustness_score?: number | null
+          status?: string | null
+          threat_landscape?: Json | null
+          updated_at?: string
+          vulnerability_registry?: Json | null
+          zero_day_response_plan?: Json | null
+        }
+        Relationships: []
+      }
       ai_analysis_audit: {
         Row: {
           alerts_count: number
@@ -3707,6 +3803,105 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      civilization_resilience_matrix: {
+        Row: {
+          adaptive_capacity: Json | null
+          antifragility_score: number | null
+          cascade_failure_model: Json | null
+          civilizational_entropy: number | null
+          climate_adaptation_readiness: number | null
+          collapse_probability_30y: number | null
+          created_at: string
+          digital_infrastructure_resilience: Json | null
+          domain: string
+          economic_buffer_capacity: Json | null
+          energy_resilience: Json | null
+          food_security_index: number | null
+          geopolitical_stability_index: number | null
+          hormesis_zones: Json | null
+          id: string
+          institutional_trust_index: number | null
+          pandemic_preparedness: Json | null
+          recovery_point_objective_hours: number | null
+          recovery_time_objective_hours: number | null
+          redundancy_map: Json | null
+          regeneration_potential: number | null
+          resilience_name: string
+          shock_absorption_capacity: Json | null
+          single_points_of_failure: Json | null
+          social_cohesion_index: number | null
+          status: string | null
+          stress_test_scenarios: Json | null
+          supply_chain_resilience: Json | null
+          transformative_capacity: Json | null
+          updated_at: string
+        }
+        Insert: {
+          adaptive_capacity?: Json | null
+          antifragility_score?: number | null
+          cascade_failure_model?: Json | null
+          civilizational_entropy?: number | null
+          climate_adaptation_readiness?: number | null
+          collapse_probability_30y?: number | null
+          created_at?: string
+          digital_infrastructure_resilience?: Json | null
+          domain?: string
+          economic_buffer_capacity?: Json | null
+          energy_resilience?: Json | null
+          food_security_index?: number | null
+          geopolitical_stability_index?: number | null
+          hormesis_zones?: Json | null
+          id?: string
+          institutional_trust_index?: number | null
+          pandemic_preparedness?: Json | null
+          recovery_point_objective_hours?: number | null
+          recovery_time_objective_hours?: number | null
+          redundancy_map?: Json | null
+          regeneration_potential?: number | null
+          resilience_name: string
+          shock_absorption_capacity?: Json | null
+          single_points_of_failure?: Json | null
+          social_cohesion_index?: number | null
+          status?: string | null
+          stress_test_scenarios?: Json | null
+          supply_chain_resilience?: Json | null
+          transformative_capacity?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          adaptive_capacity?: Json | null
+          antifragility_score?: number | null
+          cascade_failure_model?: Json | null
+          civilizational_entropy?: number | null
+          climate_adaptation_readiness?: number | null
+          collapse_probability_30y?: number | null
+          created_at?: string
+          digital_infrastructure_resilience?: Json | null
+          domain?: string
+          economic_buffer_capacity?: Json | null
+          energy_resilience?: Json | null
+          food_security_index?: number | null
+          geopolitical_stability_index?: number | null
+          hormesis_zones?: Json | null
+          id?: string
+          institutional_trust_index?: number | null
+          pandemic_preparedness?: Json | null
+          recovery_point_objective_hours?: number | null
+          recovery_time_objective_hours?: number | null
+          redundancy_map?: Json | null
+          regeneration_potential?: number | null
+          resilience_name?: string
+          shock_absorption_capacity?: Json | null
+          single_points_of_failure?: Json | null
+          social_cohesion_index?: number | null
+          status?: string | null
+          stress_test_scenarios?: Json | null
+          supply_chain_resilience?: Json | null
+          transformative_capacity?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       civilizational_intelligence_mesh: {
         Row: {
@@ -8019,6 +8214,96 @@ export type Database = {
         }
         Relationships: []
       }
+      economic_warfare_simulation: {
+        Row: {
+          aggressor_profile: Json | null
+          attack_vectors: Json | null
+          civilian_impact_score: number | null
+          collateral_damage_estimate: Json | null
+          confidence: number | null
+          created_at: string
+          currency_weaponization: Json | null
+          current_escalation_level: number | null
+          deterrence_effectiveness: number | null
+          economic_damage_model: Json | null
+          energy_leverage_model: Json | null
+          escalation_ladder: Json | null
+          financial_contagion_paths: Json | null
+          game_tree: Json | null
+          historical_analogues: Json | null
+          id: string
+          nash_equilibrium_outcomes: Json | null
+          resolution_scenarios: Json | null
+          retaliation_strategies: Json | null
+          sanctions_scenario: Json | null
+          simulation_name: string
+          status: string | null
+          supply_chain_disruption: Json | null
+          target_profile: Json | null
+          updated_at: string
+          war_cost_asymmetry: number | null
+          warfare_type: string
+        }
+        Insert: {
+          aggressor_profile?: Json | null
+          attack_vectors?: Json | null
+          civilian_impact_score?: number | null
+          collateral_damage_estimate?: Json | null
+          confidence?: number | null
+          created_at?: string
+          currency_weaponization?: Json | null
+          current_escalation_level?: number | null
+          deterrence_effectiveness?: number | null
+          economic_damage_model?: Json | null
+          energy_leverage_model?: Json | null
+          escalation_ladder?: Json | null
+          financial_contagion_paths?: Json | null
+          game_tree?: Json | null
+          historical_analogues?: Json | null
+          id?: string
+          nash_equilibrium_outcomes?: Json | null
+          resolution_scenarios?: Json | null
+          retaliation_strategies?: Json | null
+          sanctions_scenario?: Json | null
+          simulation_name: string
+          status?: string | null
+          supply_chain_disruption?: Json | null
+          target_profile?: Json | null
+          updated_at?: string
+          war_cost_asymmetry?: number | null
+          warfare_type?: string
+        }
+        Update: {
+          aggressor_profile?: Json | null
+          attack_vectors?: Json | null
+          civilian_impact_score?: number | null
+          collateral_damage_estimate?: Json | null
+          confidence?: number | null
+          created_at?: string
+          currency_weaponization?: Json | null
+          current_escalation_level?: number | null
+          deterrence_effectiveness?: number | null
+          economic_damage_model?: Json | null
+          energy_leverage_model?: Json | null
+          escalation_ladder?: Json | null
+          financial_contagion_paths?: Json | null
+          game_tree?: Json | null
+          historical_analogues?: Json | null
+          id?: string
+          nash_equilibrium_outcomes?: Json | null
+          resolution_scenarios?: Json | null
+          retaliation_strategies?: Json | null
+          sanctions_scenario?: Json | null
+          simulation_name?: string
+          status?: string | null
+          supply_chain_disruption?: Json | null
+          target_profile?: Json | null
+          updated_at?: string
+          war_cost_asymmetry?: number | null
+          warfare_type?: string
+        }
+        Relationships: []
+      }
       ecosystem_dependency_graph: {
         Row: {
           contagion_risk_score: number | null
@@ -9950,6 +10235,105 @@ export type Database = {
           rate_date?: string
           source?: string
           target_currency?: string
+        }
+        Relationships: []
+      }
+      geopolitical_protocol_attack: {
+        Row: {
+          alliance_defense_network: Json | null
+          attack_class: string
+          attack_name: string
+          attacker_capabilities: Json | null
+          attacker_motivation: Json | null
+          attacker_nation_state: Json | null
+          attribution_difficulty: number | null
+          consensus_manipulation_risk: number | null
+          countermeasure_portfolio: Json | null
+          created_at: string
+          cyber_physical_bridge: Json | null
+          deterrence_posture: Json | null
+          diplomatic_leverage: Json | null
+          economic_coercion_vectors: Json | null
+          exfiltration_channels: Json | null
+          geopolitical_context: Json | null
+          governance_capture_risk: number | null
+          id: string
+          kill_chain_phases: Json | null
+          lateral_movement_paths: Json | null
+          persistence_mechanisms: Json | null
+          plausible_deniability_score: number | null
+          protocol_subversion_vectors: Json | null
+          regulatory_weaponization: Json | null
+          simulation_results: Json | null
+          status: string | null
+          target_infrastructure: Json | null
+          target_protocol_ids: string[] | null
+          threat_level: string | null
+          updated_at: string
+        }
+        Insert: {
+          alliance_defense_network?: Json | null
+          attack_class?: string
+          attack_name: string
+          attacker_capabilities?: Json | null
+          attacker_motivation?: Json | null
+          attacker_nation_state?: Json | null
+          attribution_difficulty?: number | null
+          consensus_manipulation_risk?: number | null
+          countermeasure_portfolio?: Json | null
+          created_at?: string
+          cyber_physical_bridge?: Json | null
+          deterrence_posture?: Json | null
+          diplomatic_leverage?: Json | null
+          economic_coercion_vectors?: Json | null
+          exfiltration_channels?: Json | null
+          geopolitical_context?: Json | null
+          governance_capture_risk?: number | null
+          id?: string
+          kill_chain_phases?: Json | null
+          lateral_movement_paths?: Json | null
+          persistence_mechanisms?: Json | null
+          plausible_deniability_score?: number | null
+          protocol_subversion_vectors?: Json | null
+          regulatory_weaponization?: Json | null
+          simulation_results?: Json | null
+          status?: string | null
+          target_infrastructure?: Json | null
+          target_protocol_ids?: string[] | null
+          threat_level?: string | null
+          updated_at?: string
+        }
+        Update: {
+          alliance_defense_network?: Json | null
+          attack_class?: string
+          attack_name?: string
+          attacker_capabilities?: Json | null
+          attacker_motivation?: Json | null
+          attacker_nation_state?: Json | null
+          attribution_difficulty?: number | null
+          consensus_manipulation_risk?: number | null
+          countermeasure_portfolio?: Json | null
+          created_at?: string
+          cyber_physical_bridge?: Json | null
+          deterrence_posture?: Json | null
+          diplomatic_leverage?: Json | null
+          economic_coercion_vectors?: Json | null
+          exfiltration_channels?: Json | null
+          geopolitical_context?: Json | null
+          governance_capture_risk?: number | null
+          id?: string
+          kill_chain_phases?: Json | null
+          lateral_movement_paths?: Json | null
+          persistence_mechanisms?: Json | null
+          plausible_deniability_score?: number | null
+          protocol_subversion_vectors?: Json | null
+          regulatory_weaponization?: Json | null
+          simulation_results?: Json | null
+          status?: string | null
+          target_infrastructure?: Json | null
+          target_protocol_ids?: string[] | null
+          threat_level?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -16963,6 +17347,102 @@ export type Database = {
         }
         Relationships: []
       }
+      protocol_immune_system: {
+        Row: {
+          adaptive_memory: Json | null
+          antibody_rules: Json | null
+          autoimmune_prevention: Json | null
+          collaborative_immunity_network: string[] | null
+          created_at: string
+          cross_immunity_map: Json | null
+          cytokine_storm_prevention: Json | null
+          false_alarm_rate: number | null
+          herd_immunity_threshold: number | null
+          id: string
+          immune_evasion_patterns: Json | null
+          immune_fatigue_monitor: Json | null
+          immune_name: string
+          immune_type: string
+          inflammatory_response_config: Json | null
+          innate_defenses: Json | null
+          last_activation_at: string | null
+          mutation_tracking: Json | null
+          pathogen_signatures: Json | null
+          post_infection_hardening: Json | null
+          quarantine_protocols: Json | null
+          recovery_protocols: Json | null
+          status: string | null
+          threat_intelligence_feeds: Json | null
+          threat_recognition_model: Json | null
+          tolerance_thresholds: Json | null
+          total_threats_neutralized: number | null
+          updated_at: string
+          vaccination_registry: Json | null
+        }
+        Insert: {
+          adaptive_memory?: Json | null
+          antibody_rules?: Json | null
+          autoimmune_prevention?: Json | null
+          collaborative_immunity_network?: string[] | null
+          created_at?: string
+          cross_immunity_map?: Json | null
+          cytokine_storm_prevention?: Json | null
+          false_alarm_rate?: number | null
+          herd_immunity_threshold?: number | null
+          id?: string
+          immune_evasion_patterns?: Json | null
+          immune_fatigue_monitor?: Json | null
+          immune_name: string
+          immune_type?: string
+          inflammatory_response_config?: Json | null
+          innate_defenses?: Json | null
+          last_activation_at?: string | null
+          mutation_tracking?: Json | null
+          pathogen_signatures?: Json | null
+          post_infection_hardening?: Json | null
+          quarantine_protocols?: Json | null
+          recovery_protocols?: Json | null
+          status?: string | null
+          threat_intelligence_feeds?: Json | null
+          threat_recognition_model?: Json | null
+          tolerance_thresholds?: Json | null
+          total_threats_neutralized?: number | null
+          updated_at?: string
+          vaccination_registry?: Json | null
+        }
+        Update: {
+          adaptive_memory?: Json | null
+          antibody_rules?: Json | null
+          autoimmune_prevention?: Json | null
+          collaborative_immunity_network?: string[] | null
+          created_at?: string
+          cross_immunity_map?: Json | null
+          cytokine_storm_prevention?: Json | null
+          false_alarm_rate?: number | null
+          herd_immunity_threshold?: number | null
+          id?: string
+          immune_evasion_patterns?: Json | null
+          immune_fatigue_monitor?: Json | null
+          immune_name?: string
+          immune_type?: string
+          inflammatory_response_config?: Json | null
+          innate_defenses?: Json | null
+          last_activation_at?: string | null
+          mutation_tracking?: Json | null
+          pathogen_signatures?: Json | null
+          post_infection_hardening?: Json | null
+          quarantine_protocols?: Json | null
+          recovery_protocols?: Json | null
+          status?: string | null
+          threat_intelligence_feeds?: Json | null
+          threat_recognition_model?: Json | null
+          tolerance_thresholds?: Json | null
+          total_threats_neutralized?: number | null
+          updated_at?: string
+          vaccination_registry?: Json | null
+        }
+        Relationships: []
+      }
       protocol_society_governance: {
         Row: {
           active_proposals: number | null
@@ -17538,6 +18018,102 @@ export type Database = {
           legal_constraints?: Json | null
           outcome_effectiveness?: number | null
           regulatory_entity?: string | null
+        }
+        Relationships: []
+      }
+      regulatory_attack_surface: {
+        Row: {
+          applicable_regulations: Json | null
+          auto_compliance_rules: Json | null
+          compliance_gaps: Json | null
+          created_at: string
+          cross_jurisdiction_conflicts: Json | null
+          enforcement_risk_score: number | null
+          fine_currency: string | null
+          fine_exposure_estimate: number | null
+          id: string
+          jurisdiction: string
+          last_scan_at: string | null
+          litigation_risk: Json | null
+          lobbying_landscape: Json | null
+          media_exposure_risk: number | null
+          next_scan_scheduled: string | null
+          pending_legislation_impact: Json | null
+          political_risk_factors: Json | null
+          regulatory_arbitrage_opportunities: Json | null
+          regulatory_bodies: Json | null
+          regulatory_capture_indicators: Json | null
+          remediation_cost_estimate: number | null
+          remediation_roadmap: Json | null
+          remediation_timeline_days: number | null
+          reputational_damage_model: Json | null
+          scan_name: string
+          scan_type: string
+          status: string | null
+          updated_at: string
+          whistleblower_risk: Json | null
+        }
+        Insert: {
+          applicable_regulations?: Json | null
+          auto_compliance_rules?: Json | null
+          compliance_gaps?: Json | null
+          created_at?: string
+          cross_jurisdiction_conflicts?: Json | null
+          enforcement_risk_score?: number | null
+          fine_currency?: string | null
+          fine_exposure_estimate?: number | null
+          id?: string
+          jurisdiction?: string
+          last_scan_at?: string | null
+          litigation_risk?: Json | null
+          lobbying_landscape?: Json | null
+          media_exposure_risk?: number | null
+          next_scan_scheduled?: string | null
+          pending_legislation_impact?: Json | null
+          political_risk_factors?: Json | null
+          regulatory_arbitrage_opportunities?: Json | null
+          regulatory_bodies?: Json | null
+          regulatory_capture_indicators?: Json | null
+          remediation_cost_estimate?: number | null
+          remediation_roadmap?: Json | null
+          remediation_timeline_days?: number | null
+          reputational_damage_model?: Json | null
+          scan_name: string
+          scan_type?: string
+          status?: string | null
+          updated_at?: string
+          whistleblower_risk?: Json | null
+        }
+        Update: {
+          applicable_regulations?: Json | null
+          auto_compliance_rules?: Json | null
+          compliance_gaps?: Json | null
+          created_at?: string
+          cross_jurisdiction_conflicts?: Json | null
+          enforcement_risk_score?: number | null
+          fine_currency?: string | null
+          fine_exposure_estimate?: number | null
+          id?: string
+          jurisdiction?: string
+          last_scan_at?: string | null
+          litigation_risk?: Json | null
+          lobbying_landscape?: Json | null
+          media_exposure_risk?: number | null
+          next_scan_scheduled?: string | null
+          pending_legislation_impact?: Json | null
+          political_risk_factors?: Json | null
+          regulatory_arbitrage_opportunities?: Json | null
+          regulatory_bodies?: Json | null
+          regulatory_capture_indicators?: Json | null
+          remediation_cost_estimate?: number | null
+          remediation_roadmap?: Json | null
+          remediation_timeline_days?: number | null
+          reputational_damage_model?: Json | null
+          scan_name?: string
+          scan_type?: string
+          status?: string | null
+          updated_at?: string
+          whistleblower_risk?: Json | null
         }
         Relationships: []
       }
