@@ -2713,6 +2713,48 @@ export type Database = {
           },
         ]
       }
+      execution_provenance: {
+        Row: {
+          caller_id: string | null
+          caller_role: string | null
+          created_at: string
+          error_message: string | null
+          execution_ms: number | null
+          function_name: string
+          id: number
+          input_hash: string
+          ip_address: unknown
+          output_hash: string | null
+          status: string
+        }
+        Insert: {
+          caller_id?: string | null
+          caller_role?: string | null
+          created_at?: string
+          error_message?: string | null
+          execution_ms?: number | null
+          function_name: string
+          id?: number
+          input_hash: string
+          ip_address?: unknown
+          output_hash?: string | null
+          status?: string
+        }
+        Update: {
+          caller_id?: string | null
+          caller_role?: string | null
+          created_at?: string
+          error_message?: string | null
+          execution_ms?: number | null
+          function_name?: string
+          id?: number
+          input_hash?: string
+          ip_address?: unknown
+          output_hash?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       export_history: {
         Row: {
           created_at: string
@@ -2965,6 +3007,51 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      financial_event_stream: {
+        Row: {
+          actor_id: string | null
+          aggregate_id: string
+          aggregate_type: string
+          causation_id: string | null
+          correlation_id: string | null
+          created_at: string
+          event_id: string
+          event_type: string
+          event_version: number
+          id: number
+          metadata: Json | null
+          payload: Json
+        }
+        Insert: {
+          actor_id?: string | null
+          aggregate_id: string
+          aggregate_type: string
+          causation_id?: string | null
+          correlation_id?: string | null
+          created_at?: string
+          event_id?: string
+          event_type: string
+          event_version?: number
+          id?: number
+          metadata?: Json | null
+          payload: Json
+        }
+        Update: {
+          actor_id?: string | null
+          aggregate_id?: string
+          aggregate_type?: string
+          causation_id?: string | null
+          correlation_id?: string | null
+          created_at?: string
+          event_id?: string
+          event_type?: string
+          event_version?: number
+          id?: number
+          metadata?: Json | null
+          payload?: Json
+        }
+        Relationships: []
       }
       financial_institution_audit: {
         Row: {
@@ -5025,6 +5112,48 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      payroll_risk_profile_history: {
+        Row: {
+          avg_amount: number
+          created_at: string
+          id: number
+          max_amount: number
+          min_amount: number
+          payment_count: number
+          risk_tier: string
+          scoring_model_version: string
+          snapshot_reason: string
+          stddev_amount: number
+          user_id: string
+        }
+        Insert: {
+          avg_amount: number
+          created_at?: string
+          id?: number
+          max_amount: number
+          min_amount: number
+          payment_count: number
+          risk_tier: string
+          scoring_model_version?: string
+          snapshot_reason?: string
+          stddev_amount: number
+          user_id: string
+        }
+        Update: {
+          avg_amount?: number
+          created_at?: string
+          id?: number
+          max_amount?: number
+          min_amount?: number
+          payment_count?: number
+          risk_tier?: string
+          scoring_model_version?: string
+          snapshot_reason?: string
+          stddev_amount?: number
+          user_id?: string
+        }
+        Relationships: []
       }
       payroll_risk_profiles: {
         Row: {
@@ -8905,6 +9034,18 @@ export type Database = {
         Args: { _attempted_action: string; _context?: Json; _user_id: string }
         Returns: undefined
       }
+      emit_financial_event: {
+        Args: {
+          p_actor_id?: string
+          p_aggregate_id: string
+          p_aggregate_type: string
+          p_causation_id?: string
+          p_correlation_id?: string
+          p_event_type: string
+          p_payload: Json
+        }
+        Returns: string
+      }
       ensure_monthly_revenue_report: {
         Args: { p_contract_id: string; p_month?: string }
         Returns: string
@@ -9441,6 +9582,10 @@ export type Database = {
           security_status: string
           table_name: string
         }[]
+      }
+      verify_compliance_audit_chain: {
+        Args: { p_limit?: number }
+        Returns: Json
       }
     }
     Enums: {
