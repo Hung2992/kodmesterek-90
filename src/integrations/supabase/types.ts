@@ -1350,6 +1350,57 @@ export type Database = {
           },
         ]
       }
+      contingency_settlement_epochs: {
+        Row: {
+          contingency_epoch_id: string
+          contingency_reason: string
+          contingency_type: string
+          created_at: string
+          created_by: string | null
+          excluded_participants: string[] | null
+          id: string
+          original_epoch_id: string
+          original_root_hash: string | null
+        }
+        Insert: {
+          contingency_epoch_id: string
+          contingency_reason: string
+          contingency_type: string
+          created_at?: string
+          created_by?: string | null
+          excluded_participants?: string[] | null
+          id?: string
+          original_epoch_id: string
+          original_root_hash?: string | null
+        }
+        Update: {
+          contingency_epoch_id?: string
+          contingency_reason?: string
+          contingency_type?: string
+          created_at?: string
+          created_by?: string | null
+          excluded_participants?: string[] | null
+          id?: string
+          original_epoch_id?: string
+          original_root_hash?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contingency_settlement_epochs_contingency_epoch_id_fkey"
+            columns: ["contingency_epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contingency_settlement_epochs_original_epoch_id_fkey"
+            columns: ["original_epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contract_alerts: {
         Row: {
           contract_id: string
@@ -6920,6 +6971,59 @@ export type Database = {
         }
         Relationships: []
       }
+      settlement_failure_events: {
+        Row: {
+          created_at: string
+          epoch_id: string
+          failure_hash: string
+          failure_type: string
+          id: string
+          metadata: Json | null
+          participant_id: string | null
+          resolution_notes: string | null
+          resolution_status: string
+          resolved_at: string | null
+          resolved_by: string | null
+          severity: string
+        }
+        Insert: {
+          created_at?: string
+          epoch_id: string
+          failure_hash: string
+          failure_type: string
+          id?: string
+          metadata?: Json | null
+          participant_id?: string | null
+          resolution_notes?: string | null
+          resolution_status?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: string
+        }
+        Update: {
+          created_at?: string
+          epoch_id?: string
+          failure_hash?: string
+          failure_type?: string
+          id?: string
+          metadata?: Json | null
+          participant_id?: string | null
+          resolution_notes?: string | null
+          resolution_status?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_failure_events_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       settlement_liquidity_reservations: {
         Row: {
           committed_at: string | null
@@ -7062,6 +7166,10 @@ export type Database = {
           id: string
           is_active: boolean
           public_key_hash: string | null
+          reputation_score: number
+          stake_weight: number
+          total_epochs_signed: number
+          total_penalties: number
           user_id: string
           validator_name: string
           validator_role: string
@@ -7071,6 +7179,10 @@ export type Database = {
           id?: string
           is_active?: boolean
           public_key_hash?: string | null
+          reputation_score?: number
+          stake_weight?: number
+          total_epochs_signed?: number
+          total_penalties?: number
           user_id: string
           validator_name: string
           validator_role?: string
@@ -7080,6 +7192,10 @@ export type Database = {
           id?: string
           is_active?: boolean
           public_key_hash?: string | null
+          reputation_score?: number
+          stake_weight?: number
+          total_epochs_signed?: number
+          total_penalties?: number
           user_id?: string
           validator_name?: string
           validator_role?: string
@@ -8598,6 +8714,57 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "user_profiles"
             referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      validator_penalty_events: {
+        Row: {
+          created_at: string
+          epoch_id: string | null
+          id: string
+          metadata: Json | null
+          penalty_amount: number
+          penalty_hash: string
+          penalty_type: string
+          reputation_impact: number
+          validator_id: string
+        }
+        Insert: {
+          created_at?: string
+          epoch_id?: string | null
+          id?: string
+          metadata?: Json | null
+          penalty_amount?: number
+          penalty_hash: string
+          penalty_type: string
+          reputation_impact?: number
+          validator_id: string
+        }
+        Update: {
+          created_at?: string
+          epoch_id?: string | null
+          id?: string
+          metadata?: Json | null
+          penalty_amount?: number
+          penalty_hash?: string
+          penalty_type?: string
+          reputation_impact?: number
+          validator_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "validator_penalty_events_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "validator_penalty_events_validator_id_fkey"
+            columns: ["validator_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_validators"
+            referencedColumns: ["id"]
           },
         ]
       }
