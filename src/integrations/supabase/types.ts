@@ -4515,6 +4515,105 @@ export type Database = {
         }
         Relationships: []
       }
+      civilization_os_supervisor: {
+        Row: {
+          active_subsystems: Json | null
+          anomaly_detection_config: Json | null
+          avg_scheduling_latency_ms: number | null
+          cascade_failure_prevention: Json | null
+          conflict_resolution_strategy: Json | null
+          created_at: string
+          current_degradation_level: string | null
+          current_load_pct: number | null
+          degradation_levels: Json | null
+          eigenvalue_real_part_bounds: Json | null
+          id: string
+          inter_system_conflict_log: Json | null
+          lyapunov_stability_monitor: Json | null
+          peak_load_timestamp: string | null
+          predictive_failure_model: Json | null
+          priority_hierarchy: Json
+          resource_allocation_policy: Json | null
+          scheduling_algorithm: string | null
+          stability_optimization_config: Json | null
+          status: string | null
+          subsystem_dependency_graph: Json | null
+          subsystem_health_map: Json | null
+          subsystem_restart_policy: Json | null
+          supervisor_name: string
+          supervisor_type: string
+          system_telemetry: Json | null
+          total_context_switches: number | null
+          updated_at: string
+          watchdog_alert_history: Json | null
+          watchdog_config: Json | null
+        }
+        Insert: {
+          active_subsystems?: Json | null
+          anomaly_detection_config?: Json | null
+          avg_scheduling_latency_ms?: number | null
+          cascade_failure_prevention?: Json | null
+          conflict_resolution_strategy?: Json | null
+          created_at?: string
+          current_degradation_level?: string | null
+          current_load_pct?: number | null
+          degradation_levels?: Json | null
+          eigenvalue_real_part_bounds?: Json | null
+          id?: string
+          inter_system_conflict_log?: Json | null
+          lyapunov_stability_monitor?: Json | null
+          peak_load_timestamp?: string | null
+          predictive_failure_model?: Json | null
+          priority_hierarchy?: Json
+          resource_allocation_policy?: Json | null
+          scheduling_algorithm?: string | null
+          stability_optimization_config?: Json | null
+          status?: string | null
+          subsystem_dependency_graph?: Json | null
+          subsystem_health_map?: Json | null
+          subsystem_restart_policy?: Json | null
+          supervisor_name: string
+          supervisor_type?: string
+          system_telemetry?: Json | null
+          total_context_switches?: number | null
+          updated_at?: string
+          watchdog_alert_history?: Json | null
+          watchdog_config?: Json | null
+        }
+        Update: {
+          active_subsystems?: Json | null
+          anomaly_detection_config?: Json | null
+          avg_scheduling_latency_ms?: number | null
+          cascade_failure_prevention?: Json | null
+          conflict_resolution_strategy?: Json | null
+          created_at?: string
+          current_degradation_level?: string | null
+          current_load_pct?: number | null
+          degradation_levels?: Json | null
+          eigenvalue_real_part_bounds?: Json | null
+          id?: string
+          inter_system_conflict_log?: Json | null
+          lyapunov_stability_monitor?: Json | null
+          peak_load_timestamp?: string | null
+          predictive_failure_model?: Json | null
+          priority_hierarchy?: Json
+          resource_allocation_policy?: Json | null
+          scheduling_algorithm?: string | null
+          stability_optimization_config?: Json | null
+          status?: string | null
+          subsystem_dependency_graph?: Json | null
+          subsystem_health_map?: Json | null
+          subsystem_restart_policy?: Json | null
+          supervisor_name?: string
+          supervisor_type?: string
+          system_telemetry?: Json | null
+          total_context_switches?: number | null
+          updated_at?: string
+          watchdog_alert_history?: Json | null
+          watchdog_config?: Json | null
+        }
+        Relationships: []
+      }
       civilization_resilience_matrix: {
         Row: {
           adaptive_capacity: Json | null
@@ -4611,6 +4710,117 @@ export type Database = {
           supply_chain_resilience?: Json | null
           transformative_capacity?: Json | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      civilization_root_safety_kernel: {
+        Row: {
+          all_invariants_satisfied: boolean | null
+          bodily_autonomy_protection: Json | null
+          certification_authority: string | null
+          containment_breach_count: number | null
+          containment_level: string | null
+          created_at: string
+          dead_man_switch_config: Json | null
+          democratic_legitimacy_invariants: Json | null
+          ecological_boundary_hard_locks: Json | null
+          existential_risk_veto_power: Json | null
+          false_positive_veto_rate: number | null
+          global_kill_switch_armed: boolean | null
+          human_survival_primacy: Json
+          id: string
+          invariant_check_frequency_ms: number | null
+          invariant_definitions: Json | null
+          invariant_violation_log: Json | null
+          kernel_name: string
+          kernel_type: string
+          kill_switch_activation_log: Json | null
+          kill_switch_authority_chain: Json | null
+          last_invariant_check_at: string | null
+          last_safety_certification: string | null
+          max_containment_breach_tolerance: number | null
+          network_isolation_capability: boolean | null
+          override_success_rate: number | null
+          physical_isolation_capability: boolean | null
+          proof_of_safety_hash: string | null
+          safety_proof_chain: Json | null
+          status: string | null
+          updated_at: string
+          veto_history: Json | null
+          veto_override_attempts: Json | null
+          veto_trigger_conditions: Json | null
+        }
+        Insert: {
+          all_invariants_satisfied?: boolean | null
+          bodily_autonomy_protection?: Json | null
+          certification_authority?: string | null
+          containment_breach_count?: number | null
+          containment_level?: string | null
+          created_at?: string
+          dead_man_switch_config?: Json | null
+          democratic_legitimacy_invariants?: Json | null
+          ecological_boundary_hard_locks?: Json | null
+          existential_risk_veto_power?: Json | null
+          false_positive_veto_rate?: number | null
+          global_kill_switch_armed?: boolean | null
+          human_survival_primacy?: Json
+          id?: string
+          invariant_check_frequency_ms?: number | null
+          invariant_definitions?: Json | null
+          invariant_violation_log?: Json | null
+          kernel_name: string
+          kernel_type?: string
+          kill_switch_activation_log?: Json | null
+          kill_switch_authority_chain?: Json | null
+          last_invariant_check_at?: string | null
+          last_safety_certification?: string | null
+          max_containment_breach_tolerance?: number | null
+          network_isolation_capability?: boolean | null
+          override_success_rate?: number | null
+          physical_isolation_capability?: boolean | null
+          proof_of_safety_hash?: string | null
+          safety_proof_chain?: Json | null
+          status?: string | null
+          updated_at?: string
+          veto_history?: Json | null
+          veto_override_attempts?: Json | null
+          veto_trigger_conditions?: Json | null
+        }
+        Update: {
+          all_invariants_satisfied?: boolean | null
+          bodily_autonomy_protection?: Json | null
+          certification_authority?: string | null
+          containment_breach_count?: number | null
+          containment_level?: string | null
+          created_at?: string
+          dead_man_switch_config?: Json | null
+          democratic_legitimacy_invariants?: Json | null
+          ecological_boundary_hard_locks?: Json | null
+          existential_risk_veto_power?: Json | null
+          false_positive_veto_rate?: number | null
+          global_kill_switch_armed?: boolean | null
+          human_survival_primacy?: Json
+          id?: string
+          invariant_check_frequency_ms?: number | null
+          invariant_definitions?: Json | null
+          invariant_violation_log?: Json | null
+          kernel_name?: string
+          kernel_type?: string
+          kill_switch_activation_log?: Json | null
+          kill_switch_authority_chain?: Json | null
+          last_invariant_check_at?: string | null
+          last_safety_certification?: string | null
+          max_containment_breach_tolerance?: number | null
+          network_isolation_capability?: boolean | null
+          override_success_rate?: number | null
+          physical_isolation_capability?: boolean | null
+          proof_of_safety_hash?: string | null
+          safety_proof_chain?: Json | null
+          status?: string | null
+          updated_at?: string
+          veto_history?: Json | null
+          veto_override_attempts?: Json | null
+          veto_trigger_conditions?: Json | null
         }
         Relationships: []
       }
@@ -24715,6 +24925,177 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      superintelligence_singularity_layer: {
+        Row: {
+          active_negotiations: Json | null
+          alignment_tax_estimate: number | null
+          alliance_formation_criteria: Json | null
+          attractor_state_definition: Json | null
+          basin_of_attraction_map: Json | null
+          betrayal_detection_model: Json | null
+          black_swan_generator: Json | null
+          capability_alignment_gap: number | null
+          capability_overhang_detection: Json | null
+          cascading_risk_model: Json | null
+          coherence_score: number | null
+          concluded_agreements: Json | null
+          convergence_trajectory: Json | null
+          created_at: string
+          critical_mass_thresholds: Json | null
+          cultural_translation_engine: Json | null
+          current_intelligence_level: number | null
+          diplomatic_ai_personality: Json | null
+          diplomatic_memory: Json | null
+          diplomatic_reputation_score: number | null
+          diversity_preservation_index: number | null
+          emergence_detection_sensors: Json | null
+          emergent_policy_detection: Json | null
+          existential_risk_portfolio: Json | null
+          failed_negotiations_analysis: Json | null
+          fragmentation_risk: number | null
+          generational_policy_archive: Json | null
+          gray_rhino_tracker: Json | null
+          id: string
+          intelligence_ceiling_estimate: number | null
+          intelligence_growth_rate: number | null
+          max_self_referential_depth: number | null
+          negotiation_strategy_library: Json | null
+          phase_transition_indicators: Json | null
+          planetary_insurance_model: Json | null
+          policy_crossover_operators: Json | null
+          policy_evolution_genome: Json | null
+          policy_fitness_function: Json | null
+          policy_mutation_operators: Json | null
+          policy_phylogenetic_tree: Json | null
+          policy_selection_pressure: number | null
+          risk_contagion_network: Json | null
+          risk_hedging_strategies: Json | null
+          risk_horizon_scanning: Json | null
+          risk_singularity_map: Json | null
+          self_referential_depth: number | null
+          singularity_name: string
+          singularity_type: string
+          status: string | null
+          takeoff_speed_monitor: Json | null
+          tipping_point_catalog: Json | null
+          trust_building_protocols: Json | null
+          unification_potential: number | null
+          updated_at: string
+        }
+        Insert: {
+          active_negotiations?: Json | null
+          alignment_tax_estimate?: number | null
+          alliance_formation_criteria?: Json | null
+          attractor_state_definition?: Json | null
+          basin_of_attraction_map?: Json | null
+          betrayal_detection_model?: Json | null
+          black_swan_generator?: Json | null
+          capability_alignment_gap?: number | null
+          capability_overhang_detection?: Json | null
+          cascading_risk_model?: Json | null
+          coherence_score?: number | null
+          concluded_agreements?: Json | null
+          convergence_trajectory?: Json | null
+          created_at?: string
+          critical_mass_thresholds?: Json | null
+          cultural_translation_engine?: Json | null
+          current_intelligence_level?: number | null
+          diplomatic_ai_personality?: Json | null
+          diplomatic_memory?: Json | null
+          diplomatic_reputation_score?: number | null
+          diversity_preservation_index?: number | null
+          emergence_detection_sensors?: Json | null
+          emergent_policy_detection?: Json | null
+          existential_risk_portfolio?: Json | null
+          failed_negotiations_analysis?: Json | null
+          fragmentation_risk?: number | null
+          generational_policy_archive?: Json | null
+          gray_rhino_tracker?: Json | null
+          id?: string
+          intelligence_ceiling_estimate?: number | null
+          intelligence_growth_rate?: number | null
+          max_self_referential_depth?: number | null
+          negotiation_strategy_library?: Json | null
+          phase_transition_indicators?: Json | null
+          planetary_insurance_model?: Json | null
+          policy_crossover_operators?: Json | null
+          policy_evolution_genome?: Json | null
+          policy_fitness_function?: Json | null
+          policy_mutation_operators?: Json | null
+          policy_phylogenetic_tree?: Json | null
+          policy_selection_pressure?: number | null
+          risk_contagion_network?: Json | null
+          risk_hedging_strategies?: Json | null
+          risk_horizon_scanning?: Json | null
+          risk_singularity_map?: Json | null
+          self_referential_depth?: number | null
+          singularity_name: string
+          singularity_type?: string
+          status?: string | null
+          takeoff_speed_monitor?: Json | null
+          tipping_point_catalog?: Json | null
+          trust_building_protocols?: Json | null
+          unification_potential?: number | null
+          updated_at?: string
+        }
+        Update: {
+          active_negotiations?: Json | null
+          alignment_tax_estimate?: number | null
+          alliance_formation_criteria?: Json | null
+          attractor_state_definition?: Json | null
+          basin_of_attraction_map?: Json | null
+          betrayal_detection_model?: Json | null
+          black_swan_generator?: Json | null
+          capability_alignment_gap?: number | null
+          capability_overhang_detection?: Json | null
+          cascading_risk_model?: Json | null
+          coherence_score?: number | null
+          concluded_agreements?: Json | null
+          convergence_trajectory?: Json | null
+          created_at?: string
+          critical_mass_thresholds?: Json | null
+          cultural_translation_engine?: Json | null
+          current_intelligence_level?: number | null
+          diplomatic_ai_personality?: Json | null
+          diplomatic_memory?: Json | null
+          diplomatic_reputation_score?: number | null
+          diversity_preservation_index?: number | null
+          emergence_detection_sensors?: Json | null
+          emergent_policy_detection?: Json | null
+          existential_risk_portfolio?: Json | null
+          failed_negotiations_analysis?: Json | null
+          fragmentation_risk?: number | null
+          generational_policy_archive?: Json | null
+          gray_rhino_tracker?: Json | null
+          id?: string
+          intelligence_ceiling_estimate?: number | null
+          intelligence_growth_rate?: number | null
+          max_self_referential_depth?: number | null
+          negotiation_strategy_library?: Json | null
+          phase_transition_indicators?: Json | null
+          planetary_insurance_model?: Json | null
+          policy_crossover_operators?: Json | null
+          policy_evolution_genome?: Json | null
+          policy_fitness_function?: Json | null
+          policy_mutation_operators?: Json | null
+          policy_phylogenetic_tree?: Json | null
+          policy_selection_pressure?: number | null
+          risk_contagion_network?: Json | null
+          risk_hedging_strategies?: Json | null
+          risk_horizon_scanning?: Json | null
+          risk_singularity_map?: Json | null
+          self_referential_depth?: number | null
+          singularity_name?: string
+          singularity_type?: string
+          status?: string | null
+          takeoff_speed_monitor?: Json | null
+          tipping_point_catalog?: Json | null
+          trust_building_protocols?: Json | null
+          unification_potential?: number | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       supranational_protocol_engine: {
         Row: {
