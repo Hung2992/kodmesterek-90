@@ -8847,6 +8847,26 @@ export type Database = {
           user_id: string
         }[]
       }
+      get_payroll_monthly_summary: {
+        Args: { p_period_month?: string }
+        Returns: {
+          currency: string | null
+          employee_count: number | null
+          failed_count: number | null
+          paid_count: number | null
+          payment_count: number | null
+          period_month: string | null
+          total_gross: number | null
+          total_net: number | null
+          total_tax: number | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "mv_payroll_monthly_summary"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       get_qsanctum_public_stats: {
         Args: never
         Returns: {
@@ -8866,6 +8886,25 @@ export type Database = {
         }[]
       }
       get_revenue_dashboard: { Args: { p_org_id?: string }; Returns: Json }
+      get_tax_liability_summary: {
+        Args: { p_period_month?: string }
+        Returns: {
+          currency: string | null
+          liability_count: number | null
+          outstanding_amount: number | null
+          period_month: string | null
+          posted_amount: number | null
+          settled_amount: number | null
+          tax_type: string | null
+          total_amount: number | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "mv_tax_liability_summary"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       get_user_organizations: { Args: { p_user_id: string }; Returns: string[] }
       get_user_permissions: {
         Args: { _user_id: string }
@@ -9109,6 +9148,7 @@ export type Database = {
             }
             Returns: Json
           }
+      refresh_payroll_reporting_views: { Args: never; Returns: undefined }
       refresh_revenue_views: { Args: never; Returns: undefined }
       release_held_tokens: {
         Args: {
