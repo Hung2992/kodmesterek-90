@@ -6781,6 +6781,63 @@ export type Database = {
         }
         Relationships: []
       }
+      settlement_epochs: {
+        Row: {
+          created_at: string
+          currency: string
+          epoch_end: string
+          epoch_number: number
+          epoch_start: string
+          finalized_at: string | null
+          finalized_by: string | null
+          id: string
+          metadata: Json | null
+          net_position: number
+          previous_epoch_hash: string | null
+          root_hash: string | null
+          status: string
+          total_credit: number
+          total_debit: number
+          total_entries: number
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          epoch_end: string
+          epoch_number: number
+          epoch_start: string
+          finalized_at?: string | null
+          finalized_by?: string | null
+          id?: string
+          metadata?: Json | null
+          net_position?: number
+          previous_epoch_hash?: string | null
+          root_hash?: string | null
+          status?: string
+          total_credit?: number
+          total_debit?: number
+          total_entries?: number
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          epoch_end?: string
+          epoch_number?: number
+          epoch_start?: string
+          finalized_at?: string | null
+          finalized_by?: string | null
+          id?: string
+          metadata?: Json | null
+          net_position?: number
+          previous_epoch_hash?: string | null
+          root_hash?: string | null
+          status?: string
+          total_credit?: number
+          total_debit?: number
+          total_entries?: number
+        }
+        Relationships: []
+      }
       shipments: {
         Row: {
           actual_delivery: string | null
@@ -9109,6 +9166,10 @@ export type Database = {
         Args: { p_reason?: string; p_withdrawal_id: string }
         Returns: Json
       }
+      finalize_settlement_epoch: {
+        Args: { p_epoch_id: string }
+        Returns: string
+      }
       generate_billing_invoice: {
         Args: {
           p_amount: number
@@ -9633,6 +9694,16 @@ export type Database = {
       verify_compliance_audit_chain: {
         Args: { p_limit?: number }
         Returns: Json
+      }
+      verify_finality_chain: {
+        Args: never
+        Returns: {
+          broken_at: string
+          chain_valid: boolean
+          details: string
+          first_broken_seal: string
+          total_seals: number
+        }[]
       }
     }
     Enums: {
