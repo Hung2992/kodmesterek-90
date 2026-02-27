@@ -84,7 +84,7 @@ export const ClosingCTASection: React.FC = () => {
             Nincs kötelezettség. Nincs rejtett költség. Csak egy beszélgetés.
           </p>
           <p className="mt-2 text-xs text-emerald-400/70 font-mono">
-            🏦 Kvantom OTP Bank · Banki partner garancia · Zero-error SLA
+            🏦 Kvantom · Bank-Grade Platform · Strategic Banking Partner · Zero-error SLA
           </p>
         </div>
       </div>
