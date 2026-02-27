@@ -3504,6 +3504,102 @@ export type Database = {
           },
         ]
       }
+      civilizational_risk_monitor: {
+        Row: {
+          adaptive_capacity_index: number | null
+          affected_population_estimate: number | null
+          ai_displacement_nexus: Json | null
+          alert_recipients: Json | null
+          anomaly_detection_config: Json | null
+          cascade_topology: Json | null
+          catastrophe_category: string | null
+          circuit_breaker_recommendations: Json | null
+          climate_economic_nexus: Json | null
+          created_at: string
+          critical_nodes: Json | null
+          current_threat_level: string | null
+          cyber_financial_nexus: Json | null
+          expected_gdp_impact_pct: number | null
+          failure_propagation_model: Json | null
+          geopolitical_fragmentation_nexus: Json | null
+          id: string
+          last_alert_at: string | null
+          leading_indicators: Json | null
+          pandemic_economic_nexus: Json | null
+          preparedness_score: number | null
+          probability_decade: number | null
+          recovery_time_estimate_days: number | null
+          risk_class: string | null
+          risk_domain: string
+          risk_name: string
+          status: string | null
+          system_redundancy_score: number | null
+          updated_at: string
+        }
+        Insert: {
+          adaptive_capacity_index?: number | null
+          affected_population_estimate?: number | null
+          ai_displacement_nexus?: Json | null
+          alert_recipients?: Json | null
+          anomaly_detection_config?: Json | null
+          cascade_topology?: Json | null
+          catastrophe_category?: string | null
+          circuit_breaker_recommendations?: Json | null
+          climate_economic_nexus?: Json | null
+          created_at?: string
+          critical_nodes?: Json | null
+          current_threat_level?: string | null
+          cyber_financial_nexus?: Json | null
+          expected_gdp_impact_pct?: number | null
+          failure_propagation_model?: Json | null
+          geopolitical_fragmentation_nexus?: Json | null
+          id?: string
+          last_alert_at?: string | null
+          leading_indicators?: Json | null
+          pandemic_economic_nexus?: Json | null
+          preparedness_score?: number | null
+          probability_decade?: number | null
+          recovery_time_estimate_days?: number | null
+          risk_class?: string | null
+          risk_domain?: string
+          risk_name: string
+          status?: string | null
+          system_redundancy_score?: number | null
+          updated_at?: string
+        }
+        Update: {
+          adaptive_capacity_index?: number | null
+          affected_population_estimate?: number | null
+          ai_displacement_nexus?: Json | null
+          alert_recipients?: Json | null
+          anomaly_detection_config?: Json | null
+          cascade_topology?: Json | null
+          catastrophe_category?: string | null
+          circuit_breaker_recommendations?: Json | null
+          climate_economic_nexus?: Json | null
+          created_at?: string
+          critical_nodes?: Json | null
+          current_threat_level?: string | null
+          cyber_financial_nexus?: Json | null
+          expected_gdp_impact_pct?: number | null
+          failure_propagation_model?: Json | null
+          geopolitical_fragmentation_nexus?: Json | null
+          id?: string
+          last_alert_at?: string | null
+          leading_indicators?: Json | null
+          pandemic_economic_nexus?: Json | null
+          preparedness_score?: number | null
+          probability_decade?: number | null
+          recovery_time_estimate_days?: number | null
+          risk_class?: string | null
+          risk_domain?: string
+          risk_name?: string
+          status?: string | null
+          system_redundancy_score?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       coin_transactions: {
         Row: {
           amount: number
@@ -6448,6 +6544,108 @@ export type Database = {
         }
         Relationships: []
       }
+      economic_agent_market_network: {
+        Row: {
+          agent_population_stats: Json | null
+          available_services: Json | null
+          bridge_connections: Json | null
+          consensus_mechanism: string | null
+          created_at: string
+          cross_network_settlements: Json | null
+          daily_transaction_volume: number | null
+          edge_definitions: Json | null
+          fee_structure: Json | null
+          gini_coefficient: number | null
+          governance_token_distribution: Json | null
+          id: string
+          incentive_mechanism: Json | null
+          launched_at: string | null
+          load_balancing_policy: Json | null
+          native_unit_of_account: string | null
+          network_name: string
+          network_protocol_version: string | null
+          network_type: string
+          network_velocity: number | null
+          node_registry: Json
+          proposal_history: Json | null
+          protocol_adapters: Json | null
+          routing_tables: Json | null
+          service_level_agreements: Json | null
+          slashing_conditions: Json | null
+          status: string | null
+          total_value_locked: number | null
+          treasury_balance: number | null
+          updated_at: string
+          upgrade_schedule: Json | null
+        }
+        Insert: {
+          agent_population_stats?: Json | null
+          available_services?: Json | null
+          bridge_connections?: Json | null
+          consensus_mechanism?: string | null
+          created_at?: string
+          cross_network_settlements?: Json | null
+          daily_transaction_volume?: number | null
+          edge_definitions?: Json | null
+          fee_structure?: Json | null
+          gini_coefficient?: number | null
+          governance_token_distribution?: Json | null
+          id?: string
+          incentive_mechanism?: Json | null
+          launched_at?: string | null
+          load_balancing_policy?: Json | null
+          native_unit_of_account?: string | null
+          network_name: string
+          network_protocol_version?: string | null
+          network_type?: string
+          network_velocity?: number | null
+          node_registry?: Json
+          proposal_history?: Json | null
+          protocol_adapters?: Json | null
+          routing_tables?: Json | null
+          service_level_agreements?: Json | null
+          slashing_conditions?: Json | null
+          status?: string | null
+          total_value_locked?: number | null
+          treasury_balance?: number | null
+          updated_at?: string
+          upgrade_schedule?: Json | null
+        }
+        Update: {
+          agent_population_stats?: Json | null
+          available_services?: Json | null
+          bridge_connections?: Json | null
+          consensus_mechanism?: string | null
+          created_at?: string
+          cross_network_settlements?: Json | null
+          daily_transaction_volume?: number | null
+          edge_definitions?: Json | null
+          fee_structure?: Json | null
+          gini_coefficient?: number | null
+          governance_token_distribution?: Json | null
+          id?: string
+          incentive_mechanism?: Json | null
+          launched_at?: string | null
+          load_balancing_policy?: Json | null
+          native_unit_of_account?: string | null
+          network_name?: string
+          network_protocol_version?: string | null
+          network_type?: string
+          network_velocity?: number | null
+          node_registry?: Json
+          proposal_history?: Json | null
+          protocol_adapters?: Json | null
+          routing_tables?: Json | null
+          service_level_agreements?: Json | null
+          slashing_conditions?: Json | null
+          status?: string | null
+          total_value_locked?: number | null
+          treasury_balance?: number | null
+          updated_at?: string
+          upgrade_schedule?: Json | null
+        }
+        Relationships: []
+      }
       economic_equilibrium_engine: {
         Row: {
           calibration_data: Json | null
@@ -9258,6 +9456,105 @@ export type Database = {
           trade_linkage_matrix?: Json | null
           updated_at?: string
           welfare_analysis?: Json | null
+        }
+        Relationships: []
+      }
+      global_reserve_intelligence: {
+        Row: {
+          concentration_risk: Json | null
+          counterparty_risk_distribution: Json | null
+          created_at: string
+          currency_composition: Json | null
+          currency_swap_utilization: Json | null
+          data_quality_score: number | null
+          de_dollarization_progress: Json | null
+          entity_type: string
+          esg_integration_score: number | null
+          fx_intervention_history: Json | null
+          geopolitical_hedge_effectiveness: number | null
+          gold_holdings_tonnes: number | null
+          id: string
+          imf_reserve_position: number | null
+          import_cover_months: number | null
+          investment_mandate: Json | null
+          last_updated: string | null
+          liquidity_adequacy_ratio: number | null
+          optimal_allocation: Json | null
+          rebalancing_recommendations: Json | null
+          reserve_entity: string
+          risk_return_frontier: Json | null
+          sanctions_exposure: Json | null
+          sdr_allocation: number | null
+          short_term_debt_cover: number | null
+          sovereign_wealth_fund_aum: number | null
+          sterilization_operations: Json | null
+          strategic_asset_allocation: Json | null
+          total_reserves_usd: number | null
+          updated_at: string
+        }
+        Insert: {
+          concentration_risk?: Json | null
+          counterparty_risk_distribution?: Json | null
+          created_at?: string
+          currency_composition?: Json | null
+          currency_swap_utilization?: Json | null
+          data_quality_score?: number | null
+          de_dollarization_progress?: Json | null
+          entity_type?: string
+          esg_integration_score?: number | null
+          fx_intervention_history?: Json | null
+          geopolitical_hedge_effectiveness?: number | null
+          gold_holdings_tonnes?: number | null
+          id?: string
+          imf_reserve_position?: number | null
+          import_cover_months?: number | null
+          investment_mandate?: Json | null
+          last_updated?: string | null
+          liquidity_adequacy_ratio?: number | null
+          optimal_allocation?: Json | null
+          rebalancing_recommendations?: Json | null
+          reserve_entity: string
+          risk_return_frontier?: Json | null
+          sanctions_exposure?: Json | null
+          sdr_allocation?: number | null
+          short_term_debt_cover?: number | null
+          sovereign_wealth_fund_aum?: number | null
+          sterilization_operations?: Json | null
+          strategic_asset_allocation?: Json | null
+          total_reserves_usd?: number | null
+          updated_at?: string
+        }
+        Update: {
+          concentration_risk?: Json | null
+          counterparty_risk_distribution?: Json | null
+          created_at?: string
+          currency_composition?: Json | null
+          currency_swap_utilization?: Json | null
+          data_quality_score?: number | null
+          de_dollarization_progress?: Json | null
+          entity_type?: string
+          esg_integration_score?: number | null
+          fx_intervention_history?: Json | null
+          geopolitical_hedge_effectiveness?: number | null
+          gold_holdings_tonnes?: number | null
+          id?: string
+          imf_reserve_position?: number | null
+          import_cover_months?: number | null
+          investment_mandate?: Json | null
+          last_updated?: string | null
+          liquidity_adequacy_ratio?: number | null
+          optimal_allocation?: Json | null
+          rebalancing_recommendations?: Json | null
+          reserve_entity?: string
+          risk_return_frontier?: Json | null
+          sanctions_exposure?: Json | null
+          sdr_allocation?: number | null
+          short_term_debt_cover?: number | null
+          sovereign_wealth_fund_aum?: number | null
+          sterilization_operations?: Json | null
+          strategic_asset_allocation?: Json | null
+          total_reserves_usd?: number | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -15068,6 +15365,120 @@ export type Database = {
           },
         ]
       }
+      planetary_economic_simulation: {
+        Row: {
+          carbon_price_trajectory: Json | null
+          climate_scenario: string | null
+          completed_at: string | null
+          coupling_matrix: Json | null
+          created_at: string
+          demographic_projections: Json | null
+          discount_rate: number | null
+          execution_time_ms: number | null
+          feedback_loops: Json | null
+          green_investment_requirements: Json | null
+          human_capital_evolution: Json | null
+          id: string
+          inequality_dynamics: Json | null
+          intergenerational_equity_score: number | null
+          labor_market_transformation: Json | null
+          migration_flow_model: Json | null
+          model_framework: string | null
+          optimal_intervention_portfolio: Json | null
+          physical_risk_mapping: Json | null
+          planetary_boundaries_status: Json | null
+          resource_competition_model: Json | null
+          sanctions_cascade_effects: Json | null
+          simulation_name: string
+          simulation_type: string
+          status: string | null
+          stranded_asset_estimates: Json | null
+          supply_chain_restructuring: Json | null
+          technology_decoupling_impact: Json | null
+          time_horizon_years: number | null
+          tipping_point_analysis: Json | null
+          trade_war_scenarios: Json | null
+          transition_cost_model: Json | null
+          updated_at: string
+          urbanization_dynamics: Json | null
+          welfare_trajectories: Json | null
+        }
+        Insert: {
+          carbon_price_trajectory?: Json | null
+          climate_scenario?: string | null
+          completed_at?: string | null
+          coupling_matrix?: Json | null
+          created_at?: string
+          demographic_projections?: Json | null
+          discount_rate?: number | null
+          execution_time_ms?: number | null
+          feedback_loops?: Json | null
+          green_investment_requirements?: Json | null
+          human_capital_evolution?: Json | null
+          id?: string
+          inequality_dynamics?: Json | null
+          intergenerational_equity_score?: number | null
+          labor_market_transformation?: Json | null
+          migration_flow_model?: Json | null
+          model_framework?: string | null
+          optimal_intervention_portfolio?: Json | null
+          physical_risk_mapping?: Json | null
+          planetary_boundaries_status?: Json | null
+          resource_competition_model?: Json | null
+          sanctions_cascade_effects?: Json | null
+          simulation_name: string
+          simulation_type?: string
+          status?: string | null
+          stranded_asset_estimates?: Json | null
+          supply_chain_restructuring?: Json | null
+          technology_decoupling_impact?: Json | null
+          time_horizon_years?: number | null
+          tipping_point_analysis?: Json | null
+          trade_war_scenarios?: Json | null
+          transition_cost_model?: Json | null
+          updated_at?: string
+          urbanization_dynamics?: Json | null
+          welfare_trajectories?: Json | null
+        }
+        Update: {
+          carbon_price_trajectory?: Json | null
+          climate_scenario?: string | null
+          completed_at?: string | null
+          coupling_matrix?: Json | null
+          created_at?: string
+          demographic_projections?: Json | null
+          discount_rate?: number | null
+          execution_time_ms?: number | null
+          feedback_loops?: Json | null
+          green_investment_requirements?: Json | null
+          human_capital_evolution?: Json | null
+          id?: string
+          inequality_dynamics?: Json | null
+          intergenerational_equity_score?: number | null
+          labor_market_transformation?: Json | null
+          migration_flow_model?: Json | null
+          model_framework?: string | null
+          optimal_intervention_portfolio?: Json | null
+          physical_risk_mapping?: Json | null
+          planetary_boundaries_status?: Json | null
+          resource_competition_model?: Json | null
+          sanctions_cascade_effects?: Json | null
+          simulation_name?: string
+          simulation_type?: string
+          status?: string | null
+          stranded_asset_estimates?: Json | null
+          supply_chain_restructuring?: Json | null
+          technology_decoupling_impact?: Json | null
+          time_horizon_years?: number | null
+          tipping_point_analysis?: Json | null
+          trade_war_scenarios?: Json | null
+          transition_cost_model?: Json | null
+          updated_at?: string
+          urbanization_dynamics?: Json | null
+          welfare_trajectories?: Json | null
+        }
+        Relationships: []
+      }
       platform_bank_account_currencies: {
         Row: {
           bank_account_id: string
@@ -19373,6 +19784,102 @@ export type Database = {
         }
         Relationships: []
       }
+      sovereign_cbdc_bridge: {
+        Row: {
+          aml_screening_protocol: Json | null
+          atomic_swap_protocol: Json | null
+          base_protocol: string | null
+          bridge_name: string
+          bridge_type: string
+          created_at: string
+          current_tps: number | null
+          data_localization_rules: Json | null
+          fee_distribution_model: Json | null
+          fx_rate_oracle: Json | null
+          go_live_date: string | null
+          governance_committee: Json | null
+          id: string
+          interledger_standard: string | null
+          max_slippage_bps: number | null
+          max_tps: number | null
+          netting_windows: Json | null
+          participating_cbdcs: Json
+          peak_tps_recorded: number | null
+          pvp_mechanism: string | null
+          rate_update_frequency_ms: number | null
+          sanctions_check_integration: Json | null
+          settlement_finality_ms: number | null
+          spread_bps: number | null
+          status: string | null
+          total_settled_usd: number | null
+          travel_rule_compliance: Json | null
+          updated_at: string
+          upgrade_governance: Json | null
+        }
+        Insert: {
+          aml_screening_protocol?: Json | null
+          atomic_swap_protocol?: Json | null
+          base_protocol?: string | null
+          bridge_name: string
+          bridge_type?: string
+          created_at?: string
+          current_tps?: number | null
+          data_localization_rules?: Json | null
+          fee_distribution_model?: Json | null
+          fx_rate_oracle?: Json | null
+          go_live_date?: string | null
+          governance_committee?: Json | null
+          id?: string
+          interledger_standard?: string | null
+          max_slippage_bps?: number | null
+          max_tps?: number | null
+          netting_windows?: Json | null
+          participating_cbdcs?: Json
+          peak_tps_recorded?: number | null
+          pvp_mechanism?: string | null
+          rate_update_frequency_ms?: number | null
+          sanctions_check_integration?: Json | null
+          settlement_finality_ms?: number | null
+          spread_bps?: number | null
+          status?: string | null
+          total_settled_usd?: number | null
+          travel_rule_compliance?: Json | null
+          updated_at?: string
+          upgrade_governance?: Json | null
+        }
+        Update: {
+          aml_screening_protocol?: Json | null
+          atomic_swap_protocol?: Json | null
+          base_protocol?: string | null
+          bridge_name?: string
+          bridge_type?: string
+          created_at?: string
+          current_tps?: number | null
+          data_localization_rules?: Json | null
+          fee_distribution_model?: Json | null
+          fx_rate_oracle?: Json | null
+          go_live_date?: string | null
+          governance_committee?: Json | null
+          id?: string
+          interledger_standard?: string | null
+          max_slippage_bps?: number | null
+          max_tps?: number | null
+          netting_windows?: Json | null
+          participating_cbdcs?: Json
+          peak_tps_recorded?: number | null
+          pvp_mechanism?: string | null
+          rate_update_frequency_ms?: number | null
+          sanctions_check_integration?: Json | null
+          settlement_finality_ms?: number | null
+          spread_bps?: number | null
+          status?: string | null
+          total_settled_usd?: number | null
+          travel_rule_compliance?: Json | null
+          updated_at?: string
+          upgrade_governance?: Json | null
+        }
+        Relationships: []
+      }
       sovereign_evidence_export_log: {
         Row: {
           access_log: Json | null
@@ -21337,6 +21844,114 @@ export type Database = {
           name?: string
           payroll_increase_pct?: number | null
           tax_increase_pct?: number | null
+        }
+        Relationships: []
+      }
+      treaty_execution_engine: {
+        Row: {
+          amendment_procedure: Json | null
+          capital_flow_provisions: Json | null
+          compliance_score_by_party: Json | null
+          compliance_verification_protocol: Json | null
+          created_at: string
+          depositary_institution: string | null
+          dispute_escalation_path: Json | null
+          enforcement_actions: Json | null
+          entered_into_force_at: string | null
+          formal_specification: Json
+          id: string
+          intellectual_property_framework: Json | null
+          invariants: Json | null
+          investment_protection_terms: Json | null
+          labor_mobility_terms: Json | null
+          machine_executable_clauses: Json | null
+          natural_language_text: string | null
+          obligation_schedule: Json | null
+          postconditions: Json | null
+          preconditions: Json | null
+          ratification_status: Json | null
+          reservation_declarations: Json | null
+          signatory_sovereigns: string[] | null
+          signed_at: string | null
+          status: string | null
+          sunset_date: string | null
+          tariff_schedules: Json | null
+          treaty_name: string
+          treaty_type: string
+          trigger_conditions: Json | null
+          updated_at: string
+          violation_history: Json | null
+          withdrawal_terms: Json | null
+        }
+        Insert: {
+          amendment_procedure?: Json | null
+          capital_flow_provisions?: Json | null
+          compliance_score_by_party?: Json | null
+          compliance_verification_protocol?: Json | null
+          created_at?: string
+          depositary_institution?: string | null
+          dispute_escalation_path?: Json | null
+          enforcement_actions?: Json | null
+          entered_into_force_at?: string | null
+          formal_specification?: Json
+          id?: string
+          intellectual_property_framework?: Json | null
+          invariants?: Json | null
+          investment_protection_terms?: Json | null
+          labor_mobility_terms?: Json | null
+          machine_executable_clauses?: Json | null
+          natural_language_text?: string | null
+          obligation_schedule?: Json | null
+          postconditions?: Json | null
+          preconditions?: Json | null
+          ratification_status?: Json | null
+          reservation_declarations?: Json | null
+          signatory_sovereigns?: string[] | null
+          signed_at?: string | null
+          status?: string | null
+          sunset_date?: string | null
+          tariff_schedules?: Json | null
+          treaty_name: string
+          treaty_type?: string
+          trigger_conditions?: Json | null
+          updated_at?: string
+          violation_history?: Json | null
+          withdrawal_terms?: Json | null
+        }
+        Update: {
+          amendment_procedure?: Json | null
+          capital_flow_provisions?: Json | null
+          compliance_score_by_party?: Json | null
+          compliance_verification_protocol?: Json | null
+          created_at?: string
+          depositary_institution?: string | null
+          dispute_escalation_path?: Json | null
+          enforcement_actions?: Json | null
+          entered_into_force_at?: string | null
+          formal_specification?: Json
+          id?: string
+          intellectual_property_framework?: Json | null
+          invariants?: Json | null
+          investment_protection_terms?: Json | null
+          labor_mobility_terms?: Json | null
+          machine_executable_clauses?: Json | null
+          natural_language_text?: string | null
+          obligation_schedule?: Json | null
+          postconditions?: Json | null
+          preconditions?: Json | null
+          ratification_status?: Json | null
+          reservation_declarations?: Json | null
+          signatory_sovereigns?: string[] | null
+          signed_at?: string | null
+          status?: string | null
+          sunset_date?: string | null
+          tariff_schedules?: Json | null
+          treaty_name?: string
+          treaty_type?: string
+          trigger_conditions?: Json | null
+          updated_at?: string
+          violation_history?: Json | null
+          withdrawal_terms?: Json | null
         }
         Relationships: []
       }
