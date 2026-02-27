@@ -1741,6 +1741,42 @@ export type Database = {
           },
         ]
       }
+      brand_usage_permissions: {
+        Row: {
+          allowed_usage_context: string[] | null
+          approval_status: string | null
+          approved_at: string | null
+          approved_by: string | null
+          brand_text: string
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          requires_legal_approval: boolean | null
+        }
+        Insert: {
+          allowed_usage_context?: string[] | null
+          approval_status?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          brand_text: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          requires_legal_approval?: boolean | null
+        }
+        Update: {
+          allowed_usage_context?: string[] | null
+          approval_status?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          brand_text?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          requires_legal_approval?: boolean | null
+        }
+        Relationships: []
+      }
       central_reserve_accounts: {
         Row: {
           account_name: string
@@ -3648,6 +3684,48 @@ export type Database = {
           target_count?: number
           title?: string
           xp_reward?: number
+        }
+        Relationships: []
+      }
+      data_room_documents: {
+        Row: {
+          classification_level: string | null
+          created_at: string | null
+          document_hash: string
+          document_name: string
+          document_type: string
+          id: string
+          legal_hold: boolean | null
+          retention_policy: string | null
+          storage_uri: string
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          classification_level?: string | null
+          created_at?: string | null
+          document_hash: string
+          document_name: string
+          document_type: string
+          id?: string
+          legal_hold?: boolean | null
+          retention_policy?: string | null
+          storage_uri: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          classification_level?: string | null
+          created_at?: string | null
+          document_hash?: string
+          document_name?: string
+          document_type?: string
+          id?: string
+          legal_hold?: boolean | null
+          retention_policy?: string | null
+          storage_uri?: string
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Relationships: []
       }
@@ -6355,6 +6433,45 @@ export type Database = {
           },
         ]
       }
+      legal_consents: {
+        Row: {
+          consent_evidence_hash: string | null
+          consent_given: boolean | null
+          consent_scope: string | null
+          consent_type: string | null
+          consent_version: string | null
+          created_at: string | null
+          id: string
+          ip_address: string | null
+          subject_id: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          consent_evidence_hash?: string | null
+          consent_given?: boolean | null
+          consent_scope?: string | null
+          consent_type?: string | null
+          consent_version?: string | null
+          created_at?: string | null
+          id?: string
+          ip_address?: string | null
+          subject_id?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          consent_evidence_hash?: string | null
+          consent_given?: boolean | null
+          consent_scope?: string | null
+          consent_type?: string | null
+          consent_version?: string | null
+          created_at?: string | null
+          id?: string
+          ip_address?: string | null
+          subject_id?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       legal_contract_registry: {
         Row: {
           auto_renewal: boolean | null
@@ -6441,6 +6558,151 @@ export type Database = {
           },
         ]
       }
+      legal_contract_versions: {
+        Row: {
+          change_summary: string | null
+          contract_hash: string
+          contract_id: string | null
+          created_at: string | null
+          created_by: string | null
+          id: string
+          version_number: number
+        }
+        Insert: {
+          change_summary?: string | null
+          contract_hash: string
+          contract_id?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          version_number: number
+        }
+        Update: {
+          change_summary?: string | null
+          contract_hash?: string
+          contract_id?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          version_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legal_contract_versions_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "legal_contract_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      legal_dispute_registry: {
+        Row: {
+          contract_id: string | null
+          counterparty_response: string | null
+          created_at: string | null
+          dispute_status: string | null
+          dispute_type: string | null
+          evidence_refs: Json | null
+          id: string
+          reported_by: string | null
+          resolution_agreement_hash: string | null
+          settled_at: string | null
+        }
+        Insert: {
+          contract_id?: string | null
+          counterparty_response?: string | null
+          created_at?: string | null
+          dispute_status?: string | null
+          dispute_type?: string | null
+          evidence_refs?: Json | null
+          id?: string
+          reported_by?: string | null
+          resolution_agreement_hash?: string | null
+          settled_at?: string | null
+        }
+        Update: {
+          contract_id?: string | null
+          counterparty_response?: string | null
+          created_at?: string | null
+          dispute_status?: string | null
+          dispute_type?: string | null
+          evidence_refs?: Json | null
+          id?: string
+          reported_by?: string | null
+          resolution_agreement_hash?: string | null
+          settled_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legal_dispute_registry_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "legal_contract_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      legal_partnership_registry: {
+        Row: {
+          audit_trail: Json | null
+          contract_document_hash: string | null
+          contract_reference: string | null
+          created_at: string | null
+          effective_end_date: string | null
+          effective_start_date: string | null
+          equity_percentage: number | null
+          id: string
+          legal_entity_country: string | null
+          liability_cap_amount: number | null
+          liability_currency: string | null
+          partner_name: string | null
+          partnership_status: string
+          regulatory_approval_status: string | null
+          regulatory_notes: string | null
+          revenue_share_percentage: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          audit_trail?: Json | null
+          contract_document_hash?: string | null
+          contract_reference?: string | null
+          created_at?: string | null
+          effective_end_date?: string | null
+          effective_start_date?: string | null
+          equity_percentage?: number | null
+          id?: string
+          legal_entity_country?: string | null
+          liability_cap_amount?: number | null
+          liability_currency?: string | null
+          partner_name?: string | null
+          partnership_status?: string
+          regulatory_approval_status?: string | null
+          regulatory_notes?: string | null
+          revenue_share_percentage?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          audit_trail?: Json | null
+          contract_document_hash?: string | null
+          contract_reference?: string | null
+          created_at?: string | null
+          effective_end_date?: string | null
+          effective_start_date?: string | null
+          equity_percentage?: number | null
+          id?: string
+          legal_entity_country?: string | null
+          liability_cap_amount?: number | null
+          liability_currency?: string | null
+          partner_name?: string | null
+          partnership_status?: string
+          regulatory_approval_status?: string | null
+          regulatory_notes?: string | null
+          revenue_share_percentage?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       liability_cap_policies: {
         Row: {
           applies_to: string | null
@@ -6518,6 +6780,42 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      liability_protection_policies: {
+        Row: {
+          compensation_rule: Json | null
+          created_at: string | null
+          force_majeure_clause: string | null
+          id: string
+          is_active: boolean | null
+          liability_scope: string | null
+          max_liability_amount: number | null
+          policy_name: string
+          regulatory_framework: string[] | null
+        }
+        Insert: {
+          compensation_rule?: Json | null
+          created_at?: string | null
+          force_majeure_clause?: string | null
+          id?: string
+          is_active?: boolean | null
+          liability_scope?: string | null
+          max_liability_amount?: number | null
+          policy_name: string
+          regulatory_framework?: string[] | null
+        }
+        Update: {
+          compensation_rule?: Json | null
+          created_at?: string | null
+          force_majeure_clause?: string | null
+          id?: string
+          is_active?: boolean | null
+          liability_scope?: string | null
+          max_liability_amount?: number | null
+          policy_name?: string
+          regulatory_framework?: string[] | null
+        }
+        Relationships: []
       }
       liquidity_elasticity_models: {
         Row: {
@@ -7402,6 +7700,44 @@ export type Database = {
           },
         ]
       }
+      partner_reputation_index: {
+        Row: {
+          compliance_score: number | null
+          financial_stability_score: number | null
+          id: string
+          operational_reliability_score: number | null
+          overall_index: number | null
+          partner_id: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          compliance_score?: number | null
+          financial_stability_score?: number | null
+          id?: string
+          operational_reliability_score?: number | null
+          overall_index?: number | null
+          partner_id?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          compliance_score?: number | null
+          financial_stability_score?: number | null
+          id?: string
+          operational_reliability_score?: number | null
+          overall_index?: number | null
+          partner_id?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_reputation_index_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       partner_revenue_ledger: {
         Row: {
           approved_at: string | null
@@ -7469,6 +7805,47 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "partner_revenue_ledger_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_risk_rating: {
+        Row: {
+          compliance_risk_score: number | null
+          created_at: string | null
+          credit_risk_score: number | null
+          id: string
+          last_assessed_at: string | null
+          operational_risk_score: number | null
+          overall_risk_rating: string | null
+          partner_id: string | null
+        }
+        Insert: {
+          compliance_risk_score?: number | null
+          created_at?: string | null
+          credit_risk_score?: number | null
+          id?: string
+          last_assessed_at?: string | null
+          operational_risk_score?: number | null
+          overall_risk_rating?: string | null
+          partner_id?: string | null
+        }
+        Update: {
+          compliance_risk_score?: number | null
+          created_at?: string | null
+          credit_risk_score?: number | null
+          id?: string
+          last_assessed_at?: string | null
+          operational_risk_score?: number | null
+          overall_risk_rating?: string | null
+          partner_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_risk_rating_partner_id_fkey"
             columns: ["partner_id"]
             isOneToOne: false
             referencedRelation: "strategic_partners"
@@ -9236,6 +9613,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      regulatory_notifications: {
+        Row: {
+          created_at: string | null
+          id: string
+          notification_type: string | null
+          regulator: string | null
+          response_hash: string | null
+          status: string | null
+          submission_hash: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          notification_type?: string | null
+          regulator?: string | null
+          response_hash?: string | null
+          status?: string | null
+          submission_hash?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          notification_type?: string | null
+          regulator?: string | null
+          response_hash?: string | null
+          status?: string | null
+          submission_hash?: string | null
+        }
+        Relationships: []
       }
       regulatory_report_submissions: {
         Row: {
