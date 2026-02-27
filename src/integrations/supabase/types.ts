@@ -4703,22 +4703,44 @@ export type Database = {
         Row: {
           action_source: string
           action_source_id: string
+          audit_proof_chain: Json | null
           audit_proof_hash: string | null
+          compliance_validated_at: string | null
+          compliance_validation_passed: boolean | null
+          compliance_validation_result: Json | null
           created_at: string
           execution_deadline: string | null
+          execution_result: Json | null
+          execution_token: string | null
+          execution_token_consumed: boolean | null
+          execution_token_consumed_at: string | null
+          execution_token_expires_at: string | null
+          execution_token_issued_at: string | null
           governance_decision_id: string | null
           human_approved_at: string | null
           human_approver_id: string | null
+          human_override_at: string | null
+          human_override_by: string | null
+          human_override_reason: string | null
+          human_override_required: boolean | null
           human_rejection_reason: string | null
           id: string
+          legal_validated_at: string | null
+          legal_validation_passed: boolean | null
+          legal_validation_result: Json | null
           max_value_at_risk: number | null
           requires_governance_vote: boolean
           requires_human_approval: boolean
           requires_simulation_proof: boolean
           risk_impact_assessment: Json | null
+          risk_validated_at: string | null
+          risk_validation_passed: boolean | null
+          risk_validation_result: Json | null
+          rollback_available: boolean | null
           rollback_executed: boolean | null
           rollback_executed_at: string | null
           rollback_plan: Json | null
+          rollback_reason: string | null
           safety_level: string
           simulation_proof_id: string | null
           status: string
@@ -4727,22 +4749,44 @@ export type Database = {
         Insert: {
           action_source: string
           action_source_id: string
+          audit_proof_chain?: Json | null
           audit_proof_hash?: string | null
+          compliance_validated_at?: string | null
+          compliance_validation_passed?: boolean | null
+          compliance_validation_result?: Json | null
           created_at?: string
           execution_deadline?: string | null
+          execution_result?: Json | null
+          execution_token?: string | null
+          execution_token_consumed?: boolean | null
+          execution_token_consumed_at?: string | null
+          execution_token_expires_at?: string | null
+          execution_token_issued_at?: string | null
           governance_decision_id?: string | null
           human_approved_at?: string | null
           human_approver_id?: string | null
+          human_override_at?: string | null
+          human_override_by?: string | null
+          human_override_reason?: string | null
+          human_override_required?: boolean | null
           human_rejection_reason?: string | null
           id?: string
+          legal_validated_at?: string | null
+          legal_validation_passed?: boolean | null
+          legal_validation_result?: Json | null
           max_value_at_risk?: number | null
           requires_governance_vote?: boolean
           requires_human_approval?: boolean
           requires_simulation_proof?: boolean
           risk_impact_assessment?: Json | null
+          risk_validated_at?: string | null
+          risk_validation_passed?: boolean | null
+          risk_validation_result?: Json | null
+          rollback_available?: boolean | null
           rollback_executed?: boolean | null
           rollback_executed_at?: string | null
           rollback_plan?: Json | null
+          rollback_reason?: string | null
           safety_level?: string
           simulation_proof_id?: string | null
           status?: string
@@ -4751,22 +4795,44 @@ export type Database = {
         Update: {
           action_source?: string
           action_source_id?: string
+          audit_proof_chain?: Json | null
           audit_proof_hash?: string | null
+          compliance_validated_at?: string | null
+          compliance_validation_passed?: boolean | null
+          compliance_validation_result?: Json | null
           created_at?: string
           execution_deadline?: string | null
+          execution_result?: Json | null
+          execution_token?: string | null
+          execution_token_consumed?: boolean | null
+          execution_token_consumed_at?: string | null
+          execution_token_expires_at?: string | null
+          execution_token_issued_at?: string | null
           governance_decision_id?: string | null
           human_approved_at?: string | null
           human_approver_id?: string | null
+          human_override_at?: string | null
+          human_override_by?: string | null
+          human_override_reason?: string | null
+          human_override_required?: boolean | null
           human_rejection_reason?: string | null
           id?: string
+          legal_validated_at?: string | null
+          legal_validation_passed?: boolean | null
+          legal_validation_result?: Json | null
           max_value_at_risk?: number | null
           requires_governance_vote?: boolean
           requires_human_approval?: boolean
           requires_simulation_proof?: boolean
           risk_impact_assessment?: Json | null
+          risk_validated_at?: string | null
+          risk_validation_passed?: boolean | null
+          risk_validation_result?: Json | null
+          rollback_available?: boolean | null
           rollback_executed?: boolean | null
           rollback_executed_at?: string | null
           rollback_plan?: Json | null
+          rollback_reason?: string | null
           safety_level?: string
           simulation_proof_id?: string | null
           status?: string
@@ -7174,6 +7240,87 @@ export type Database = {
           previous_hash?: string | null
           signature_algorithm?: string | null
           signed_by?: string | null
+        }
+        Relationships: []
+      }
+      legal_enforcement_gateway: {
+        Row: {
+          appeal_available: boolean | null
+          appeal_deadline: string | null
+          appeal_filed_at: string | null
+          appeal_result: string | null
+          created_at: string
+          enforcement_target_id: string | null
+          enforcement_target_type: string
+          enforcement_type: string
+          id: string
+          jurisdiction: string
+          legal_basis: string | null
+          penalty_assessment: Json | null
+          regulatory_framework: string | null
+          regulatory_notification_at: string | null
+          regulatory_notification_sent: boolean | null
+          remediation_completed_at: string | null
+          remediation_deadline: string | null
+          remediation_plan: Json | null
+          status: string | null
+          updated_at: string
+          validated_at: string | null
+          validation_passed: boolean | null
+          validation_result: Json | null
+          validation_rules: Json
+        }
+        Insert: {
+          appeal_available?: boolean | null
+          appeal_deadline?: string | null
+          appeal_filed_at?: string | null
+          appeal_result?: string | null
+          created_at?: string
+          enforcement_target_id?: string | null
+          enforcement_target_type: string
+          enforcement_type: string
+          id?: string
+          jurisdiction: string
+          legal_basis?: string | null
+          penalty_assessment?: Json | null
+          regulatory_framework?: string | null
+          regulatory_notification_at?: string | null
+          regulatory_notification_sent?: boolean | null
+          remediation_completed_at?: string | null
+          remediation_deadline?: string | null
+          remediation_plan?: Json | null
+          status?: string | null
+          updated_at?: string
+          validated_at?: string | null
+          validation_passed?: boolean | null
+          validation_result?: Json | null
+          validation_rules?: Json
+        }
+        Update: {
+          appeal_available?: boolean | null
+          appeal_deadline?: string | null
+          appeal_filed_at?: string | null
+          appeal_result?: string | null
+          created_at?: string
+          enforcement_target_id?: string | null
+          enforcement_target_type?: string
+          enforcement_type?: string
+          id?: string
+          jurisdiction?: string
+          legal_basis?: string | null
+          penalty_assessment?: Json | null
+          regulatory_framework?: string | null
+          regulatory_notification_at?: string | null
+          regulatory_notification_sent?: boolean | null
+          remediation_completed_at?: string | null
+          remediation_deadline?: string | null
+          remediation_plan?: Json | null
+          status?: string | null
+          updated_at?: string
+          validated_at?: string | null
+          validation_passed?: boolean | null
+          validation_result?: Json | null
+          validation_rules?: Json
         }
         Relationships: []
       }
@@ -11096,6 +11243,242 @@ export type Database = {
           },
         ]
       }
+      risk_graph_edges: {
+        Row: {
+          capacity: number | null
+          contagion_probability: number | null
+          correlation_coefficient: number | null
+          created_at: string
+          directional: boolean | null
+          edge_type: string
+          flow: number | null
+          id: string
+          is_active: boolean | null
+          last_flow_at: string | null
+          metadata: Json | null
+          propagation_delay_ms: number | null
+          source_node_id: string
+          stress_amplification_factor: number | null
+          target_node_id: string
+          temporal_stability: number | null
+          updated_at: string
+          weight: number | null
+        }
+        Insert: {
+          capacity?: number | null
+          contagion_probability?: number | null
+          correlation_coefficient?: number | null
+          created_at?: string
+          directional?: boolean | null
+          edge_type: string
+          flow?: number | null
+          id?: string
+          is_active?: boolean | null
+          last_flow_at?: string | null
+          metadata?: Json | null
+          propagation_delay_ms?: number | null
+          source_node_id: string
+          stress_amplification_factor?: number | null
+          target_node_id: string
+          temporal_stability?: number | null
+          updated_at?: string
+          weight?: number | null
+        }
+        Update: {
+          capacity?: number | null
+          contagion_probability?: number | null
+          correlation_coefficient?: number | null
+          created_at?: string
+          directional?: boolean | null
+          edge_type?: string
+          flow?: number | null
+          id?: string
+          is_active?: boolean | null
+          last_flow_at?: string | null
+          metadata?: Json | null
+          propagation_delay_ms?: number | null
+          source_node_id?: string
+          stress_amplification_factor?: number | null
+          target_node_id?: string
+          temporal_stability?: number | null
+          updated_at?: string
+          weight?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "risk_graph_edges_source_node_id_fkey"
+            columns: ["source_node_id"]
+            isOneToOne: false
+            referencedRelation: "risk_graph_nodes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "risk_graph_edges_target_node_id_fkey"
+            columns: ["target_node_id"]
+            isOneToOne: false
+            referencedRelation: "risk_graph_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      risk_graph_nodes: {
+        Row: {
+          betweenness_centrality: number | null
+          centrality_score: number | null
+          clustering_coefficient: number | null
+          community_id: string | null
+          contagion_susceptibility: number | null
+          created_at: string
+          entity_id: string
+          entity_name: string | null
+          id: string
+          is_active: boolean | null
+          last_stress_test_at: string | null
+          node_attributes: Json
+          node_type: string
+          pagerank_score: number | null
+          recovery_capacity: number | null
+          risk_score: number | null
+          stress_vulnerability: number | null
+          systemic_importance: number | null
+          updated_at: string
+        }
+        Insert: {
+          betweenness_centrality?: number | null
+          centrality_score?: number | null
+          clustering_coefficient?: number | null
+          community_id?: string | null
+          contagion_susceptibility?: number | null
+          created_at?: string
+          entity_id: string
+          entity_name?: string | null
+          id?: string
+          is_active?: boolean | null
+          last_stress_test_at?: string | null
+          node_attributes?: Json
+          node_type: string
+          pagerank_score?: number | null
+          recovery_capacity?: number | null
+          risk_score?: number | null
+          stress_vulnerability?: number | null
+          systemic_importance?: number | null
+          updated_at?: string
+        }
+        Update: {
+          betweenness_centrality?: number | null
+          centrality_score?: number | null
+          clustering_coefficient?: number | null
+          community_id?: string | null
+          contagion_susceptibility?: number | null
+          created_at?: string
+          entity_id?: string
+          entity_name?: string | null
+          id?: string
+          is_active?: boolean | null
+          last_stress_test_at?: string | null
+          node_attributes?: Json
+          node_type?: string
+          pagerank_score?: number | null
+          recovery_capacity?: number | null
+          risk_score?: number | null
+          stress_vulnerability?: number | null
+          systemic_importance?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      risk_graph_stress_simulations: {
+        Row: {
+          affected_nodes_count: number | null
+          cascade_depth: number | null
+          circuit_breakers_triggered: number | null
+          completed_at: string | null
+          confidence_interval_95: Json | null
+          created_at: string
+          critical_path: Json | null
+          damping_factor: number | null
+          execution_time_ms: number | null
+          firewall_nodes: string[] | null
+          id: string
+          max_propagation_rounds: number | null
+          monte_carlo_iterations: number | null
+          propagation_model: string
+          propagation_steps: Json | null
+          recovery_trajectory: Json | null
+          shock_magnitude: number
+          shock_origin_node_id: string | null
+          shock_type: string
+          simulation_name: string
+          started_at: string | null
+          status: string | null
+          tail_risk_estimate: number | null
+          total_damage_estimate: number | null
+          total_propagation_rounds: number | null
+        }
+        Insert: {
+          affected_nodes_count?: number | null
+          cascade_depth?: number | null
+          circuit_breakers_triggered?: number | null
+          completed_at?: string | null
+          confidence_interval_95?: Json | null
+          created_at?: string
+          critical_path?: Json | null
+          damping_factor?: number | null
+          execution_time_ms?: number | null
+          firewall_nodes?: string[] | null
+          id?: string
+          max_propagation_rounds?: number | null
+          monte_carlo_iterations?: number | null
+          propagation_model?: string
+          propagation_steps?: Json | null
+          recovery_trajectory?: Json | null
+          shock_magnitude: number
+          shock_origin_node_id?: string | null
+          shock_type: string
+          simulation_name: string
+          started_at?: string | null
+          status?: string | null
+          tail_risk_estimate?: number | null
+          total_damage_estimate?: number | null
+          total_propagation_rounds?: number | null
+        }
+        Update: {
+          affected_nodes_count?: number | null
+          cascade_depth?: number | null
+          circuit_breakers_triggered?: number | null
+          completed_at?: string | null
+          confidence_interval_95?: Json | null
+          created_at?: string
+          critical_path?: Json | null
+          damping_factor?: number | null
+          execution_time_ms?: number | null
+          firewall_nodes?: string[] | null
+          id?: string
+          max_propagation_rounds?: number | null
+          monte_carlo_iterations?: number | null
+          propagation_model?: string
+          propagation_steps?: Json | null
+          recovery_trajectory?: Json | null
+          shock_magnitude?: number
+          shock_origin_node_id?: string | null
+          shock_type?: string
+          simulation_name?: string
+          started_at?: string | null
+          status?: string | null
+          tail_risk_estimate?: number | null
+          total_damage_estimate?: number | null
+          total_propagation_rounds?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "risk_graph_stress_simulations_shock_origin_node_id_fkey"
+            columns: ["shock_origin_node_id"]
+            isOneToOne: false
+            referencedRelation: "risk_graph_nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       risk_predictions: {
         Row: {
           confidence: number
@@ -13609,6 +13992,96 @@ export type Database = {
           },
         ]
       }
+      treasury_agent_actions: {
+        Row: {
+          action_params: Json
+          action_type: string
+          actual_impact: Json | null
+          agent_id: string
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          executed_at: string | null
+          execution_latency_ms: number | null
+          execution_safety_contract_id: string | null
+          execution_token: string | null
+          expected_impact: Json | null
+          id: string
+          model_version: string | null
+          post_action_state: Json | null
+          pre_action_state: Json | null
+          regret: number | null
+          reward_signal: number | null
+          risk_assessment: Json | null
+          slippage_pct: number | null
+          status: string | null
+          transaction_cost: number | null
+        }
+        Insert: {
+          action_params?: Json
+          action_type: string
+          actual_impact?: Json | null
+          agent_id: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          executed_at?: string | null
+          execution_latency_ms?: number | null
+          execution_safety_contract_id?: string | null
+          execution_token?: string | null
+          expected_impact?: Json | null
+          id?: string
+          model_version?: string | null
+          post_action_state?: Json | null
+          pre_action_state?: Json | null
+          regret?: number | null
+          reward_signal?: number | null
+          risk_assessment?: Json | null
+          slippage_pct?: number | null
+          status?: string | null
+          transaction_cost?: number | null
+        }
+        Update: {
+          action_params?: Json
+          action_type?: string
+          actual_impact?: Json | null
+          agent_id?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          executed_at?: string | null
+          execution_latency_ms?: number | null
+          execution_safety_contract_id?: string | null
+          execution_token?: string | null
+          expected_impact?: Json | null
+          id?: string
+          model_version?: string | null
+          post_action_state?: Json | null
+          pre_action_state?: Json | null
+          regret?: number | null
+          reward_signal?: number | null
+          risk_assessment?: Json | null
+          slippage_pct?: number | null
+          status?: string | null
+          transaction_cost?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treasury_agent_actions_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_optimization_agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_agent_actions_execution_safety_contract_id_fkey"
+            columns: ["execution_safety_contract_id"]
+            isOneToOne: false
+            referencedRelation: "execution_safety_contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       treasury_fx_rates: {
         Row: {
           base_currency: string
@@ -13638,6 +14111,119 @@ export type Database = {
           source?: string | null
         }
         Relationships: []
+      }
+      treasury_optimization_agents: {
+        Row: {
+          agent_name: string
+          agent_type: string
+          compliance_constraints: Json | null
+          created_at: string
+          currency_hedging_policy: Json | null
+          current_allocation: Json | null
+          cvar_95: number | null
+          execution_safety_contract_id: string | null
+          id: string
+          information_ratio: number | null
+          is_active: boolean | null
+          last_rebalance_at: string | null
+          liquidity_reserve_pct: number | null
+          max_drawdown_actual: number | null
+          max_drawdown_pct: number | null
+          max_position_size: number | null
+          next_rebalance_at: string | null
+          optimization_objective: string
+          performance_history: Json | null
+          rebalancing_frequency: string | null
+          rebalancing_rules: Json | null
+          risk_appetite: number | null
+          sharpe_ratio: number | null
+          sortino_ratio: number | null
+          strategy_model: Json
+          stress_test_results: Json | null
+          target_allocation: Json | null
+          total_return_pct: number | null
+          tracking_error: number | null
+          updated_at: string
+          var_95: number | null
+          volatility_pct: number | null
+        }
+        Insert: {
+          agent_name: string
+          agent_type: string
+          compliance_constraints?: Json | null
+          created_at?: string
+          currency_hedging_policy?: Json | null
+          current_allocation?: Json | null
+          cvar_95?: number | null
+          execution_safety_contract_id?: string | null
+          id?: string
+          information_ratio?: number | null
+          is_active?: boolean | null
+          last_rebalance_at?: string | null
+          liquidity_reserve_pct?: number | null
+          max_drawdown_actual?: number | null
+          max_drawdown_pct?: number | null
+          max_position_size?: number | null
+          next_rebalance_at?: string | null
+          optimization_objective: string
+          performance_history?: Json | null
+          rebalancing_frequency?: string | null
+          rebalancing_rules?: Json | null
+          risk_appetite?: number | null
+          sharpe_ratio?: number | null
+          sortino_ratio?: number | null
+          strategy_model?: Json
+          stress_test_results?: Json | null
+          target_allocation?: Json | null
+          total_return_pct?: number | null
+          tracking_error?: number | null
+          updated_at?: string
+          var_95?: number | null
+          volatility_pct?: number | null
+        }
+        Update: {
+          agent_name?: string
+          agent_type?: string
+          compliance_constraints?: Json | null
+          created_at?: string
+          currency_hedging_policy?: Json | null
+          current_allocation?: Json | null
+          cvar_95?: number | null
+          execution_safety_contract_id?: string | null
+          id?: string
+          information_ratio?: number | null
+          is_active?: boolean | null
+          last_rebalance_at?: string | null
+          liquidity_reserve_pct?: number | null
+          max_drawdown_actual?: number | null
+          max_drawdown_pct?: number | null
+          max_position_size?: number | null
+          next_rebalance_at?: string | null
+          optimization_objective?: string
+          performance_history?: Json | null
+          rebalancing_frequency?: string | null
+          rebalancing_rules?: Json | null
+          risk_appetite?: number | null
+          sharpe_ratio?: number | null
+          sortino_ratio?: number | null
+          strategy_model?: Json
+          stress_test_results?: Json | null
+          target_allocation?: Json | null
+          total_return_pct?: number | null
+          tracking_error?: number | null
+          updated_at?: string
+          var_95?: number | null
+          volatility_pct?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treasury_optimization_agents_execution_safety_contract_id_fkey"
+            columns: ["execution_safety_contract_id"]
+            isOneToOne: false
+            referencedRelation: "execution_safety_contracts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       treasury_payroll_forecast: {
         Row: {
