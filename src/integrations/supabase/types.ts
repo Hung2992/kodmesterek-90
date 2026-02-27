@@ -4466,6 +4466,305 @@ export type Database = {
           },
         ]
       }
+      contract_dispute_engine: {
+        Row: {
+          ai_confidence: number | null
+          ai_legal_analysis: Json | null
+          ai_recommended_outcome: Json | null
+          appeal_deadline: string | null
+          appeal_filed: boolean | null
+          arbitration_rules: string | null
+          arbitrator_agent_id: string | null
+          awarded_amount: number | null
+          claim_amount: number | null
+          claim_description: Json
+          claimant: string
+          claimant_type: string | null
+          clause_references: string[] | null
+          contract_id: string | null
+          costs_allocation: Json | null
+          created_at: string
+          currency: string | null
+          decision_reasoning: Json | null
+          dispute_name: string
+          dispute_type: string
+          enforcement_jurisdiction: string | null
+          enforcement_status: string | null
+          evidence_evaluated: Json | null
+          evidence_submitted: Json | null
+          filed_at: string | null
+          final_decision: Json | null
+          human_arbitrator: string | null
+          id: string
+          interest_rate: number | null
+          legal_reasoning_id: string | null
+          lessons_learned: Json | null
+          mediation_attempted: boolean | null
+          mediation_outcome: string | null
+          policy_recommendations: Json | null
+          precedent_cases: Json | null
+          preliminary_decision: Json | null
+          reputation_impact: Json | null
+          resolution_method: string | null
+          resolved_at: string | null
+          respondent: string
+          respondent_type: string | null
+          settlement_accepted: boolean | null
+          settlement_offer: Json | null
+          status: string | null
+          timeline: Json | null
+          updated_at: string
+        }
+        Insert: {
+          ai_confidence?: number | null
+          ai_legal_analysis?: Json | null
+          ai_recommended_outcome?: Json | null
+          appeal_deadline?: string | null
+          appeal_filed?: boolean | null
+          arbitration_rules?: string | null
+          arbitrator_agent_id?: string | null
+          awarded_amount?: number | null
+          claim_amount?: number | null
+          claim_description?: Json
+          claimant: string
+          claimant_type?: string | null
+          clause_references?: string[] | null
+          contract_id?: string | null
+          costs_allocation?: Json | null
+          created_at?: string
+          currency?: string | null
+          decision_reasoning?: Json | null
+          dispute_name: string
+          dispute_type?: string
+          enforcement_jurisdiction?: string | null
+          enforcement_status?: string | null
+          evidence_evaluated?: Json | null
+          evidence_submitted?: Json | null
+          filed_at?: string | null
+          final_decision?: Json | null
+          human_arbitrator?: string | null
+          id?: string
+          interest_rate?: number | null
+          legal_reasoning_id?: string | null
+          lessons_learned?: Json | null
+          mediation_attempted?: boolean | null
+          mediation_outcome?: string | null
+          policy_recommendations?: Json | null
+          precedent_cases?: Json | null
+          preliminary_decision?: Json | null
+          reputation_impact?: Json | null
+          resolution_method?: string | null
+          resolved_at?: string | null
+          respondent: string
+          respondent_type?: string | null
+          settlement_accepted?: boolean | null
+          settlement_offer?: Json | null
+          status?: string | null
+          timeline?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          ai_confidence?: number | null
+          ai_legal_analysis?: Json | null
+          ai_recommended_outcome?: Json | null
+          appeal_deadline?: string | null
+          appeal_filed?: boolean | null
+          arbitration_rules?: string | null
+          arbitrator_agent_id?: string | null
+          awarded_amount?: number | null
+          claim_amount?: number | null
+          claim_description?: Json
+          claimant?: string
+          claimant_type?: string | null
+          clause_references?: string[] | null
+          contract_id?: string | null
+          costs_allocation?: Json | null
+          created_at?: string
+          currency?: string | null
+          decision_reasoning?: Json | null
+          dispute_name?: string
+          dispute_type?: string
+          enforcement_jurisdiction?: string | null
+          enforcement_status?: string | null
+          evidence_evaluated?: Json | null
+          evidence_submitted?: Json | null
+          filed_at?: string | null
+          final_decision?: Json | null
+          human_arbitrator?: string | null
+          id?: string
+          interest_rate?: number | null
+          legal_reasoning_id?: string | null
+          lessons_learned?: Json | null
+          mediation_attempted?: boolean | null
+          mediation_outcome?: string | null
+          policy_recommendations?: Json | null
+          precedent_cases?: Json | null
+          preliminary_decision?: Json | null
+          reputation_impact?: Json | null
+          resolution_method?: string | null
+          resolved_at?: string | null
+          respondent?: string
+          respondent_type?: string | null
+          settlement_accepted?: boolean | null
+          settlement_offer?: Json | null
+          status?: string | null
+          timeline?: Json | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_dispute_engine_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "smart_legal_contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contract_dispute_engine_legal_reasoning_id_fkey"
+            columns: ["legal_reasoning_id"]
+            isOneToOne: false
+            referencedRelation: "legal_reasoning_engine"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contract_execution_automaton: {
+        Row: {
+          action_parameters: Json | null
+          action_result: Json | null
+          action_type: string
+          all_checks_passed: boolean | null
+          approval_threshold_value: number | null
+          approved_at: string | null
+          approved_by: string | null
+          automaton_type: string
+          clause_reference: string
+          clause_type: string
+          completed_at: string | null
+          compliance_validated: boolean | null
+          contract_id: string
+          created_at: string
+          escalation_chain: Json | null
+          escalation_level: number | null
+          execution_proof: Json | null
+          execution_vm_id: string | null
+          failed_checks: Json | null
+          grace_period_days: number | null
+          grace_period_expires_at: string | null
+          id: string
+          last_evaluated_at: string | null
+          notification_recipients: Json | null
+          notification_sent: boolean | null
+          penalty_amount: number | null
+          penalty_applicable: boolean | null
+          penalty_calculated_at: string | null
+          pre_execution_checks: Json | null
+          regulatory_report_generated: boolean | null
+          requires_human_approval: boolean | null
+          rollback_conditions: Json | null
+          rollback_executed: boolean | null
+          rollback_reason: string | null
+          status: string | null
+          trigger_conditions: Json
+          trigger_evaluation_frequency: string | null
+          trigger_met: boolean | null
+          trigger_met_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          action_parameters?: Json | null
+          action_result?: Json | null
+          action_type?: string
+          all_checks_passed?: boolean | null
+          approval_threshold_value?: number | null
+          approved_at?: string | null
+          approved_by?: string | null
+          automaton_type?: string
+          clause_reference: string
+          clause_type?: string
+          completed_at?: string | null
+          compliance_validated?: boolean | null
+          contract_id: string
+          created_at?: string
+          escalation_chain?: Json | null
+          escalation_level?: number | null
+          execution_proof?: Json | null
+          execution_vm_id?: string | null
+          failed_checks?: Json | null
+          grace_period_days?: number | null
+          grace_period_expires_at?: string | null
+          id?: string
+          last_evaluated_at?: string | null
+          notification_recipients?: Json | null
+          notification_sent?: boolean | null
+          penalty_amount?: number | null
+          penalty_applicable?: boolean | null
+          penalty_calculated_at?: string | null
+          pre_execution_checks?: Json | null
+          regulatory_report_generated?: boolean | null
+          requires_human_approval?: boolean | null
+          rollback_conditions?: Json | null
+          rollback_executed?: boolean | null
+          rollback_reason?: string | null
+          status?: string | null
+          trigger_conditions?: Json
+          trigger_evaluation_frequency?: string | null
+          trigger_met?: boolean | null
+          trigger_met_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          action_parameters?: Json | null
+          action_result?: Json | null
+          action_type?: string
+          all_checks_passed?: boolean | null
+          approval_threshold_value?: number | null
+          approved_at?: string | null
+          approved_by?: string | null
+          automaton_type?: string
+          clause_reference?: string
+          clause_type?: string
+          completed_at?: string | null
+          compliance_validated?: boolean | null
+          contract_id?: string
+          created_at?: string
+          escalation_chain?: Json | null
+          escalation_level?: number | null
+          execution_proof?: Json | null
+          execution_vm_id?: string | null
+          failed_checks?: Json | null
+          grace_period_days?: number | null
+          grace_period_expires_at?: string | null
+          id?: string
+          last_evaluated_at?: string | null
+          notification_recipients?: Json | null
+          notification_sent?: boolean | null
+          penalty_amount?: number | null
+          penalty_applicable?: boolean | null
+          penalty_calculated_at?: string | null
+          pre_execution_checks?: Json | null
+          regulatory_report_generated?: boolean | null
+          requires_human_approval?: boolean | null
+          rollback_conditions?: Json | null
+          rollback_executed?: boolean | null
+          rollback_reason?: string | null
+          status?: string | null
+          trigger_conditions?: Json
+          trigger_evaluation_frequency?: string | null
+          trigger_met?: boolean | null
+          trigger_met_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_execution_automaton_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "smart_legal_contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contract_signatures: {
         Row: {
           contract_id: string
@@ -9089,6 +9388,152 @@ export type Database = {
           },
         ]
       }
+      institutional_agreement_automation: {
+        Row: {
+          agreement_framework: string | null
+          agreement_type: string
+          amendment_history: Json | null
+          auto_reconcile: boolean | null
+          collateral_eligibility: Json | null
+          collateral_posted: number | null
+          collateral_received: number | null
+          confirmation_method: string | null
+          contract_id: string | null
+          created_at: string
+          credit_support_annex: Json | null
+          csda_terms: Json | null
+          dispute_resolution_protocol: Json | null
+          framework_version: string | null
+          haircut_schedule: Json | null
+          id: string
+          initial_margin_methodology: string | null
+          institution_a: string
+          institution_a_lei: string | null
+          institution_a_type: string | null
+          institution_b: string
+          institution_b_lei: string | null
+          institution_b_type: string | null
+          last_reconciliation_at: string | null
+          margin_terms: Json | null
+          minimum_transfer_amount: number | null
+          net_exposure: number | null
+          netting_agreement: boolean | null
+          netting_type: string | null
+          operational_terms: Json | null
+          protocol_adherences: string[] | null
+          reconciliation_status: string | null
+          regulatory_capital_treatment: Json | null
+          reporting_obligations: Json | null
+          schedule_modifications: Json | null
+          settlement_instructions: Json | null
+          status: string | null
+          threshold_amounts: Json | null
+          total_mtm_exposure: number | null
+          total_notional_outstanding: number | null
+          trade_repository: string | null
+          updated_at: string
+          variation_margin_frequency: string | null
+        }
+        Insert: {
+          agreement_framework?: string | null
+          agreement_type?: string
+          amendment_history?: Json | null
+          auto_reconcile?: boolean | null
+          collateral_eligibility?: Json | null
+          collateral_posted?: number | null
+          collateral_received?: number | null
+          confirmation_method?: string | null
+          contract_id?: string | null
+          created_at?: string
+          credit_support_annex?: Json | null
+          csda_terms?: Json | null
+          dispute_resolution_protocol?: Json | null
+          framework_version?: string | null
+          haircut_schedule?: Json | null
+          id?: string
+          initial_margin_methodology?: string | null
+          institution_a: string
+          institution_a_lei?: string | null
+          institution_a_type?: string | null
+          institution_b: string
+          institution_b_lei?: string | null
+          institution_b_type?: string | null
+          last_reconciliation_at?: string | null
+          margin_terms?: Json | null
+          minimum_transfer_amount?: number | null
+          net_exposure?: number | null
+          netting_agreement?: boolean | null
+          netting_type?: string | null
+          operational_terms?: Json | null
+          protocol_adherences?: string[] | null
+          reconciliation_status?: string | null
+          regulatory_capital_treatment?: Json | null
+          reporting_obligations?: Json | null
+          schedule_modifications?: Json | null
+          settlement_instructions?: Json | null
+          status?: string | null
+          threshold_amounts?: Json | null
+          total_mtm_exposure?: number | null
+          total_notional_outstanding?: number | null
+          trade_repository?: string | null
+          updated_at?: string
+          variation_margin_frequency?: string | null
+        }
+        Update: {
+          agreement_framework?: string | null
+          agreement_type?: string
+          amendment_history?: Json | null
+          auto_reconcile?: boolean | null
+          collateral_eligibility?: Json | null
+          collateral_posted?: number | null
+          collateral_received?: number | null
+          confirmation_method?: string | null
+          contract_id?: string | null
+          created_at?: string
+          credit_support_annex?: Json | null
+          csda_terms?: Json | null
+          dispute_resolution_protocol?: Json | null
+          framework_version?: string | null
+          haircut_schedule?: Json | null
+          id?: string
+          initial_margin_methodology?: string | null
+          institution_a?: string
+          institution_a_lei?: string | null
+          institution_a_type?: string | null
+          institution_b?: string
+          institution_b_lei?: string | null
+          institution_b_type?: string | null
+          last_reconciliation_at?: string | null
+          margin_terms?: Json | null
+          minimum_transfer_amount?: number | null
+          net_exposure?: number | null
+          netting_agreement?: boolean | null
+          netting_type?: string | null
+          operational_terms?: Json | null
+          protocol_adherences?: string[] | null
+          reconciliation_status?: string | null
+          regulatory_capital_treatment?: Json | null
+          reporting_obligations?: Json | null
+          schedule_modifications?: Json | null
+          settlement_instructions?: Json | null
+          status?: string | null
+          threshold_amounts?: Json | null
+          total_mtm_exposure?: number | null
+          total_notional_outstanding?: number | null
+          trade_repository?: string | null
+          updated_at?: string
+          variation_margin_frequency?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "institutional_agreement_automation_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "smart_legal_contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       institutional_onboarding: {
         Row: {
           actual_go_live: string | null
@@ -10905,6 +11350,120 @@ export type Database = {
           timestamp_authority?: string | null
           validator_count?: number | null
           validator_signatures?: Json
+        }
+        Relationships: []
+      }
+      legal_reasoning_engine: {
+        Row: {
+          ai_model_used: string | null
+          ai_model_version: string | null
+          applicable_frameworks: string[]
+          applicable_to_contracts: string[] | null
+          choice_of_law_analysis: Json | null
+          compliance_gap_analysis: Json | null
+          conflict_points: Json | null
+          created_at: string
+          factual_matrix: Json | null
+          harmonization_opportunities: Json | null
+          human_validated: boolean | null
+          id: string
+          jurisdiction_comparison: Json | null
+          legal_question: Json
+          opinion_caveats: Json | null
+          opinion_confidence: number | null
+          opinion_summary: string | null
+          reasoning_graph_id: string | null
+          reasoning_name: string
+          reasoning_type: string
+          regulatory_guidance: Json | null
+          relevant_case_law: Json | null
+          relevant_statutes: Json | null
+          remediation_recommendations: Json | null
+          resolution_strategy: Json | null
+          review_status: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          reviewer_notes: string | null
+          risk_assessment: Json | null
+          source_jurisdiction: string
+          superseded_by: string | null
+          target_jurisdiction: string
+          updated_at: string
+          validation_score: number | null
+        }
+        Insert: {
+          ai_model_used?: string | null
+          ai_model_version?: string | null
+          applicable_frameworks?: string[]
+          applicable_to_contracts?: string[] | null
+          choice_of_law_analysis?: Json | null
+          compliance_gap_analysis?: Json | null
+          conflict_points?: Json | null
+          created_at?: string
+          factual_matrix?: Json | null
+          harmonization_opportunities?: Json | null
+          human_validated?: boolean | null
+          id?: string
+          jurisdiction_comparison?: Json | null
+          legal_question?: Json
+          opinion_caveats?: Json | null
+          opinion_confidence?: number | null
+          opinion_summary?: string | null
+          reasoning_graph_id?: string | null
+          reasoning_name: string
+          reasoning_type?: string
+          regulatory_guidance?: Json | null
+          relevant_case_law?: Json | null
+          relevant_statutes?: Json | null
+          remediation_recommendations?: Json | null
+          resolution_strategy?: Json | null
+          review_status?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_notes?: string | null
+          risk_assessment?: Json | null
+          source_jurisdiction: string
+          superseded_by?: string | null
+          target_jurisdiction: string
+          updated_at?: string
+          validation_score?: number | null
+        }
+        Update: {
+          ai_model_used?: string | null
+          ai_model_version?: string | null
+          applicable_frameworks?: string[]
+          applicable_to_contracts?: string[] | null
+          choice_of_law_analysis?: Json | null
+          compliance_gap_analysis?: Json | null
+          conflict_points?: Json | null
+          created_at?: string
+          factual_matrix?: Json | null
+          harmonization_opportunities?: Json | null
+          human_validated?: boolean | null
+          id?: string
+          jurisdiction_comparison?: Json | null
+          legal_question?: Json
+          opinion_caveats?: Json | null
+          opinion_confidence?: number | null
+          opinion_summary?: string | null
+          reasoning_graph_id?: string | null
+          reasoning_name?: string
+          reasoning_type?: string
+          regulatory_guidance?: Json | null
+          relevant_case_law?: Json | null
+          relevant_statutes?: Json | null
+          remediation_recommendations?: Json | null
+          resolution_strategy?: Json | null
+          review_status?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_notes?: string | null
+          risk_assessment?: Json | null
+          source_jurisdiction?: string
+          superseded_by?: string | null
+          target_jurisdiction?: string
+          updated_at?: string
+          validation_score?: number | null
         }
         Relationships: []
       }
@@ -15073,6 +15632,141 @@ export type Database = {
         }
         Relationships: []
       }
+      regulatory_contract_intelligence: {
+        Row: {
+          affected_contract_types: string[] | null
+          affected_institutions: string[] | null
+          ai_analysis: Json | null
+          ai_recommendations: Json | null
+          amended_contracts_count: number | null
+          amendment_templates: Json | null
+          auto_amendment_possible: boolean | null
+          compliance_cost_estimate: number | null
+          compliance_status: string | null
+          consent_orders: Json | null
+          contract_amendment_requirements: Json | null
+          created_at: string
+          cross_border_implications: Json | null
+          effective_date: string | null
+          equivalence_assessments: Json | null
+          examination_findings: Json | null
+          gap_analysis: Json | null
+          human_review_required: boolean | null
+          id: string
+          impact_assessment: Json | null
+          implementation_deadline: string | null
+          jurisdiction: string
+          last_report_submitted_at: string | null
+          next_report_due: string | null
+          penalties_received: number | null
+          pending_amendments_count: number | null
+          priority: string | null
+          regulation_name: string
+          regulation_reference: string | null
+          regulation_type: string
+          regulatory_body: string
+          regulatory_correspondence: Json | null
+          remediation_plan: Json | null
+          remediation_progress_pct: number | null
+          reporting_frequency: string | null
+          reporting_requirements: Json | null
+          requirements: Json
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string | null
+          transition_period_end: string | null
+          updated_at: string
+        }
+        Insert: {
+          affected_contract_types?: string[] | null
+          affected_institutions?: string[] | null
+          ai_analysis?: Json | null
+          ai_recommendations?: Json | null
+          amended_contracts_count?: number | null
+          amendment_templates?: Json | null
+          auto_amendment_possible?: boolean | null
+          compliance_cost_estimate?: number | null
+          compliance_status?: string | null
+          consent_orders?: Json | null
+          contract_amendment_requirements?: Json | null
+          created_at?: string
+          cross_border_implications?: Json | null
+          effective_date?: string | null
+          equivalence_assessments?: Json | null
+          examination_findings?: Json | null
+          gap_analysis?: Json | null
+          human_review_required?: boolean | null
+          id?: string
+          impact_assessment?: Json | null
+          implementation_deadline?: string | null
+          jurisdiction: string
+          last_report_submitted_at?: string | null
+          next_report_due?: string | null
+          penalties_received?: number | null
+          pending_amendments_count?: number | null
+          priority?: string | null
+          regulation_name: string
+          regulation_reference?: string | null
+          regulation_type?: string
+          regulatory_body: string
+          regulatory_correspondence?: Json | null
+          remediation_plan?: Json | null
+          remediation_progress_pct?: number | null
+          reporting_frequency?: string | null
+          reporting_requirements?: Json | null
+          requirements?: Json
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string | null
+          transition_period_end?: string | null
+          updated_at?: string
+        }
+        Update: {
+          affected_contract_types?: string[] | null
+          affected_institutions?: string[] | null
+          ai_analysis?: Json | null
+          ai_recommendations?: Json | null
+          amended_contracts_count?: number | null
+          amendment_templates?: Json | null
+          auto_amendment_possible?: boolean | null
+          compliance_cost_estimate?: number | null
+          compliance_status?: string | null
+          consent_orders?: Json | null
+          contract_amendment_requirements?: Json | null
+          created_at?: string
+          cross_border_implications?: Json | null
+          effective_date?: string | null
+          equivalence_assessments?: Json | null
+          examination_findings?: Json | null
+          gap_analysis?: Json | null
+          human_review_required?: boolean | null
+          id?: string
+          impact_assessment?: Json | null
+          implementation_deadline?: string | null
+          jurisdiction?: string
+          last_report_submitted_at?: string | null
+          next_report_due?: string | null
+          penalties_received?: number | null
+          pending_amendments_count?: number | null
+          priority?: string | null
+          regulation_name?: string
+          regulation_reference?: string | null
+          regulation_type?: string
+          regulatory_body?: string
+          regulatory_correspondence?: Json | null
+          remediation_plan?: Json | null
+          remediation_progress_pct?: number | null
+          reporting_frequency?: string | null
+          reporting_requirements?: Json | null
+          requirements?: Json
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string | null
+          transition_period_end?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       regulatory_intelligence_log: {
         Row: {
           compliance_risk_flag: boolean | null
@@ -17917,6 +18611,210 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      smart_legal_contracts: {
+        Row: {
+          active_disputes: Json | null
+          amendment_procedure: Json | null
+          arbitration_rules: string | null
+          assignment_restrictions: Json | null
+          audit_hash: string | null
+          auto_renewal: boolean | null
+          automated_clauses: Json | null
+          breach_count: number | null
+          breach_history: Json | null
+          compliance_checks: Json | null
+          conditions_precedent: Json | null
+          conditions_subsequent: Json | null
+          confidentiality_terms: Json | null
+          contract_class: string
+          contract_name: string
+          contract_type: string
+          counterparty_risk_scores: Json | null
+          covenants: Json | null
+          created_at: string
+          currency: string | null
+          current_version: string | null
+          data_protection_terms: Json | null
+          digital_signature_proofs: Json | null
+          dispute_count: number | null
+          dispute_forum: string | null
+          economic_value: number | null
+          effective_date: string | null
+          events_of_default: Json | null
+          execution_logic: Json | null
+          expiry_date: string | null
+          financial_terms: Json | null
+          force_majeure_clause: Json | null
+          fulfilled_obligations: number | null
+          governing_law: string
+          id: string
+          indemnification_terms: Json | null
+          insurance_requirements: Json | null
+          intellectual_property_terms: Json | null
+          jurisdiction: string
+          last_breach_at: string | null
+          legal_proof_chain_id: string | null
+          liability_caps: Json | null
+          manual_review_clauses: Json | null
+          negotiation_history: Json | null
+          notice_period_days: number | null
+          parties: Json
+          party_roles: Json | null
+          payment_schedule: Json | null
+          performance_obligations: Json | null
+          regulatory_approvals_required: string[] | null
+          regulatory_approvals_status: Json | null
+          renewal_terms: Json | null
+          representations_warranties: Json | null
+          risk_assessment: Json | null
+          risk_score: number | null
+          signed_at: string | null
+          signed_by: Json | null
+          status: string | null
+          template_id: string | null
+          template_version: string | null
+          termination_triggers: Json | null
+          terms_structured: Json
+          total_obligations: number | null
+          updated_at: string
+          version_history: Json | null
+        }
+        Insert: {
+          active_disputes?: Json | null
+          amendment_procedure?: Json | null
+          arbitration_rules?: string | null
+          assignment_restrictions?: Json | null
+          audit_hash?: string | null
+          auto_renewal?: boolean | null
+          automated_clauses?: Json | null
+          breach_count?: number | null
+          breach_history?: Json | null
+          compliance_checks?: Json | null
+          conditions_precedent?: Json | null
+          conditions_subsequent?: Json | null
+          confidentiality_terms?: Json | null
+          contract_class?: string
+          contract_name: string
+          contract_type?: string
+          counterparty_risk_scores?: Json | null
+          covenants?: Json | null
+          created_at?: string
+          currency?: string | null
+          current_version?: string | null
+          data_protection_terms?: Json | null
+          digital_signature_proofs?: Json | null
+          dispute_count?: number | null
+          dispute_forum?: string | null
+          economic_value?: number | null
+          effective_date?: string | null
+          events_of_default?: Json | null
+          execution_logic?: Json | null
+          expiry_date?: string | null
+          financial_terms?: Json | null
+          force_majeure_clause?: Json | null
+          fulfilled_obligations?: number | null
+          governing_law?: string
+          id?: string
+          indemnification_terms?: Json | null
+          insurance_requirements?: Json | null
+          intellectual_property_terms?: Json | null
+          jurisdiction?: string
+          last_breach_at?: string | null
+          legal_proof_chain_id?: string | null
+          liability_caps?: Json | null
+          manual_review_clauses?: Json | null
+          negotiation_history?: Json | null
+          notice_period_days?: number | null
+          parties?: Json
+          party_roles?: Json | null
+          payment_schedule?: Json | null
+          performance_obligations?: Json | null
+          regulatory_approvals_required?: string[] | null
+          regulatory_approvals_status?: Json | null
+          renewal_terms?: Json | null
+          representations_warranties?: Json | null
+          risk_assessment?: Json | null
+          risk_score?: number | null
+          signed_at?: string | null
+          signed_by?: Json | null
+          status?: string | null
+          template_id?: string | null
+          template_version?: string | null
+          termination_triggers?: Json | null
+          terms_structured?: Json
+          total_obligations?: number | null
+          updated_at?: string
+          version_history?: Json | null
+        }
+        Update: {
+          active_disputes?: Json | null
+          amendment_procedure?: Json | null
+          arbitration_rules?: string | null
+          assignment_restrictions?: Json | null
+          audit_hash?: string | null
+          auto_renewal?: boolean | null
+          automated_clauses?: Json | null
+          breach_count?: number | null
+          breach_history?: Json | null
+          compliance_checks?: Json | null
+          conditions_precedent?: Json | null
+          conditions_subsequent?: Json | null
+          confidentiality_terms?: Json | null
+          contract_class?: string
+          contract_name?: string
+          contract_type?: string
+          counterparty_risk_scores?: Json | null
+          covenants?: Json | null
+          created_at?: string
+          currency?: string | null
+          current_version?: string | null
+          data_protection_terms?: Json | null
+          digital_signature_proofs?: Json | null
+          dispute_count?: number | null
+          dispute_forum?: string | null
+          economic_value?: number | null
+          effective_date?: string | null
+          events_of_default?: Json | null
+          execution_logic?: Json | null
+          expiry_date?: string | null
+          financial_terms?: Json | null
+          force_majeure_clause?: Json | null
+          fulfilled_obligations?: number | null
+          governing_law?: string
+          id?: string
+          indemnification_terms?: Json | null
+          insurance_requirements?: Json | null
+          intellectual_property_terms?: Json | null
+          jurisdiction?: string
+          last_breach_at?: string | null
+          legal_proof_chain_id?: string | null
+          liability_caps?: Json | null
+          manual_review_clauses?: Json | null
+          negotiation_history?: Json | null
+          notice_period_days?: number | null
+          parties?: Json
+          party_roles?: Json | null
+          payment_schedule?: Json | null
+          performance_obligations?: Json | null
+          regulatory_approvals_required?: string[] | null
+          regulatory_approvals_status?: Json | null
+          renewal_terms?: Json | null
+          representations_warranties?: Json | null
+          risk_assessment?: Json | null
+          risk_score?: number | null
+          signed_at?: string | null
+          signed_by?: Json | null
+          status?: string | null
+          template_id?: string | null
+          template_version?: string | null
+          termination_triggers?: Json | null
+          terms_structured?: Json
+          total_obligations?: number | null
+          updated_at?: string
+          version_history?: Json | null
+        }
+        Relationships: []
       }
       snapshot_verification_logs: {
         Row: {
