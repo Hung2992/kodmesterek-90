@@ -1148,6 +1148,141 @@ export type Database = {
           },
         ]
       }
+      agent_investment_coordination: {
+        Row: {
+          alpha_generated: number | null
+          benchmark_id: string | null
+          benchmark_return: number | null
+          consensus_method: string | null
+          consensus_reached: boolean | null
+          consensus_threshold: number | null
+          consensus_weights: Json | null
+          coordination_name: string
+          coordination_type: string
+          created_at: string
+          current_positions: Json | null
+          dissent_reasons: Json | null
+          dissenting_agents: Json | null
+          esg_constraints: Json | null
+          execution_strategy: string | null
+          execution_window: Json | null
+          expected_return: number | null
+          expected_volatility: number | null
+          governance_approval_id: string | null
+          human_override: boolean | null
+          id: string
+          information_ratio: number | null
+          investment_thesis: Json
+          lead_agent_id: string | null
+          market_impact_estimate_bps: number | null
+          max_position_size: number | null
+          max_sector_concentration: number | null
+          override_reason: string | null
+          participating_agents: Json | null
+          performance_attribution: Json | null
+          proposed_trades: Json | null
+          regulatory_limits: Json | null
+          risk_budget: Json | null
+          risk_utilization_pct: number | null
+          slippage_tolerance_bps: number | null
+          status: string | null
+          target_allocation: Json | null
+          total_commission: number | null
+          total_notional: number | null
+          tracking_error: number | null
+          updated_at: string
+          voting_results: Json | null
+        }
+        Insert: {
+          alpha_generated?: number | null
+          benchmark_id?: string | null
+          benchmark_return?: number | null
+          consensus_method?: string | null
+          consensus_reached?: boolean | null
+          consensus_threshold?: number | null
+          consensus_weights?: Json | null
+          coordination_name: string
+          coordination_type?: string
+          created_at?: string
+          current_positions?: Json | null
+          dissent_reasons?: Json | null
+          dissenting_agents?: Json | null
+          esg_constraints?: Json | null
+          execution_strategy?: string | null
+          execution_window?: Json | null
+          expected_return?: number | null
+          expected_volatility?: number | null
+          governance_approval_id?: string | null
+          human_override?: boolean | null
+          id?: string
+          information_ratio?: number | null
+          investment_thesis?: Json
+          lead_agent_id?: string | null
+          market_impact_estimate_bps?: number | null
+          max_position_size?: number | null
+          max_sector_concentration?: number | null
+          override_reason?: string | null
+          participating_agents?: Json | null
+          performance_attribution?: Json | null
+          proposed_trades?: Json | null
+          regulatory_limits?: Json | null
+          risk_budget?: Json | null
+          risk_utilization_pct?: number | null
+          slippage_tolerance_bps?: number | null
+          status?: string | null
+          target_allocation?: Json | null
+          total_commission?: number | null
+          total_notional?: number | null
+          tracking_error?: number | null
+          updated_at?: string
+          voting_results?: Json | null
+        }
+        Update: {
+          alpha_generated?: number | null
+          benchmark_id?: string | null
+          benchmark_return?: number | null
+          consensus_method?: string | null
+          consensus_reached?: boolean | null
+          consensus_threshold?: number | null
+          consensus_weights?: Json | null
+          coordination_name?: string
+          coordination_type?: string
+          created_at?: string
+          current_positions?: Json | null
+          dissent_reasons?: Json | null
+          dissenting_agents?: Json | null
+          esg_constraints?: Json | null
+          execution_strategy?: string | null
+          execution_window?: Json | null
+          expected_return?: number | null
+          expected_volatility?: number | null
+          governance_approval_id?: string | null
+          human_override?: boolean | null
+          id?: string
+          information_ratio?: number | null
+          investment_thesis?: Json
+          lead_agent_id?: string | null
+          market_impact_estimate_bps?: number | null
+          max_position_size?: number | null
+          max_sector_concentration?: number | null
+          override_reason?: string | null
+          participating_agents?: Json | null
+          performance_attribution?: Json | null
+          proposed_trades?: Json | null
+          regulatory_limits?: Json | null
+          risk_budget?: Json | null
+          risk_utilization_pct?: number | null
+          slippage_tolerance_bps?: number | null
+          status?: string | null
+          target_allocation?: Json | null
+          total_commission?: number | null
+          total_notional?: number | null
+          tracking_error?: number | null
+          updated_at?: string
+          voting_results?: Json | null
+        }
+        Relationships: []
+      }
       agent_marketplace: {
         Row: {
           agent_id: string | null
@@ -2908,6 +3043,258 @@ export type Database = {
           id?: string
           marketing_claim_validated?: boolean | null
           requires_legal_approval?: boolean | null
+        }
+        Relationships: []
+      }
+      capital_efficiency_models: {
+        Row: {
+          asset_universe: Json
+          backtesting_pass: boolean | null
+          backtesting_results: Json | null
+          buffer_type: string | null
+          business_line_allocations: Json | null
+          capital_allocation_matrix: Json | null
+          capital_base: number | null
+          capital_buffer: number | null
+          concentration_risk: Json | null
+          correlation_matrix: Json | null
+          cost_of_capital: number | null
+          countercyclical_buffer: number | null
+          created_at: string
+          currency: string | null
+          economic_capital: number | null
+          economic_value_added: number | null
+          forecast_horizon_months: number | null
+          forecast_scenarios: Json | null
+          id: string
+          is_active: boolean | null
+          leverage_ratio: number | null
+          liability_structure: Json | null
+          model_name: string
+          model_type: string
+          model_validation_status: string | null
+          model_version: string | null
+          procyclicality_adjustment: number | null
+          raroc: number | null
+          regulatory_approval_status: string | null
+          regulatory_capital: number | null
+          return_on_equity: number | null
+          return_on_risk_weighted_assets: number | null
+          reverse_stress_tests: Json | null
+          risk_weighted_assets: number | null
+          scenario_analysis: Json | null
+          systemic_risk_buffer: number | null
+          tail_dependencies: Json | null
+          tier1_capital_ratio: number | null
+          total_capital_ratio: number | null
+          updated_at: string
+          validated_at: string | null
+          validated_by: string | null
+        }
+        Insert: {
+          asset_universe?: Json
+          backtesting_pass?: boolean | null
+          backtesting_results?: Json | null
+          buffer_type?: string | null
+          business_line_allocations?: Json | null
+          capital_allocation_matrix?: Json | null
+          capital_base?: number | null
+          capital_buffer?: number | null
+          concentration_risk?: Json | null
+          correlation_matrix?: Json | null
+          cost_of_capital?: number | null
+          countercyclical_buffer?: number | null
+          created_at?: string
+          currency?: string | null
+          economic_capital?: number | null
+          economic_value_added?: number | null
+          forecast_horizon_months?: number | null
+          forecast_scenarios?: Json | null
+          id?: string
+          is_active?: boolean | null
+          leverage_ratio?: number | null
+          liability_structure?: Json | null
+          model_name: string
+          model_type?: string
+          model_validation_status?: string | null
+          model_version?: string | null
+          procyclicality_adjustment?: number | null
+          raroc?: number | null
+          regulatory_approval_status?: string | null
+          regulatory_capital?: number | null
+          return_on_equity?: number | null
+          return_on_risk_weighted_assets?: number | null
+          reverse_stress_tests?: Json | null
+          risk_weighted_assets?: number | null
+          scenario_analysis?: Json | null
+          systemic_risk_buffer?: number | null
+          tail_dependencies?: Json | null
+          tier1_capital_ratio?: number | null
+          total_capital_ratio?: number | null
+          updated_at?: string
+          validated_at?: string | null
+          validated_by?: string | null
+        }
+        Update: {
+          asset_universe?: Json
+          backtesting_pass?: boolean | null
+          backtesting_results?: Json | null
+          buffer_type?: string | null
+          business_line_allocations?: Json | null
+          capital_allocation_matrix?: Json | null
+          capital_base?: number | null
+          capital_buffer?: number | null
+          concentration_risk?: Json | null
+          correlation_matrix?: Json | null
+          cost_of_capital?: number | null
+          countercyclical_buffer?: number | null
+          created_at?: string
+          currency?: string | null
+          economic_capital?: number | null
+          economic_value_added?: number | null
+          forecast_horizon_months?: number | null
+          forecast_scenarios?: Json | null
+          id?: string
+          is_active?: boolean | null
+          leverage_ratio?: number | null
+          liability_structure?: Json | null
+          model_name?: string
+          model_type?: string
+          model_validation_status?: string | null
+          model_version?: string | null
+          procyclicality_adjustment?: number | null
+          raroc?: number | null
+          regulatory_approval_status?: string | null
+          regulatory_capital?: number | null
+          return_on_equity?: number | null
+          return_on_risk_weighted_assets?: number | null
+          reverse_stress_tests?: Json | null
+          risk_weighted_assets?: number | null
+          scenario_analysis?: Json | null
+          systemic_risk_buffer?: number | null
+          tail_dependencies?: Json | null
+          tier1_capital_ratio?: number | null
+          total_capital_ratio?: number | null
+          updated_at?: string
+          validated_at?: string | null
+          validated_by?: string | null
+        }
+        Relationships: []
+      }
+      capital_flow_monitor: {
+        Row: {
+          amount: number
+          amount_eur_equivalent: number | null
+          anomaly_details: Json | null
+          anomaly_detected: boolean | null
+          anomaly_score: number | null
+          anomaly_type: string | null
+          audit_hash: string | null
+          concentration_impact: number | null
+          counterparty_risk_impact: number | null
+          created_at: string
+          currency: string | null
+          cyclical_component: number | null
+          destination_entity: string
+          destination_entity_type: string | null
+          flow_category: string
+          flow_timestamp: string
+          flow_type: string
+          flow_velocity_score: number | null
+          fx_rate_used: number | null
+          id: string
+          liquidity_impact: number | null
+          pattern_cluster_id: string | null
+          regulatory_reporting_required: boolean | null
+          related_agent_id: string | null
+          related_corridor_id: string | null
+          related_settlement_id: string | null
+          reported_to: string[] | null
+          seasonal_adjustment: number | null
+          settlement_date: string | null
+          source_entity: string
+          source_entity_type: string | null
+          systemic_risk_contribution: number | null
+          threshold_breaches: Json | null
+          trend_component: number | null
+          triggered_alerts: string[] | null
+          value_date: string | null
+        }
+        Insert: {
+          amount?: number
+          amount_eur_equivalent?: number | null
+          anomaly_details?: Json | null
+          anomaly_detected?: boolean | null
+          anomaly_score?: number | null
+          anomaly_type?: string | null
+          audit_hash?: string | null
+          concentration_impact?: number | null
+          counterparty_risk_impact?: number | null
+          created_at?: string
+          currency?: string | null
+          cyclical_component?: number | null
+          destination_entity: string
+          destination_entity_type?: string | null
+          flow_category?: string
+          flow_timestamp?: string
+          flow_type?: string
+          flow_velocity_score?: number | null
+          fx_rate_used?: number | null
+          id?: string
+          liquidity_impact?: number | null
+          pattern_cluster_id?: string | null
+          regulatory_reporting_required?: boolean | null
+          related_agent_id?: string | null
+          related_corridor_id?: string | null
+          related_settlement_id?: string | null
+          reported_to?: string[] | null
+          seasonal_adjustment?: number | null
+          settlement_date?: string | null
+          source_entity: string
+          source_entity_type?: string | null
+          systemic_risk_contribution?: number | null
+          threshold_breaches?: Json | null
+          trend_component?: number | null
+          triggered_alerts?: string[] | null
+          value_date?: string | null
+        }
+        Update: {
+          amount?: number
+          amount_eur_equivalent?: number | null
+          anomaly_details?: Json | null
+          anomaly_detected?: boolean | null
+          anomaly_score?: number | null
+          anomaly_type?: string | null
+          audit_hash?: string | null
+          concentration_impact?: number | null
+          counterparty_risk_impact?: number | null
+          created_at?: string
+          currency?: string | null
+          cyclical_component?: number | null
+          destination_entity?: string
+          destination_entity_type?: string | null
+          flow_category?: string
+          flow_timestamp?: string
+          flow_type?: string
+          flow_velocity_score?: number | null
+          fx_rate_used?: number | null
+          id?: string
+          liquidity_impact?: number | null
+          pattern_cluster_id?: string | null
+          regulatory_reporting_required?: boolean | null
+          related_agent_id?: string | null
+          related_corridor_id?: string | null
+          related_settlement_id?: string | null
+          reported_to?: string[] | null
+          seasonal_adjustment?: number | null
+          settlement_date?: string | null
+          source_entity?: string
+          source_entity_type?: string | null
+          systemic_risk_contribution?: number | null
+          threshold_breaches?: Json | null
+          trend_component?: number | null
+          triggered_alerts?: string[] | null
+          value_date?: string | null
         }
         Relationships: []
       }
@@ -5657,6 +6044,138 @@ export type Database = {
           tech_stack?: Json | null
           updated_at?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      economic_equilibrium_engine: {
+        Row: {
+          calibration_data: Json | null
+          control_variables: Json | null
+          convergence_speed: number | null
+          created_at: string
+          crowding_effects: Json | null
+          current_deviation_from_steady: Json | null
+          dominant_strategies: Json | null
+          elasticities: Json | null
+          equilibrium_name: string
+          equilibrium_type: string
+          estimation_method: string | null
+          exogenous_shocks: Json | null
+          feedback_loops: Json | null
+          forecast_accuracy_rmse: number | null
+          id: string
+          impulse_responses: Json | null
+          is_active: boolean | null
+          is_stable: boolean | null
+          last_simulation_at: string | null
+          market_clearing_conditions: Json | null
+          model_comparison_score: number | null
+          model_framework: string | null
+          model_version: string | null
+          multiplier_effects: Json | null
+          nash_equilibria: Json | null
+          optimal_policy_rules: Json | null
+          pareto_frontier: Json | null
+          policy_counterfactuals: Json | null
+          posterior_distributions: Json | null
+          price_discovery_mechanism: string | null
+          saddle_path_exists: boolean | null
+          simulation_count: number | null
+          spillover_channels: Json | null
+          stability_eigenvalues: Json | null
+          state_variables: Json
+          steady_state: Json | null
+          supply_demand_curves: Json | null
+          transition_dynamics: Json | null
+          updated_at: string
+          welfare_function: Json | null
+          welfare_score: number | null
+        }
+        Insert: {
+          calibration_data?: Json | null
+          control_variables?: Json | null
+          convergence_speed?: number | null
+          created_at?: string
+          crowding_effects?: Json | null
+          current_deviation_from_steady?: Json | null
+          dominant_strategies?: Json | null
+          elasticities?: Json | null
+          equilibrium_name: string
+          equilibrium_type?: string
+          estimation_method?: string | null
+          exogenous_shocks?: Json | null
+          feedback_loops?: Json | null
+          forecast_accuracy_rmse?: number | null
+          id?: string
+          impulse_responses?: Json | null
+          is_active?: boolean | null
+          is_stable?: boolean | null
+          last_simulation_at?: string | null
+          market_clearing_conditions?: Json | null
+          model_comparison_score?: number | null
+          model_framework?: string | null
+          model_version?: string | null
+          multiplier_effects?: Json | null
+          nash_equilibria?: Json | null
+          optimal_policy_rules?: Json | null
+          pareto_frontier?: Json | null
+          policy_counterfactuals?: Json | null
+          posterior_distributions?: Json | null
+          price_discovery_mechanism?: string | null
+          saddle_path_exists?: boolean | null
+          simulation_count?: number | null
+          spillover_channels?: Json | null
+          stability_eigenvalues?: Json | null
+          state_variables?: Json
+          steady_state?: Json | null
+          supply_demand_curves?: Json | null
+          transition_dynamics?: Json | null
+          updated_at?: string
+          welfare_function?: Json | null
+          welfare_score?: number | null
+        }
+        Update: {
+          calibration_data?: Json | null
+          control_variables?: Json | null
+          convergence_speed?: number | null
+          created_at?: string
+          crowding_effects?: Json | null
+          current_deviation_from_steady?: Json | null
+          dominant_strategies?: Json | null
+          elasticities?: Json | null
+          equilibrium_name?: string
+          equilibrium_type?: string
+          estimation_method?: string | null
+          exogenous_shocks?: Json | null
+          feedback_loops?: Json | null
+          forecast_accuracy_rmse?: number | null
+          id?: string
+          impulse_responses?: Json | null
+          is_active?: boolean | null
+          is_stable?: boolean | null
+          last_simulation_at?: string | null
+          market_clearing_conditions?: Json | null
+          model_comparison_score?: number | null
+          model_framework?: string | null
+          model_version?: string | null
+          multiplier_effects?: Json | null
+          nash_equilibria?: Json | null
+          optimal_policy_rules?: Json | null
+          pareto_frontier?: Json | null
+          policy_counterfactuals?: Json | null
+          posterior_distributions?: Json | null
+          price_discovery_mechanism?: string | null
+          saddle_path_exists?: boolean | null
+          simulation_count?: number | null
+          spillover_channels?: Json | null
+          stability_eigenvalues?: Json | null
+          state_variables?: Json
+          steady_state?: Json | null
+          supply_demand_curves?: Json | null
+          transition_dynamics?: Json | null
+          updated_at?: string
+          welfare_function?: Json | null
+          welfare_score?: number | null
         }
         Relationships: []
       }
@@ -10667,6 +11186,141 @@ export type Database = {
           state_hash?: string | null
           updated_at?: string
           volume_24h?: number | null
+        }
+        Relationships: []
+      }
+      liquidity_routing_engine: {
+        Row: {
+          actual_completion: string | null
+          aml_cleared: boolean | null
+          amount: number
+          audit_hash: string | null
+          candidate_paths: Json | null
+          collateral_requirements: Json | null
+          correlation_id: string | null
+          cost_savings_vs_default: number | null
+          created_at: string
+          cut_off_compliance: boolean | null
+          destination_account_type: string | null
+          destination_currency: string
+          destination_institution: string
+          execution_priority: string | null
+          failure_reason: string | null
+          fx_conversions: Json | null
+          id: string
+          intermediary_institutions: Json | null
+          intraday_liquidity_impact: number | null
+          liquidity_pool_utilization: Json | null
+          nostro_vostro_impacts: Json | null
+          path_cost_bps: number | null
+          path_latency_hours: number | null
+          path_risk_score: number | null
+          regulatory_constraints: Json | null
+          retry_count: number | null
+          route_name: string
+          route_type: string
+          routing_algorithm: string | null
+          routing_graph: Json | null
+          sanctions_cleared: boolean | null
+          selected_path: Json | null
+          settlement_method: string | null
+          settlement_window: string | null
+          sla_deadline: string | null
+          sla_met: boolean | null
+          source_account_type: string | null
+          source_currency: string
+          source_institution: string
+          status: string | null
+          total_cost: number | null
+          updated_at: string
+        }
+        Insert: {
+          actual_completion?: string | null
+          aml_cleared?: boolean | null
+          amount?: number
+          audit_hash?: string | null
+          candidate_paths?: Json | null
+          collateral_requirements?: Json | null
+          correlation_id?: string | null
+          cost_savings_vs_default?: number | null
+          created_at?: string
+          cut_off_compliance?: boolean | null
+          destination_account_type?: string | null
+          destination_currency?: string
+          destination_institution: string
+          execution_priority?: string | null
+          failure_reason?: string | null
+          fx_conversions?: Json | null
+          id?: string
+          intermediary_institutions?: Json | null
+          intraday_liquidity_impact?: number | null
+          liquidity_pool_utilization?: Json | null
+          nostro_vostro_impacts?: Json | null
+          path_cost_bps?: number | null
+          path_latency_hours?: number | null
+          path_risk_score?: number | null
+          regulatory_constraints?: Json | null
+          retry_count?: number | null
+          route_name: string
+          route_type?: string
+          routing_algorithm?: string | null
+          routing_graph?: Json | null
+          sanctions_cleared?: boolean | null
+          selected_path?: Json | null
+          settlement_method?: string | null
+          settlement_window?: string | null
+          sla_deadline?: string | null
+          sla_met?: boolean | null
+          source_account_type?: string | null
+          source_currency?: string
+          source_institution: string
+          status?: string | null
+          total_cost?: number | null
+          updated_at?: string
+        }
+        Update: {
+          actual_completion?: string | null
+          aml_cleared?: boolean | null
+          amount?: number
+          audit_hash?: string | null
+          candidate_paths?: Json | null
+          collateral_requirements?: Json | null
+          correlation_id?: string | null
+          cost_savings_vs_default?: number | null
+          created_at?: string
+          cut_off_compliance?: boolean | null
+          destination_account_type?: string | null
+          destination_currency?: string
+          destination_institution?: string
+          execution_priority?: string | null
+          failure_reason?: string | null
+          fx_conversions?: Json | null
+          id?: string
+          intermediary_institutions?: Json | null
+          intraday_liquidity_impact?: number | null
+          liquidity_pool_utilization?: Json | null
+          nostro_vostro_impacts?: Json | null
+          path_cost_bps?: number | null
+          path_latency_hours?: number | null
+          path_risk_score?: number | null
+          regulatory_constraints?: Json | null
+          retry_count?: number | null
+          route_name?: string
+          route_type?: string
+          routing_algorithm?: string | null
+          routing_graph?: Json | null
+          sanctions_cleared?: boolean | null
+          selected_path?: Json | null
+          settlement_method?: string | null
+          settlement_window?: string | null
+          sla_deadline?: string | null
+          sla_met?: boolean | null
+          source_account_type?: string | null
+          source_currency?: string
+          source_institution?: string
+          status?: string | null
+          total_cost?: number | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -18902,6 +19556,144 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      treasury_optimization_engine: {
+        Row: {
+          agent_id: string | null
+          allocation_delta: Json | null
+          approval_status: string | null
+          approved_at: string | null
+          approved_by: string | null
+          auto_execute: boolean | null
+          confidence_level: number | null
+          constraints: Json
+          created_at: string
+          current_allocation: Json | null
+          cvar_95: number | null
+          executed_at: string | null
+          execution_proof_id: string | null
+          execution_status: string | null
+          expected_risk_reduction_pct: number | null
+          expected_yield_bps: number | null
+          governance_policy_id: string | null
+          id: string
+          input_market_conditions: Json | null
+          input_portfolios: Json | null
+          input_risk_parameters: Json | null
+          is_active: boolean | null
+          last_rebalance_at: string | null
+          liquidity_coverage_ratio: number | null
+          max_drawdown_pct: number | null
+          monte_carlo_iterations: number | null
+          net_stable_funding_ratio: number | null
+          next_rebalance_at: string | null
+          objective_function: string
+          optimization_name: string
+          optimization_solver: string | null
+          optimization_type: string
+          proposed_allocation: Json | null
+          rebalance_frequency: string | null
+          requires_approval_above: number | null
+          sharpe_ratio: number | null
+          solver_convergence: boolean | null
+          solver_iterations: number | null
+          solver_time_ms: number | null
+          sortino_ratio: number | null
+          stress_test_results: Json | null
+          updated_at: string
+          var_95: number | null
+        }
+        Insert: {
+          agent_id?: string | null
+          allocation_delta?: Json | null
+          approval_status?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          auto_execute?: boolean | null
+          confidence_level?: number | null
+          constraints?: Json
+          created_at?: string
+          current_allocation?: Json | null
+          cvar_95?: number | null
+          executed_at?: string | null
+          execution_proof_id?: string | null
+          execution_status?: string | null
+          expected_risk_reduction_pct?: number | null
+          expected_yield_bps?: number | null
+          governance_policy_id?: string | null
+          id?: string
+          input_market_conditions?: Json | null
+          input_portfolios?: Json | null
+          input_risk_parameters?: Json | null
+          is_active?: boolean | null
+          last_rebalance_at?: string | null
+          liquidity_coverage_ratio?: number | null
+          max_drawdown_pct?: number | null
+          monte_carlo_iterations?: number | null
+          net_stable_funding_ratio?: number | null
+          next_rebalance_at?: string | null
+          objective_function?: string
+          optimization_name: string
+          optimization_solver?: string | null
+          optimization_type?: string
+          proposed_allocation?: Json | null
+          rebalance_frequency?: string | null
+          requires_approval_above?: number | null
+          sharpe_ratio?: number | null
+          solver_convergence?: boolean | null
+          solver_iterations?: number | null
+          solver_time_ms?: number | null
+          sortino_ratio?: number | null
+          stress_test_results?: Json | null
+          updated_at?: string
+          var_95?: number | null
+        }
+        Update: {
+          agent_id?: string | null
+          allocation_delta?: Json | null
+          approval_status?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          auto_execute?: boolean | null
+          confidence_level?: number | null
+          constraints?: Json
+          created_at?: string
+          current_allocation?: Json | null
+          cvar_95?: number | null
+          executed_at?: string | null
+          execution_proof_id?: string | null
+          execution_status?: string | null
+          expected_risk_reduction_pct?: number | null
+          expected_yield_bps?: number | null
+          governance_policy_id?: string | null
+          id?: string
+          input_market_conditions?: Json | null
+          input_portfolios?: Json | null
+          input_risk_parameters?: Json | null
+          is_active?: boolean | null
+          last_rebalance_at?: string | null
+          liquidity_coverage_ratio?: number | null
+          max_drawdown_pct?: number | null
+          monte_carlo_iterations?: number | null
+          net_stable_funding_ratio?: number | null
+          next_rebalance_at?: string | null
+          objective_function?: string
+          optimization_name?: string
+          optimization_solver?: string | null
+          optimization_type?: string
+          proposed_allocation?: Json | null
+          rebalance_frequency?: string | null
+          requires_approval_above?: number | null
+          sharpe_ratio?: number | null
+          solver_convergence?: boolean | null
+          solver_iterations?: number | null
+          solver_time_ms?: number | null
+          sortino_ratio?: number | null
+          stress_test_results?: Json | null
+          updated_at?: string
+          var_95?: number | null
+        }
+        Relationships: []
       }
       treasury_payroll_forecast: {
         Row: {
