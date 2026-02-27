@@ -2280,6 +2280,42 @@ export type Database = {
           },
         ]
       }
+      compliance_autonomous_decision_engine: {
+        Row: {
+          confidence: number | null
+          created_at: string | null
+          decision_hash: string | null
+          decision_type: string | null
+          execution_recommendation: Json | null
+          id: string
+          required_human_approval: boolean | null
+          required_regulatory_notification: boolean | null
+          risk_score: number | null
+        }
+        Insert: {
+          confidence?: number | null
+          created_at?: string | null
+          decision_hash?: string | null
+          decision_type?: string | null
+          execution_recommendation?: Json | null
+          id?: string
+          required_human_approval?: boolean | null
+          required_regulatory_notification?: boolean | null
+          risk_score?: number | null
+        }
+        Update: {
+          confidence?: number | null
+          created_at?: string | null
+          decision_hash?: string | null
+          decision_type?: string | null
+          execution_recommendation?: Json | null
+          id?: string
+          required_human_approval?: boolean | null
+          required_regulatory_notification?: boolean | null
+          risk_score?: number | null
+        }
+        Relationships: []
+      }
       compliance_certification_registry: {
         Row: {
           audit_notes: string | null
@@ -3917,6 +3953,33 @@ export type Database = {
           status?: string
           target_user_id?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      ecosystem_dependency_graph: {
+        Row: {
+          contagion_risk_score: number | null
+          dependency_edges: Json | null
+          id: string
+          node_entity: string
+          systemic_importance_score: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          contagion_risk_score?: number | null
+          dependency_edges?: Json | null
+          id?: string
+          node_entity: string
+          systemic_importance_score?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          contagion_risk_score?: number | null
+          dependency_edges?: Json | null
+          id?: string
+          node_entity?: string
+          systemic_importance_score?: number | null
+          updated_at?: string | null
         }
         Relationships: []
       }
@@ -6844,6 +6907,33 @@ export type Database = {
         }
         Relationships: []
       }
+      legal_reasoning_memory: {
+        Row: {
+          audit_confidence: number | null
+          created_at: string | null
+          decision_id: string | null
+          id: string
+          reasoning_graph: Json | null
+          regulatory_mapping: Json | null
+        }
+        Insert: {
+          audit_confidence?: number | null
+          created_at?: string | null
+          decision_id?: string | null
+          id?: string
+          reasoning_graph?: Json | null
+          regulatory_mapping?: Json | null
+        }
+        Update: {
+          audit_confidence?: number | null
+          created_at?: string | null
+          decision_id?: string | null
+          id?: string
+          reasoning_graph?: Json | null
+          regulatory_mapping?: Json | null
+        }
+        Relationships: []
+      }
       liability_cap_policies: {
         Row: {
           applies_to: string | null
@@ -8134,6 +8224,44 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "partner_revenue_ledger_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_revenue_risk_forecast: {
+        Row: {
+          created_at: string | null
+          failure_probability: number | null
+          id: string
+          partner_id: string | null
+          projected_revenue: number | null
+          projection_period: string | null
+          scenario_model: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          failure_probability?: number | null
+          id?: string
+          partner_id?: string | null
+          projected_revenue?: number | null
+          projection_period?: string | null
+          scenario_model?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          failure_probability?: number | null
+          id?: string
+          partner_id?: string | null
+          projected_revenue?: number | null
+          projection_period?: string | null
+          scenario_model?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_revenue_risk_forecast_partner_id_fkey"
             columns: ["partner_id"]
             isOneToOne: false
             referencedRelation: "strategic_partners"
@@ -9973,6 +10101,36 @@ export type Database = {
           regulator?: string | null
           response_hash?: string | null
           sentiment_score?: number | null
+        }
+        Relationships: []
+      }
+      regulatory_negotiation_sessions: {
+        Row: {
+          ai_strategy: Json | null
+          compliance_tradeoffs: Json | null
+          created_at: string | null
+          id: string
+          negotiation_topic: string | null
+          outcome_score: number | null
+          regulator: string | null
+        }
+        Insert: {
+          ai_strategy?: Json | null
+          compliance_tradeoffs?: Json | null
+          created_at?: string | null
+          id?: string
+          negotiation_topic?: string | null
+          outcome_score?: number | null
+          regulator?: string | null
+        }
+        Update: {
+          ai_strategy?: Json | null
+          compliance_tradeoffs?: Json | null
+          created_at?: string | null
+          id?: string
+          negotiation_topic?: string | null
+          outcome_score?: number | null
+          regulator?: string | null
         }
         Relationships: []
       }
