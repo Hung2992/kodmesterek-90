@@ -3450,6 +3450,44 @@ export type Database = {
           },
         ]
       }
+      invoice_status_history: {
+        Row: {
+          changed_by: string | null
+          created_at: string
+          id: number
+          invoice_id: string
+          new_status: string
+          old_status: string | null
+          reason: string | null
+        }
+        Insert: {
+          changed_by?: string | null
+          created_at?: string
+          id?: number
+          invoice_id: string
+          new_status: string
+          old_status?: string | null
+          reason?: string | null
+        }
+        Update: {
+          changed_by?: string | null
+          created_at?: string
+          id?: number
+          invoice_id?: string
+          new_status?: string
+          old_status?: string | null
+          reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_status_history_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "salary_invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invoices: {
         Row: {
           base_currency: string | null
@@ -4546,6 +4584,39 @@ export type Database = {
           },
         ]
       }
+      payroll_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          event_type: string
+          id: number
+          payload: Json
+          reference_id: string | null
+          reference_type: string | null
+          user_id: string | null
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          event_type: string
+          id?: number
+          payload?: Json
+          reference_id?: string | null
+          reference_type?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          event_type?: string
+          id?: number
+          payload?: Json
+          reference_id?: string | null
+          reference_type?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       payroll_job_logs: {
         Row: {
           id: number
@@ -4561,6 +4632,75 @@ export type Database = {
           id?: number
           result?: Json
           run_at?: string
+        }
+        Relationships: []
+      }
+      payroll_ledger_entries: {
+        Row: {
+          amount: number
+          created_at: string
+          credit_account: string
+          currency: string
+          debit_account: string
+          description: string | null
+          entry_type: string
+          id: string
+          period_month: string
+          reference_id: string
+          reference_type: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          credit_account: string
+          currency?: string
+          debit_account: string
+          description?: string | null
+          entry_type: string
+          id?: string
+          period_month: string
+          reference_id: string
+          reference_type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          credit_account?: string
+          currency?: string
+          debit_account?: string
+          description?: string | null
+          entry_type?: string
+          id?: string
+          period_month?: string
+          reference_id?: string
+          reference_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      payroll_period_closures: {
+        Row: {
+          balance_snapshot: Json | null
+          closed_at: string
+          closed_by: string
+          notes: string | null
+          period_month: string
+        }
+        Insert: {
+          balance_snapshot?: Json | null
+          closed_at?: string
+          closed_by: string
+          notes?: string | null
+          period_month: string
+        }
+        Update: {
+          balance_snapshot?: Json | null
+          closed_at?: string
+          closed_by?: string
+          notes?: string | null
+          period_month?: string
         }
         Relationships: []
       }
@@ -4647,6 +4787,48 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      payroll_tax_rules: {
+        Row: {
+          applies_to: string
+          country_code: string
+          created_at: string
+          effective_from: string
+          effective_until: string | null
+          id: string
+          is_active: boolean
+          name: string
+          rate: number
+          tax_type: string
+          updated_at: string
+        }
+        Insert: {
+          applies_to?: string
+          country_code?: string
+          created_at?: string
+          effective_from: string
+          effective_until?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          rate: number
+          tax_type: string
+          updated_at?: string
+        }
+        Update: {
+          applies_to?: string
+          country_code?: string
+          created_at?: string
+          effective_from?: string
+          effective_until?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          rate?: number
+          tax_type?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       performance_reviews: {
         Row: {
@@ -7901,6 +8083,10 @@ export type Database = {
       }
       close_accounting_period: {
         Args: { p_period_id: string }
+        Returns: undefined
+      }
+      close_payroll_period: {
+        Args: { p_month: string; p_notes?: string }
         Returns: undefined
       }
       complete_withdrawal: {
