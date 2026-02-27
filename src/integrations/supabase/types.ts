@@ -835,6 +835,80 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_fairness_metrics: {
+        Row: {
+          bias_detected: boolean | null
+          bias_severity: string | null
+          created_at: string
+          demographic_parity_score: number | null
+          disparate_impact_ratio: number | null
+          equal_opportunity_score: number | null
+          equalized_odds_score: number | null
+          evaluation_period_end: string
+          evaluation_period_start: string
+          group_fairness_scores: Json | null
+          id: string
+          individual_fairness_score: number | null
+          model_id: string
+          protected_attributes_tested: string[] | null
+          regulatory_threshold_met: boolean | null
+          remediation_applied: boolean | null
+          remediation_details: Json | null
+          sample_size: number | null
+          statistical_significance: number | null
+        }
+        Insert: {
+          bias_detected?: boolean | null
+          bias_severity?: string | null
+          created_at?: string
+          demographic_parity_score?: number | null
+          disparate_impact_ratio?: number | null
+          equal_opportunity_score?: number | null
+          equalized_odds_score?: number | null
+          evaluation_period_end: string
+          evaluation_period_start: string
+          group_fairness_scores?: Json | null
+          id?: string
+          individual_fairness_score?: number | null
+          model_id: string
+          protected_attributes_tested?: string[] | null
+          regulatory_threshold_met?: boolean | null
+          remediation_applied?: boolean | null
+          remediation_details?: Json | null
+          sample_size?: number | null
+          statistical_significance?: number | null
+        }
+        Update: {
+          bias_detected?: boolean | null
+          bias_severity?: string | null
+          created_at?: string
+          demographic_parity_score?: number | null
+          disparate_impact_ratio?: number | null
+          equal_opportunity_score?: number | null
+          equalized_odds_score?: number | null
+          evaluation_period_end?: string
+          evaluation_period_start?: string
+          group_fairness_scores?: Json | null
+          id?: string
+          individual_fairness_score?: number | null
+          model_id?: string
+          protected_attributes_tested?: string[] | null
+          regulatory_threshold_met?: boolean | null
+          remediation_applied?: boolean | null
+          remediation_details?: Json | null
+          sample_size?: number | null
+          statistical_significance?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_fairness_metrics_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "ml_model_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_reasoning_graphs: {
         Row: {
           created_at: string
@@ -2101,6 +2175,192 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      compliance_emergency_controls: {
+        Row: {
+          activated_at: string | null
+          activated_by: string | null
+          activation_reason: string
+          affected_systems: string[] | null
+          audit_hash: string | null
+          auto_deactivate_at: string | null
+          control_type: string
+          created_at: string
+          deactivated_at: string | null
+          deactivated_by: string | null
+          deactivation_reason: string | null
+          id: string
+          impact_assessment: Json | null
+          is_active: boolean
+          regulatory_authority: string | null
+          regulatory_override: boolean | null
+          scope: string
+          scope_identifier: string | null
+          updated_at: string
+        }
+        Insert: {
+          activated_at?: string | null
+          activated_by?: string | null
+          activation_reason?: string
+          affected_systems?: string[] | null
+          audit_hash?: string | null
+          auto_deactivate_at?: string | null
+          control_type: string
+          created_at?: string
+          deactivated_at?: string | null
+          deactivated_by?: string | null
+          deactivation_reason?: string | null
+          id?: string
+          impact_assessment?: Json | null
+          is_active?: boolean
+          regulatory_authority?: string | null
+          regulatory_override?: boolean | null
+          scope?: string
+          scope_identifier?: string | null
+          updated_at?: string
+        }
+        Update: {
+          activated_at?: string | null
+          activated_by?: string | null
+          activation_reason?: string
+          affected_systems?: string[] | null
+          audit_hash?: string | null
+          auto_deactivate_at?: string | null
+          control_type?: string
+          created_at?: string
+          deactivated_at?: string | null
+          deactivated_by?: string | null
+          deactivation_reason?: string | null
+          id?: string
+          impact_assessment?: Json | null
+          is_active?: boolean
+          regulatory_authority?: string | null
+          regulatory_override?: boolean | null
+          scope?: string
+          scope_identifier?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      compliance_evidence_artifacts: {
+        Row: {
+          artifact_data: Json
+          artifact_hash: string
+          artifact_type: string
+          chain_of_custody: Json | null
+          classification: string
+          created_at: string
+          created_by: string | null
+          file_size_bytes: number | null
+          id: string
+          legal_hold: boolean | null
+          legal_hold_reason: string | null
+          mime_type: string | null
+          related_entity_id: string
+          related_entity_type: string
+          retention_expires_at: string | null
+          retention_policy: string
+          storage_path: string | null
+        }
+        Insert: {
+          artifact_data?: Json
+          artifact_hash: string
+          artifact_type: string
+          chain_of_custody?: Json | null
+          classification?: string
+          created_at?: string
+          created_by?: string | null
+          file_size_bytes?: number | null
+          id?: string
+          legal_hold?: boolean | null
+          legal_hold_reason?: string | null
+          mime_type?: string | null
+          related_entity_id: string
+          related_entity_type: string
+          retention_expires_at?: string | null
+          retention_policy?: string
+          storage_path?: string | null
+        }
+        Update: {
+          artifact_data?: Json
+          artifact_hash?: string
+          artifact_type?: string
+          chain_of_custody?: Json | null
+          classification?: string
+          created_at?: string
+          created_by?: string | null
+          file_size_bytes?: number | null
+          id?: string
+          legal_hold?: boolean | null
+          legal_hold_reason?: string | null
+          mime_type?: string | null
+          related_entity_id?: string
+          related_entity_type?: string
+          retention_expires_at?: string | null
+          retention_policy?: string
+          storage_path?: string | null
+        }
+        Relationships: []
+      }
+      compliance_execution_tokens: {
+        Row: {
+          approved_by: string
+          decision_id: string
+          decision_type: string
+          execution_scope_hash: string
+          executions_used: number
+          expires_at: string
+          id: string
+          ip_restrictions: string[] | null
+          is_active: boolean
+          issued_at: string
+          last_used_at: string | null
+          max_executions: number
+          revocation_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          risk_score_at_approval: number
+          token_hash: string
+        }
+        Insert: {
+          approved_by: string
+          decision_id: string
+          decision_type: string
+          execution_scope_hash: string
+          executions_used?: number
+          expires_at: string
+          id?: string
+          ip_restrictions?: string[] | null
+          is_active?: boolean
+          issued_at?: string
+          last_used_at?: string | null
+          max_executions?: number
+          revocation_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          risk_score_at_approval?: number
+          token_hash: string
+        }
+        Update: {
+          approved_by?: string
+          decision_id?: string
+          decision_type?: string
+          execution_scope_hash?: string
+          executions_used?: number
+          expires_at?: string
+          id?: string
+          ip_restrictions?: string[] | null
+          is_active?: boolean
+          issued_at?: string
+          last_used_at?: string | null
+          max_executions?: number
+          revocation_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          risk_score_at_approval?: number
+          token_hash?: string
+        }
+        Relationships: []
       }
       compliance_policy_rules: {
         Row: {
@@ -3732,6 +3992,71 @@ export type Database = {
             columns: ["related_todo_id"]
             isOneToOne: false
             referencedRelation: "todos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_proof_ledger: {
+        Row: {
+          allowed_actions_hash: string
+          compliance_verification_score: number
+          created_at: string
+          deviation_details: Json | null
+          deviation_detected: boolean
+          executed_actions_hash: string
+          execution_duration_ms: number | null
+          id: string
+          outcome_delta_hash: string
+          post_execution_state_hash: string | null
+          pre_execution_state_hash: string | null
+          resource_consumption: Json | null
+          safety_contract_id: string
+          verification_method: string | null
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          allowed_actions_hash: string
+          compliance_verification_score?: number
+          created_at?: string
+          deviation_details?: Json | null
+          deviation_detected?: boolean
+          executed_actions_hash: string
+          execution_duration_ms?: number | null
+          id?: string
+          outcome_delta_hash: string
+          post_execution_state_hash?: string | null
+          pre_execution_state_hash?: string | null
+          resource_consumption?: Json | null
+          safety_contract_id: string
+          verification_method?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          allowed_actions_hash?: string
+          compliance_verification_score?: number
+          created_at?: string
+          deviation_details?: Json | null
+          deviation_detected?: boolean
+          executed_actions_hash?: string
+          execution_duration_ms?: number | null
+          id?: string
+          outcome_delta_hash?: string
+          post_execution_state_hash?: string | null
+          pre_execution_state_hash?: string | null
+          resource_consumption?: Json | null
+          safety_contract_id?: string
+          verification_method?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_proof_ledger_safety_contract_id_fkey"
+            columns: ["safety_contract_id"]
+            isOneToOne: false
+            referencedRelation: "execution_safety_contracts"
             referencedColumns: ["id"]
           },
         ]
