@@ -554,6 +554,120 @@ export type Database = {
           },
         ]
       }
+      adversarial_survival_architecture: {
+        Row: {
+          antifragility_index: number | null
+          architecture_name: string
+          architecture_type: string
+          biological_defense: Json | null
+          black_swan_preparedness: Json | null
+          catastrophic_risk_scenarios: Json | null
+          civilization_seed_vault: Json | null
+          climate_adaptation_matrix: Json | null
+          created_at: string
+          cyber_fortress_config: Json | null
+          democratic_resilience_score: number | null
+          electromagnetic_hardening: Json | null
+          energy_independence_score: number | null
+          existential_threat_catalog: Json | null
+          extinction_risk_assessment: Json | null
+          food_security_index: number | null
+          geographic_distribution: Json | null
+          gray_rhino_monitoring: Json | null
+          id: string
+          information_sovereignty: Json | null
+          institutional_backup_protocols: Json | null
+          knowledge_preservation: Json | null
+          minimum_viable_civilization: Json | null
+          nuclear_continuity_plan: Json | null
+          post_catastrophe_bootstrap: Json | null
+          recovery_time_objective_days: number | null
+          redundancy_architecture: Json | null
+          resilience_score: number | null
+          social_cohesion_defense: Json | null
+          status: string | null
+          supply_chain_fortress: Json | null
+          survival_probability: number | null
+          temporal_diversification: Json | null
+          threat_model: Json
+          updated_at: string
+        }
+        Insert: {
+          antifragility_index?: number | null
+          architecture_name: string
+          architecture_type?: string
+          biological_defense?: Json | null
+          black_swan_preparedness?: Json | null
+          catastrophic_risk_scenarios?: Json | null
+          civilization_seed_vault?: Json | null
+          climate_adaptation_matrix?: Json | null
+          created_at?: string
+          cyber_fortress_config?: Json | null
+          democratic_resilience_score?: number | null
+          electromagnetic_hardening?: Json | null
+          energy_independence_score?: number | null
+          existential_threat_catalog?: Json | null
+          extinction_risk_assessment?: Json | null
+          food_security_index?: number | null
+          geographic_distribution?: Json | null
+          gray_rhino_monitoring?: Json | null
+          id?: string
+          information_sovereignty?: Json | null
+          institutional_backup_protocols?: Json | null
+          knowledge_preservation?: Json | null
+          minimum_viable_civilization?: Json | null
+          nuclear_continuity_plan?: Json | null
+          post_catastrophe_bootstrap?: Json | null
+          recovery_time_objective_days?: number | null
+          redundancy_architecture?: Json | null
+          resilience_score?: number | null
+          social_cohesion_defense?: Json | null
+          status?: string | null
+          supply_chain_fortress?: Json | null
+          survival_probability?: number | null
+          temporal_diversification?: Json | null
+          threat_model?: Json
+          updated_at?: string
+        }
+        Update: {
+          antifragility_index?: number | null
+          architecture_name?: string
+          architecture_type?: string
+          biological_defense?: Json | null
+          black_swan_preparedness?: Json | null
+          catastrophic_risk_scenarios?: Json | null
+          civilization_seed_vault?: Json | null
+          climate_adaptation_matrix?: Json | null
+          created_at?: string
+          cyber_fortress_config?: Json | null
+          democratic_resilience_score?: number | null
+          electromagnetic_hardening?: Json | null
+          energy_independence_score?: number | null
+          existential_threat_catalog?: Json | null
+          extinction_risk_assessment?: Json | null
+          food_security_index?: number | null
+          geographic_distribution?: Json | null
+          gray_rhino_monitoring?: Json | null
+          id?: string
+          information_sovereignty?: Json | null
+          institutional_backup_protocols?: Json | null
+          knowledge_preservation?: Json | null
+          minimum_viable_civilization?: Json | null
+          nuclear_continuity_plan?: Json | null
+          post_catastrophe_bootstrap?: Json | null
+          recovery_time_objective_days?: number | null
+          redundancy_architecture?: Json | null
+          resilience_score?: number | null
+          social_cohesion_defense?: Json | null
+          status?: string | null
+          supply_chain_fortress?: Json | null
+          survival_probability?: number | null
+          temporal_diversification?: Json | null
+          threat_model?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       affiliate_programs: {
         Row: {
           commission_rate: number
@@ -3900,6 +4014,105 @@ export type Database = {
           },
         ]
       }
+      civilization_autopoiesis_engine: {
+        Row: {
+          adaptation_capacity_score: number | null
+          apoptosis_conditions: Json | null
+          attractor_landscape: Json | null
+          autopoietic_network: Json | null
+          bifurcation_points: Json | null
+          created_at: string
+          dissipative_structure_config: Json | null
+          emergence_detection_log: Json | null
+          entropy_production_rate: number | null
+          evolutionary_fitness: number | null
+          homeostatic_variables: Json | null
+          id: string
+          metabolic_cycles: Json | null
+          mutation_rate: number | null
+          negentropy_intake_rate: number | null
+          organism_name: string
+          organism_type: string
+          organizational_closure: Json | null
+          parasitism_detection: Json | null
+          perturbation_history: Json | null
+          phase_transition_indicators: Json | null
+          phylogenetic_lineage: Json | null
+          reproduction_mechanism: string | null
+          selection_pressure: Json | null
+          self_production_rules: Json | null
+          speciation_events: Json | null
+          status: string | null
+          structural_coupling_map: Json | null
+          symbiosis_partners: Json | null
+          updated_at: string
+        }
+        Insert: {
+          adaptation_capacity_score?: number | null
+          apoptosis_conditions?: Json | null
+          attractor_landscape?: Json | null
+          autopoietic_network?: Json | null
+          bifurcation_points?: Json | null
+          created_at?: string
+          dissipative_structure_config?: Json | null
+          emergence_detection_log?: Json | null
+          entropy_production_rate?: number | null
+          evolutionary_fitness?: number | null
+          homeostatic_variables?: Json | null
+          id?: string
+          metabolic_cycles?: Json | null
+          mutation_rate?: number | null
+          negentropy_intake_rate?: number | null
+          organism_name: string
+          organism_type?: string
+          organizational_closure?: Json | null
+          parasitism_detection?: Json | null
+          perturbation_history?: Json | null
+          phase_transition_indicators?: Json | null
+          phylogenetic_lineage?: Json | null
+          reproduction_mechanism?: string | null
+          selection_pressure?: Json | null
+          self_production_rules?: Json | null
+          speciation_events?: Json | null
+          status?: string | null
+          structural_coupling_map?: Json | null
+          symbiosis_partners?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          adaptation_capacity_score?: number | null
+          apoptosis_conditions?: Json | null
+          attractor_landscape?: Json | null
+          autopoietic_network?: Json | null
+          bifurcation_points?: Json | null
+          created_at?: string
+          dissipative_structure_config?: Json | null
+          emergence_detection_log?: Json | null
+          entropy_production_rate?: number | null
+          evolutionary_fitness?: number | null
+          homeostatic_variables?: Json | null
+          id?: string
+          metabolic_cycles?: Json | null
+          mutation_rate?: number | null
+          negentropy_intake_rate?: number | null
+          organism_name?: string
+          organism_type?: string
+          organizational_closure?: Json | null
+          parasitism_detection?: Json | null
+          perturbation_history?: Json | null
+          phase_transition_indicators?: Json | null
+          phylogenetic_lineage?: Json | null
+          reproduction_mechanism?: string | null
+          selection_pressure?: Json | null
+          self_production_rules?: Json | null
+          speciation_events?: Json | null
+          status?: string | null
+          structural_coupling_map?: Json | null
+          symbiosis_partners?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       civilization_decision_dashboard: {
         Row: {
           access_control: Json | null
@@ -4275,6 +4488,111 @@ export type Database = {
         }
         Relationships: []
       }
+      civilization_stability_proofs: {
+        Row: {
+          adaptive_controller_proof: Json | null
+          almost_sure_stability: boolean | null
+          barrier_certificate: Json | null
+          computational_verification_log: Json | null
+          created_at: string
+          dissipativity_proof: Json | null
+          dwell_time_bounds: Json | null
+          equilibrium_point: Json | null
+          gain_scheduling_table: Json | null
+          hybrid_automaton_spec: Json | null
+          id: string
+          input_output_stability: Json | null
+          last_verified_at: string | null
+          lyapunov_derivative: Json | null
+          lyapunov_function: Json | null
+          mean_square_stability: boolean | null
+          numerical_confidence: number | null
+          passivity_certificate: Json | null
+          perturbation_bounds: Json | null
+          proof_name: string
+          proof_type: string
+          reach_avoid_specification: Json | null
+          region_of_attraction: Json | null
+          robustness_margin: number | null
+          safety_invariant_set: Json | null
+          stability_type: string | null
+          status: string | null
+          stochastic_stability_bound: number | null
+          switching_stability_proof: Json | null
+          target_system: string
+          updated_at: string
+          verification_engine: string | null
+        }
+        Insert: {
+          adaptive_controller_proof?: Json | null
+          almost_sure_stability?: boolean | null
+          barrier_certificate?: Json | null
+          computational_verification_log?: Json | null
+          created_at?: string
+          dissipativity_proof?: Json | null
+          dwell_time_bounds?: Json | null
+          equilibrium_point?: Json | null
+          gain_scheduling_table?: Json | null
+          hybrid_automaton_spec?: Json | null
+          id?: string
+          input_output_stability?: Json | null
+          last_verified_at?: string | null
+          lyapunov_derivative?: Json | null
+          lyapunov_function?: Json | null
+          mean_square_stability?: boolean | null
+          numerical_confidence?: number | null
+          passivity_certificate?: Json | null
+          perturbation_bounds?: Json | null
+          proof_name: string
+          proof_type?: string
+          reach_avoid_specification?: Json | null
+          region_of_attraction?: Json | null
+          robustness_margin?: number | null
+          safety_invariant_set?: Json | null
+          stability_type?: string | null
+          status?: string | null
+          stochastic_stability_bound?: number | null
+          switching_stability_proof?: Json | null
+          target_system: string
+          updated_at?: string
+          verification_engine?: string | null
+        }
+        Update: {
+          adaptive_controller_proof?: Json | null
+          almost_sure_stability?: boolean | null
+          barrier_certificate?: Json | null
+          computational_verification_log?: Json | null
+          created_at?: string
+          dissipativity_proof?: Json | null
+          dwell_time_bounds?: Json | null
+          equilibrium_point?: Json | null
+          gain_scheduling_table?: Json | null
+          hybrid_automaton_spec?: Json | null
+          id?: string
+          input_output_stability?: Json | null
+          last_verified_at?: string | null
+          lyapunov_derivative?: Json | null
+          lyapunov_function?: Json | null
+          mean_square_stability?: boolean | null
+          numerical_confidence?: number | null
+          passivity_certificate?: Json | null
+          perturbation_bounds?: Json | null
+          proof_name?: string
+          proof_type?: string
+          reach_avoid_specification?: Json | null
+          region_of_attraction?: Json | null
+          robustness_margin?: number | null
+          safety_invariant_set?: Json | null
+          stability_type?: string | null
+          status?: string | null
+          stochastic_stability_bound?: number | null
+          switching_stability_proof?: Json | null
+          target_system?: string
+          updated_at?: string
+          verification_engine?: string | null
+        }
+        Relationships: []
+      }
       civilizational_intelligence_mesh: {
         Row: {
           brier_score: number | null
@@ -4494,6 +4812,111 @@ export type Database = {
           reference_id?: string | null
           type?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      collective_intelligence_governance: {
+        Row: {
+          aggregation_function: string | null
+          argument_mapping: Json | null
+          consensus_quality_score: number | null
+          constitutional_compliance: boolean | null
+          conviction_voting_params: Json | null
+          created_at: string
+          decentralization_metric: number | null
+          decision_audit_trail: Json | null
+          decision_mechanism: string | null
+          delegation_graph: Json | null
+          deliberation_protocol: Json | null
+          diversity_index: number | null
+          epistemic_democracy_weights: Json | null
+          formal_verification_id: string | null
+          futarchy_config: Json | null
+          governance_type: string
+          groupthink_prevention: Json | null
+          id: string
+          independence_score: number | null
+          information_cascade_detection: Json | null
+          legitimacy_score: number | null
+          minority_protection_rules: Json | null
+          participant_count: number | null
+          participation_rate: number | null
+          reputation_weighted_voting: boolean | null
+          retroactive_funding_rules: Json | null
+          skin_in_the_game_requirement: Json | null
+          status: string | null
+          swarm_name: string
+          sybil_resistance_method: string | null
+          updated_at: string
+          wisdom_of_crowds_score: number | null
+        }
+        Insert: {
+          aggregation_function?: string | null
+          argument_mapping?: Json | null
+          consensus_quality_score?: number | null
+          constitutional_compliance?: boolean | null
+          conviction_voting_params?: Json | null
+          created_at?: string
+          decentralization_metric?: number | null
+          decision_audit_trail?: Json | null
+          decision_mechanism?: string | null
+          delegation_graph?: Json | null
+          deliberation_protocol?: Json | null
+          diversity_index?: number | null
+          epistemic_democracy_weights?: Json | null
+          formal_verification_id?: string | null
+          futarchy_config?: Json | null
+          governance_type?: string
+          groupthink_prevention?: Json | null
+          id?: string
+          independence_score?: number | null
+          information_cascade_detection?: Json | null
+          legitimacy_score?: number | null
+          minority_protection_rules?: Json | null
+          participant_count?: number | null
+          participation_rate?: number | null
+          reputation_weighted_voting?: boolean | null
+          retroactive_funding_rules?: Json | null
+          skin_in_the_game_requirement?: Json | null
+          status?: string | null
+          swarm_name: string
+          sybil_resistance_method?: string | null
+          updated_at?: string
+          wisdom_of_crowds_score?: number | null
+        }
+        Update: {
+          aggregation_function?: string | null
+          argument_mapping?: Json | null
+          consensus_quality_score?: number | null
+          constitutional_compliance?: boolean | null
+          conviction_voting_params?: Json | null
+          created_at?: string
+          decentralization_metric?: number | null
+          decision_audit_trail?: Json | null
+          decision_mechanism?: string | null
+          delegation_graph?: Json | null
+          deliberation_protocol?: Json | null
+          diversity_index?: number | null
+          epistemic_democracy_weights?: Json | null
+          formal_verification_id?: string | null
+          futarchy_config?: Json | null
+          governance_type?: string
+          groupthink_prevention?: Json | null
+          id?: string
+          independence_score?: number | null
+          information_cascade_detection?: Json | null
+          legitimacy_score?: number | null
+          minority_protection_rules?: Json | null
+          participant_count?: number | null
+          participation_rate?: number | null
+          reputation_weighted_voting?: boolean | null
+          retroactive_funding_rules?: Json | null
+          skin_in_the_game_requirement?: Json | null
+          status?: string | null
+          swarm_name?: string
+          sybil_resistance_method?: string | null
+          updated_at?: string
+          wisdom_of_crowds_score?: number | null
         }
         Relationships: []
       }
@@ -10521,6 +10944,114 @@ export type Database = {
           risk_policy_result?: Json | null
           runtime_session_id?: string
           stage_sequence?: number
+        }
+        Relationships: []
+      }
+      formal_governance_verification: {
+        Row: {
+          abstraction_levels: Json | null
+          assume_guarantee_contracts: Json | null
+          bisimulation_equivalence: Json | null
+          certification_authority: string | null
+          compositional_proof_structure: Json | null
+          constitutional_bounds: Json | null
+          counterexample_trace: Json | null
+          created_at: string
+          democratic_invariants: Json | null
+          economic_minimum_guarantees: Json | null
+          expiry_date: string | null
+          fairness_properties: Json | null
+          formal_audit_trail: Json | null
+          formal_specification: string
+          human_rights_constraints: Json | null
+          id: string
+          invariant_properties: Json | null
+          liveness_properties: Json | null
+          model_states_explored: number | null
+          policy_name: string
+          policy_type: string
+          proof_certificate: Json | null
+          proof_engine: string | null
+          proof_status: string | null
+          refinement_chain: Json | null
+          safety_properties: Json | null
+          sovereignty_axioms: Json | null
+          specification_language: string | null
+          status: string | null
+          temporal_logic_formula: string | null
+          theorem_dependencies: Json | null
+          updated_at: string
+          verification_timestamp: string | null
+        }
+        Insert: {
+          abstraction_levels?: Json | null
+          assume_guarantee_contracts?: Json | null
+          bisimulation_equivalence?: Json | null
+          certification_authority?: string | null
+          compositional_proof_structure?: Json | null
+          constitutional_bounds?: Json | null
+          counterexample_trace?: Json | null
+          created_at?: string
+          democratic_invariants?: Json | null
+          economic_minimum_guarantees?: Json | null
+          expiry_date?: string | null
+          fairness_properties?: Json | null
+          formal_audit_trail?: Json | null
+          formal_specification: string
+          human_rights_constraints?: Json | null
+          id?: string
+          invariant_properties?: Json | null
+          liveness_properties?: Json | null
+          model_states_explored?: number | null
+          policy_name: string
+          policy_type?: string
+          proof_certificate?: Json | null
+          proof_engine?: string | null
+          proof_status?: string | null
+          refinement_chain?: Json | null
+          safety_properties?: Json | null
+          sovereignty_axioms?: Json | null
+          specification_language?: string | null
+          status?: string | null
+          temporal_logic_formula?: string | null
+          theorem_dependencies?: Json | null
+          updated_at?: string
+          verification_timestamp?: string | null
+        }
+        Update: {
+          abstraction_levels?: Json | null
+          assume_guarantee_contracts?: Json | null
+          bisimulation_equivalence?: Json | null
+          certification_authority?: string | null
+          compositional_proof_structure?: Json | null
+          constitutional_bounds?: Json | null
+          counterexample_trace?: Json | null
+          created_at?: string
+          democratic_invariants?: Json | null
+          economic_minimum_guarantees?: Json | null
+          expiry_date?: string | null
+          fairness_properties?: Json | null
+          formal_audit_trail?: Json | null
+          formal_specification?: string
+          human_rights_constraints?: Json | null
+          id?: string
+          invariant_properties?: Json | null
+          liveness_properties?: Json | null
+          model_states_explored?: number | null
+          policy_name?: string
+          policy_type?: string
+          proof_certificate?: Json | null
+          proof_engine?: string | null
+          proof_status?: string | null
+          refinement_chain?: Json | null
+          safety_properties?: Json | null
+          sovereignty_axioms?: Json | null
+          specification_language?: string | null
+          status?: string | null
+          temporal_logic_formula?: string | null
+          theorem_dependencies?: Json | null
+          updated_at?: string
+          verification_timestamp?: string | null
         }
         Relationships: []
       }
@@ -17352,6 +17883,123 @@ export type Database = {
           updated_at?: string
           urbanization_dynamics?: Json | null
           welfare_trajectories?: Json | null
+        }
+        Relationships: []
+      }
+      planetary_prediction_market: {
+        Row: {
+          automated_resolution_logic: Json | null
+          brier_score: number | null
+          calibration_score: number | null
+          combinatorial_structure: Json | null
+          conditional_markets: Json | null
+          created_at: string
+          current_probability: number | null
+          decision_market_link: Json | null
+          geopolitical_sensitivity: string | null
+          id: string
+          information_score: number | null
+          insider_trading_detection: Json | null
+          liquidity_depth: number | null
+          manipulation_detection: Json | null
+          market_category: string | null
+          market_maker_algorithm: string | null
+          market_maker_params: Json | null
+          market_name: string
+          market_type: string
+          oracle_committee: Json | null
+          oracle_consensus_threshold: number | null
+          policy_impact_estimate: Json | null
+          price_history: Json | null
+          question: string
+          regulatory_jurisdiction: string | null
+          resolution_criteria: Json
+          resolution_date: string | null
+          resolution_source: string | null
+          resolution_value: number | null
+          resolved_at: string | null
+          status: string | null
+          subsidy_pool: number | null
+          total_volume: number | null
+          updated_at: string
+          volume_24h: number | null
+          wash_trading_flags: Json | null
+        }
+        Insert: {
+          automated_resolution_logic?: Json | null
+          brier_score?: number | null
+          calibration_score?: number | null
+          combinatorial_structure?: Json | null
+          conditional_markets?: Json | null
+          created_at?: string
+          current_probability?: number | null
+          decision_market_link?: Json | null
+          geopolitical_sensitivity?: string | null
+          id?: string
+          information_score?: number | null
+          insider_trading_detection?: Json | null
+          liquidity_depth?: number | null
+          manipulation_detection?: Json | null
+          market_category?: string | null
+          market_maker_algorithm?: string | null
+          market_maker_params?: Json | null
+          market_name: string
+          market_type?: string
+          oracle_committee?: Json | null
+          oracle_consensus_threshold?: number | null
+          policy_impact_estimate?: Json | null
+          price_history?: Json | null
+          question: string
+          regulatory_jurisdiction?: string | null
+          resolution_criteria?: Json
+          resolution_date?: string | null
+          resolution_source?: string | null
+          resolution_value?: number | null
+          resolved_at?: string | null
+          status?: string | null
+          subsidy_pool?: number | null
+          total_volume?: number | null
+          updated_at?: string
+          volume_24h?: number | null
+          wash_trading_flags?: Json | null
+        }
+        Update: {
+          automated_resolution_logic?: Json | null
+          brier_score?: number | null
+          calibration_score?: number | null
+          combinatorial_structure?: Json | null
+          conditional_markets?: Json | null
+          created_at?: string
+          current_probability?: number | null
+          decision_market_link?: Json | null
+          geopolitical_sensitivity?: string | null
+          id?: string
+          information_score?: number | null
+          insider_trading_detection?: Json | null
+          liquidity_depth?: number | null
+          manipulation_detection?: Json | null
+          market_category?: string | null
+          market_maker_algorithm?: string | null
+          market_maker_params?: Json | null
+          market_name?: string
+          market_type?: string
+          oracle_committee?: Json | null
+          oracle_consensus_threshold?: number | null
+          policy_impact_estimate?: Json | null
+          price_history?: Json | null
+          question?: string
+          regulatory_jurisdiction?: string | null
+          resolution_criteria?: Json
+          resolution_date?: string | null
+          resolution_source?: string | null
+          resolution_value?: number | null
+          resolved_at?: string | null
+          status?: string | null
+          subsidy_pool?: number | null
+          total_volume?: number | null
+          updated_at?: string
+          volume_24h?: number | null
+          wash_trading_flags?: Json | null
         }
         Relationships: []
       }
