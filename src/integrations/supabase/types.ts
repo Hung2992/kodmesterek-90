@@ -4617,6 +4617,30 @@ export type Database = {
         }
         Relationships: []
       }
+      payroll_health_metrics: {
+        Row: {
+          id: number
+          metadata: Json | null
+          metric_name: string
+          metric_value: number
+          recorded_at: string
+        }
+        Insert: {
+          id?: number
+          metadata?: Json | null
+          metric_name: string
+          metric_value: number
+          recorded_at?: string
+        }
+        Update: {
+          id?: number
+          metadata?: Json | null
+          metric_name?: string
+          metric_value?: number
+          recorded_at?: string
+        }
+        Relationships: []
+      }
       payroll_job_logs: {
         Row: {
           id: number
@@ -4643,11 +4667,13 @@ export type Database = {
           currency: string
           debit_account: string
           description: string | null
+          entry_side: string | null
           entry_type: string
           id: string
           period_month: string
           reference_id: string
           reference_type: string
+          transaction_id: string | null
           user_id: string
         }
         Insert: {
@@ -4657,11 +4683,13 @@ export type Database = {
           currency?: string
           debit_account: string
           description?: string | null
+          entry_side?: string | null
           entry_type: string
           id?: string
           period_month: string
           reference_id: string
           reference_type: string
+          transaction_id?: string | null
           user_id: string
         }
         Update: {
@@ -4671,14 +4699,24 @@ export type Database = {
           currency?: string
           debit_account?: string
           description?: string | null
+          entry_side?: string | null
           entry_type?: string
           id?: string
           period_month?: string
           reference_id?: string
           reference_type?: string
+          transaction_id?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "payroll_ledger_entries_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "payroll_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       payroll_period_closures: {
         Row: {
@@ -4827,6 +4865,42 @@ export type Database = {
           rate?: number
           tax_type?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      payroll_transactions: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          period_month: string
+          posted_at: string | null
+          posted_by: string | null
+          reference_id: string
+          reference_type: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          id?: string
+          period_month: string
+          posted_at?: string | null
+          posted_by?: string | null
+          reference_id: string
+          reference_type: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          period_month?: string
+          posted_at?: string | null
+          posted_by?: string | null
+          reference_id?: string
+          reference_type?: string
+          status?: string
         }
         Relationships: []
       }
@@ -8009,6 +8083,20 @@ export type Database = {
           p_user_id: string
         }
         Returns: string
+      }
+      calculate_payroll_taxes: {
+        Args: {
+          p_country_code?: string
+          p_currency: string
+          p_gross_amount: number
+          p_user_id: string
+        }
+        Returns: {
+          rate: number
+          tax_amount: number
+          tax_name: string
+          tax_type: string
+        }[]
       }
       calculate_revenue_share_fee: {
         Args: { p_contract_id: string; p_month: string }
