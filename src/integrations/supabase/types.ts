@@ -275,6 +275,183 @@ export type Database = {
         }
         Relationships: []
       }
+      adversarial_attack_models: {
+        Row: {
+          attack_name: string
+          attack_type: string
+          attack_vector: Json
+          countermeasure_ids: string[] | null
+          created_at: string
+          created_by: string | null
+          detection_difficulty: number | null
+          historical_frequency: number | null
+          id: string
+          is_active: boolean | null
+          sophistication_level: string
+          target_component: string
+          updated_at: string
+        }
+        Insert: {
+          attack_name: string
+          attack_type: string
+          attack_vector?: Json
+          countermeasure_ids?: string[] | null
+          created_at?: string
+          created_by?: string | null
+          detection_difficulty?: number | null
+          historical_frequency?: number | null
+          id?: string
+          is_active?: boolean | null
+          sophistication_level?: string
+          target_component: string
+          updated_at?: string
+        }
+        Update: {
+          attack_name?: string
+          attack_type?: string
+          attack_vector?: Json
+          countermeasure_ids?: string[] | null
+          created_at?: string
+          created_by?: string | null
+          detection_difficulty?: number | null
+          historical_frequency?: number | null
+          id?: string
+          is_active?: boolean | null
+          sophistication_level?: string
+          target_component?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      adversarial_countermeasures: {
+        Row: {
+          countermeasure_name: string
+          countermeasure_type: string
+          created_at: string
+          deployment_status: string
+          effectiveness_score: number | null
+          false_positive_cost: number | null
+          id: string
+          implementation: Json
+          last_triggered_at: string | null
+          performance_overhead_pct: number | null
+          target_attack_types: string[]
+          trigger_count: number | null
+          updated_at: string
+        }
+        Insert: {
+          countermeasure_name: string
+          countermeasure_type: string
+          created_at?: string
+          deployment_status?: string
+          effectiveness_score?: number | null
+          false_positive_cost?: number | null
+          id?: string
+          implementation?: Json
+          last_triggered_at?: string | null
+          performance_overhead_pct?: number | null
+          target_attack_types?: string[]
+          trigger_count?: number | null
+          updated_at?: string
+        }
+        Update: {
+          countermeasure_name?: string
+          countermeasure_type?: string
+          created_at?: string
+          deployment_status?: string
+          effectiveness_score?: number | null
+          false_positive_cost?: number | null
+          id?: string
+          implementation?: Json
+          last_triggered_at?: string | null
+          performance_overhead_pct?: number | null
+          target_attack_types?: string[]
+          trigger_count?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      adversarial_simulations: {
+        Row: {
+          attack_model_id: string
+          attack_timeline: Json | null
+          attacker_resources: Json | null
+          attacker_strategy: Json
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          damage_assessment: Json | null
+          defender_configuration: Json | null
+          defense_responses: Json | null
+          detection_latency_ms: number | null
+          false_negative_rate: number | null
+          false_positive_rate: number | null
+          id: string
+          outcome: string | null
+          recommendations: Json | null
+          simulation_name: string
+          status: string
+          twin_id: string | null
+        }
+        Insert: {
+          attack_model_id: string
+          attack_timeline?: Json | null
+          attacker_resources?: Json | null
+          attacker_strategy?: Json
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          damage_assessment?: Json | null
+          defender_configuration?: Json | null
+          defense_responses?: Json | null
+          detection_latency_ms?: number | null
+          false_negative_rate?: number | null
+          false_positive_rate?: number | null
+          id?: string
+          outcome?: string | null
+          recommendations?: Json | null
+          simulation_name: string
+          status?: string
+          twin_id?: string | null
+        }
+        Update: {
+          attack_model_id?: string
+          attack_timeline?: Json | null
+          attacker_resources?: Json | null
+          attacker_strategy?: Json
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          damage_assessment?: Json | null
+          defender_configuration?: Json | null
+          defense_responses?: Json | null
+          detection_latency_ms?: number | null
+          false_negative_rate?: number | null
+          false_positive_rate?: number | null
+          id?: string
+          outcome?: string | null
+          recommendations?: Json | null
+          simulation_name?: string
+          status?: string
+          twin_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "adversarial_simulations_attack_model_id_fkey"
+            columns: ["attack_model_id"]
+            isOneToOne: false
+            referencedRelation: "adversarial_attack_models"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "adversarial_simulations_twin_id_fkey"
+            columns: ["twin_id"]
+            isOneToOne: false
+            referencedRelation: "financial_digital_twins"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       affiliate_programs: {
         Row: {
           commission_rate: number
@@ -369,6 +546,135 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      agent_action_log: {
+        Row: {
+          action_parameters: Json
+          action_type: string
+          actual_outcome: Json | null
+          agent_id: string
+          confidence: number
+          created_at: string
+          executed_at: string | null
+          execution_status: string
+          execution_time_ms: number | null
+          governance_decision_id: string | null
+          governance_required: boolean | null
+          id: string
+          preconditions: Json | null
+          predicted_outcome: Json | null
+          reasoning_graph_id: string | null
+          reward_received: number | null
+          settled_at: string | null
+          value_impact: number | null
+        }
+        Insert: {
+          action_parameters?: Json
+          action_type: string
+          actual_outcome?: Json | null
+          agent_id: string
+          confidence?: number
+          created_at?: string
+          executed_at?: string | null
+          execution_status?: string
+          execution_time_ms?: number | null
+          governance_decision_id?: string | null
+          governance_required?: boolean | null
+          id?: string
+          preconditions?: Json | null
+          predicted_outcome?: Json | null
+          reasoning_graph_id?: string | null
+          reward_received?: number | null
+          settled_at?: string | null
+          value_impact?: number | null
+        }
+        Update: {
+          action_parameters?: Json
+          action_type?: string
+          actual_outcome?: Json | null
+          agent_id?: string
+          confidence?: number
+          created_at?: string
+          executed_at?: string | null
+          execution_status?: string
+          execution_time_ms?: number | null
+          governance_decision_id?: string | null
+          governance_required?: boolean | null
+          id?: string
+          preconditions?: Json | null
+          predicted_outcome?: Json | null
+          reasoning_graph_id?: string | null
+          reward_received?: number | null
+          settled_at?: string | null
+          value_impact?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_action_log_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_ai_agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_action_log_reasoning_graph_id_fkey"
+            columns: ["reasoning_graph_id"]
+            isOneToOne: false
+            referencedRelation: "ai_reasoning_graphs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agent_coordination_sessions: {
+        Row: {
+          completed_at: string | null
+          conflict_resolution_method: string | null
+          consensus_state: Json | null
+          created_at: string
+          id: string
+          nash_equilibrium_reached: boolean | null
+          negotiation_rounds: Json | null
+          objective: Json
+          outcome: Json | null
+          pareto_efficiency_score: number | null
+          participating_agent_ids: string[]
+          session_type: string
+          status: string
+          total_rounds: number | null
+        }
+        Insert: {
+          completed_at?: string | null
+          conflict_resolution_method?: string | null
+          consensus_state?: Json | null
+          created_at?: string
+          id?: string
+          nash_equilibrium_reached?: boolean | null
+          negotiation_rounds?: Json | null
+          objective?: Json
+          outcome?: Json | null
+          pareto_efficiency_score?: number | null
+          participating_agent_ids?: string[]
+          session_type: string
+          status?: string
+          total_rounds?: number | null
+        }
+        Update: {
+          completed_at?: string | null
+          conflict_resolution_method?: string | null
+          consensus_state?: Json | null
+          created_at?: string
+          id?: string
+          nash_equilibrium_reached?: boolean | null
+          negotiation_rounds?: Json | null
+          objective?: Json
+          outcome?: Json | null
+          pareto_efficiency_score?: number | null
+          participating_agent_ids?: string[]
+          session_type?: string
+          status?: string
+          total_rounds?: number | null
+        }
+        Relationships: []
       }
       ai_analysis_audit: {
         Row: {
@@ -3834,6 +4140,133 @@ export type Database = {
           },
         ]
       }
+      financial_causal_graph: {
+        Row: {
+          causal_chain_root_id: string | null
+          chain_depth: number | null
+          created_at: string
+          event_data: Json
+          event_type: string
+          feedback_applied: boolean | null
+          feedback_applied_to: string[] | null
+          id: string
+          learning_delta: Json | null
+          merkle_hash: string | null
+          outcome_data: Json | null
+          parent_event_id: string | null
+          parent_merkle_hash: string | null
+          prediction_accuracy: number | null
+          source_id: string
+          source_table: string
+        }
+        Insert: {
+          causal_chain_root_id?: string | null
+          chain_depth?: number | null
+          created_at?: string
+          event_data?: Json
+          event_type: string
+          feedback_applied?: boolean | null
+          feedback_applied_to?: string[] | null
+          id?: string
+          learning_delta?: Json | null
+          merkle_hash?: string | null
+          outcome_data?: Json | null
+          parent_event_id?: string | null
+          parent_merkle_hash?: string | null
+          prediction_accuracy?: number | null
+          source_id: string
+          source_table: string
+        }
+        Update: {
+          causal_chain_root_id?: string | null
+          chain_depth?: number | null
+          created_at?: string
+          event_data?: Json
+          event_type?: string
+          feedback_applied?: boolean | null
+          feedback_applied_to?: string[] | null
+          id?: string
+          learning_delta?: Json | null
+          merkle_hash?: string | null
+          outcome_data?: Json | null
+          parent_event_id?: string | null
+          parent_merkle_hash?: string | null
+          prediction_accuracy?: number | null
+          source_id?: string
+          source_table?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "financial_causal_graph_parent_event_id_fkey"
+            columns: ["parent_event_id"]
+            isOneToOne: false
+            referencedRelation: "financial_causal_graph"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      financial_digital_twins: {
+        Row: {
+          base_snapshot_id: string | null
+          created_at: string
+          created_by: string | null
+          divergence_score: number | null
+          id: string
+          last_sync_at: string | null
+          monetary_parameters: Json | null
+          network_topology: Json | null
+          participant_models: Json | null
+          status: string
+          sync_lag_ms: number | null
+          twin_name: string
+          twin_state: Json
+          twin_type: string
+          updated_at: string
+        }
+        Insert: {
+          base_snapshot_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          divergence_score?: number | null
+          id?: string
+          last_sync_at?: string | null
+          monetary_parameters?: Json | null
+          network_topology?: Json | null
+          participant_models?: Json | null
+          status?: string
+          sync_lag_ms?: number | null
+          twin_name: string
+          twin_state?: Json
+          twin_type?: string
+          updated_at?: string
+        }
+        Update: {
+          base_snapshot_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          divergence_score?: number | null
+          id?: string
+          last_sync_at?: string | null
+          monetary_parameters?: Json | null
+          network_topology?: Json | null
+          participant_models?: Json | null
+          status?: string
+          sync_lag_ms?: number | null
+          twin_name?: string
+          twin_state?: Json
+          twin_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "financial_digital_twins_base_snapshot_id_fkey"
+            columns: ["base_snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "systemic_risk_snapshots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       financial_event_stream: {
         Row: {
           actor_id: string | null
@@ -3956,6 +4389,62 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      fraud_evolution_log: {
+        Row: {
+          adaptation_speed_hours: number | null
+          affected_participants: string[] | null
+          countermeasure_effectiveness: Json | null
+          detected_pattern: Json
+          first_seen_at: string
+          generation: number | null
+          id: string
+          is_active_threat: boolean | null
+          last_seen_at: string
+          occurrence_count: number | null
+          parent_pattern_id: string | null
+          pattern_type: string
+          severity_trend: string | null
+        }
+        Insert: {
+          adaptation_speed_hours?: number | null
+          affected_participants?: string[] | null
+          countermeasure_effectiveness?: Json | null
+          detected_pattern: Json
+          first_seen_at?: string
+          generation?: number | null
+          id?: string
+          is_active_threat?: boolean | null
+          last_seen_at?: string
+          occurrence_count?: number | null
+          parent_pattern_id?: string | null
+          pattern_type: string
+          severity_trend?: string | null
+        }
+        Update: {
+          adaptation_speed_hours?: number | null
+          affected_participants?: string[] | null
+          countermeasure_effectiveness?: Json | null
+          detected_pattern?: Json
+          first_seen_at?: string
+          generation?: number | null
+          id?: string
+          is_active_threat?: boolean | null
+          last_seen_at?: string
+          occurrence_count?: number | null
+          parent_pattern_id?: string | null
+          pattern_type?: string
+          severity_trend?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fraud_evolution_log_parent_pattern_id_fkey"
+            columns: ["parent_pattern_id"]
+            isOneToOne: false
+            referencedRelation: "fraud_evolution_log"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       fx_rates: {
         Row: {
@@ -4221,6 +4710,77 @@ export type Database = {
             columns: ["reserve_account_id"]
             isOneToOne: false
             referencedRelation: "central_reserve_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      intelligent_liquidity_routes: {
+        Row: {
+          agent_id: string | null
+          alternative_routes: Json | null
+          avg_actual_cost: number | null
+          avg_actual_latency_ms: number | null
+          created_at: string
+          destination_corridor: string
+          failure_probability: number | null
+          id: string
+          liquidity_available: number | null
+          optimization_objective: string | null
+          route_path: Json
+          route_score: number | null
+          source_corridor: string
+          times_used: number | null
+          total_cost: number
+          total_latency_ms: number | null
+          updated_at: string
+          valid_until: string | null
+        }
+        Insert: {
+          agent_id?: string | null
+          alternative_routes?: Json | null
+          avg_actual_cost?: number | null
+          avg_actual_latency_ms?: number | null
+          created_at?: string
+          destination_corridor: string
+          failure_probability?: number | null
+          id?: string
+          liquidity_available?: number | null
+          optimization_objective?: string | null
+          route_path?: Json
+          route_score?: number | null
+          source_corridor: string
+          times_used?: number | null
+          total_cost?: number
+          total_latency_ms?: number | null
+          updated_at?: string
+          valid_until?: string | null
+        }
+        Update: {
+          agent_id?: string | null
+          alternative_routes?: Json | null
+          avg_actual_cost?: number | null
+          avg_actual_latency_ms?: number | null
+          created_at?: string
+          destination_corridor?: string
+          failure_probability?: number | null
+          id?: string
+          liquidity_available?: number | null
+          optimization_objective?: string | null
+          route_path?: Json
+          route_score?: number | null
+          source_corridor?: string
+          times_used?: number | null
+          total_cost?: number
+          total_latency_ms?: number | null
+          updated_at?: string
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intelligent_liquidity_routes_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_ai_agents"
             referencedColumns: ["id"]
           },
         ]
@@ -5649,6 +6209,65 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      monetary_flow_physics: {
+        Row: {
+          computed_by: string | null
+          created_at: string
+          damping_coefficients: Json | null
+          energy_distribution: Json | null
+          entropy_measure: number | null
+          field_snapshot: Json | null
+          id: string
+          model_parameters: Json
+          physics_type: string
+          propagation_matrix: Json | null
+          resonance_frequencies: Json | null
+          stability_eigenvalues: Json | null
+          twin_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          computed_by?: string | null
+          created_at?: string
+          damping_coefficients?: Json | null
+          energy_distribution?: Json | null
+          entropy_measure?: number | null
+          field_snapshot?: Json | null
+          id?: string
+          model_parameters?: Json
+          physics_type: string
+          propagation_matrix?: Json | null
+          resonance_frequencies?: Json | null
+          stability_eigenvalues?: Json | null
+          twin_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          computed_by?: string | null
+          created_at?: string
+          damping_coefficients?: Json | null
+          energy_distribution?: Json | null
+          entropy_measure?: number | null
+          field_snapshot?: Json | null
+          id?: string
+          model_parameters?: Json
+          physics_type?: string
+          propagation_matrix?: Json | null
+          resonance_frequencies?: Json | null
+          stability_eigenvalues?: Json | null
+          twin_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "monetary_flow_physics_twin_id_fkey"
+            columns: ["twin_id"]
+            isOneToOne: false
+            referencedRelation: "financial_digital_twins"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       nft_memberships: {
         Row: {
@@ -8311,6 +8930,77 @@ export type Database = {
         }
         Relationships: []
       }
+      settlement_ai_agents: {
+        Row: {
+          agent_name: string
+          agent_type: string
+          agent_version: string
+          capabilities: string[]
+          configuration: Json
+          created_at: string
+          deployed_at: string | null
+          id: string
+          last_action_at: string | null
+          max_authority_level: string
+          model_id: string | null
+          performance_metrics: Json | null
+          policy_constraints: Json | null
+          reward_function: Json | null
+          status: string
+          total_actions_taken: number | null
+          total_value_optimized: number | null
+          updated_at: string
+        }
+        Insert: {
+          agent_name: string
+          agent_type: string
+          agent_version?: string
+          capabilities?: string[]
+          configuration?: Json
+          created_at?: string
+          deployed_at?: string | null
+          id?: string
+          last_action_at?: string | null
+          max_authority_level?: string
+          model_id?: string | null
+          performance_metrics?: Json | null
+          policy_constraints?: Json | null
+          reward_function?: Json | null
+          status?: string
+          total_actions_taken?: number | null
+          total_value_optimized?: number | null
+          updated_at?: string
+        }
+        Update: {
+          agent_name?: string
+          agent_type?: string
+          agent_version?: string
+          capabilities?: string[]
+          configuration?: Json
+          created_at?: string
+          deployed_at?: string | null
+          id?: string
+          last_action_at?: string | null
+          max_authority_level?: string
+          model_id?: string | null
+          performance_metrics?: Json | null
+          policy_constraints?: Json | null
+          reward_function?: Json | null
+          status?: string
+          total_actions_taken?: number | null
+          total_value_optimized?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_ai_agents_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "ml_model_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       settlement_circuit_breakers: {
         Row: {
           action_on_trigger: string
@@ -8615,6 +9305,83 @@ export type Database = {
             columns: ["epoch_id"]
             isOneToOne: false
             referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      settlement_failure_predictions: {
+        Row: {
+          agent_id: string | null
+          confidence: number
+          contributing_factors: Json | null
+          created_at: string
+          expires_at: string | null
+          failure_cost_estimate: number | null
+          failure_probability: number
+          id: string
+          model_version: string | null
+          outcome_actual: string | null
+          outcome_verified: boolean | null
+          prediction_hash: string | null
+          prediction_type: string
+          preventive_cost_estimate: number | null
+          recommended_actions: Json | null
+          target_corridor: string | null
+          target_epoch_id: string | null
+          target_participant_id: string | null
+          time_horizon_minutes: number
+          verified_at: string | null
+        }
+        Insert: {
+          agent_id?: string | null
+          confidence?: number
+          contributing_factors?: Json | null
+          created_at?: string
+          expires_at?: string | null
+          failure_cost_estimate?: number | null
+          failure_probability?: number
+          id?: string
+          model_version?: string | null
+          outcome_actual?: string | null
+          outcome_verified?: boolean | null
+          prediction_hash?: string | null
+          prediction_type: string
+          preventive_cost_estimate?: number | null
+          recommended_actions?: Json | null
+          target_corridor?: string | null
+          target_epoch_id?: string | null
+          target_participant_id?: string | null
+          time_horizon_minutes?: number
+          verified_at?: string | null
+        }
+        Update: {
+          agent_id?: string | null
+          confidence?: number
+          contributing_factors?: Json | null
+          created_at?: string
+          expires_at?: string | null
+          failure_cost_estimate?: number | null
+          failure_probability?: number
+          id?: string
+          model_version?: string | null
+          outcome_actual?: string | null
+          outcome_verified?: boolean | null
+          prediction_hash?: string | null
+          prediction_type?: string
+          preventive_cost_estimate?: number | null
+          recommended_actions?: Json | null
+          target_corridor?: string | null
+          target_epoch_id?: string | null
+          target_participant_id?: string | null
+          time_horizon_minutes?: number
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "settlement_failure_predictions_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_ai_agents"
             referencedColumns: ["id"]
           },
         ]
@@ -9385,6 +10152,56 @@ export type Database = {
         }
         Relationships: []
       }
+      subsystem_audit_roots: {
+        Row: {
+          created_at: string
+          cross_subsystem_links: Json | null
+          entries_count: number
+          id: string
+          merkle_root_hash: string
+          period_end: string
+          period_start: string
+          previous_root_id: string | null
+          subsystem_name: string
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          cross_subsystem_links?: Json | null
+          entries_count?: number
+          id?: string
+          merkle_root_hash: string
+          period_end: string
+          period_start: string
+          previous_root_id?: string | null
+          subsystem_name: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          cross_subsystem_links?: Json | null
+          entries_count?: number
+          id?: string
+          merkle_root_hash?: string
+          period_end?: string
+          period_start?: string
+          previous_root_id?: string | null
+          subsystem_name?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subsystem_audit_roots_previous_root_id_fkey"
+            columns: ["previous_root_id"]
+            isOneToOne: false
+            referencedRelation: "subsystem_audit_roots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       systemic_risk_snapshots: {
         Row: {
           avg_settlement_latency_ms: number | null
@@ -10042,6 +10859,133 @@ export type Database = {
           tax_increase_pct?: number | null
         }
         Relationships: []
+      }
+      twin_simulation_results: {
+        Row: {
+          capital_gravitational_clusters: Json | null
+          cascade_depth: number | null
+          contagion_map: Json | null
+          created_at: string
+          epoch_number: number
+          id: string
+          liquidity_wave_propagation: Json | null
+          metrics: Json
+          participant_failures: string[] | null
+          scenario_id: string
+          settlement_velocity_decay: Json | null
+          systemic_stress_index: number | null
+          twin_state_delta: Json
+        }
+        Insert: {
+          capital_gravitational_clusters?: Json | null
+          cascade_depth?: number | null
+          contagion_map?: Json | null
+          created_at?: string
+          epoch_number: number
+          id?: string
+          liquidity_wave_propagation?: Json | null
+          metrics?: Json
+          participant_failures?: string[] | null
+          scenario_id: string
+          settlement_velocity_decay?: Json | null
+          systemic_stress_index?: number | null
+          twin_state_delta?: Json
+        }
+        Update: {
+          capital_gravitational_clusters?: Json | null
+          cascade_depth?: number | null
+          contagion_map?: Json | null
+          created_at?: string
+          epoch_number?: number
+          id?: string
+          liquidity_wave_propagation?: Json | null
+          metrics?: Json
+          participant_failures?: string[] | null
+          scenario_id?: string
+          settlement_velocity_decay?: Json | null
+          systemic_stress_index?: number | null
+          twin_state_delta?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "twin_simulation_results_scenario_id_fkey"
+            columns: ["scenario_id"]
+            isOneToOne: false
+            referencedRelation: "twin_simulation_scenarios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      twin_simulation_scenarios: {
+        Row: {
+          completed_at: string | null
+          cpu_budget_seconds: number | null
+          created_at: string
+          created_by: string | null
+          duration_epochs: number | null
+          execution_time_ms: number | null
+          id: string
+          initial_conditions: Json | null
+          memory_budget_mb: number | null
+          monte_carlo_paths: number | null
+          resource_cost_estimate: number | null
+          scenario_name: string
+          scenario_parameters: Json
+          scenario_type: string
+          shock_sequence: Json | null
+          started_at: string | null
+          status: string
+          twin_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          cpu_budget_seconds?: number | null
+          created_at?: string
+          created_by?: string | null
+          duration_epochs?: number | null
+          execution_time_ms?: number | null
+          id?: string
+          initial_conditions?: Json | null
+          memory_budget_mb?: number | null
+          monte_carlo_paths?: number | null
+          resource_cost_estimate?: number | null
+          scenario_name: string
+          scenario_parameters?: Json
+          scenario_type: string
+          shock_sequence?: Json | null
+          started_at?: string | null
+          status?: string
+          twin_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          cpu_budget_seconds?: number | null
+          created_at?: string
+          created_by?: string | null
+          duration_epochs?: number | null
+          execution_time_ms?: number | null
+          id?: string
+          initial_conditions?: Json | null
+          memory_budget_mb?: number | null
+          monte_carlo_paths?: number | null
+          resource_cost_estimate?: number | null
+          scenario_name?: string
+          scenario_parameters?: Json
+          scenario_type?: string
+          shock_sequence?: Json | null
+          started_at?: string | null
+          status?: string
+          twin_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "twin_simulation_scenarios_twin_id_fkey"
+            columns: ["twin_id"]
+            isOneToOne: false
+            referencedRelation: "financial_digital_twins"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       usage_events: {
         Row: {
