@@ -960,6 +960,65 @@ export type Database = {
         }
         Relationships: []
       }
+      circuit_breaker_events: {
+        Row: {
+          action_taken: string
+          affected_epoch_id: string | null
+          affected_participants: string[] | null
+          created_at: string
+          event_hash: string | null
+          event_type: string
+          id: string
+          metadata: Json | null
+          resolution_notes: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          rule_id: string
+          threshold_at_trigger: number | null
+          triggered_value: number | null
+        }
+        Insert: {
+          action_taken: string
+          affected_epoch_id?: string | null
+          affected_participants?: string[] | null
+          created_at?: string
+          event_hash?: string | null
+          event_type: string
+          id?: string
+          metadata?: Json | null
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          rule_id: string
+          threshold_at_trigger?: number | null
+          triggered_value?: number | null
+        }
+        Update: {
+          action_taken?: string
+          affected_epoch_id?: string | null
+          affected_participants?: string[] | null
+          created_at?: string
+          event_hash?: string | null
+          event_type?: string
+          id?: string
+          metadata?: Json | null
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          rule_id?: string
+          threshold_at_trigger?: number | null
+          triggered_value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circuit_breaker_events_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_circuit_breakers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       coin_transactions: {
         Row: {
           amount: number
@@ -2303,6 +2362,69 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      cross_asset_collateral: {
+        Row: {
+          asset_identifier: string
+          asset_type: string
+          collateral_hash: string | null
+          created_at: string
+          effective_value: number | null
+          haircut_pct: number
+          id: string
+          last_valuation_at: string
+          participant_id: string
+          pledge_status: string
+          pledged_amount: number | null
+          pledged_to_epoch: string | null
+          quantity: number
+          total_value: number | null
+          unit_value: number
+          updated_at: string
+          valuation_currency: string
+          valuation_source: string | null
+        }
+        Insert: {
+          asset_identifier: string
+          asset_type: string
+          collateral_hash?: string | null
+          created_at?: string
+          effective_value?: number | null
+          haircut_pct?: number
+          id?: string
+          last_valuation_at?: string
+          participant_id: string
+          pledge_status?: string
+          pledged_amount?: number | null
+          pledged_to_epoch?: string | null
+          quantity: number
+          total_value?: number | null
+          unit_value: number
+          updated_at?: string
+          valuation_currency?: string
+          valuation_source?: string | null
+        }
+        Update: {
+          asset_identifier?: string
+          asset_type?: string
+          collateral_hash?: string | null
+          created_at?: string
+          effective_value?: number | null
+          haircut_pct?: number
+          id?: string
+          last_valuation_at?: string
+          participant_id?: string
+          pledge_status?: string
+          pledged_amount?: number | null
+          pledged_to_epoch?: string | null
+          quantity?: number
+          total_value?: number | null
+          unit_value?: number
+          updated_at?: string
+          valuation_currency?: string
+          valuation_source?: string | null
+        }
+        Relationships: []
       }
       crypto_transactions: {
         Row: {
@@ -4375,6 +4497,57 @@ export type Database = {
           },
         ]
       }
+      liquidity_stress_snapshots: {
+        Row: {
+          breach_participant_count: number
+          created_at: string
+          id: string
+          participant_count: number
+          participant_details: Json | null
+          snapshot_hash: string | null
+          snapshot_type: string
+          stress_result: Json | null
+          stress_scenario: string | null
+          stressed_participant_count: number
+          total_available_liquidity: number | null
+          total_network_liquidity: number
+          total_reserved_liquidity: number
+          utilization_pct: number
+        }
+        Insert: {
+          breach_participant_count?: number
+          created_at?: string
+          id?: string
+          participant_count: number
+          participant_details?: Json | null
+          snapshot_hash?: string | null
+          snapshot_type: string
+          stress_result?: Json | null
+          stress_scenario?: string | null
+          stressed_participant_count?: number
+          total_available_liquidity?: number | null
+          total_network_liquidity: number
+          total_reserved_liquidity: number
+          utilization_pct: number
+        }
+        Update: {
+          breach_participant_count?: number
+          created_at?: string
+          id?: string
+          participant_count?: number
+          participant_details?: Json | null
+          snapshot_hash?: string | null
+          snapshot_type?: string
+          stress_result?: Json | null
+          stress_scenario?: string | null
+          stressed_participant_count?: number
+          total_available_liquidity?: number | null
+          total_network_liquidity?: number
+          total_reserved_liquidity?: number
+          utilization_pct?: number
+        }
+        Relationships: []
+      }
       live_streams: {
         Row: {
           created_at: string
@@ -4662,6 +4835,66 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      participant_exposure_limits: {
+        Row: {
+          asset_type: string
+          breach_count: number
+          created_at: string
+          currency: string
+          current_gross_exposure: number
+          current_net_exposure: number
+          frozen_at: string | null
+          frozen_reason: string | null
+          id: string
+          intraday_limit: number | null
+          is_frozen: boolean
+          last_breach_at: string | null
+          limit_utilization_pct: number | null
+          max_gross_exposure: number
+          max_net_exposure: number
+          participant_id: string
+          updated_at: string
+        }
+        Insert: {
+          asset_type?: string
+          breach_count?: number
+          created_at?: string
+          currency?: string
+          current_gross_exposure?: number
+          current_net_exposure?: number
+          frozen_at?: string | null
+          frozen_reason?: string | null
+          id?: string
+          intraday_limit?: number | null
+          is_frozen?: boolean
+          last_breach_at?: string | null
+          limit_utilization_pct?: number | null
+          max_gross_exposure: number
+          max_net_exposure: number
+          participant_id: string
+          updated_at?: string
+        }
+        Update: {
+          asset_type?: string
+          breach_count?: number
+          created_at?: string
+          currency?: string
+          current_gross_exposure?: number
+          current_net_exposure?: number
+          frozen_at?: string | null
+          frozen_reason?: string | null
+          id?: string
+          intraday_limit?: number | null
+          is_frozen?: boolean
+          last_breach_at?: string | null
+          limit_utilization_pct?: number | null
+          max_gross_exposure?: number
+          max_net_exposure?: number
+          participant_id?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       payment_alerts: {
         Row: {
@@ -6914,6 +7147,51 @@ export type Database = {
         }
         Relationships: []
       }
+      settlement_circuit_breakers: {
+        Row: {
+          action_on_trigger: string
+          conditions: Json | null
+          cooldown_seconds: number
+          created_at: string
+          id: string
+          is_active: boolean
+          priority: number
+          rule_name: string
+          rule_type: string
+          threshold_unit: string
+          threshold_value: number
+          updated_at: string
+        }
+        Insert: {
+          action_on_trigger?: string
+          conditions?: Json | null
+          cooldown_seconds?: number
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          priority?: number
+          rule_name: string
+          rule_type: string
+          threshold_unit?: string
+          threshold_value: number
+          updated_at?: string
+        }
+        Update: {
+          action_on_trigger?: string
+          conditions?: Json | null
+          cooldown_seconds?: number
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          priority?: number
+          rule_name?: string
+          rule_type?: string
+          threshold_unit?: string
+          threshold_value?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       settlement_epochs: {
         Row: {
           created_at: string
@@ -7024,6 +7302,60 @@ export type Database = {
           },
         ]
       }
+      settlement_guarantee_fund: {
+        Row: {
+          available_amount: number | null
+          contribution_amount: number
+          contribution_currency: string
+          contribution_hash: string | null
+          contribution_type: string
+          created_at: string
+          effective_from: string
+          effective_until: string | null
+          fund_name: string
+          id: string
+          is_active: boolean
+          last_utilized_at: string | null
+          participant_id: string
+          updated_at: string
+          utilization_amount: number
+        }
+        Insert: {
+          available_amount?: number | null
+          contribution_amount: number
+          contribution_currency?: string
+          contribution_hash?: string | null
+          contribution_type?: string
+          created_at?: string
+          effective_from?: string
+          effective_until?: string | null
+          fund_name?: string
+          id?: string
+          is_active?: boolean
+          last_utilized_at?: string | null
+          participant_id: string
+          updated_at?: string
+          utilization_amount?: number
+        }
+        Update: {
+          available_amount?: number | null
+          contribution_amount?: number
+          contribution_currency?: string
+          contribution_hash?: string | null
+          contribution_type?: string
+          created_at?: string
+          effective_from?: string
+          effective_until?: string | null
+          fund_name?: string
+          id?: string
+          is_active?: boolean
+          last_utilized_at?: string | null
+          participant_id?: string
+          updated_at?: string
+          utilization_amount?: number
+        }
+        Relationships: []
+      }
       settlement_liquidity_reservations: {
         Row: {
           committed_at: string | null
@@ -7117,6 +7449,69 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      settlement_queue: {
+        Row: {
+          amount: number
+          asset_type: string
+          counterparty_id: string | null
+          created_at: string
+          currency: string
+          deferred_reason: string | null
+          deferred_until: string | null
+          epoch_id: string
+          id: string
+          max_attempts: number
+          participant_id: string
+          priority: number
+          queue_hash: string | null
+          queue_position: number | null
+          settled_at: string | null
+          settlement_attempt: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          asset_type?: string
+          counterparty_id?: string | null
+          created_at?: string
+          currency?: string
+          deferred_reason?: string | null
+          deferred_until?: string | null
+          epoch_id: string
+          id?: string
+          max_attempts?: number
+          participant_id: string
+          priority?: number
+          queue_hash?: string | null
+          queue_position?: number | null
+          settled_at?: string | null
+          settlement_attempt?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          asset_type?: string
+          counterparty_id?: string | null
+          created_at?: string
+          currency?: string
+          deferred_reason?: string | null
+          deferred_until?: string | null
+          epoch_id?: string
+          id?: string
+          max_attempts?: number
+          participant_id?: string
+          priority?: number
+          queue_hash?: string | null
+          queue_position?: number | null
+          settled_at?: string | null
+          settlement_attempt?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       settlement_validator_signatures: {
         Row: {
@@ -9544,6 +9939,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      check_and_reserve_exposure: {
+        Args: {
+          p_amount: number
+          p_asset_type?: string
+          p_currency?: string
+          p_participant_id: string
+        }
+        Returns: Json
+      }
       check_rate_limit: {
         Args: {
           p_action: string
@@ -10045,6 +10449,10 @@ export type Database = {
         Args: { p_approved_by?: string; p_refund_request_id: string }
         Returns: Json
       }
+      process_settlement_queue: {
+        Args: { p_epoch_id: string; p_max_items?: number }
+        Returns: Json
+      }
       recalculate_fiat_balance: {
         Args: { p_currency: string; p_user_id: string }
         Returns: number
@@ -10122,6 +10530,10 @@ export type Database = {
           target_user_id: string
         }
         Returns: undefined
+      }
+      run_liquidity_stress_check: {
+        Args: { p_snapshot_type?: string; p_stress_scenario?: string }
+        Returns: Json
       }
       run_treasury_stress_test: {
         Args: {
