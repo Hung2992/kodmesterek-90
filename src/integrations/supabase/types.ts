@@ -275,6 +275,108 @@ export type Database = {
         }
         Relationships: []
       }
+      adaptive_policy_learning: {
+        Row: {
+          action_space: Json | null
+          analogical_reasoning_log: Json | null
+          benchmark_comparison: Json | null
+          causal_graph: Json | null
+          constraint_set: Json | null
+          counterfactual_estimator: string | null
+          created_at: string
+          cross_domain_transfer: Json | null
+          current_policy_params: Json
+          exploration_strategy: string | null
+          human_review_frequency: string | null
+          id: string
+          instrument_variables: Json | null
+          knowledge_base_updates: Json | null
+          lag_structure: Json | null
+          last_policy_update: string | null
+          learning_algorithm: string | null
+          max_policy_change_per_period: number | null
+          observation_pipeline: Json | null
+          policy_domain: string
+          policy_improvement_trajectory: Json | null
+          policy_name: string
+          policy_objective_function: Json | null
+          regret_accumulation: number | null
+          reward_signal_definition: Json | null
+          rollback_conditions: Json | null
+          safety_boundaries: Json | null
+          state_representation: Json | null
+          status: string | null
+          updated_at: string
+          welfare_gain_estimate: number | null
+        }
+        Insert: {
+          action_space?: Json | null
+          analogical_reasoning_log?: Json | null
+          benchmark_comparison?: Json | null
+          causal_graph?: Json | null
+          constraint_set?: Json | null
+          counterfactual_estimator?: string | null
+          created_at?: string
+          cross_domain_transfer?: Json | null
+          current_policy_params?: Json
+          exploration_strategy?: string | null
+          human_review_frequency?: string | null
+          id?: string
+          instrument_variables?: Json | null
+          knowledge_base_updates?: Json | null
+          lag_structure?: Json | null
+          last_policy_update?: string | null
+          learning_algorithm?: string | null
+          max_policy_change_per_period?: number | null
+          observation_pipeline?: Json | null
+          policy_domain?: string
+          policy_improvement_trajectory?: Json | null
+          policy_name: string
+          policy_objective_function?: Json | null
+          regret_accumulation?: number | null
+          reward_signal_definition?: Json | null
+          rollback_conditions?: Json | null
+          safety_boundaries?: Json | null
+          state_representation?: Json | null
+          status?: string | null
+          updated_at?: string
+          welfare_gain_estimate?: number | null
+        }
+        Update: {
+          action_space?: Json | null
+          analogical_reasoning_log?: Json | null
+          benchmark_comparison?: Json | null
+          causal_graph?: Json | null
+          constraint_set?: Json | null
+          counterfactual_estimator?: string | null
+          created_at?: string
+          cross_domain_transfer?: Json | null
+          current_policy_params?: Json
+          exploration_strategy?: string | null
+          human_review_frequency?: string | null
+          id?: string
+          instrument_variables?: Json | null
+          knowledge_base_updates?: Json | null
+          lag_structure?: Json | null
+          last_policy_update?: string | null
+          learning_algorithm?: string | null
+          max_policy_change_per_period?: number | null
+          observation_pipeline?: Json | null
+          policy_domain?: string
+          policy_improvement_trajectory?: Json | null
+          policy_name?: string
+          policy_objective_function?: Json | null
+          regret_accumulation?: number | null
+          reward_signal_definition?: Json | null
+          rollback_conditions?: Json | null
+          safety_boundaries?: Json | null
+          state_representation?: Json | null
+          status?: string | null
+          updated_at?: string
+          welfare_gain_estimate?: number | null
+        }
+        Relationships: []
+      }
       adversarial_attack_models: {
         Row: {
           attack_name: string
@@ -3633,6 +3735,111 @@ export type Database = {
         }
         Relationships: []
       }
+      collective_intelligence_voting: {
+        Row: {
+          affected_stakeholders: Json | null
+          amendment_proposals: Json | null
+          cost_benefit_analysis: Json | null
+          counter_proposals: Json | null
+          created_at: string
+          delegation_graph: Json | null
+          deliberation_period_hours: number | null
+          discussion_threads: Json | null
+          eligible_voters: Json | null
+          execution_plan: Json | null
+          expert_testimony: Json | null
+          final_result: string | null
+          id: string
+          impact_assessment: Json | null
+          implementation_deadline: string | null
+          monitoring_criteria: Json | null
+          proposal_body: Json
+          proposal_name: string
+          proposal_type: string
+          quorum_met: boolean | null
+          ratified_at: string | null
+          result_hash: string | null
+          status: string | null
+          sunset_clause: string | null
+          threshold_met: boolean | null
+          updated_at: string
+          vote_tally: Json | null
+          vote_weight_formula: Json | null
+          voter_registry_snapshot: Json | null
+          voting_closes_at: string | null
+          voting_mechanism: string | null
+          voting_opens_at: string | null
+        }
+        Insert: {
+          affected_stakeholders?: Json | null
+          amendment_proposals?: Json | null
+          cost_benefit_analysis?: Json | null
+          counter_proposals?: Json | null
+          created_at?: string
+          delegation_graph?: Json | null
+          deliberation_period_hours?: number | null
+          discussion_threads?: Json | null
+          eligible_voters?: Json | null
+          execution_plan?: Json | null
+          expert_testimony?: Json | null
+          final_result?: string | null
+          id?: string
+          impact_assessment?: Json | null
+          implementation_deadline?: string | null
+          monitoring_criteria?: Json | null
+          proposal_body?: Json
+          proposal_name: string
+          proposal_type?: string
+          quorum_met?: boolean | null
+          ratified_at?: string | null
+          result_hash?: string | null
+          status?: string | null
+          sunset_clause?: string | null
+          threshold_met?: boolean | null
+          updated_at?: string
+          vote_tally?: Json | null
+          vote_weight_formula?: Json | null
+          voter_registry_snapshot?: Json | null
+          voting_closes_at?: string | null
+          voting_mechanism?: string | null
+          voting_opens_at?: string | null
+        }
+        Update: {
+          affected_stakeholders?: Json | null
+          amendment_proposals?: Json | null
+          cost_benefit_analysis?: Json | null
+          counter_proposals?: Json | null
+          created_at?: string
+          delegation_graph?: Json | null
+          deliberation_period_hours?: number | null
+          discussion_threads?: Json | null
+          eligible_voters?: Json | null
+          execution_plan?: Json | null
+          expert_testimony?: Json | null
+          final_result?: string | null
+          id?: string
+          impact_assessment?: Json | null
+          implementation_deadline?: string | null
+          monitoring_criteria?: Json | null
+          proposal_body?: Json
+          proposal_name?: string
+          proposal_type?: string
+          quorum_met?: boolean | null
+          ratified_at?: string | null
+          result_hash?: string | null
+          status?: string | null
+          sunset_clause?: string | null
+          threshold_met?: boolean | null
+          updated_at?: string
+          vote_tally?: Json | null
+          vote_weight_formula?: Json | null
+          voter_registry_snapshot?: Json | null
+          voting_closes_at?: string | null
+          voting_mechanism?: string | null
+          voting_opens_at?: string | null
+        }
+        Relationships: []
+      }
       commissions: {
         Row: {
           affiliate_id: string
@@ -6643,6 +6850,204 @@ export type Database = {
           treasury_balance?: number | null
           updated_at?: string
           upgrade_schedule?: Json | null
+        }
+        Relationships: []
+      }
+      economic_constitutional_protocol: {
+        Row: {
+          amendment_procedure: Json | null
+          checks_and_balances: Json | null
+          conflict_resolution_hierarchy: Json | null
+          constitution_name: string
+          constitution_type: string
+          constitutional_court: Json | null
+          contract_enforcement_guarantees: Json | null
+          created_at: string
+          emergency_powers: Json | null
+          executive_authority_bounds: Json | null
+          fiscal_rules: Json | null
+          fundamental_obligations: Json | null
+          fundamental_rights: Json
+          id: string
+          immutable_clauses: Json | null
+          interpretation_methodology: string | null
+          judicial_review_mechanism: Json | null
+          legislative_process: Json | null
+          monetary_stability_mandate: Json | null
+          preamble: string | null
+          property_rights_framework: Json | null
+          ratification_requirements: Json | null
+          ratified_at: string | null
+          separation_of_powers: Json | null
+          status: string | null
+          sunset_review_cycle_years: number | null
+          supermajority_threshold: number | null
+          trade_freedom_provisions: Json | null
+          updated_at: string
+          version: string | null
+        }
+        Insert: {
+          amendment_procedure?: Json | null
+          checks_and_balances?: Json | null
+          conflict_resolution_hierarchy?: Json | null
+          constitution_name: string
+          constitution_type?: string
+          constitutional_court?: Json | null
+          contract_enforcement_guarantees?: Json | null
+          created_at?: string
+          emergency_powers?: Json | null
+          executive_authority_bounds?: Json | null
+          fiscal_rules?: Json | null
+          fundamental_obligations?: Json | null
+          fundamental_rights?: Json
+          id?: string
+          immutable_clauses?: Json | null
+          interpretation_methodology?: string | null
+          judicial_review_mechanism?: Json | null
+          legislative_process?: Json | null
+          monetary_stability_mandate?: Json | null
+          preamble?: string | null
+          property_rights_framework?: Json | null
+          ratification_requirements?: Json | null
+          ratified_at?: string | null
+          separation_of_powers?: Json | null
+          status?: string | null
+          sunset_review_cycle_years?: number | null
+          supermajority_threshold?: number | null
+          trade_freedom_provisions?: Json | null
+          updated_at?: string
+          version?: string | null
+        }
+        Update: {
+          amendment_procedure?: Json | null
+          checks_and_balances?: Json | null
+          conflict_resolution_hierarchy?: Json | null
+          constitution_name?: string
+          constitution_type?: string
+          constitutional_court?: Json | null
+          contract_enforcement_guarantees?: Json | null
+          created_at?: string
+          emergency_powers?: Json | null
+          executive_authority_bounds?: Json | null
+          fiscal_rules?: Json | null
+          fundamental_obligations?: Json | null
+          fundamental_rights?: Json
+          id?: string
+          immutable_clauses?: Json | null
+          interpretation_methodology?: string | null
+          judicial_review_mechanism?: Json | null
+          legislative_process?: Json | null
+          monetary_stability_mandate?: Json | null
+          preamble?: string | null
+          property_rights_framework?: Json | null
+          ratification_requirements?: Json | null
+          ratified_at?: string | null
+          separation_of_powers?: Json | null
+          status?: string | null
+          sunset_review_cycle_years?: number | null
+          supermajority_threshold?: number | null
+          trade_freedom_provisions?: Json | null
+          updated_at?: string
+          version?: string | null
+        }
+        Relationships: []
+      }
+      economic_emergence_detector: {
+        Row: {
+          adaptation_strategies: Json | null
+          alert_level: string | null
+          attractor_landscape: Json | null
+          bifurcation_analysis: Json | null
+          black_swan_probability: number | null
+          cascade_probability: number | null
+          complexity_indicators: Json | null
+          concept_drift_metrics: Json | null
+          contagion_dynamics: Json | null
+          created_at: string
+          critical_mass_indicators: Json | null
+          detected_at: string | null
+          detection_domain: string
+          detection_name: string
+          distribution_shift_detected: boolean | null
+          emergence_type: string | null
+          emergent_pattern: Json | null
+          entropy_measures: Json | null
+          id: string
+          lyapunov_exponents: Json | null
+          network_topology_changes: Json | null
+          novelty_score: number | null
+          opportunity_identification: Json | null
+          phase_transition_signals: Json | null
+          recommended_responses: Json | null
+          resilience_measures: Json | null
+          status: string | null
+          updated_at: string
+          validated: boolean | null
+          validated_by: string | null
+        }
+        Insert: {
+          adaptation_strategies?: Json | null
+          alert_level?: string | null
+          attractor_landscape?: Json | null
+          bifurcation_analysis?: Json | null
+          black_swan_probability?: number | null
+          cascade_probability?: number | null
+          complexity_indicators?: Json | null
+          concept_drift_metrics?: Json | null
+          contagion_dynamics?: Json | null
+          created_at?: string
+          critical_mass_indicators?: Json | null
+          detected_at?: string | null
+          detection_domain?: string
+          detection_name: string
+          distribution_shift_detected?: boolean | null
+          emergence_type?: string | null
+          emergent_pattern?: Json | null
+          entropy_measures?: Json | null
+          id?: string
+          lyapunov_exponents?: Json | null
+          network_topology_changes?: Json | null
+          novelty_score?: number | null
+          opportunity_identification?: Json | null
+          phase_transition_signals?: Json | null
+          recommended_responses?: Json | null
+          resilience_measures?: Json | null
+          status?: string | null
+          updated_at?: string
+          validated?: boolean | null
+          validated_by?: string | null
+        }
+        Update: {
+          adaptation_strategies?: Json | null
+          alert_level?: string | null
+          attractor_landscape?: Json | null
+          bifurcation_analysis?: Json | null
+          black_swan_probability?: number | null
+          cascade_probability?: number | null
+          complexity_indicators?: Json | null
+          concept_drift_metrics?: Json | null
+          contagion_dynamics?: Json | null
+          created_at?: string
+          critical_mass_indicators?: Json | null
+          detected_at?: string | null
+          detection_domain?: string
+          detection_name?: string
+          distribution_shift_detected?: boolean | null
+          emergence_type?: string | null
+          emergent_pattern?: Json | null
+          entropy_measures?: Json | null
+          id?: string
+          lyapunov_exponents?: Json | null
+          network_topology_changes?: Json | null
+          novelty_score?: number | null
+          opportunity_identification?: Json | null
+          phase_transition_signals?: Json | null
+          recommended_responses?: Json | null
+          resilience_measures?: Json | null
+          status?: string | null
+          updated_at?: string
+          validated?: boolean | null
+          validated_by?: string | null
         }
         Relationships: []
       }
@@ -10003,6 +10408,114 @@ export type Database = {
           },
         ]
       }
+      hybrid_intelligence_governance: {
+        Row: {
+          accountability_chain: Json | null
+          ai_agent_advisors: Json | null
+          ai_analysis_reports: Json | null
+          ai_autonomy_boundary: Json | null
+          ai_confidence_scores: Json | null
+          ai_disagreement_map: Json | null
+          appeal_mechanism: Json | null
+          calibration_update: Json | null
+          complexity_score: number | null
+          confidence_level: number | null
+          created_at: string
+          decided_at: string | null
+          decision_domain: string
+          decision_name: string
+          decision_rationale: string | null
+          decision_type: string | null
+          delegation_rules: Json | null
+          escalation_triggers: Json | null
+          final_decision: Json | null
+          fusion_methodology: string | null
+          human_decision_makers: Json | null
+          human_deliberation_summary: string | null
+          human_dissent_opinions: Json | null
+          human_override_threshold: number | null
+          human_voting_weights: Json | null
+          id: string
+          institutional_memory_ref: string | null
+          outcome_feedback: Json | null
+          reversibility: string | null
+          review_deadline: string | null
+          status: string | null
+          updated_at: string
+          urgency_level: string | null
+        }
+        Insert: {
+          accountability_chain?: Json | null
+          ai_agent_advisors?: Json | null
+          ai_analysis_reports?: Json | null
+          ai_autonomy_boundary?: Json | null
+          ai_confidence_scores?: Json | null
+          ai_disagreement_map?: Json | null
+          appeal_mechanism?: Json | null
+          calibration_update?: Json | null
+          complexity_score?: number | null
+          confidence_level?: number | null
+          created_at?: string
+          decided_at?: string | null
+          decision_domain?: string
+          decision_name: string
+          decision_rationale?: string | null
+          decision_type?: string | null
+          delegation_rules?: Json | null
+          escalation_triggers?: Json | null
+          final_decision?: Json | null
+          fusion_methodology?: string | null
+          human_decision_makers?: Json | null
+          human_deliberation_summary?: string | null
+          human_dissent_opinions?: Json | null
+          human_override_threshold?: number | null
+          human_voting_weights?: Json | null
+          id?: string
+          institutional_memory_ref?: string | null
+          outcome_feedback?: Json | null
+          reversibility?: string | null
+          review_deadline?: string | null
+          status?: string | null
+          updated_at?: string
+          urgency_level?: string | null
+        }
+        Update: {
+          accountability_chain?: Json | null
+          ai_agent_advisors?: Json | null
+          ai_analysis_reports?: Json | null
+          ai_autonomy_boundary?: Json | null
+          ai_confidence_scores?: Json | null
+          ai_disagreement_map?: Json | null
+          appeal_mechanism?: Json | null
+          calibration_update?: Json | null
+          complexity_score?: number | null
+          confidence_level?: number | null
+          created_at?: string
+          decided_at?: string | null
+          decision_domain?: string
+          decision_name?: string
+          decision_rationale?: string | null
+          decision_type?: string | null
+          delegation_rules?: Json | null
+          escalation_triggers?: Json | null
+          final_decision?: Json | null
+          fusion_methodology?: string | null
+          human_decision_makers?: Json | null
+          human_deliberation_summary?: string | null
+          human_dissent_opinions?: Json | null
+          human_override_threshold?: number | null
+          human_voting_weights?: Json | null
+          id?: string
+          institutional_memory_ref?: string | null
+          outcome_feedback?: Json | null
+          reversibility?: string | null
+          review_deadline?: string | null
+          status?: string | null
+          updated_at?: string
+          urgency_level?: string | null
+        }
+        Relationships: []
+      }
       institutional_agreement_automation: {
         Row: {
           agreement_framework: string | null
@@ -10257,6 +10770,102 @@ export type Database = {
           threshold_amount?: number | null
           updated_at?: string
           variation_margin?: number | null
+        }
+        Relationships: []
+      }
+      institutional_memory_graph: {
+        Row: {
+          access_policy: Json | null
+          analogical_mappings: Json | null
+          causal_chains: Json | null
+          citation_count: number | null
+          classification_level: string | null
+          concept_graph: Json
+          confidence_calibration: Json | null
+          contradiction_log: Json | null
+          counterfactual_scenarios: Json | null
+          created_at: string
+          decision_templates: Json | null
+          entity_relationships: Json | null
+          failure_patterns: Json | null
+          historical_decisions: Json | null
+          id: string
+          knowledge_name: string
+          knowledge_type: string
+          last_accessed_at: string | null
+          last_validated_at: string | null
+          lessons_learned: Json | null
+          outcome_registry: Json | null
+          precedent_index: Json | null
+          relevance_decay_rate: number | null
+          status: string | null
+          success_patterns: Json | null
+          temporal_context: Json | null
+          uncertainty_map: Json | null
+          updated_at: string
+          version_history: Json | null
+        }
+        Insert: {
+          access_policy?: Json | null
+          analogical_mappings?: Json | null
+          causal_chains?: Json | null
+          citation_count?: number | null
+          classification_level?: string | null
+          concept_graph?: Json
+          confidence_calibration?: Json | null
+          contradiction_log?: Json | null
+          counterfactual_scenarios?: Json | null
+          created_at?: string
+          decision_templates?: Json | null
+          entity_relationships?: Json | null
+          failure_patterns?: Json | null
+          historical_decisions?: Json | null
+          id?: string
+          knowledge_name: string
+          knowledge_type?: string
+          last_accessed_at?: string | null
+          last_validated_at?: string | null
+          lessons_learned?: Json | null
+          outcome_registry?: Json | null
+          precedent_index?: Json | null
+          relevance_decay_rate?: number | null
+          status?: string | null
+          success_patterns?: Json | null
+          temporal_context?: Json | null
+          uncertainty_map?: Json | null
+          updated_at?: string
+          version_history?: Json | null
+        }
+        Update: {
+          access_policy?: Json | null
+          analogical_mappings?: Json | null
+          causal_chains?: Json | null
+          citation_count?: number | null
+          classification_level?: string | null
+          concept_graph?: Json
+          confidence_calibration?: Json | null
+          contradiction_log?: Json | null
+          counterfactual_scenarios?: Json | null
+          created_at?: string
+          decision_templates?: Json | null
+          entity_relationships?: Json | null
+          failure_patterns?: Json | null
+          historical_decisions?: Json | null
+          id?: string
+          knowledge_name?: string
+          knowledge_type?: string
+          last_accessed_at?: string | null
+          last_validated_at?: string | null
+          lessons_learned?: Json | null
+          outcome_registry?: Json | null
+          precedent_index?: Json | null
+          relevance_decay_rate?: number | null
+          status?: string | null
+          success_patterns?: Json | null
+          temporal_context?: Json | null
+          uncertainty_map?: Json | null
+          updated_at?: string
+          version_history?: Json | null
         }
         Relationships: []
       }
