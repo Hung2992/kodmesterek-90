@@ -529,6 +529,171 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_reasoning_graphs: {
+        Row: {
+          created_at: string
+          edges: Json
+          graph_hash: string | null
+          graph_version: string
+          id: string
+          max_depth: number | null
+          nodes: Json
+          reasoning_model: string | null
+          reasoning_model_version: string | null
+          review_notes: string | null
+          review_status: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          root_node_id: string
+          source_id: string
+          source_type: string
+          total_edges: number | null
+          total_nodes: number | null
+        }
+        Insert: {
+          created_at?: string
+          edges: Json
+          graph_hash?: string | null
+          graph_version?: string
+          id?: string
+          max_depth?: number | null
+          nodes: Json
+          reasoning_model?: string | null
+          reasoning_model_version?: string | null
+          review_notes?: string | null
+          review_status?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          root_node_id: string
+          source_id: string
+          source_type: string
+          total_edges?: number | null
+          total_nodes?: number | null
+        }
+        Update: {
+          created_at?: string
+          edges?: Json
+          graph_hash?: string | null
+          graph_version?: string
+          id?: string
+          max_depth?: number | null
+          nodes?: Json
+          reasoning_model?: string | null
+          reasoning_model_version?: string | null
+          review_notes?: string | null
+          review_status?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          root_node_id?: string
+          source_id?: string
+          source_type?: string
+          total_edges?: number | null
+          total_nodes?: number | null
+        }
+        Relationships: []
+      }
+      ai_simulation_runs: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          completed_at: string | null
+          confidence: number | null
+          created_at: string
+          execution_time_ms: number | null
+          id: string
+          impact_forecast: Json | null
+          initial_state_snapshot_id: string | null
+          monte_carlo_iterations: number | null
+          percentile_5: Json | null
+          percentile_50: Json | null
+          percentile_95: Json | null
+          projected_outcomes: Json | null
+          recommended_action: string | null
+          recommended_params: Json | null
+          resulting_action_id: string | null
+          risk_delta: Json | null
+          scenario_name: string
+          scenario_params: Json
+          simulation_hash: string | null
+          simulation_type: string
+          status: string | null
+          tail_risk_estimate: number | null
+          trigger_id: string | null
+          trigger_type: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          completed_at?: string | null
+          confidence?: number | null
+          created_at?: string
+          execution_time_ms?: number | null
+          id?: string
+          impact_forecast?: Json | null
+          initial_state_snapshot_id?: string | null
+          monte_carlo_iterations?: number | null
+          percentile_5?: Json | null
+          percentile_50?: Json | null
+          percentile_95?: Json | null
+          projected_outcomes?: Json | null
+          recommended_action?: string | null
+          recommended_params?: Json | null
+          resulting_action_id?: string | null
+          risk_delta?: Json | null
+          scenario_name: string
+          scenario_params: Json
+          simulation_hash?: string | null
+          simulation_type: string
+          status?: string | null
+          tail_risk_estimate?: number | null
+          trigger_id?: string | null
+          trigger_type: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          completed_at?: string | null
+          confidence?: number | null
+          created_at?: string
+          execution_time_ms?: number | null
+          id?: string
+          impact_forecast?: Json | null
+          initial_state_snapshot_id?: string | null
+          monte_carlo_iterations?: number | null
+          percentile_5?: Json | null
+          percentile_50?: Json | null
+          percentile_95?: Json | null
+          projected_outcomes?: Json | null
+          recommended_action?: string | null
+          recommended_params?: Json | null
+          resulting_action_id?: string | null
+          risk_delta?: Json | null
+          scenario_name?: string
+          scenario_params?: Json
+          simulation_hash?: string | null
+          simulation_type?: string
+          status?: string | null
+          tail_risk_estimate?: number | null
+          trigger_id?: string | null
+          trigger_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_simulation_runs_initial_state_snapshot_id_fkey"
+            columns: ["initial_state_snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "systemic_risk_snapshots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_simulation_runs_resulting_action_id_fkey"
+            columns: ["resulting_action_id"]
+            isOneToOne: false
+            referencedRelation: "ai_control_actions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_suggestions: {
         Row: {
           component_id: string | null
@@ -769,6 +934,9 @@ export type Database = {
           deviation_thresholds: Json | null
           dissent_frequency: number | null
           drawdown_frequency: number | null
+          drift_score: number | null
+          embedding_model_id: string | null
+          embedding_version: string | null
           feature_embedding: Json | null
           id: string
           last_anomaly_at: string | null
@@ -780,6 +948,7 @@ export type Database = {
           profile_type: string
           settlement_time_distribution: Json | null
           size_variance: number | null
+          training_dataset_hash: string | null
           updated_at: string
           voting_consistency_score: number | null
         }
@@ -797,6 +966,9 @@ export type Database = {
           deviation_thresholds?: Json | null
           dissent_frequency?: number | null
           drawdown_frequency?: number | null
+          drift_score?: number | null
+          embedding_model_id?: string | null
+          embedding_version?: string | null
           feature_embedding?: Json | null
           id?: string
           last_anomaly_at?: string | null
@@ -808,6 +980,7 @@ export type Database = {
           profile_type?: string
           settlement_time_distribution?: Json | null
           size_variance?: number | null
+          training_dataset_hash?: string | null
           updated_at?: string
           voting_consistency_score?: number | null
         }
@@ -825,6 +998,9 @@ export type Database = {
           deviation_thresholds?: Json | null
           dissent_frequency?: number | null
           drawdown_frequency?: number | null
+          drift_score?: number | null
+          embedding_model_id?: string | null
+          embedding_version?: string | null
           feature_embedding?: Json | null
           id?: string
           last_anomaly_at?: string | null
@@ -836,6 +1012,7 @@ export type Database = {
           profile_type?: string
           settlement_time_distribution?: Json | null
           size_variance?: number | null
+          training_dataset_hash?: string | null
           updated_at?: string
           voting_consistency_score?: number | null
         }
@@ -3592,6 +3769,71 @@ export type Database = {
         }
         Relationships: []
       }
+      finality_risk_factors: {
+        Row: {
+          active_byzantine_suspects: string[] | null
+          avg_validator_latency_ms: number | null
+          byzantine_failure_probability: number | null
+          byzantine_threshold_pct: number | null
+          challenge_probability: number | null
+          correlated_validator_groups: Json | null
+          created_at: string
+          finality_confidence_id: string
+          geographic_concentration_score: number | null
+          historical_challenge_rate: number | null
+          id: string
+          latency_variance_ms: number | null
+          max_correlated_stake_pct: number | null
+          network_partition_risk: number | null
+          risk_hash: string | null
+          validator_correlation_matrix: Json | null
+        }
+        Insert: {
+          active_byzantine_suspects?: string[] | null
+          avg_validator_latency_ms?: number | null
+          byzantine_failure_probability?: number | null
+          byzantine_threshold_pct?: number | null
+          challenge_probability?: number | null
+          correlated_validator_groups?: Json | null
+          created_at?: string
+          finality_confidence_id: string
+          geographic_concentration_score?: number | null
+          historical_challenge_rate?: number | null
+          id?: string
+          latency_variance_ms?: number | null
+          max_correlated_stake_pct?: number | null
+          network_partition_risk?: number | null
+          risk_hash?: string | null
+          validator_correlation_matrix?: Json | null
+        }
+        Update: {
+          active_byzantine_suspects?: string[] | null
+          avg_validator_latency_ms?: number | null
+          byzantine_failure_probability?: number | null
+          byzantine_threshold_pct?: number | null
+          challenge_probability?: number | null
+          correlated_validator_groups?: Json | null
+          created_at?: string
+          finality_confidence_id?: string
+          geographic_concentration_score?: number | null
+          historical_challenge_rate?: number | null
+          id?: string
+          latency_variance_ms?: number | null
+          max_correlated_stake_pct?: number | null
+          network_partition_risk?: number | null
+          risk_hash?: string | null
+          validator_correlation_matrix?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finality_risk_factors_finality_confidence_id_fkey"
+            columns: ["finality_confidence_id"]
+            isOneToOne: false
+            referencedRelation: "finality_confidence"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       financial_event_stream: {
         Row: {
           actor_id: string | null
@@ -3828,31 +4070,52 @@ export type Database = {
       }
       governance_votes: {
         Row: {
+          ai_recommendation: string | null
           created_at: string
+          effective_weight: number | null
+          followed_ai: boolean | null
           id: string
           proposal_id: string
+          reputation_weight: number | null
+          stake_weight: number | null
           staked_amount: number
           transaction_id: string | null
           user_id: string
+          vote_hash: string | null
           vote_type: string
+          vote_weight: number | null
         }
         Insert: {
+          ai_recommendation?: string | null
           created_at?: string
+          effective_weight?: number | null
+          followed_ai?: boolean | null
           id?: string
           proposal_id: string
+          reputation_weight?: number | null
+          stake_weight?: number | null
           staked_amount: number
           transaction_id?: string | null
           user_id: string
+          vote_hash?: string | null
           vote_type: string
+          vote_weight?: number | null
         }
         Update: {
+          ai_recommendation?: string | null
           created_at?: string
+          effective_weight?: number | null
+          followed_ai?: boolean | null
           id?: string
           proposal_id?: string
+          reputation_weight?: number | null
+          stake_weight?: number | null
           staked_amount?: number
           transaction_id?: string | null
           user_id?: string
+          vote_hash?: string | null
           vote_type?: string
+          vote_weight?: number | null
         }
         Relationships: [
           {
@@ -4957,6 +5220,74 @@ export type Database = {
           },
         ]
       }
+      liquidity_elasticity_models: {
+        Row: {
+          adversarial_scenarios: Json | null
+          calibration_data_points: number | null
+          corridor_id: string | null
+          created_at: string
+          currency_pair: string
+          demand_curve: Json | null
+          elasticity_hash: string | null
+          equilibrium_fee_bps: number | null
+          gaming_risk_score: number | null
+          id: string
+          last_calibrated_at: string | null
+          model_id: string | null
+          participant_sensitivity_scores: Json | null
+          prediction_accuracy_7d: number | null
+          price_elasticity: number | null
+          supply_curve: Json | null
+          updated_at: string
+        }
+        Insert: {
+          adversarial_scenarios?: Json | null
+          calibration_data_points?: number | null
+          corridor_id?: string | null
+          created_at?: string
+          currency_pair: string
+          demand_curve?: Json | null
+          elasticity_hash?: string | null
+          equilibrium_fee_bps?: number | null
+          gaming_risk_score?: number | null
+          id?: string
+          last_calibrated_at?: string | null
+          model_id?: string | null
+          participant_sensitivity_scores?: Json | null
+          prediction_accuracy_7d?: number | null
+          price_elasticity?: number | null
+          supply_curve?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          adversarial_scenarios?: Json | null
+          calibration_data_points?: number | null
+          corridor_id?: string | null
+          created_at?: string
+          currency_pair?: string
+          demand_curve?: Json | null
+          elasticity_hash?: string | null
+          equilibrium_fee_bps?: number | null
+          gaming_risk_score?: number | null
+          id?: string
+          last_calibrated_at?: string | null
+          model_id?: string | null
+          participant_sensitivity_scores?: Json | null
+          prediction_accuracy_7d?: number | null
+          price_elasticity?: number | null
+          supply_curve?: Json | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "liquidity_elasticity_models_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "ml_model_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       liquidity_market_state: {
         Row: {
           ai_confidence: number | null
@@ -5152,6 +5483,170 @@ export type Database = {
           updated_at?: string | null
           xp_change_reason?: string | null
           xp_reward?: number
+        }
+        Relationships: []
+      }
+      ml_drift_events: {
+        Row: {
+          affected_features: string[] | null
+          affected_predictions_count: number | null
+          auto_action: string | null
+          baseline_distribution: Json | null
+          created_at: string
+          current_distribution: Json | null
+          drift_magnitude: number | null
+          drift_type: string
+          estimated_accuracy_impact: number | null
+          event_hash: string | null
+          id: string
+          model_id: string
+          p_value: number | null
+          resolution_notes: string | null
+          resolved_at: string | null
+          severity: string
+          statistical_test: string | null
+          test_statistic: number | null
+        }
+        Insert: {
+          affected_features?: string[] | null
+          affected_predictions_count?: number | null
+          auto_action?: string | null
+          baseline_distribution?: Json | null
+          created_at?: string
+          current_distribution?: Json | null
+          drift_magnitude?: number | null
+          drift_type: string
+          estimated_accuracy_impact?: number | null
+          event_hash?: string | null
+          id?: string
+          model_id: string
+          p_value?: number | null
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          severity: string
+          statistical_test?: string | null
+          test_statistic?: number | null
+        }
+        Update: {
+          affected_features?: string[] | null
+          affected_predictions_count?: number | null
+          auto_action?: string | null
+          baseline_distribution?: Json | null
+          created_at?: string
+          current_distribution?: Json | null
+          drift_magnitude?: number | null
+          drift_type?: string
+          estimated_accuracy_impact?: number | null
+          event_hash?: string | null
+          id?: string
+          model_id?: string
+          p_value?: number | null
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          severity?: string
+          statistical_test?: string | null
+          test_statistic?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ml_drift_events_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "ml_model_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ml_model_registry: {
+        Row: {
+          accuracy: number | null
+          auc_roc: number | null
+          concept_drift_score: number | null
+          created_at: string
+          custom_metrics: Json | null
+          drift_alert_threshold: number | null
+          drift_status: string | null
+          f1_score: number | null
+          feature_drift_score: number | null
+          hyperparameters: Json | null
+          id: string
+          last_drift_check_at: string | null
+          model_hash: string | null
+          model_name: string
+          model_type: string
+          model_version: string
+          precision_score: number | null
+          prediction_drift_score: number | null
+          promoted_at: string | null
+          recall: number | null
+          retired_at: string | null
+          retired_reason: string | null
+          status: string | null
+          training_completed_at: string | null
+          training_dataset_hash: string | null
+          training_samples_count: number | null
+          training_started_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          accuracy?: number | null
+          auc_roc?: number | null
+          concept_drift_score?: number | null
+          created_at?: string
+          custom_metrics?: Json | null
+          drift_alert_threshold?: number | null
+          drift_status?: string | null
+          f1_score?: number | null
+          feature_drift_score?: number | null
+          hyperparameters?: Json | null
+          id?: string
+          last_drift_check_at?: string | null
+          model_hash?: string | null
+          model_name: string
+          model_type: string
+          model_version: string
+          precision_score?: number | null
+          prediction_drift_score?: number | null
+          promoted_at?: string | null
+          recall?: number | null
+          retired_at?: string | null
+          retired_reason?: string | null
+          status?: string | null
+          training_completed_at?: string | null
+          training_dataset_hash?: string | null
+          training_samples_count?: number | null
+          training_started_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          accuracy?: number | null
+          auc_roc?: number | null
+          concept_drift_score?: number | null
+          created_at?: string
+          custom_metrics?: Json | null
+          drift_alert_threshold?: number | null
+          drift_status?: string | null
+          f1_score?: number | null
+          feature_drift_score?: number | null
+          hyperparameters?: Json | null
+          id?: string
+          last_drift_check_at?: string | null
+          model_hash?: string | null
+          model_name?: string
+          model_type?: string
+          model_version?: string
+          precision_score?: number | null
+          prediction_drift_score?: number | null
+          promoted_at?: string | null
+          recall?: number | null
+          retired_at?: string | null
+          retired_reason?: string | null
+          status?: string | null
+          training_completed_at?: string | null
+          training_dataset_hash?: string | null
+          training_samples_count?: number | null
+          training_started_at?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -11128,15 +11623,30 @@ export type Database = {
         }
         Returns: Json
       }
-      cast_governance_vote: {
-        Args: {
-          p_direction: string
-          p_proposal_id: string
-          p_reason?: string
-          p_voter_id: string
-        }
-        Returns: Json
-      }
+      cast_governance_vote:
+        | {
+            Args: {
+              p_ai_recommendation?: string
+              p_decision_id: string
+              p_reasoning?: string
+              p_reputation_weight?: number
+              p_stake_weight?: number
+              p_vote: string
+              p_vote_weight?: number
+              p_voter_id: string
+              p_voter_type: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              p_direction: string
+              p_proposal_id: string
+              p_reason?: string
+              p_voter_id: string
+            }
+            Returns: Json
+          }
       change_subscription_plan: {
         Args: {
           p_billing_cycle?: string
@@ -11846,6 +12356,17 @@ export type Database = {
           p_transaction_id: string
         }
         Returns: Json
+      }
+      run_ai_simulation: {
+        Args: {
+          p_monte_carlo_iterations?: number
+          p_scenario_name: string
+          p_scenario_params: Json
+          p_simulation_type: string
+          p_trigger_id: string
+          p_trigger_type: string
+        }
+        Returns: string
       }
       run_liquidity_stress_check: {
         Args: { p_snapshot_type?: string; p_stress_scenario?: string }
