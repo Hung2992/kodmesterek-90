@@ -8,4 +8,5 @@ export { default as KvantomZooSection } from './KvantomZooSection';
 export { ServicesSection } from './ServicesSection';
 export { WhyUsSection } from './WhyUsSection';
 export { ClosingCTASection } from './ClosingCTASection';
+export { SLAGuaranteeSection } from './SLAGuaranteeSection';
 export { default } from './LandingPage';

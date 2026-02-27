@@ -25,6 +25,7 @@ import { ServicesSection } from './ServicesSection';
 import { WhyUsSection } from './WhyUsSection';
 import { ClosingCTASection } from './ClosingCTASection';
 import KvantomZooSection from './KvantomZooSection';
+import { SLAGuaranteeSection } from './SLAGuaranteeSection';
 
 /**
  * LandingPage - Őszinte, tiszta bemutató oldal
@@ -44,7 +45,7 @@ export const LandingPage: React.FC = () => {
       {/* Navigáció */}
       <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <span className="text-xl font-bold">Kvantom Platform</span>
+          <span className="text-xl font-bold">Kvantom OTP Bank</span>
           <div className="flex gap-4">
             <Button variant="ghost" asChild>
               <a href="#szolgaltatasok">Szolgáltatások</a>
@@ -562,13 +563,16 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* SLA Garancia */}
+      <SLAGuaranteeSection />
+
       {/* Záró CTA */}
       <ClosingCTASection />
 
       {/* Lábjegyzet */}
       <footer className="py-8 border-t bg-muted/30">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© 2025 Kvantom Platform</p>
+          <p>© 2025 Kvantom OTP Bank · Stratégiai banki partnerség</p>
           <div className="flex justify-center gap-4 mt-4">
             <Link to="/terms" className="hover:text-primary">ÁSZF</Link>
             <Link to="/privacy" className="hover:text-primary">Adatvédelem</Link>
