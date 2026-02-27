@@ -3777,6 +3777,123 @@ export type Database = {
         }
         Relationships: []
       }
+      cross_settlement_transactions: {
+        Row: {
+          amount: number
+          collateral_locked: number | null
+          collateral_released_at: string | null
+          compliance_checks: Json | null
+          compliance_passed: boolean | null
+          created_at: string
+          currency: string
+          dispute_resolution: Json | null
+          dispute_status: string | null
+          execution_safety_contract_id: string | null
+          finality_achieved: boolean | null
+          finality_proof: Json | null
+          finality_timestamp: string | null
+          fx_converted_amount: number | null
+          fx_rate: number | null
+          id: string
+          initiated_at: string
+          intermediary_institutions: string[] | null
+          net_amount: number | null
+          netting_group_id: string | null
+          netting_offset: number | null
+          priority: string | null
+          protocol_id: string
+          receiver_institution: string
+          routing_cost: number | null
+          routing_path: Json | null
+          sender_institution: string
+          settled_at: string | null
+          settlement_currency: string | null
+          status: string | null
+          transaction_type: string
+        }
+        Insert: {
+          amount: number
+          collateral_locked?: number | null
+          collateral_released_at?: string | null
+          compliance_checks?: Json | null
+          compliance_passed?: boolean | null
+          created_at?: string
+          currency: string
+          dispute_resolution?: Json | null
+          dispute_status?: string | null
+          execution_safety_contract_id?: string | null
+          finality_achieved?: boolean | null
+          finality_proof?: Json | null
+          finality_timestamp?: string | null
+          fx_converted_amount?: number | null
+          fx_rate?: number | null
+          id?: string
+          initiated_at?: string
+          intermediary_institutions?: string[] | null
+          net_amount?: number | null
+          netting_group_id?: string | null
+          netting_offset?: number | null
+          priority?: string | null
+          protocol_id: string
+          receiver_institution: string
+          routing_cost?: number | null
+          routing_path?: Json | null
+          sender_institution: string
+          settled_at?: string | null
+          settlement_currency?: string | null
+          status?: string | null
+          transaction_type: string
+        }
+        Update: {
+          amount?: number
+          collateral_locked?: number | null
+          collateral_released_at?: string | null
+          compliance_checks?: Json | null
+          compliance_passed?: boolean | null
+          created_at?: string
+          currency?: string
+          dispute_resolution?: Json | null
+          dispute_status?: string | null
+          execution_safety_contract_id?: string | null
+          finality_achieved?: boolean | null
+          finality_proof?: Json | null
+          finality_timestamp?: string | null
+          fx_converted_amount?: number | null
+          fx_rate?: number | null
+          id?: string
+          initiated_at?: string
+          intermediary_institutions?: string[] | null
+          net_amount?: number | null
+          netting_group_id?: string | null
+          netting_offset?: number | null
+          priority?: string | null
+          protocol_id?: string
+          receiver_institution?: string
+          routing_cost?: number | null
+          routing_path?: Json | null
+          sender_institution?: string
+          settled_at?: string | null
+          settlement_currency?: string | null
+          status?: string | null
+          transaction_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cross_settlement_transactions_execution_safety_contract_id_fkey"
+            columns: ["execution_safety_contract_id"]
+            isOneToOne: false
+            referencedRelation: "execution_safety_contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cross_settlement_transactions_protocol_id_fkey"
+            columns: ["protocol_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_protocol_network"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       crypto_transactions: {
         Row: {
           amount: number
@@ -3921,6 +4038,78 @@ export type Database = {
           storage_uri?: string
           verified_at?: string | null
           verified_by?: string | null
+        }
+        Relationships: []
+      }
+      decision_outcome_learning: {
+        Row: {
+          actual_outcome: Json | null
+          attribution_scores: Json | null
+          causal_graph: Json | null
+          counterfactual_analysis: Json | null
+          created_at: string
+          decision_id: string
+          decision_params: Json
+          decision_type: string
+          feedback_loop_id: string | null
+          id: string
+          learning_rate_applied: number | null
+          model_update_id: string | null
+          model_update_triggered: boolean | null
+          observation_delay_ms: number | null
+          outcome_observed_at: string | null
+          policy_recommendation: Json | null
+          policy_update_recommended: boolean | null
+          predicted_outcome: Json | null
+          prediction_error: number | null
+          regret: number | null
+          reward_signal: number | null
+        }
+        Insert: {
+          actual_outcome?: Json | null
+          attribution_scores?: Json | null
+          causal_graph?: Json | null
+          counterfactual_analysis?: Json | null
+          created_at?: string
+          decision_id: string
+          decision_params?: Json
+          decision_type: string
+          feedback_loop_id?: string | null
+          id?: string
+          learning_rate_applied?: number | null
+          model_update_id?: string | null
+          model_update_triggered?: boolean | null
+          observation_delay_ms?: number | null
+          outcome_observed_at?: string | null
+          policy_recommendation?: Json | null
+          policy_update_recommended?: boolean | null
+          predicted_outcome?: Json | null
+          prediction_error?: number | null
+          regret?: number | null
+          reward_signal?: number | null
+        }
+        Update: {
+          actual_outcome?: Json | null
+          attribution_scores?: Json | null
+          causal_graph?: Json | null
+          counterfactual_analysis?: Json | null
+          created_at?: string
+          decision_id?: string
+          decision_params?: Json
+          decision_type?: string
+          feedback_loop_id?: string | null
+          id?: string
+          learning_rate_applied?: number | null
+          model_update_id?: string | null
+          model_update_triggered?: boolean | null
+          observation_delay_ms?: number | null
+          outcome_observed_at?: string | null
+          policy_recommendation?: Json | null
+          policy_update_recommended?: boolean | null
+          predicted_outcome?: Json | null
+          prediction_error?: number | null
+          regret?: number | null
+          reward_signal?: number | null
         }
         Relationships: []
       }
@@ -5505,6 +5694,75 @@ export type Database = {
         }
         Relationships: []
       }
+      financial_feature_store: {
+        Row: {
+          aggregation_type: string | null
+          computation_method: string
+          computed_at: string
+          created_at: string
+          data_freshness_ms: number | null
+          drift_score: number | null
+          drift_threshold: number | null
+          entity_id: string
+          entity_type: string
+          feature_group: string
+          feature_name: string
+          feature_value: number | null
+          feature_vector: Json | null
+          id: string
+          is_active: boolean | null
+          last_drift_check_at: string | null
+          schema_version: string | null
+          source_events: string[] | null
+          time_window: string | null
+          ttl_seconds: number | null
+        }
+        Insert: {
+          aggregation_type?: string | null
+          computation_method?: string
+          computed_at?: string
+          created_at?: string
+          data_freshness_ms?: number | null
+          drift_score?: number | null
+          drift_threshold?: number | null
+          entity_id: string
+          entity_type: string
+          feature_group: string
+          feature_name: string
+          feature_value?: number | null
+          feature_vector?: Json | null
+          id?: string
+          is_active?: boolean | null
+          last_drift_check_at?: string | null
+          schema_version?: string | null
+          source_events?: string[] | null
+          time_window?: string | null
+          ttl_seconds?: number | null
+        }
+        Update: {
+          aggregation_type?: string | null
+          computation_method?: string
+          computed_at?: string
+          created_at?: string
+          data_freshness_ms?: number | null
+          drift_score?: number | null
+          drift_threshold?: number | null
+          entity_id?: string
+          entity_type?: string
+          feature_group?: string
+          feature_name?: string
+          feature_value?: number | null
+          feature_vector?: Json | null
+          id?: string
+          is_active?: boolean | null
+          last_drift_check_at?: string | null
+          schema_version?: string | null
+          source_events?: string[] | null
+          time_window?: string | null
+          ttl_seconds?: number | null
+        }
+        Relationships: []
+      }
       financial_institution_audit: {
         Row: {
           changed_by: string | null
@@ -5582,6 +5840,86 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      financial_protocol_network_state: {
+        Row: {
+          active_channels: number | null
+          anomaly_flags: Json | null
+          consensus_achieved: boolean | null
+          consensus_method: string | null
+          consensus_participants: string[] | null
+          created_at: string
+          epoch_number: number
+          governance_proposals: Json | null
+          governance_votes: Json | null
+          id: string
+          liquidity_utilization_pct: number | null
+          network_health_score: number | null
+          network_id: string
+          performance_metrics: Json | null
+          previous_state_hash: string | null
+          protocol_upgrades_pending: Json | null
+          risk_metrics: Json | null
+          snapshot_at: string
+          state_hash: string
+          total_transactions: number | null
+          total_volume_processed: number | null
+        }
+        Insert: {
+          active_channels?: number | null
+          anomaly_flags?: Json | null
+          consensus_achieved?: boolean | null
+          consensus_method?: string | null
+          consensus_participants?: string[] | null
+          created_at?: string
+          epoch_number: number
+          governance_proposals?: Json | null
+          governance_votes?: Json | null
+          id?: string
+          liquidity_utilization_pct?: number | null
+          network_health_score?: number | null
+          network_id: string
+          performance_metrics?: Json | null
+          previous_state_hash?: string | null
+          protocol_upgrades_pending?: Json | null
+          risk_metrics?: Json | null
+          snapshot_at?: string
+          state_hash: string
+          total_transactions?: number | null
+          total_volume_processed?: number | null
+        }
+        Update: {
+          active_channels?: number | null
+          anomaly_flags?: Json | null
+          consensus_achieved?: boolean | null
+          consensus_method?: string | null
+          consensus_participants?: string[] | null
+          created_at?: string
+          epoch_number?: number
+          governance_proposals?: Json | null
+          governance_votes?: Json | null
+          id?: string
+          liquidity_utilization_pct?: number | null
+          network_health_score?: number | null
+          network_id?: string
+          performance_metrics?: Json | null
+          previous_state_hash?: string | null
+          protocol_upgrades_pending?: Json | null
+          risk_metrics?: Json | null
+          snapshot_at?: string
+          state_hash?: string
+          total_transactions?: number | null
+          total_volume_processed?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "financial_protocol_network_state_network_id_fkey"
+            columns: ["network_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_protocol_network"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       fraud_evolution_log: {
         Row: {
@@ -7791,6 +8129,75 @@ export type Database = {
           updated_at?: string
           user_id?: string
           viewer_count?: number
+        }
+        Relationships: []
+      }
+      macro_policy_intelligence: {
+        Row: {
+          confidence_interval: Json | null
+          created_at: string
+          cross_border_spillover: Json | null
+          current_value: Json | null
+          data_sources: string[] | null
+          forecast_trajectory: Json | null
+          geopolitical_risk_factor: number | null
+          historical_values: Json | null
+          id: string
+          impact_channels: Json | null
+          jurisdiction: string
+          lag_structure: Json | null
+          last_updated_at: string | null
+          next_review_at: string | null
+          policy_domain: string
+          policy_instrument: string
+          regime_change_probability: number | null
+          structural_break_detected: boolean | null
+          transmission_mechanism: Json | null
+          updated_at: string
+        }
+        Insert: {
+          confidence_interval?: Json | null
+          created_at?: string
+          cross_border_spillover?: Json | null
+          current_value?: Json | null
+          data_sources?: string[] | null
+          forecast_trajectory?: Json | null
+          geopolitical_risk_factor?: number | null
+          historical_values?: Json | null
+          id?: string
+          impact_channels?: Json | null
+          jurisdiction: string
+          lag_structure?: Json | null
+          last_updated_at?: string | null
+          next_review_at?: string | null
+          policy_domain: string
+          policy_instrument: string
+          regime_change_probability?: number | null
+          structural_break_detected?: boolean | null
+          transmission_mechanism?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          confidence_interval?: Json | null
+          created_at?: string
+          cross_border_spillover?: Json | null
+          current_value?: Json | null
+          data_sources?: string[] | null
+          forecast_trajectory?: Json | null
+          geopolitical_risk_factor?: number | null
+          historical_values?: Json | null
+          id?: string
+          impact_channels?: Json | null
+          jurisdiction?: string
+          lag_structure?: Json | null
+          last_updated_at?: string | null
+          next_review_at?: string | null
+          policy_domain?: string
+          policy_instrument?: string
+          regime_change_probability?: number | null
+          structural_break_detected?: boolean | null
+          transmission_mechanism?: Json | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -11479,6 +11886,81 @@ export type Database = {
           },
         ]
       }
+      risk_inference_engine: {
+        Row: {
+          cache_hit: boolean | null
+          cache_key: string | null
+          cache_ttl_seconds: number | null
+          confidence: number | null
+          created_at: string
+          drift_detected: boolean | null
+          drift_severity: string | null
+          explanation: Json | null
+          explanation_method: string | null
+          fairness_check_passed: boolean | null
+          fairness_metrics: Json | null
+          fallback_model_id: string | null
+          fallback_used: boolean | null
+          id: string
+          inference_type: string
+          input_feature_hash: string | null
+          input_features: Json
+          latency_ms: number | null
+          model_id: string
+          model_version: string
+          prediction: Json
+          triggered_actions: string[] | null
+        }
+        Insert: {
+          cache_hit?: boolean | null
+          cache_key?: string | null
+          cache_ttl_seconds?: number | null
+          confidence?: number | null
+          created_at?: string
+          drift_detected?: boolean | null
+          drift_severity?: string | null
+          explanation?: Json | null
+          explanation_method?: string | null
+          fairness_check_passed?: boolean | null
+          fairness_metrics?: Json | null
+          fallback_model_id?: string | null
+          fallback_used?: boolean | null
+          id?: string
+          inference_type: string
+          input_feature_hash?: string | null
+          input_features?: Json
+          latency_ms?: number | null
+          model_id: string
+          model_version: string
+          prediction?: Json
+          triggered_actions?: string[] | null
+        }
+        Update: {
+          cache_hit?: boolean | null
+          cache_key?: string | null
+          cache_ttl_seconds?: number | null
+          confidence?: number | null
+          created_at?: string
+          drift_detected?: boolean | null
+          drift_severity?: string | null
+          explanation?: Json | null
+          explanation_method?: string | null
+          fairness_check_passed?: boolean | null
+          fairness_metrics?: Json | null
+          fallback_model_id?: string | null
+          fallback_used?: boolean | null
+          id?: string
+          inference_type?: string
+          input_feature_hash?: string | null
+          input_features?: Json
+          latency_ms?: number | null
+          model_id?: string
+          model_version?: string
+          prediction?: Json
+          triggered_actions?: string[] | null
+        }
+        Relationships: []
+      }
       risk_predictions: {
         Row: {
           confidence: number
@@ -12522,6 +13004,87 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      settlement_protocol_network: {
+        Row: {
+          collateral_requirements: Json | null
+          created_at: string
+          cross_border_compliance: Json | null
+          current_throughput: number | null
+          dispute_resolution_rules: Json | null
+          finality_mechanism: string
+          fx_conversion_rules: Json | null
+          health_status: string | null
+          id: string
+          is_active: boolean | null
+          last_health_check_at: string | null
+          latency_sla_ms: number | null
+          liquidity_pool_config: Json | null
+          netting_engine_config: Json | null
+          network_type: string
+          participating_institutions: Json
+          protocol_name: string
+          protocol_version: string
+          routing_algorithm: string
+          routing_rules: Json | null
+          settlement_windows: Json | null
+          throughput_capacity: number | null
+          updated_at: string
+          uptime_sla_pct: number | null
+        }
+        Insert: {
+          collateral_requirements?: Json | null
+          created_at?: string
+          cross_border_compliance?: Json | null
+          current_throughput?: number | null
+          dispute_resolution_rules?: Json | null
+          finality_mechanism?: string
+          fx_conversion_rules?: Json | null
+          health_status?: string | null
+          id?: string
+          is_active?: boolean | null
+          last_health_check_at?: string | null
+          latency_sla_ms?: number | null
+          liquidity_pool_config?: Json | null
+          netting_engine_config?: Json | null
+          network_type: string
+          participating_institutions?: Json
+          protocol_name: string
+          protocol_version?: string
+          routing_algorithm?: string
+          routing_rules?: Json | null
+          settlement_windows?: Json | null
+          throughput_capacity?: number | null
+          updated_at?: string
+          uptime_sla_pct?: number | null
+        }
+        Update: {
+          collateral_requirements?: Json | null
+          created_at?: string
+          cross_border_compliance?: Json | null
+          current_throughput?: number | null
+          dispute_resolution_rules?: Json | null
+          finality_mechanism?: string
+          fx_conversion_rules?: Json | null
+          health_status?: string | null
+          id?: string
+          is_active?: boolean | null
+          last_health_check_at?: string | null
+          latency_sla_ms?: number | null
+          liquidity_pool_config?: Json | null
+          netting_engine_config?: Json | null
+          network_type?: string
+          participating_institutions?: Json
+          protocol_name?: string
+          protocol_version?: string
+          routing_algorithm?: string
+          routing_rules?: Json | null
+          settlement_windows?: Json | null
+          throughput_capacity?: number | null
+          updated_at?: string
+          uptime_sla_pct?: number | null
+        }
+        Relationships: []
       }
       settlement_queue: {
         Row: {
