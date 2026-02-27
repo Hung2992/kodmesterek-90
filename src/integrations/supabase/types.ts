@@ -4678,6 +4678,8 @@ export type Database = {
           ip_address: unknown
           metadata: Json | null
           operation_type: string
+          previous_record_hash: string | null
+          record_hash: string | null
           resource_id: string | null
           resource_type: string
           risk_score: number | null
@@ -4690,6 +4692,8 @@ export type Database = {
           ip_address?: unknown
           metadata?: Json | null
           operation_type: string
+          previous_record_hash?: string | null
+          record_hash?: string | null
           resource_id?: string | null
           resource_type: string
           risk_score?: number | null
@@ -4702,6 +4706,8 @@ export type Database = {
           ip_address?: unknown
           metadata?: Json | null
           operation_type?: string
+          previous_record_hash?: string | null
+          record_hash?: string | null
           resource_id?: string | null
           resource_type?: string
           risk_score?: number | null
@@ -5019,6 +5025,42 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      payroll_risk_profiles: {
+        Row: {
+          avg_amount: number
+          last_payment_date: string | null
+          max_amount: number
+          min_amount: number
+          payment_count: number
+          risk_tier: string
+          stddev_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avg_amount?: number
+          last_payment_date?: string | null
+          max_amount?: number
+          min_amount?: number
+          payment_count?: number
+          risk_tier?: string
+          stddev_amount?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avg_amount?: number
+          last_payment_date?: string | null
+          max_amount?: number
+          min_amount?: number
+          payment_count?: number
+          risk_tier?: string
+          stddev_amount?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       payroll_scheduler_heartbeat: {
         Row: {
@@ -5956,6 +5998,90 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      regulatory_report_submissions: {
+        Row: {
+          content_hash: string | null
+          created_at: string
+          generated_at: string | null
+          id: string
+          metadata: Json | null
+          period_month: string
+          rejection_reason: string | null
+          report_type: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          submission_reference: string | null
+          submitted_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          content_hash?: string | null
+          created_at?: string
+          generated_at?: string | null
+          id?: string
+          metadata?: Json | null
+          period_month: string
+          rejection_reason?: string | null
+          report_type: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submission_reference?: string | null
+          submitted_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          content_hash?: string | null
+          created_at?: string
+          generated_at?: string | null
+          id?: string
+          metadata?: Json | null
+          period_month?: string
+          rejection_reason?: string | null
+          report_type?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submission_reference?: string | null
+          submitted_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      reporting_refresh_log: {
+        Row: {
+          completed_at: string | null
+          id: number
+          refresh_type: string
+          row_count: number | null
+          started_at: string
+          status: string
+          triggered_by: string | null
+          view_name: string
+        }
+        Insert: {
+          completed_at?: string | null
+          id?: number
+          refresh_type?: string
+          row_count?: number | null
+          started_at?: string
+          status?: string
+          triggered_by?: string | null
+          view_name: string
+        }
+        Update: {
+          completed_at?: string | null
+          id?: number
+          refresh_type?: string
+          row_count?: number | null
+          started_at?: string
+          status?: string
+          triggered_by?: string | null
+          view_name?: string
+        }
+        Relationships: []
       }
       revenue_reports: {
         Row: {
@@ -7230,6 +7356,36 @@ export type Database = {
         }
         Relationships: []
       }
+      treasury_fx_rates: {
+        Row: {
+          base_currency: string
+          created_at: string
+          id: string
+          quote_currency: string
+          rate: number
+          rate_date: string
+          source: string | null
+        }
+        Insert: {
+          base_currency: string
+          created_at?: string
+          id?: string
+          quote_currency: string
+          rate: number
+          rate_date: string
+          source?: string | null
+        }
+        Update: {
+          base_currency?: string
+          created_at?: string
+          id?: string
+          quote_currency?: string
+          rate?: number
+          rate_date?: string
+          source?: string | null
+        }
+        Relationships: []
+      }
       treasury_payroll_forecast: {
         Row: {
           adjusted_net: number | null
@@ -7287,6 +7443,42 @@ export type Database = {
           total_net?: number
           total_tax?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      treasury_stress_scenarios: {
+        Row: {
+          created_at: string
+          delay_days: number | null
+          description: string | null
+          fx_shock_pct: number | null
+          id: string
+          is_active: boolean
+          name: string
+          payroll_increase_pct: number | null
+          tax_increase_pct: number | null
+        }
+        Insert: {
+          created_at?: string
+          delay_days?: number | null
+          description?: string | null
+          fx_shock_pct?: number | null
+          id?: string
+          is_active?: boolean
+          name: string
+          payroll_increase_pct?: number | null
+          tax_increase_pct?: number | null
+        }
+        Update: {
+          created_at?: string
+          delay_days?: number | null
+          description?: string | null
+          fx_shock_pct?: number | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          payroll_increase_pct?: number | null
+          tax_increase_pct?: number | null
         }
         Relationships: []
       }
@@ -9150,6 +9342,7 @@ export type Database = {
           }
       refresh_payroll_reporting_views: { Args: never; Returns: undefined }
       refresh_revenue_views: { Args: never; Returns: undefined }
+      refresh_risk_profiles: { Args: never; Returns: undefined }
       release_held_tokens: {
         Args: {
           p_amount: number
@@ -9178,6 +9371,14 @@ export type Database = {
           target_user_id: string
         }
         Returns: undefined
+      }
+      run_treasury_stress_test: {
+        Args: {
+          p_base_currency?: string
+          p_period_month: string
+          p_scenario_id: string
+        }
+        Returns: Json
       }
       submit_bank_payment: {
         Args: {
