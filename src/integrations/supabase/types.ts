@@ -4584,6 +4584,47 @@ export type Database = {
           },
         ]
       }
+      payroll_approvals: {
+        Row: {
+          approval_stage: string
+          approved_by: string | null
+          created_at: string
+          decided_at: string | null
+          id: string
+          notes: string | null
+          payment_id: string
+          status: string
+        }
+        Insert: {
+          approval_stage: string
+          approved_by?: string | null
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          notes?: string | null
+          payment_id: string
+          status?: string
+        }
+        Update: {
+          approval_stage?: string
+          approved_by?: string | null
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          notes?: string | null
+          payment_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payroll_approvals_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "salary_payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payroll_events: {
         Row: {
           actor_id: string | null
@@ -4718,6 +4759,45 @@ export type Database = {
           },
         ]
       }
+      payroll_period_balances: {
+        Row: {
+          balance_hash: string
+          closed_by: string | null
+          created_at: string
+          id: string
+          net_balance: number
+          period_month: string
+          previous_balance_hash: string | null
+          total_credit: number
+          total_debit: number
+          transaction_count: number
+        }
+        Insert: {
+          balance_hash: string
+          closed_by?: string | null
+          created_at?: string
+          id?: string
+          net_balance: number
+          period_month: string
+          previous_balance_hash?: string | null
+          total_credit: number
+          total_debit: number
+          transaction_count: number
+        }
+        Update: {
+          balance_hash?: string
+          closed_by?: string | null
+          created_at?: string
+          id?: string
+          net_balance?: number
+          period_month?: string
+          previous_balance_hash?: string | null
+          total_credit?: number
+          total_debit?: number
+          transaction_count?: number
+        }
+        Relationships: []
+      }
       payroll_period_closures: {
         Row: {
           balance_snapshot: Json | null
@@ -4822,6 +4902,145 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payroll_scheduler_heartbeat: {
+        Row: {
+          error_message: string | null
+          execution_ms: number | null
+          job_name: string
+          last_run: string
+          records_processed: number | null
+          status: string
+        }
+        Insert: {
+          error_message?: string | null
+          execution_ms?: number | null
+          job_name: string
+          last_run?: string
+          records_processed?: number | null
+          status?: string
+        }
+        Update: {
+          error_message?: string | null
+          execution_ms?: number | null
+          job_name?: string
+          last_run?: string
+          records_processed?: number | null
+          status?: string
+        }
+        Relationships: []
+      }
+      payroll_tax_jurisdictions: {
+        Row: {
+          country_code: string
+          created_at: string
+          id: string
+          max_threshold: number | null
+          metadata: Json | null
+          min_threshold: number | null
+          rate: number
+          rule_version: string
+          tax_type: string
+          valid_from: string
+          valid_to: string | null
+        }
+        Insert: {
+          country_code: string
+          created_at?: string
+          id?: string
+          max_threshold?: number | null
+          metadata?: Json | null
+          min_threshold?: number | null
+          rate: number
+          rule_version?: string
+          tax_type: string
+          valid_from: string
+          valid_to?: string | null
+        }
+        Update: {
+          country_code?: string
+          created_at?: string
+          id?: string
+          max_threshold?: number | null
+          metadata?: Json | null
+          min_threshold?: number | null
+          rate?: number
+          rule_version?: string
+          tax_type?: string
+          valid_from?: string
+          valid_to?: string | null
+        }
+        Relationships: []
+      }
+      payroll_tax_liabilities: {
+        Row: {
+          created_at: string
+          currency: string
+          gross_amount: number
+          id: string
+          ledger_entry_id: string | null
+          period_month: string
+          posted: boolean
+          posted_at: string | null
+          tax_amount: number
+          tax_rule_id: string | null
+          tax_type: string
+          transaction_id: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          gross_amount: number
+          id?: string
+          ledger_entry_id?: string | null
+          period_month: string
+          posted?: boolean
+          posted_at?: string | null
+          tax_amount: number
+          tax_rule_id?: string | null
+          tax_type: string
+          transaction_id?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          gross_amount?: number
+          id?: string
+          ledger_entry_id?: string | null
+          period_month?: string
+          posted?: boolean
+          posted_at?: string | null
+          tax_amount?: number
+          tax_rule_id?: string | null
+          tax_type?: string
+          transaction_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payroll_tax_liabilities_ledger_entry_id_fkey"
+            columns: ["ledger_entry_id"]
+            isOneToOne: false
+            referencedRelation: "payroll_ledger_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_tax_liabilities_tax_rule_id_fkey"
+            columns: ["tax_rule_id"]
+            isOneToOne: false
+            referencedRelation: "payroll_tax_rules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_tax_liabilities_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "payroll_transactions"
             referencedColumns: ["id"]
           },
         ]
@@ -6828,6 +7047,54 @@ export type Database = {
         }
         Relationships: []
       }
+      treasury_payroll_forecast: {
+        Row: {
+          created_at: string
+          currency: string
+          forecast_date: string
+          id: string
+          notes: string | null
+          period_month: string
+          reconciled_at: string | null
+          settlement_date: string | null
+          status: string
+          total_gross: number
+          total_net: number
+          total_tax: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          forecast_date: string
+          id?: string
+          notes?: string | null
+          period_month: string
+          reconciled_at?: string | null
+          settlement_date?: string | null
+          status?: string
+          total_gross?: number
+          total_net?: number
+          total_tax?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          forecast_date?: string
+          id?: string
+          notes?: string | null
+          period_month?: string
+          reconciled_at?: string | null
+          settlement_date?: string | null
+          status?: string
+          total_gross?: number
+          total_net?: number
+          total_tax?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       usage_events: {
         Row: {
           action: Database["public"]["Enums"]["metered_action"]
@@ -8084,6 +8351,17 @@ export type Database = {
         }
         Returns: string
       }
+      calculate_and_post_taxes: {
+        Args: {
+          p_country_code: string
+          p_currency?: string
+          p_gross_amount: number
+          p_period_month: string
+          p_transaction_id: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
       calculate_payroll_taxes: {
         Args: {
           p_country_code?: string
@@ -8177,6 +8455,10 @@ export type Database = {
         Args: { p_month: string; p_notes?: string }
         Returns: undefined
       }
+      close_payroll_period_v2: {
+        Args: { p_closed_by?: string; p_period_month: string }
+        Returns: Json
+      }
       complete_withdrawal: {
         Args: {
           p_amount_completed?: number
@@ -8253,6 +8535,10 @@ export type Database = {
       generate_invoice_number: { Args: never; Returns: string }
       generate_salary_invoice: {
         Args: { p_month: string; p_user_id: string }
+        Returns: string
+      }
+      generate_treasury_forecast: {
+        Args: { p_currency?: string; p_period_month: string }
         Returns: string
       }
       get_access_decision_stats: {
@@ -8537,6 +8823,10 @@ export type Database = {
         Returns: Json
       }
       post_journal_entry: { Args: { p_entry_id: string }; Returns: undefined }
+      post_payroll_transaction: {
+        Args: { p_transaction_id: string }
+        Returns: undefined
+      }
       process_accounting_event: {
         Args: { p_event_id: string }
         Returns: string
@@ -8654,6 +8944,16 @@ export type Database = {
           p_subscription_id: string
         }
         Returns: Json
+      }
+      update_payroll_heartbeat: {
+        Args: {
+          p_error?: string
+          p_execution_ms?: number
+          p_job_name: string
+          p_records?: number
+          p_status?: string
+        }
+        Returns: undefined
       }
       validate_user_table_security: {
         Args: never
