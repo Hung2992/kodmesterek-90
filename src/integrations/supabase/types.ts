@@ -6643,9 +6643,40 @@ export type Database = {
           },
         ]
       }
+      legal_evidence_chain: {
+        Row: {
+          action_type: string
+          created_at: string | null
+          current_hash: string
+          document_id: string | null
+          id: string
+          previous_hash: string | null
+          stored_by: string | null
+        }
+        Insert: {
+          action_type: string
+          created_at?: string | null
+          current_hash: string
+          document_id?: string | null
+          id?: string
+          previous_hash?: string | null
+          stored_by?: string | null
+        }
+        Update: {
+          action_type?: string
+          created_at?: string | null
+          current_hash?: string
+          document_id?: string | null
+          id?: string
+          previous_hash?: string | null
+          stored_by?: string | null
+        }
+        Relationships: []
+      }
       legal_partnership_registry: {
         Row: {
           audit_trail: Json | null
+          commercial_terms_confidential: boolean | null
           contract_document_hash: string | null
           contract_reference: string | null
           created_at: string | null
@@ -6665,6 +6696,7 @@ export type Database = {
         }
         Insert: {
           audit_trail?: Json | null
+          commercial_terms_confidential?: boolean | null
           contract_document_hash?: string | null
           contract_reference?: string | null
           created_at?: string | null
@@ -6684,6 +6716,7 @@ export type Database = {
         }
         Update: {
           audit_trail?: Json | null
+          commercial_terms_confidential?: boolean | null
           contract_document_hash?: string | null
           contract_reference?: string | null
           created_at?: string | null
@@ -6785,35 +6818,44 @@ export type Database = {
         Row: {
           compensation_rule: Json | null
           created_at: string | null
+          cyber_breach_liability: Json | null
           force_majeure_clause: string | null
           id: string
           is_active: boolean | null
           liability_scope: string | null
           max_liability_amount: number | null
+          operational_sla_liability: Json | null
           policy_name: string
           regulatory_framework: string[] | null
+          regulatory_penalty_liability: Json | null
         }
         Insert: {
           compensation_rule?: Json | null
           created_at?: string | null
+          cyber_breach_liability?: Json | null
           force_majeure_clause?: string | null
           id?: string
           is_active?: boolean | null
           liability_scope?: string | null
           max_liability_amount?: number | null
+          operational_sla_liability?: Json | null
           policy_name: string
           regulatory_framework?: string[] | null
+          regulatory_penalty_liability?: Json | null
         }
         Update: {
           compensation_rule?: Json | null
           created_at?: string | null
+          cyber_breach_liability?: Json | null
           force_majeure_clause?: string | null
           id?: string
           is_active?: boolean | null
           liability_scope?: string | null
           max_liability_amount?: number | null
+          operational_sla_liability?: Json | null
           policy_name?: string
           regulatory_framework?: string[] | null
+          regulatory_penalty_liability?: Json | null
         }
         Relationships: []
       }
@@ -7643,6 +7685,94 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      partner_compliance_scorecard: {
+        Row: {
+          assessed_at: string | null
+          created_at: string | null
+          id: string
+          legal_score: number | null
+          operational_score: number | null
+          overall_readiness_score: number | null
+          partner_id: string | null
+          regulatory_score: number | null
+        }
+        Insert: {
+          assessed_at?: string | null
+          created_at?: string | null
+          id?: string
+          legal_score?: number | null
+          operational_score?: number | null
+          overall_readiness_score?: number | null
+          partner_id?: string | null
+          regulatory_score?: number | null
+        }
+        Update: {
+          assessed_at?: string | null
+          created_at?: string | null
+          id?: string
+          legal_score?: number | null
+          operational_score?: number | null
+          overall_readiness_score?: number | null
+          partner_id?: string | null
+          regulatory_score?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_compliance_scorecard_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_exposure_limits: {
+        Row: {
+          created_at: string | null
+          current_daily_usage: number | null
+          current_monthly_usage: number | null
+          enforcement_action: string | null
+          id: string
+          max_api_calls: number | null
+          max_daily_volume: number | null
+          max_monthly_volume: number | null
+          partner_id: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          current_daily_usage?: number | null
+          current_monthly_usage?: number | null
+          enforcement_action?: string | null
+          id?: string
+          max_api_calls?: number | null
+          max_daily_volume?: number | null
+          max_monthly_volume?: number | null
+          partner_id?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          current_daily_usage?: number | null
+          current_monthly_usage?: number | null
+          enforcement_action?: string | null
+          id?: string
+          max_api_calls?: number | null
+          max_daily_volume?: number | null
+          max_monthly_volume?: number | null
+          partner_id?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_exposure_limits_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "strategic_partners"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       partner_protection_fund: {
         Row: {
