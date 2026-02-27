@@ -960,6 +960,51 @@ export type Database = {
         }
         Relationships: []
       }
+      central_reserve_accounts: {
+        Row: {
+          account_name: string
+          account_type: string
+          balance: number
+          created_at: string
+          currency: string
+          id: string
+          last_movement_at: string | null
+          max_balance: number | null
+          metadata: Json | null
+          min_balance: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          account_name: string
+          account_type: string
+          balance?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          last_movement_at?: string | null
+          max_balance?: number | null
+          metadata?: Json | null
+          min_balance?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          account_name?: string
+          account_type?: string
+          balance?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          last_movement_at?: string | null
+          max_balance?: number | null
+          metadata?: Json | null
+          min_balance?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       circuit_breaker_events: {
         Row: {
           action_taken: string
@@ -3587,6 +3632,104 @@ export type Database = {
             columns: ["proposal_id"]
             isOneToOne: false
             referencedRelation: "governance_proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guarantee_fund_drawdowns: {
+        Row: {
+          amount: number
+          approved_by: string | null
+          auto_triggered: boolean
+          created_at: string
+          currency: string
+          drawdown_hash: string | null
+          drawdown_type: string
+          epoch_id: string
+          failed_amount: number | null
+          failed_participant: string | null
+          finality_proof_id: string | null
+          id: string
+          metadata: Json | null
+          proposal_id: string | null
+          recovered_amount: number | null
+          recovery_strategy: string | null
+          reserve_account_id: string | null
+          reserve_balance_after: number
+          reserve_balance_before: number
+          status: string
+        }
+        Insert: {
+          amount: number
+          approved_by?: string | null
+          auto_triggered?: boolean
+          created_at?: string
+          currency?: string
+          drawdown_hash?: string | null
+          drawdown_type: string
+          epoch_id: string
+          failed_amount?: number | null
+          failed_participant?: string | null
+          finality_proof_id?: string | null
+          id?: string
+          metadata?: Json | null
+          proposal_id?: string | null
+          recovered_amount?: number | null
+          recovery_strategy?: string | null
+          reserve_account_id?: string | null
+          reserve_balance_after: number
+          reserve_balance_before: number
+          status?: string
+        }
+        Update: {
+          amount?: number
+          approved_by?: string | null
+          auto_triggered?: boolean
+          created_at?: string
+          currency?: string
+          drawdown_hash?: string | null
+          drawdown_type?: string
+          epoch_id?: string
+          failed_amount?: number | null
+          failed_participant?: string | null
+          finality_proof_id?: string | null
+          id?: string
+          metadata?: Json | null
+          proposal_id?: string | null
+          recovered_amount?: number | null
+          recovery_strategy?: string | null
+          reserve_account_id?: string | null
+          reserve_balance_after?: number
+          reserve_balance_before?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guarantee_fund_drawdowns_epoch_id_fkey"
+            columns: ["epoch_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epochs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guarantee_fund_drawdowns_finality_proof_id_fkey"
+            columns: ["finality_proof_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_finality_proofs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guarantee_fund_drawdowns_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "settlement_epoch_proposals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guarantee_fund_drawdowns_reserve_account_id_fkey"
+            columns: ["reserve_account_id"]
+            isOneToOne: false
+            referencedRelation: "central_reserve_accounts"
             referencedColumns: ["id"]
           },
         ]
@@ -10291,6 +10434,16 @@ export type Database = {
       }
     }
     Functions: {
+      acquire_settlement_lock: {
+        Args: {
+          p_duration_minutes?: number
+          p_epoch_id: string
+          p_lock_type?: string
+          p_proposal_id?: string
+          p_region?: string
+        }
+        Returns: string
+      }
       add_user_xp: {
         Args: {
           p_action: string
@@ -10573,6 +10726,18 @@ export type Database = {
       evaluate_policy: {
         Args: { _action: string; _resource: string; _user_id: string }
         Returns: boolean
+      }
+      execute_guarantee_drawdown: {
+        Args: {
+          p_amount?: number
+          p_currency?: string
+          p_drawdown_type?: string
+          p_epoch_id: string
+          p_failed_participant?: string
+          p_proposal_id?: string
+          p_recovery_strategy?: string
+        }
+        Returns: Json
       }
       execute_reserve_movement: {
         Args: {
@@ -11056,6 +11221,10 @@ export type Database = {
         }
         Returns: string
       }
+      release_settlement_lock: {
+        Args: { p_lock_id: string; p_reason?: string; p_released_by?: string }
+        Returns: boolean
+      }
       reserve_settlement_liquidity: {
         Args: {
           p_amount: number
@@ -11084,6 +11253,18 @@ export type Database = {
           target_user_id: string
         }
         Returns: undefined
+      }
+      route_settlement_corridor: {
+        Args: {
+          p_amount: number
+          p_source_currency: string
+          p_source_region?: string
+          p_strategy?: string
+          p_target_currency: string
+          p_target_region?: string
+          p_transaction_id: string
+        }
+        Returns: Json
       }
       run_liquidity_stress_check: {
         Args: { p_snapshot_type?: string; p_stress_scenario?: string }
@@ -11155,6 +11336,14 @@ export type Database = {
           p_prorate?: boolean
           p_reason?: string
           p_subscription_id: string
+        }
+        Returns: Json
+      }
+      update_network_backpressure: {
+        Args: {
+          p_queue_depth: number
+          p_region: string
+          p_throughput_tps: number
         }
         Returns: Json
       }
