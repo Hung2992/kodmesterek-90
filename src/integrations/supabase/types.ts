@@ -3809,6 +3809,7 @@ export type Database = {
           entry_hash: string | null
           entry_number: number
           id: string
+          idempotency_key: string | null
           posted: boolean
           posted_at: string | null
           posted_by: string | null
@@ -3825,6 +3826,7 @@ export type Database = {
           entry_hash?: string | null
           entry_number?: never
           id?: string
+          idempotency_key?: string | null
           posted?: boolean
           posted_at?: string | null
           posted_by?: string | null
@@ -3841,6 +3843,7 @@ export type Database = {
           entry_hash?: string | null
           entry_number?: never
           id?: string
+          idempotency_key?: string | null
           posted?: boolean
           posted_at?: string | null
           posted_by?: string | null
@@ -4198,6 +4201,44 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "ledger_balances"
             referencedColumns: ["account_id"]
+          },
+        ]
+      }
+      ledger_finality_seal: {
+        Row: {
+          finality_hash: string
+          finalized_at: string
+          finalized_by: string
+          id: string
+          journal_entry_id: string
+          previous_finality_hash: string | null
+          seal_metadata: Json | null
+        }
+        Insert: {
+          finality_hash: string
+          finalized_at?: string
+          finalized_by?: string
+          id?: string
+          journal_entry_id: string
+          previous_finality_hash?: string | null
+          seal_metadata?: Json | null
+        }
+        Update: {
+          finality_hash?: string
+          finalized_at?: string
+          finalized_by?: string
+          id?: string
+          journal_entry_id?: string
+          previous_finality_hash?: string | null
+          seal_metadata?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_finality_seal_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: true
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -9430,7 +9471,12 @@ export type Database = {
         Args: { p_invoice_id: string; p_user_id: string }
         Returns: Json
       }
-      post_journal_entry: { Args: { p_entry_id: string }; Returns: undefined }
+      post_journal_entry:
+        | { Args: { p_entry_id: string }; Returns: undefined }
+        | {
+            Args: { p_entry_id: string; p_idempotency_key?: string }
+            Returns: undefined
+          }
       post_payroll_transaction: {
         Args: { p_transaction_id: string }
         Returns: undefined
@@ -9521,6 +9567,7 @@ export type Database = {
         }
         Returns: Json
       }
+      seal_journal_entry: { Args: { p_entry_id: string }; Returns: string }
       submit_bank_payment: {
         Args: {
           p_bank_account_from: string
