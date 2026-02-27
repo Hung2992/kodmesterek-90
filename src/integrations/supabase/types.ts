@@ -2604,6 +2604,78 @@ export type Database = {
         }
         Relationships: []
       }
+      compliance_policy_engine: {
+        Row: {
+          action_definitions: Json
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          effectiveness_score: number | null
+          enforcement_mode: string
+          false_positive_rate: number | null
+          id: string
+          is_active: boolean | null
+          jurisdiction: string[] | null
+          last_triggered_at: string | null
+          next_review_at: string | null
+          policy_name: string
+          policy_type: string
+          policy_version: string
+          priority: number | null
+          regulatory_framework: string | null
+          review_interval_days: number | null
+          trigger_conditions: Json
+          trigger_count: number | null
+          updated_at: string
+        }
+        Insert: {
+          action_definitions?: Json
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          effectiveness_score?: number | null
+          enforcement_mode?: string
+          false_positive_rate?: number | null
+          id?: string
+          is_active?: boolean | null
+          jurisdiction?: string[] | null
+          last_triggered_at?: string | null
+          next_review_at?: string | null
+          policy_name: string
+          policy_type: string
+          policy_version?: string
+          priority?: number | null
+          regulatory_framework?: string | null
+          review_interval_days?: number | null
+          trigger_conditions?: Json
+          trigger_count?: number | null
+          updated_at?: string
+        }
+        Update: {
+          action_definitions?: Json
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          effectiveness_score?: number | null
+          enforcement_mode?: string
+          false_positive_rate?: number | null
+          id?: string
+          is_active?: boolean | null
+          jurisdiction?: string[] | null
+          last_triggered_at?: string | null
+          next_review_at?: string | null
+          policy_name?: string
+          policy_type?: string
+          policy_version?: string
+          priority?: number | null
+          regulatory_framework?: string | null
+          review_interval_days?: number | null
+          trigger_conditions?: Json
+          trigger_count?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       compliance_policy_rules: {
         Row: {
           auto_reject_on_timeout: boolean | null
@@ -3995,6 +4067,72 @@ export type Database = {
         }
         Relationships: []
       }
+      economic_policy_agents: {
+        Row: {
+          agent_name: string
+          agent_role: string
+          agent_type: string
+          behavioral_model: Json
+          coalition_memberships: string[] | null
+          created_at: string
+          decision_constraints: Json | null
+          exploration_rate: number | null
+          id: string
+          interaction_history: Json | null
+          is_active: boolean | null
+          last_action_at: string | null
+          learning_rate: number | null
+          memory_capacity: number | null
+          nash_equilibrium_contribution: number | null
+          objective_function: Json
+          pareto_optimality_score: number | null
+          performance_metrics: Json | null
+          updated_at: string
+        }
+        Insert: {
+          agent_name: string
+          agent_role: string
+          agent_type: string
+          behavioral_model?: Json
+          coalition_memberships?: string[] | null
+          created_at?: string
+          decision_constraints?: Json | null
+          exploration_rate?: number | null
+          id?: string
+          interaction_history?: Json | null
+          is_active?: boolean | null
+          last_action_at?: string | null
+          learning_rate?: number | null
+          memory_capacity?: number | null
+          nash_equilibrium_contribution?: number | null
+          objective_function?: Json
+          pareto_optimality_score?: number | null
+          performance_metrics?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          agent_name?: string
+          agent_role?: string
+          agent_type?: string
+          behavioral_model?: Json
+          coalition_memberships?: string[] | null
+          created_at?: string
+          decision_constraints?: Json | null
+          exploration_rate?: number | null
+          id?: string
+          interaction_history?: Json | null
+          is_active?: boolean | null
+          last_action_at?: string | null
+          learning_rate?: number | null
+          memory_capacity?: number | null
+          nash_equilibrium_contribution?: number | null
+          objective_function?: Json
+          pareto_optimality_score?: number | null
+          performance_metrics?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       economic_shock_simulations: {
         Row: {
           affected_entities: Json | null
@@ -4025,6 +4163,90 @@ export type Database = {
           scenario_params?: Json
           shock_type?: string
           simulation_confidence?: number | null
+        }
+        Relationships: []
+      }
+      economic_simulation_sessions: {
+        Row: {
+          completed_at: string | null
+          confidence_intervals: Json | null
+          convergence_achieved: boolean | null
+          convergence_threshold: number | null
+          created_at: string
+          distributional_impact: Json | null
+          equilibrium_state: Json | null
+          execution_time_ms: number | null
+          fiscal_policy_params: Json | null
+          geopolitical_factors: Json | null
+          id: string
+          interaction_rounds: number | null
+          macro_scenario: Json
+          market_conditions: Json | null
+          max_rounds: number | null
+          monetary_policy_params: Json | null
+          monte_carlo_iterations: number | null
+          participating_agents: string[]
+          policy_recommendations: Json | null
+          sensitivity_analysis: Json | null
+          session_name: string
+          simulation_type: string
+          started_at: string | null
+          status: string | null
+          welfare_metrics: Json | null
+        }
+        Insert: {
+          completed_at?: string | null
+          confidence_intervals?: Json | null
+          convergence_achieved?: boolean | null
+          convergence_threshold?: number | null
+          created_at?: string
+          distributional_impact?: Json | null
+          equilibrium_state?: Json | null
+          execution_time_ms?: number | null
+          fiscal_policy_params?: Json | null
+          geopolitical_factors?: Json | null
+          id?: string
+          interaction_rounds?: number | null
+          macro_scenario?: Json
+          market_conditions?: Json | null
+          max_rounds?: number | null
+          monetary_policy_params?: Json | null
+          monte_carlo_iterations?: number | null
+          participating_agents: string[]
+          policy_recommendations?: Json | null
+          sensitivity_analysis?: Json | null
+          session_name: string
+          simulation_type: string
+          started_at?: string | null
+          status?: string | null
+          welfare_metrics?: Json | null
+        }
+        Update: {
+          completed_at?: string | null
+          confidence_intervals?: Json | null
+          convergence_achieved?: boolean | null
+          convergence_threshold?: number | null
+          created_at?: string
+          distributional_impact?: Json | null
+          equilibrium_state?: Json | null
+          execution_time_ms?: number | null
+          fiscal_policy_params?: Json | null
+          geopolitical_factors?: Json | null
+          id?: string
+          interaction_rounds?: number | null
+          macro_scenario?: Json
+          market_conditions?: Json | null
+          max_rounds?: number | null
+          monetary_policy_params?: Json | null
+          monte_carlo_iterations?: number | null
+          participating_agents?: string[]
+          policy_recommendations?: Json | null
+          sensitivity_analysis?: Json | null
+          session_name?: string
+          simulation_type?: string
+          started_at?: string | null
+          status?: string | null
+          welfare_metrics?: Json | null
         }
         Relationships: []
       }
@@ -5102,6 +5324,75 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      financial_event_bus: {
+        Row: {
+          acknowledgment_status: string | null
+          causation_id: string | null
+          consumer_group: string | null
+          correlation_id: string | null
+          created_at: string
+          dead_letter_reason: string | null
+          event_priority: string
+          event_source: string
+          event_type: string
+          expired_at: string | null
+          id: string
+          max_retries: number | null
+          partition_key: string | null
+          payload: Json
+          processed_at: string | null
+          processing_latency_ms: number | null
+          published_at: string
+          retry_count: number | null
+          schema_version: string
+          sequence_number: number
+        }
+        Insert: {
+          acknowledgment_status?: string | null
+          causation_id?: string | null
+          consumer_group?: string | null
+          correlation_id?: string | null
+          created_at?: string
+          dead_letter_reason?: string | null
+          event_priority?: string
+          event_source: string
+          event_type: string
+          expired_at?: string | null
+          id?: string
+          max_retries?: number | null
+          partition_key?: string | null
+          payload?: Json
+          processed_at?: string | null
+          processing_latency_ms?: number | null
+          published_at?: string
+          retry_count?: number | null
+          schema_version?: string
+          sequence_number?: never
+        }
+        Update: {
+          acknowledgment_status?: string | null
+          causation_id?: string | null
+          consumer_group?: string | null
+          correlation_id?: string | null
+          created_at?: string
+          dead_letter_reason?: string | null
+          event_priority?: string
+          event_source?: string
+          event_type?: string
+          expired_at?: string | null
+          id?: string
+          max_retries?: number | null
+          partition_key?: string | null
+          payload?: Json
+          processed_at?: string | null
+          processing_latency_ms?: number | null
+          published_at?: string
+          retry_count?: number | null
+          schema_version?: string
+          sequence_number?: never
+        }
+        Relationships: []
       }
       financial_event_stream: {
         Row: {
@@ -10865,6 +11156,78 @@ export type Database = {
         }
         Relationships: []
       }
+      risk_signal_pipeline: {
+        Row: {
+          acknowledged_at: string | null
+          acknowledged_by: string | null
+          auto_action_id: string | null
+          auto_action_triggered: boolean | null
+          confidence: number
+          correlation_signals: string[] | null
+          created_at: string
+          escalation_chain: Json | null
+          escalation_level: number | null
+          id: string
+          resolution_notes: string | null
+          resolved_at: string | null
+          severity: string
+          signal_source: string
+          signal_type: string
+          signal_vector: Json
+          suppressed: boolean | null
+          suppression_reason: string | null
+          threshold_breached: boolean | null
+          threshold_config: Json | null
+          ttl_seconds: number | null
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          auto_action_id?: string | null
+          auto_action_triggered?: boolean | null
+          confidence?: number
+          correlation_signals?: string[] | null
+          created_at?: string
+          escalation_chain?: Json | null
+          escalation_level?: number | null
+          id?: string
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          severity?: string
+          signal_source: string
+          signal_type: string
+          signal_vector?: Json
+          suppressed?: boolean | null
+          suppression_reason?: string | null
+          threshold_breached?: boolean | null
+          threshold_config?: Json | null
+          ttl_seconds?: number | null
+        }
+        Update: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          auto_action_id?: string | null
+          auto_action_triggered?: boolean | null
+          confidence?: number
+          correlation_signals?: string[] | null
+          created_at?: string
+          escalation_chain?: Json | null
+          escalation_level?: number | null
+          id?: string
+          resolution_notes?: string | null
+          resolved_at?: string | null
+          severity?: string
+          signal_source?: string
+          signal_type?: string
+          signal_vector?: Json
+          suppressed?: boolean | null
+          suppression_reason?: string | null
+          threshold_breached?: boolean | null
+          threshold_config?: Json | null
+          ttl_seconds?: number | null
+        }
+        Relationships: []
+      }
       role_permissions: {
         Row: {
           created_at: string
@@ -12246,6 +12609,174 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      sovereign_audit_api_registry: {
+        Row: {
+          api_name: string
+          api_version: string
+          audit_log_retention_days: number | null
+          authentication_method: string
+          authorization_scope: string[]
+          compliance_certifications: string[] | null
+          created_at: string
+          data_classification: string
+          data_residency_region: string | null
+          deprecated_at: string | null
+          encryption_at_rest: boolean | null
+          encryption_in_transit: boolean | null
+          endpoint_type: string
+          health_status: string | null
+          id: string
+          is_active: boolean | null
+          jurisdiction_restrictions: string[] | null
+          last_health_check_at: string | null
+          rate_limit_per_minute: number | null
+          regulatory_clearance: string[] | null
+          response_format: string | null
+          schema_definition: Json
+          sla_uptime_pct: number | null
+          sunset_at: string | null
+          updated_at: string
+          webhook_config: Json | null
+        }
+        Insert: {
+          api_name: string
+          api_version?: string
+          audit_log_retention_days?: number | null
+          authentication_method?: string
+          authorization_scope?: string[]
+          compliance_certifications?: string[] | null
+          created_at?: string
+          data_classification?: string
+          data_residency_region?: string | null
+          deprecated_at?: string | null
+          encryption_at_rest?: boolean | null
+          encryption_in_transit?: boolean | null
+          endpoint_type: string
+          health_status?: string | null
+          id?: string
+          is_active?: boolean | null
+          jurisdiction_restrictions?: string[] | null
+          last_health_check_at?: string | null
+          rate_limit_per_minute?: number | null
+          regulatory_clearance?: string[] | null
+          response_format?: string | null
+          schema_definition?: Json
+          sla_uptime_pct?: number | null
+          sunset_at?: string | null
+          updated_at?: string
+          webhook_config?: Json | null
+        }
+        Update: {
+          api_name?: string
+          api_version?: string
+          audit_log_retention_days?: number | null
+          authentication_method?: string
+          authorization_scope?: string[]
+          compliance_certifications?: string[] | null
+          created_at?: string
+          data_classification?: string
+          data_residency_region?: string | null
+          deprecated_at?: string | null
+          encryption_at_rest?: boolean | null
+          encryption_in_transit?: boolean | null
+          endpoint_type?: string
+          health_status?: string | null
+          id?: string
+          is_active?: boolean | null
+          jurisdiction_restrictions?: string[] | null
+          last_health_check_at?: string | null
+          rate_limit_per_minute?: number | null
+          regulatory_clearance?: string[] | null
+          response_format?: string | null
+          schema_definition?: Json
+          sla_uptime_pct?: number | null
+          sunset_at?: string | null
+          updated_at?: string
+          webhook_config?: Json | null
+        }
+        Relationships: []
+      }
+      sovereign_evidence_export_log: {
+        Row: {
+          access_log: Json | null
+          chain_of_custody: Json | null
+          completed_at: string | null
+          created_at: string
+          data_scope: Json
+          download_count: number | null
+          encryption_key_id: string | null
+          expiry_at: string | null
+          export_format: string
+          export_type: string
+          filters_applied: Json | null
+          id: string
+          integrity_hash: string | null
+          legal_basis: string | null
+          max_downloads: number | null
+          merkle_proof: Json | null
+          record_count: number | null
+          regulatory_authority: string | null
+          requester_id: string
+          requester_role: string | null
+          revocation_reason: string | null
+          revoked_at: string | null
+          status: string | null
+          storage_path: string | null
+        }
+        Insert: {
+          access_log?: Json | null
+          chain_of_custody?: Json | null
+          completed_at?: string | null
+          created_at?: string
+          data_scope?: Json
+          download_count?: number | null
+          encryption_key_id?: string | null
+          expiry_at?: string | null
+          export_format?: string
+          export_type: string
+          filters_applied?: Json | null
+          id?: string
+          integrity_hash?: string | null
+          legal_basis?: string | null
+          max_downloads?: number | null
+          merkle_proof?: Json | null
+          record_count?: number | null
+          regulatory_authority?: string | null
+          requester_id: string
+          requester_role?: string | null
+          revocation_reason?: string | null
+          revoked_at?: string | null
+          status?: string | null
+          storage_path?: string | null
+        }
+        Update: {
+          access_log?: Json | null
+          chain_of_custody?: Json | null
+          completed_at?: string | null
+          created_at?: string
+          data_scope?: Json
+          download_count?: number | null
+          encryption_key_id?: string | null
+          expiry_at?: string | null
+          export_format?: string
+          export_type?: string
+          filters_applied?: Json | null
+          id?: string
+          integrity_hash?: string | null
+          legal_basis?: string | null
+          max_downloads?: number | null
+          merkle_proof?: Json | null
+          record_count?: number | null
+          regulatory_authority?: string | null
+          requester_id?: string
+          requester_role?: string | null
+          revocation_reason?: string | null
+          revoked_at?: string | null
+          status?: string | null
+          storage_path?: string | null
+        }
+        Relationships: []
       }
       staking_records: {
         Row: {
