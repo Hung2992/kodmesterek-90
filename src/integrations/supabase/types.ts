@@ -4546,6 +4546,24 @@ export type Database = {
           },
         ]
       }
+      payroll_job_logs: {
+        Row: {
+          id: number
+          result: Json
+          run_at: string
+        }
+        Insert: {
+          id?: number
+          result: Json
+          run_at?: string
+        }
+        Update: {
+          id?: number
+          result?: Json
+          run_at?: string
+        }
+        Relationships: []
+      }
       payroll_records: {
         Row: {
           bank_reference: string | null
