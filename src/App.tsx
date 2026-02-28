@@ -25,6 +25,7 @@ import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import Marketplace from '@/pages/Marketplace';
 import WorkspacePage from '@/pages/WorkspacePage';
 import CompanyOnboarding from '@/pages/CompanyOnboarding';
+import AboutPlatform from '@/pages/AboutPlatform';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
 // Apply the theme provider to the entire application
@@ -97,6 +98,7 @@ function App() {
             <CompanyOnboarding />
           </ProtectedRoute>
         } />
+        <Route path="/about-platform" element={<AboutPlatform />} />
         <Route path="/license-success" element={<LicenseSuccess />} />
         <Route path="/license-canceled" element={<LicenseCanceled />} />
         <Route path="*" element={<NotFound />} />
