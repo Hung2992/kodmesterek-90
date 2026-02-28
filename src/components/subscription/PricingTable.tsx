@@ -22,38 +22,88 @@ interface PricingPlan {
   icon: React.ReactNode;
 }
 
-// Egyéni előfizetéses csomagok (fix áras)
+// SaaS csomagok — reális árakkal
 const fixedPlans: PricingPlan[] = [
   {
     id: 'free',
     name: 'Ingyenes',
-    description: 'Kezdőknek ideális',
+    description: 'Egyéni vállalkozóknak, kipróbáláshoz',
     price: 0,
     currency: 'HUF',
     interval: 'hónap',
     features: [
-      '3 blueprint maximum',
-      'Alapvető géptípusok',
+      '1 felhasználó',
+      '3 projekt',
+      'Alap CRM (50 kontakt)',
+      'Alap pénzügyi áttekintés',
       'Közösségi támogatás',
-      'Export PDF formátumban'
+      '500 MB tárhely',
     ],
     icon: <Shield className="h-6 w-6" />,
   },
   {
-    id: 'basic',
-    name: 'Basic',
-    description: 'Haladó felhasználóknak',
-    price: 2990,
+    id: 'starter',
+    name: 'Starter',
+    description: 'Kisvállalkozásoknak',
+    price: 4990,
     currency: 'HUF',
     interval: 'hónap',
     features: [
-      '25 blueprint maximum',
-      'Összes géptípus',
+      '5 felhasználó',
+      '10 projekt',
+      'Teljes CRM & Sales pipeline',
+      'HR modul (munkaidő, szabadság)',
+      'Készletkezelés (1 raktár)',
+      'Számlázási alapok',
       'Email támogatás',
-      'Előzetes hozzáférés új funkciókhoz',
-      'Export többféle formátumban'
+      '5 GB tárhely',
     ],
     icon: <Zap className="h-6 w-6" />,
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    description: 'Növekvő csapatoknak',
+    price: 14990,
+    currency: 'HUF',
+    interval: 'hónap',
+    recommended: true,
+    features: [
+      '25 felhasználó',
+      'Korlátlan projekt',
+      'Teljes CRM + marketing kampányok',
+      'Teljes HR + bérnyilvántartás',
+      'Készletkezelés (5 raktár)',
+      'Kettős könyvelés modul',
+      'Szerződéskezelés + e-aláírás',
+      'Logisztika & szállítmánykövetés',
+      'API hozzáférés',
+      'Prioritásos támogatás',
+      '25 GB tárhely',
+    ],
+    icon: <Crown className="h-6 w-6" />,
+  },
+  {
+    id: 'business',
+    name: 'Business',
+    description: 'Nagyobb szervezeteknek',
+    price: 29990,
+    currency: 'HUF',
+    interval: 'hónap',
+    features: [
+      'Korlátlan felhasználó',
+      'Korlátlan projekt',
+      'Minden Pro funkció +',
+      'Affiliate & partner program',
+      'Web3 / wallet integráció',
+      'AI elemzések & riportok',
+      'Egyedi szerepkörök',
+      'Többszervezetes (multi-tenant)',
+      'Dedikált ügyfélkezelő',
+      'SLA garancia (99.9%)',
+      '100 GB tárhely',
+    ],
+    icon: <Star className="h-6 w-6" />,
   },
 ];
 
@@ -141,36 +191,26 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
 
   return (
     <div className={`space-y-8 ${className}`}>
-      <Tabs defaultValue="contract" className="w-full">
+      <Tabs defaultValue="subscription" className="w-full">
         <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
-          <TabsTrigger value="contract" className="gap-2">
-            <Percent className="h-4 w-4" />
-            Szerződés alapú
-          </TabsTrigger>
           <TabsTrigger value="subscription" className="gap-2">
             <Zap className="h-4 w-4" />
             Fix előfizetés
           </TabsTrigger>
+          <TabsTrigger value="contract" className="gap-2">
+            <Percent className="h-4 w-4" />
+            Bevételmegosztás
+          </TabsTrigger>
         </TabsList>
-
-        <TabsContent value="contract" className="mt-8">
-          <div className="text-center mb-6">
-            <h3 className="text-lg font-semibold mb-2">Csapat & Pro csomagok</h3>
-            <p className="text-muted-foreground">
-              Bevétel-alapú díjazás: a havi bevétel 10%-a. Szerződés szükséges.
-            </p>
-          </div>
-          <RevenueSharePricingTable />
-        </TabsContent>
 
         <TabsContent value="subscription" className="mt-8">
           <div className="text-center mb-6">
-            <h3 className="text-lg font-semibold mb-2">Egyéni előfizetés</h3>
+            <h3 className="text-lg font-semibold mb-2">Válassz csomagot</h3>
             <p className="text-muted-foreground">
-              Fix havi díjak egyéni felhasználóknak
+              Minden csomag 14 napos ingyenes próbaidőszakot tartalmaz. Lemondható bármikor.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {fixedPlans.map((plan) => {
               const isCurrent = getCurrentPlan(plan);
               const isLoading = loadingPlan === plan.id;
@@ -178,16 +218,21 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
               return (
                 <Card 
                   key={plan.id} 
-                  className={`relative ${
-                    isCurrent 
-                    ? 'border-primary bg-primary/5' 
-                    : ''
+                  className={`relative flex flex-col ${
+                    plan.recommended
+                      ? 'border-primary shadow-lg ring-2 ring-primary/20'
+                      : isCurrent 
+                      ? 'border-primary bg-primary/5' 
+                      : ''
                   }`}
                 >
+                  {plan.recommended && (
+                    <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground">
+                      Ajánlott
+                    </Badge>
+                  )}
                   {isCurrent && (
-                    <Badge 
-                      className="absolute -top-2 right-4"
-                    >
+                    <Badge className="absolute -top-2 right-4">
                       Aktív
                     </Badge>
                   )}
@@ -208,7 +253,7 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
                     </div>
                   </CardHeader>
 
-                  <CardContent>
+                  <CardContent className="flex-1">
                     <ul className="space-y-2">
                       {plan.features.map((feature, index) => (
                         <li key={index} className="flex items-start gap-2">
@@ -222,7 +267,7 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
                   <CardFooter>
                     <Button
                       className="w-full"
-                      variant={isCurrent ? "outline" : "default"}
+                      variant={isCurrent ? "outline" : plan.recommended ? "default" : "outline"}
                       onClick={() => handleSubscribe(plan)}
                       disabled={isButtonDisabled(plan)}
                     >
@@ -240,6 +285,16 @@ export const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) =>
               );
             })}
           </div>
+        </TabsContent>
+
+        <TabsContent value="contract" className="mt-8">
+          <div className="text-center mb-6">
+            <h3 className="text-lg font-semibold mb-2">Bevételmegosztás modell</h3>
+            <p className="text-muted-foreground">
+              Csak akkor fizetsz, ha van bevételed. 10% a havi bevételből, 5 hónap próbaidővel.
+            </p>
+          </div>
+          <RevenueSharePricingTable />
         </TabsContent>
       </Tabs>
     </div>

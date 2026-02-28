@@ -147,7 +147,7 @@ export const RevenueSharePricingTable: React.FC<RevenueSharePricingTableProps> =
                 tier.id === 'pro' 
                   ? 'border-primary shadow-lg ring-2 ring-primary/20' 
                   : isCurrent 
-                  ? 'border-green-500 bg-green-50 dark:bg-green-950' 
+                  ? 'border-secondary bg-secondary/5' 
                   : ''
               }`}
             >
@@ -161,7 +161,7 @@ export const RevenueSharePricingTable: React.FC<RevenueSharePricingTableProps> =
               
               {isCurrent && (
                 <Badge 
-                  className="absolute -top-3 right-4 bg-green-500 text-white"
+                  className="absolute -top-3 right-4 bg-secondary text-secondary-foreground"
                 >
                   Aktív
                 </Badge>
@@ -198,37 +198,37 @@ export const RevenueSharePricingTable: React.FC<RevenueSharePricingTableProps> =
                 <ul className="space-y-2">
                   {tier.max_users && (
                     <li className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                       <span className="text-sm">Max {tier.max_users} felhasználó</span>
                     </li>
                   )}
                   {!tier.max_users && tier.id !== 'enterprise' && (
                     <li className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                       <span className="text-sm">Korlátlan felhasználó</span>
                     </li>
                   )}
                   {tier.max_storage_gb && (
                     <li className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                       <span className="text-sm">{tier.max_storage_gb} GB tárhely</span>
                     </li>
                   )}
                   {tier.api_access && (
                     <li className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                       <span className="text-sm">API hozzáférés</span>
                     </li>
                   )}
                   {tier.priority_support && (
                     <li className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                       <span className="text-sm">Prioritásos támogatás</span>
                     </li>
                   )}
                   {getFeatureLabels(tier.features).map((feature, index) => (
                     <li key={index} className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                       <span className="text-sm">{feature}</span>
                     </li>
                   ))}
