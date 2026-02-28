@@ -15,11 +15,11 @@ const PricingPage: React.FC = () => {
             <Sparkles className="h-16 w-16 text-primary animate-pulse" />
           </div>
           <h1 className="text-5xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            Válaszd ki a számodra tökéletes csomagot
+            Egyszerű, átlátható árazás
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Fejlessze tovább projektjeit professzionális eszközeinkkel. 
-            Minden csomag 14 napos ingyenes próbaidőszakot tartalmaz.
+            Válassz fix előfizetést vagy bevételmegosztás modellt. 
+            14 napos ingyenes próba, lemondható bármikor.
           </p>
           <div className="flex justify-center gap-4">
             <Link to="/auth">
