@@ -6,6 +6,10 @@ import { Web3Provider } from './contexts/Web3Context'
 import App from './App.tsx'
 import './index.css'
 import { initQuantumPerformanceMonitoring } from './utils/performance'
+import { initializeOpenTelemetry } from './otel-init'
+
+// Initialize OpenTelemetry for distributed tracing
+initializeOpenTelemetry();
 
 // Initialize quantum-grade performance monitoring
 initQuantumPerformanceMonitoring({
