@@ -6,6 +6,10 @@ import { Web3Provider } from './contexts/Web3Context'
 import App from './App.tsx'
 import './index.css'
 import { initQuantumPerformanceMonitoring } from './utils/performance'
+import { initializeOtel } from './otel'
+
+// Initialize OpenTelemetry for observability with Kubiks
+initializeOtel();
 
 // Initialize quantum-grade performance monitoring
 initQuantumPerformanceMonitoring({
