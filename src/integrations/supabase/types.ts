@@ -18267,6 +18267,110 @@ export type Database = {
         }
         Relationships: []
       }
+      payout_requests: {
+        Row: {
+          amount: number
+          approval_type: string
+          approved_at: string | null
+          approved_by: string | null
+          auto_approved: boolean
+          bank_account_id: string
+          created_at: string
+          currency: string
+          id: string
+          notes: string | null
+          paid_at: string | null
+          payment_reference: string | null
+          rejected_at: string | null
+          rejected_by: string | null
+          rejection_reason: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          approval_type?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          auto_approved?: boolean
+          bank_account_id: string
+          created_at?: string
+          currency?: string
+          id?: string
+          notes?: string | null
+          paid_at?: string | null
+          payment_reference?: string | null
+          rejected_at?: string | null
+          rejected_by?: string | null
+          rejection_reason?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          approval_type?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          auto_approved?: boolean
+          bank_account_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          notes?: string | null
+          paid_at?: string | null
+          payment_reference?: string | null
+          rejected_at?: string | null
+          rejected_by?: string | null
+          rejection_reason?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_requests_bank_account_id_fkey"
+            columns: ["bank_account_id"]
+            isOneToOne: false
+            referencedRelation: "user_bank_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payout_settings: {
+        Row: {
+          auto_approve_enabled: boolean
+          auto_approve_threshold: number
+          id: string
+          max_payout_amount: number
+          min_payout_amount: number
+          payout_currency: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          auto_approve_enabled?: boolean
+          auto_approve_threshold?: number
+          id?: string
+          max_payout_amount?: number
+          min_payout_amount?: number
+          payout_currency?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          auto_approve_enabled?: boolean
+          auto_approve_threshold?: number
+          id?: string
+          max_payout_amount?: number
+          min_payout_amount?: number
+          payout_currency?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       payouts: {
         Row: {
           affiliate_id: string | null
@@ -27271,6 +27375,78 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_balances: {
+        Row: {
+          available_balance: number
+          currency: string
+          id: string
+          pending_balance: number
+          total_withdrawn: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          available_balance?: number
+          currency?: string
+          id?: string
+          pending_balance?: number
+          total_withdrawn?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          available_balance?: number
+          currency?: string
+          id?: string
+          pending_balance?: number
+          total_withdrawn?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_bank_accounts: {
+        Row: {
+          account_holder_name: string
+          bank_name: string
+          created_at: string
+          currency: string
+          iban: string
+          id: string
+          is_primary: boolean
+          swift_bic: string | null
+          updated_at: string
+          user_id: string
+          verified_at: string | null
+        }
+        Insert: {
+          account_holder_name: string
+          bank_name: string
+          created_at?: string
+          currency?: string
+          iban: string
+          id?: string
+          is_primary?: boolean
+          swift_bic?: string | null
+          updated_at?: string
+          user_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          account_holder_name?: string
+          bank_name?: string
+          created_at?: string
+          currency?: string
+          iban?: string
+          id?: string
+          is_primary?: boolean
+          swift_bic?: string | null
+          updated_at?: string
+          user_id?: string
+          verified_at?: string | null
+        }
+        Relationships: []
       }
       user_challenge_progress: {
         Row: {
