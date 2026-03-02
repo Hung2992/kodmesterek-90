@@ -26,6 +26,7 @@ import Marketplace from '@/pages/Marketplace';
 import WorkspacePage from '@/pages/WorkspacePage';
 import CompanyOnboarding from '@/pages/CompanyOnboarding';
 import AboutPlatform from '@/pages/AboutPlatform';
+import MyFinancePage from '@/pages/MyFinancePage';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
 
 // Apply the theme provider to the entire application
@@ -99,6 +100,11 @@ function App() {
           </ProtectedRoute>
         } />
         <Route path="/about-platform" element={<AboutPlatform />} />
+        <Route path="/my-finance" element={
+          <ProtectedRoute>
+            <MyFinancePage />
+          </ProtectedRoute>
+        } />
         <Route path="/license-success" element={<LicenseSuccess />} />
         <Route path="/license-canceled" element={<LicenseCanceled />} />
         <Route path="*" element={<NotFound />} />

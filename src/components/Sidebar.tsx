@@ -10,7 +10,8 @@ import {
   Settings, 
   Shield, 
   Zap,
-  Building2
+  Building2,
+  Wallet
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -76,6 +77,7 @@ export function Sidebar() {
       <div className="flex flex-1 flex-col gap-1 p-2 overflow-y-auto">
         <SidebarItem icon={<Globe className="h-4 w-4" />} text="Globális Átekintés" to="/" active={location.pathname === '/'} />
         <SidebarItem icon={<Building2 className="h-4 w-4" />} text="Pénzügyi Hierarchia" to="/quantum-financial-hierarchy" active={location.pathname === '/quantum-financial-hierarchy'} />
+        <SidebarItem icon={<Wallet className="h-4 w-4" />} text="Pénzügyeim" to="/my-finance" active={location.pathname === '/my-finance'} />
         <SidebarItem icon={<Users className="h-4 w-4" />} text="Csapat" />
         <SidebarItem icon={<Zap className="h-4 w-4" />} text="Műveletek" hasNotification />
         <SidebarItem icon={<BarChart2 className="h-4 w-4" />} text="Elemzések" />
