@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 
+
 export interface PayoutRequest {
   id: string;
   user_id: string;
@@ -68,55 +69,39 @@ export function usePayoutSettings() {
 
 export function useCreatePayoutRequest() {
   const queryClient = useQueryClient();
-  const { user } = useAuth();
 
   return useMutation({
     mutationFn: async (payload: {
       bank_account_id: string;
       amount: number;
-      currency?: string;
       notes?: string;
     }) => {
-      // Fetch payout settings to determine approval type
-      const { data: settings } = await supabase
-        .from('payout_settings')
-        .select('*')
-        .limit(1)
-        .single();
-
-      const autoApprove = settings?.auto_approve_enabled && payload.amount <= (settings?.auto_approve_threshold ?? 0);
-      const approvalType = autoApprove ? 'auto' : (settings?.auto_approve_enabled ? 'threshold' : 'manual');
-
-      const { data, error } = await supabase
-        .from('payout_requests')
-        .insert({
-          user_id: user!.id,
-          bank_account_id: payload.bank_account_id,
-          amount: payload.amount,
-          currency: payload.currency ?? 'HUF',
-          notes: payload.notes,
-          approval_type: approvalType,
-          auto_approved: autoApprove ?? false,
-          status: autoApprove ? 'approved' : 'pending',
-          approved_at: autoApprove ? new Date().toISOString() : null,
-        })
-        .select()
-        .single();
+      // Use atomic SECURITY DEFINER RPC — no client-side approval logic
+      const { data, error } = await supabase.rpc('create_payout_request', {
+        p_bank_account_id: payload.bank_account_id,
+        p_amount: payload.amount,
+        p_notes: payload.notes ?? null,
+      });
       if (error) throw error;
-      return data;
+      return data as string; // returns payout UUID
     },
-    onSuccess: (data) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['payout-requests'] });
       queryClient.invalidateQueries({ queryKey: ['user-balance'] });
       toast({
-        title: data.auto_approved ? 'Kifizetés jóváhagyva' : 'Kifizetés igényelve',
-        description: data.auto_approved
-          ? `${Number(data.amount).toLocaleString()} ${data.currency} automatikusan jóváhagyva.`
-          : `${Number(data.amount).toLocaleString()} ${data.currency} – admin jóváhagyásra vár.`,
+        title: 'Kifizetés igényelve',
+        description: 'A kifizetési kérelmed feldolgozás alatt.',
       });
     },
-    onError: () => {
-      toast({ title: 'Hiba', description: 'A kifizetés igénylése sikertelen.', variant: 'destructive' });
+    onError: (error: Error) => {
+      const msg = error.message?.includes('Insufficient balance')
+        ? 'Nincs elég egyenleg.'
+        : error.message?.includes('below minimum')
+        ? 'Az összeg a minimum alatt van.'
+        : error.message?.includes('above maximum')
+        ? 'Az összeg a maximum felett van.'
+        : 'A kifizetés igénylése sikertelen.';
+      toast({ title: 'Hiba', description: msg, variant: 'destructive' });
     },
   });
 }

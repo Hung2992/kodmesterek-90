@@ -2988,6 +2988,39 @@ export type Database = {
         }
         Relationships: []
       }
+      balance_ledger: {
+        Row: {
+          balance_after: number
+          change_amount: number
+          created_at: string
+          id: string
+          reason: string
+          reference_id: string | null
+          reference_type: string | null
+          user_id: string
+        }
+        Insert: {
+          balance_after: number
+          change_amount: number
+          created_at?: string
+          id?: string
+          reason: string
+          reference_id?: string | null
+          reference_type?: string | null
+          user_id: string
+        }
+        Update: {
+          balance_after?: number
+          change_amount?: number
+          created_at?: string
+          id?: string
+          reason?: string
+          reference_id?: string | null
+          reference_type?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       bank_product_catalog: {
         Row: {
           api_endpoints_included: string[] | null
@@ -18284,7 +18317,7 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           rejection_reason: string | null
-          status: string
+          status: Database["public"]["Enums"]["payout_status"]
           updated_at: string
           user_id: string
         }
@@ -18304,7 +18337,7 @@ export type Database = {
           rejected_at?: string | null
           rejected_by?: string | null
           rejection_reason?: string | null
-          status?: string
+          status?: Database["public"]["Enums"]["payout_status"]
           updated_at?: string
           user_id: string
         }
@@ -18324,7 +18357,7 @@ export type Database = {
           rejected_at?: string | null
           rejected_by?: string | null
           rejection_reason?: string | null
-          status?: string
+          status?: Database["public"]["Enums"]["payout_status"]
           updated_at?: string
           user_id?: string
         }
@@ -28996,6 +29029,10 @@ export type Database = {
         }
         Returns: string
       }
+      create_payout_request: {
+        Args: { p_amount: number; p_bank_account_id: string; p_notes?: string }
+        Returns: string
+      }
       detect_privilege_escalation: {
         Args: { _attempted_action: string; _context?: Json; _user_id: string }
         Returns: undefined
@@ -29825,12 +29862,14 @@ export type Database = {
         | "integration_sync"
       overage_policy: "hard_block" | "soft_overage" | "warning_only"
       payment_method_type: "stripe" | "crypto" | "bank_transfer" | "wallet"
+      payout_approval_type: "auto" | "manual" | "threshold"
       payout_status:
         | "pending"
         | "processing"
         | "completed"
         | "failed"
         | "canceled"
+        | "cancelled"
       subscription_status:
         | "active"
         | "canceled"
@@ -30075,12 +30114,14 @@ export const Constants = {
       ],
       overage_policy: ["hard_block", "soft_overage", "warning_only"],
       payment_method_type: ["stripe", "crypto", "bank_transfer", "wallet"],
+      payout_approval_type: ["auto", "manual", "threshold"],
       payout_status: [
         "pending",
         "processing",
         "completed",
         "failed",
         "canceled",
+        "cancelled",
       ],
       subscription_status: [
         "active",
