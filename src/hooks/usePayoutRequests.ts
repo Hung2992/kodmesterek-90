@@ -32,6 +32,15 @@ export interface PayoutSettings {
   min_payout_amount: number;
   max_payout_amount: number;
   payout_currency: string;
+  daily_withdrawal_limit: number;
+  max_daily_requests: number;
+  cooldown_minutes: number;
+}
+
+export interface PayoutRpcResult {
+  id: string;
+  status: string;
+  auto_approved: boolean;
 }
 
 export function usePayoutRequests() {
@@ -75,32 +84,44 @@ export function useCreatePayoutRequest() {
       bank_account_id: string;
       amount: number;
       notes?: string;
+      idempotency_key?: string;
     }) => {
-      // Use atomic SECURITY DEFINER RPC — no client-side approval logic
       const { data, error } = await supabase.rpc('create_payout_request', {
         p_bank_account_id: payload.bank_account_id,
         p_amount: payload.amount,
         p_notes: payload.notes ?? null,
+        p_idempotency_key: payload.idempotency_key ?? null,
       });
       if (error) throw error;
-      return data as string; // returns payout UUID
+      // RPC returns TABLE — data is array of rows
+      const result = Array.isArray(data) ? data[0] : data;
+      return result as PayoutRpcResult;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['payout-requests'] });
       queryClient.invalidateQueries({ queryKey: ['user-balance'] });
       toast({
-        title: 'Kifizetés igényelve',
-        description: 'A kifizetési kérelmed feldolgozás alatt.',
+        title: data?.auto_approved ? 'Kifizetés jóváhagyva' : 'Kifizetés igényelve',
+        description: data?.auto_approved
+          ? 'Automatikusan jóváhagyva, feldolgozás alatt.'
+          : 'Admin jóváhagyásra vár.',
       });
     },
     onError: (error: Error) => {
-      const msg = error.message?.includes('Insufficient balance')
-        ? 'Nincs elég egyenleg.'
-        : error.message?.includes('below minimum')
-        ? 'Az összeg a minimum alatt van.'
-        : error.message?.includes('above maximum')
-        ? 'Az összeg a maximum felett van.'
-        : 'A kifizetés igénylése sikertelen.';
+      const m = error.message ?? '';
+      const errorMap: Record<string, string> = {
+        'INSUFFICIENT_BALANCE': 'Nincs elég egyenleg.',
+        'AMOUNT_BELOW_MINIMUM': 'Az összeg a minimum alatt van.',
+        'AMOUNT_ABOVE_MAXIMUM': 'Az összeg a maximum felett van.',
+        'DAILY_LIMIT_EXCEEDED': 'Napi kifizetési limit elérve.',
+        'DAILY_REQUEST_LIMIT_EXCEEDED': 'Napi kérések száma elérve.',
+        'COOLDOWN_ACTIVE': 'Túl gyorsan kértél újabb kifizetést.',
+        'BANK_ACCOUNT_INVALID': 'A bankszámla nem érvényes vagy nincs hitelesítve.',
+        'CURRENCY_MISMATCH': 'Devizanem eltérés.',
+        'NO_BALANCE_RECORD': 'Egyenleg rekord nem található.',
+      };
+      const msg = Object.entries(errorMap).find(([k]) => m.includes(k))?.[1]
+        ?? 'A kifizetés igénylése sikertelen.';
       toast({ title: 'Hiba', description: msg, variant: 'destructive' });
     },
   });
