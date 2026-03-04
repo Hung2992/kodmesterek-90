@@ -18311,6 +18311,7 @@ export type Database = {
           created_at: string
           currency: string
           id: string
+          idempotency_key: string | null
           notes: string | null
           paid_at: string | null
           payment_reference: string | null
@@ -18331,6 +18332,7 @@ export type Database = {
           created_at?: string
           currency?: string
           id?: string
+          idempotency_key?: string | null
           notes?: string | null
           paid_at?: string | null
           payment_reference?: string | null
@@ -18351,6 +18353,7 @@ export type Database = {
           created_at?: string
           currency?: string
           id?: string
+          idempotency_key?: string | null
           notes?: string | null
           paid_at?: string | null
           payment_reference?: string | null
@@ -18375,7 +18378,10 @@ export type Database = {
         Row: {
           auto_approve_enabled: boolean
           auto_approve_threshold: number
+          cooldown_minutes: number | null
+          daily_withdrawal_limit: number | null
           id: string
+          max_daily_requests: number | null
           max_payout_amount: number
           min_payout_amount: number
           payout_currency: string
@@ -18385,7 +18391,10 @@ export type Database = {
         Insert: {
           auto_approve_enabled?: boolean
           auto_approve_threshold?: number
+          cooldown_minutes?: number | null
+          daily_withdrawal_limit?: number | null
           id?: string
+          max_daily_requests?: number | null
           max_payout_amount?: number
           min_payout_amount?: number
           payout_currency?: string
@@ -18395,7 +18404,10 @@ export type Database = {
         Update: {
           auto_approve_enabled?: boolean
           auto_approve_threshold?: number
+          cooldown_minutes?: number | null
+          daily_withdrawal_limit?: number | null
           id?: string
+          max_daily_requests?: number | null
           max_payout_amount?: number
           min_payout_amount?: number
           payout_currency?: string
@@ -28757,6 +28769,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_mark_payout_paid: {
+        Args: { p_payment_reference?: string; p_payout_id: string }
+        Returns: Database["public"]["Enums"]["payout_status"]
+      }
+      admin_process_payout: {
+        Args: { p_action: string; p_payout_id: string; p_reason?: string }
+        Returns: Database["public"]["Enums"]["payout_status"]
+      }
       append_billing_ledger: {
         Args: {
           p_actor_id?: string
@@ -29030,8 +29050,17 @@ export type Database = {
         Returns: string
       }
       create_payout_request: {
-        Args: { p_amount: number; p_bank_account_id: string; p_notes?: string }
-        Returns: string
+        Args: {
+          p_amount: number
+          p_bank_account_id: string
+          p_idempotency_key?: string
+          p_notes?: string
+        }
+        Returns: {
+          auto_approved: boolean
+          id: string
+          status: Database["public"]["Enums"]["payout_status"]
+        }[]
       }
       detect_privilege_escalation: {
         Args: { _attempted_action: string; _context?: Json; _user_id: string }
