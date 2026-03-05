@@ -42,6 +42,9 @@ verify_jwt = false
 [functions.financial-ai-gateway]
 verify_jwt = false
 
+[functions.wise-payout]
+verify_jwt = false
+
 [api]
 enabled = true
 port = 54321
