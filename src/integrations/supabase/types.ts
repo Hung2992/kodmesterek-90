@@ -18300,6 +18300,62 @@ export type Database = {
         }
         Relationships: []
       }
+      payout_logs: {
+        Row: {
+          amount: number | null
+          created_at: string
+          currency: string | null
+          error_message: string | null
+          fee: number | null
+          id: string
+          metadata: Json | null
+          payout_id: string
+          rate: number | null
+          status: string
+          wise_quote_id: string | null
+          wise_recipient_id: string | null
+          wise_transfer_id: string | null
+        }
+        Insert: {
+          amount?: number | null
+          created_at?: string
+          currency?: string | null
+          error_message?: string | null
+          fee?: number | null
+          id?: string
+          metadata?: Json | null
+          payout_id: string
+          rate?: number | null
+          status: string
+          wise_quote_id?: string | null
+          wise_recipient_id?: string | null
+          wise_transfer_id?: string | null
+        }
+        Update: {
+          amount?: number | null
+          created_at?: string
+          currency?: string | null
+          error_message?: string | null
+          fee?: number | null
+          id?: string
+          metadata?: Json | null
+          payout_id?: string
+          rate?: number | null
+          status?: string
+          wise_quote_id?: string | null
+          wise_recipient_id?: string | null
+          wise_transfer_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_logs_payout_id_fkey"
+            columns: ["payout_id"]
+            isOneToOne: false
+            referencedRelation: "payout_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payout_requests: {
         Row: {
           amount: number
@@ -27464,6 +27520,7 @@ export type Database = {
           updated_at: string
           user_id: string
           verified_at: string | null
+          wise_recipient_id: number | null
         }
         Insert: {
           account_holder_name: string
@@ -27477,6 +27534,7 @@ export type Database = {
           updated_at?: string
           user_id: string
           verified_at?: string | null
+          wise_recipient_id?: number | null
         }
         Update: {
           account_holder_name?: string
@@ -27490,6 +27548,7 @@ export type Database = {
           updated_at?: string
           user_id?: string
           verified_at?: string | null
+          wise_recipient_id?: number | null
         }
         Relationships: []
       }
