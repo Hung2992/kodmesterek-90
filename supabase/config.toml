@@ -48,6 +48,9 @@ verify_jwt = false
 [functions.wise-webhook]
 verify_jwt = false
 
+[functions.cloudflare-analytics]
+verify_jwt = false
+
 [api]
 enabled = true
 port = 54321
