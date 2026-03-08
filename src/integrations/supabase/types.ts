@@ -2631,6 +2631,42 @@ export type Database = {
         }
         Relationships: []
       }
+      api_usage_logs: {
+        Row: {
+          created_at: string
+          endpoint: string
+          id: string
+          method: string | null
+          request_metadata: Json | null
+          response_time_ms: number | null
+          service: string
+          status_code: number | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          endpoint: string
+          id?: string
+          method?: string | null
+          request_metadata?: Json | null
+          response_time_ms?: number | null
+          service?: string
+          status_code?: number | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          endpoint?: string
+          id?: string
+          method?: string | null
+          request_metadata?: Json | null
+          response_time_ms?: number | null
+          service?: string
+          status_code?: number | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
@@ -5658,6 +5694,36 @@ export type Database = {
           status?: string | null
           system_redundancy_score?: number | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      cloudflare_analytics_cache: {
+        Row: {
+          created_at: string
+          fetched_at: string
+          id: string
+          metric_data: Json
+          metric_type: string
+          period_end: string
+          period_start: string
+        }
+        Insert: {
+          created_at?: string
+          fetched_at?: string
+          id?: string
+          metric_data?: Json
+          metric_type: string
+          period_end: string
+          period_start: string
+        }
+        Update: {
+          created_at?: string
+          fetched_at?: string
+          id?: string
+          metric_data?: Json
+          metric_type?: string
+          period_end?: string
+          period_start?: string
         }
         Relationships: []
       }
