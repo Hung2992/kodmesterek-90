@@ -156,7 +156,7 @@ Deno.serve(async (req) => {
 
     if (cached) {
       return new Response(JSON.stringify(cached.metric_data), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        headers: { ...corsHeaders, ...cacheHeaders, 'Content-Type': 'application/json', 'X-Cache': 'HIT' },
       })
     }
 
@@ -191,7 +191,7 @@ Deno.serve(async (req) => {
     })
 
     return new Response(JSON.stringify(result), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      headers: { ...corsHeaders, ...cacheHeaders, 'Content-Type': 'application/json', 'X-Cache': 'MISS' },
     })
   } catch (error) {
     console.error('Cloudflare analytics error:', error)
