@@ -3,7 +3,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CloudflareAnalyticsPanel } from './CloudflareAnalyticsPanel';
 import { SupabaseUsagePanel } from './SupabaseUsagePanel';
 import { RateLimitPanel } from './RateLimitPanel';
-import { Activity, Shield, Database } from 'lucide-react';
+import { CachePerformancePanel } from './CachePerformancePanel';
+import { Activity, Shield, Database, Gauge } from 'lucide-react';
 
 export const ApiUsageDashboard = () => {
   return (
@@ -23,6 +24,10 @@ export const ApiUsageDashboard = () => {
             <Database className="h-4 w-4" />
             Supabase
           </TabsTrigger>
+          <TabsTrigger value="cache" className="gap-2">
+            <Gauge className="h-4 w-4" />
+            Cache Performance
+          </TabsTrigger>
           <TabsTrigger value="rate-limits" className="gap-2">
             <Activity className="h-4 w-4" />
             Rate Limits
@@ -35,6 +40,10 @@ export const ApiUsageDashboard = () => {
 
         <TabsContent value="supabase">
           <SupabaseUsagePanel />
+        </TabsContent>
+
+        <TabsContent value="cache">
+          <CachePerformancePanel />
         </TabsContent>
 
         <TabsContent value="rate-limits">
