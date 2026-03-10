@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CloudflareAnalyticsPanel } from './CloudflareAnalyticsPanel';
 import { SupabaseUsagePanel } from './SupabaseUsagePanel';
 import { RateLimitPanel } from './RateLimitPanel';
 import { CachePerformancePanel } from './CachePerformancePanel';
-import { Activity, Shield, Database, Gauge } from 'lucide-react';
+import { IspLatencyMonitor } from './IspLatencyMonitor';
+import { Activity, Shield, Database, Gauge, Globe } from 'lucide-react';
 
 export const ApiUsageDashboard = () => {
   return (
@@ -15,7 +16,7 @@ export const ApiUsageDashboard = () => {
       </div>
 
       <Tabs defaultValue="cloudflare" className="space-y-4">
-        <TabsList>
+        <TabsList className="flex-wrap">
           <TabsTrigger value="cloudflare" className="gap-2">
             <Shield className="h-4 w-4" />
             Cloudflare
@@ -26,7 +27,11 @@ export const ApiUsageDashboard = () => {
           </TabsTrigger>
           <TabsTrigger value="cache" className="gap-2">
             <Gauge className="h-4 w-4" />
-            Cache Performance
+            Cache
+          </TabsTrigger>
+          <TabsTrigger value="isp-latency" className="gap-2">
+            <Globe className="h-4 w-4" />
+            ISP Latency
           </TabsTrigger>
           <TabsTrigger value="rate-limits" className="gap-2">
             <Activity className="h-4 w-4" />
@@ -44,6 +49,10 @@ export const ApiUsageDashboard = () => {
 
         <TabsContent value="cache">
           <CachePerformancePanel />
+        </TabsContent>
+
+        <TabsContent value="isp-latency">
+          <IspLatencyMonitor />
         </TabsContent>
 
         <TabsContent value="rate-limits">
