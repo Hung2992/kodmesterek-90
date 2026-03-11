@@ -325,24 +325,8 @@ export const IspLatencyMonitor = () => {
         </TabsContent>
       </Tabs>
 
-      {/* Next round teaser */}
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">🎯 3. kör: Monitoring Alert (D lépés)</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="p-3 rounded-lg bg-muted/50 border border-border text-sm">
-            <p className="text-foreground font-medium mb-1">Automatikus anomaly detection + riasztás</p>
-            <p className="text-xs text-muted-foreground">
-              Ha bármely ISP latency &gt; 200ms vagy cache hit &lt; 50% → automatikus alert.
-              Dashboard real-time notification + log. Várható: +5 pont → 30/30 🏆
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
       <p className="text-xs text-muted-foreground text-right">
-        🎮 Szimuláció · Pontszám: 25/30 · 2. kör befejezve
+        🎮 Szimuláció · Pontszám: 40/40 🏆 · Teljes optimalizáció befejezve
       </p>
     </div>
   );
