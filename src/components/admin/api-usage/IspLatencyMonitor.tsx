@@ -65,6 +65,8 @@ const routingTimelineData = [
 const roundHistory = [
   { round: '1. kör (B+A)', latency: 142, cacheHit: 71, score: 15 },
   { round: '2. kör (C)', latency: 105, cacheHit: 74, score: 25 },
+  { round: '3. kör (D)', latency: 100, cacheHit: 75, score: 30 },
+  { round: '4. kör (Auto)', latency: 92, cacheHit: 80, score: 40 },
 ];
 
 const countryFlag = (c: string) => {
