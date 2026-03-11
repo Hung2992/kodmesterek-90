@@ -65,6 +65,8 @@ const routingTimelineData = [
 const roundHistory = [
   { round: '1. kör (B+A)', latency: 142, cacheHit: 71, score: 15 },
   { round: '2. kör (C)', latency: 105, cacheHit: 74, score: 25 },
+  { round: '3. kör (D)', latency: 100, cacheHit: 75, score: 30 },
+  { round: '4. kör (Auto)', latency: 92, cacheHit: 80, score: 40 },
 ];
 
 const countryFlag = (c: string) => {
@@ -81,19 +83,19 @@ export const IspLatencyMonitor = () => {
 
   return (
     <div className="space-y-4">
-      {/* Score Banner — Round 2 */}
+      {/* Score Banner — Round 4 */}
       <Card className="border-primary/30 bg-primary/5">
         <CardContent className="p-4">
           <div className="flex items-center gap-3 flex-wrap">
             <Shield className="h-6 w-6 text-primary" />
             <div className="flex-1 min-w-0">
-              <h3 className="text-sm font-bold text-foreground">🎮 Szimuláció: 2. kör — Smart Routing aktiválva</h3>
-              <p className="text-xs text-muted-foreground">B (Edge cache) + A (Static cache) + C (Smart Routing)</p>
+              <h3 className="text-sm font-bold text-foreground">🎮 Szimuláció: 4. kör — Auto Network Optimization</h3>
+              <p className="text-xs text-muted-foreground">B + A + C + D — Teljes stack optimalizáció</p>
             </div>
             <div className="flex gap-1.5 flex-wrap">
-              <Badge variant="outline" className="text-[10px] border-primary/40 text-primary">1. kör: +15</Badge>
-              <Badge variant="default" className="text-[10px]">2. kör: +10</Badge>
-              <Badge variant="secondary" className="text-[10px] font-bold">Összesen: 25/30</Badge>
+              <Badge variant="outline" className="text-[10px] border-primary/40 text-primary">1–2. kör: +25</Badge>
+              <Badge variant="default" className="text-[10px]">3–4. kör: +15</Badge>
+              <Badge variant="secondary" className="text-[10px] font-bold">Összesen: 40/40 🏆</Badge>
             </div>
           </div>
         </CardContent>
@@ -323,24 +325,8 @@ export const IspLatencyMonitor = () => {
         </TabsContent>
       </Tabs>
 
-      {/* Next round teaser */}
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">🎯 3. kör: Monitoring Alert (D lépés)</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="p-3 rounded-lg bg-muted/50 border border-border text-sm">
-            <p className="text-foreground font-medium mb-1">Automatikus anomaly detection + riasztás</p>
-            <p className="text-xs text-muted-foreground">
-              Ha bármely ISP latency &gt; 200ms vagy cache hit &lt; 50% → automatikus alert.
-              Dashboard real-time notification + log. Várható: +5 pont → 30/30 🏆
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
       <p className="text-xs text-muted-foreground text-right">
-        🎮 Szimuláció · Pontszám: 25/30 · 2. kör befejezve
+        🎮 Szimuláció · Pontszám: 40/40 🏆 · Teljes optimalizáció befejezve
       </p>
     </div>
   );
