@@ -51,6 +51,9 @@ verify_jwt = false
 [functions.cloudflare-analytics]
 verify_jwt = false
 
+[functions.owner-paypal-payout]
+verify_jwt = false
+
 [api]
 enabled = true
 port = 54321
