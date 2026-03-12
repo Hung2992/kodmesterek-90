@@ -6,6 +6,7 @@ import { Web3Provider } from './contexts/Web3Context'
 import App from './App.tsx'
 import './index.css'
 import { initQuantumPerformanceMonitoring } from './utils/performance'
+import { initRUM } from './lib/rum'
 
 // Initialize quantum-grade performance monitoring
 initQuantumPerformanceMonitoring({
@@ -18,6 +19,9 @@ initQuantumPerformanceMonitoring({
     ttfb: 600   // Server response optimization
   }
 });
+
+// Initialize Real User Monitoring
+initRUM();
 
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
