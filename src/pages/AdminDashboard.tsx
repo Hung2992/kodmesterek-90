@@ -18,6 +18,7 @@ import { FinancialAIOSDashboard } from '@/components/admin/financial-ai/Financia
 import { CompanySettingsPanel, CompanySetupWizard, AIDashboard } from '@/components/admin/company';
 import { RoleManagementPanel } from '@/components/admin/roles';
 import { ApiUsageDashboard } from '@/components/admin/api-usage';
+import { OwnerRevenueDashboard } from '@/components/admin/OwnerRevenueDashboard';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 /**
@@ -67,6 +68,7 @@ const AdminDashboard = () => {
                   <TabsTrigger value="pdf">PDF Export</TabsTrigger>
                   <TabsTrigger value="contracts">Szerződések</TabsTrigger>
                   <TabsTrigger value="api-usage" className="text-cyan-700">📊 API Usage</TabsTrigger>
+                  <TabsTrigger value="owner-revenue" className="text-emerald-700">💰 Bevétel</TabsTrigger>
                   <TabsTrigger value="settings">Beállítások</TabsTrigger>
                 </TabsList>
                 <ScrollBar orientation="horizontal" />
@@ -145,6 +147,10 @@ const AdminDashboard = () => {
               
               <TabsContent value="api-usage" className="space-y-6">
                 <ApiUsageDashboard />
+              </TabsContent>
+
+              <TabsContent value="owner-revenue" className="space-y-6">
+                <OwnerRevenueDashboard />
               </TabsContent>
 
               <TabsContent value="settings" className="space-y-6">

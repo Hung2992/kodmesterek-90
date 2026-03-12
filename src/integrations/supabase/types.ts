@@ -17638,6 +17638,152 @@ export type Database = {
         }
         Relationships: []
       }
+      owner_payouts: {
+        Row: {
+          amount: number
+          currency: string
+          failed_reason: string | null
+          id: string
+          month_id: string | null
+          payment_method: string
+          paypal_batch_id: string | null
+          paypal_email: string | null
+          paypal_payout_id: string | null
+          processed_at: string | null
+          requested_at: string
+          requested_by: string | null
+          status: string
+        }
+        Insert: {
+          amount: number
+          currency?: string
+          failed_reason?: string | null
+          id?: string
+          month_id?: string | null
+          payment_method?: string
+          paypal_batch_id?: string | null
+          paypal_email?: string | null
+          paypal_payout_id?: string | null
+          processed_at?: string | null
+          requested_at?: string
+          requested_by?: string | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          currency?: string
+          failed_reason?: string | null
+          id?: string
+          month_id?: string | null
+          payment_method?: string
+          paypal_batch_id?: string | null
+          paypal_email?: string | null
+          paypal_payout_id?: string | null
+          processed_at?: string | null
+          requested_at?: string
+          requested_by?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "owner_payouts_month_id_fkey"
+            columns: ["month_id"]
+            isOneToOne: false
+            referencedRelation: "owner_revenue_monthly"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      owner_revenue_config: {
+        Row: {
+          auto_payout_enabled: boolean
+          auto_payout_threshold: number | null
+          created_at: string
+          id: string
+          owner_share_percentage: number
+          owner_user_id: string
+          payout_currency: string
+          paypal_email: string | null
+          platform_share_percentage: number
+          updated_at: string
+        }
+        Insert: {
+          auto_payout_enabled?: boolean
+          auto_payout_threshold?: number | null
+          created_at?: string
+          id?: string
+          owner_share_percentage?: number
+          owner_user_id: string
+          payout_currency?: string
+          paypal_email?: string | null
+          platform_share_percentage?: number
+          updated_at?: string
+        }
+        Update: {
+          auto_payout_enabled?: boolean
+          auto_payout_threshold?: number | null
+          created_at?: string
+          id?: string
+          owner_share_percentage?: number
+          owner_user_id?: string
+          payout_currency?: string
+          paypal_email?: string | null
+          platform_share_percentage?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      owner_revenue_monthly: {
+        Row: {
+          created_at: string
+          id: string
+          month: string
+          other_revenue: number
+          owner_share: number
+          owner_share_percentage: number
+          paid_out: number
+          pending_payout: number | null
+          platform_share: number
+          status: string
+          subscription_revenue: number
+          total_revenue: number
+          transaction_revenue: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          month: string
+          other_revenue?: number
+          owner_share?: number
+          owner_share_percentage?: number
+          paid_out?: number
+          pending_payout?: number | null
+          platform_share?: number
+          status?: string
+          subscription_revenue?: number
+          total_revenue?: number
+          transaction_revenue?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          month?: string
+          other_revenue?: number
+          owner_share?: number
+          owner_share_percentage?: number
+          paid_out?: number
+          pending_payout?: number | null
+          platform_share?: number
+          status?: string
+          subscription_revenue?: number
+          total_revenue?: number
+          transaction_revenue?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       partial_payments: {
         Row: {
           amount: number
