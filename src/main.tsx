@@ -6,6 +6,7 @@ import { Web3Provider } from './contexts/Web3Context'
 import App from './App.tsx'
 import './index.css'
 import { initQuantumPerformanceMonitoring } from './utils/performance'
+import { initRUM } from './lib/rum'
 
 // Initialize quantum-grade performance monitoring
 initQuantumPerformanceMonitoring({
