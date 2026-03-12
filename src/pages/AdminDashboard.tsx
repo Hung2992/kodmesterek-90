@@ -68,6 +68,7 @@ const AdminDashboard = () => {
                   <TabsTrigger value="pdf">PDF Export</TabsTrigger>
                   <TabsTrigger value="contracts">Szerződések</TabsTrigger>
                   <TabsTrigger value="api-usage" className="text-cyan-700">📊 API Usage</TabsTrigger>
+                  <TabsTrigger value="owner-revenue" className="text-emerald-700">💰 Bevétel</TabsTrigger>
                   <TabsTrigger value="settings">Beállítások</TabsTrigger>
                 </TabsList>
                 <ScrollBar orientation="horizontal" />
