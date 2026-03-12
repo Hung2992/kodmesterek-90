@@ -18,6 +18,7 @@ import { FinancialAIOSDashboard } from '@/components/admin/financial-ai/Financia
 import { CompanySettingsPanel, CompanySetupWizard, AIDashboard } from '@/components/admin/company';
 import { RoleManagementPanel } from '@/components/admin/roles';
 import { ApiUsageDashboard } from '@/components/admin/api-usage';
+import { OwnerRevenueDashboard } from '@/components/admin/OwnerRevenueDashboard';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 /**
