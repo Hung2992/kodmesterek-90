@@ -149,6 +149,10 @@ const AdminDashboard = () => {
                 <ApiUsageDashboard />
               </TabsContent>
 
+              <TabsContent value="owner-revenue" className="space-y-6">
+                <OwnerRevenueDashboard />
+              </TabsContent>
+
               <TabsContent value="settings" className="space-y-6">
                 <AdminSettings />
               </TabsContent>
