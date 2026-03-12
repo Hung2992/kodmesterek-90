@@ -22715,6 +22715,87 @@ export type Database = {
         }
         Relationships: []
       }
+      rum_metrics: {
+        Row: {
+          asn: string | null
+          cache_hit: boolean | null
+          cls: number | null
+          connection_type: string | null
+          created_at: string
+          dns_ms: number | null
+          dom_complete_ms: number | null
+          dom_interactive_ms: number | null
+          edge_location: string | null
+          fcp_ms: number | null
+          id: string
+          ip_city: string | null
+          ip_country: string | null
+          isp_name: string | null
+          lcp_ms: number | null
+          page_url: string | null
+          request_ms: number | null
+          response_ms: number | null
+          session_id: string
+          tcp_ms: number | null
+          tls_ms: number | null
+          total_latency_ms: number | null
+          ttfb_ms: number | null
+          user_agent: string | null
+        }
+        Insert: {
+          asn?: string | null
+          cache_hit?: boolean | null
+          cls?: number | null
+          connection_type?: string | null
+          created_at?: string
+          dns_ms?: number | null
+          dom_complete_ms?: number | null
+          dom_interactive_ms?: number | null
+          edge_location?: string | null
+          fcp_ms?: number | null
+          id?: string
+          ip_city?: string | null
+          ip_country?: string | null
+          isp_name?: string | null
+          lcp_ms?: number | null
+          page_url?: string | null
+          request_ms?: number | null
+          response_ms?: number | null
+          session_id: string
+          tcp_ms?: number | null
+          tls_ms?: number | null
+          total_latency_ms?: number | null
+          ttfb_ms?: number | null
+          user_agent?: string | null
+        }
+        Update: {
+          asn?: string | null
+          cache_hit?: boolean | null
+          cls?: number | null
+          connection_type?: string | null
+          created_at?: string
+          dns_ms?: number | null
+          dom_complete_ms?: number | null
+          dom_interactive_ms?: number | null
+          edge_location?: string | null
+          fcp_ms?: number | null
+          id?: string
+          ip_city?: string | null
+          ip_country?: string | null
+          isp_name?: string | null
+          lcp_ms?: number | null
+          page_url?: string | null
+          request_ms?: number | null
+          response_ms?: number | null
+          session_id?: string
+          tcp_ms?: number | null
+          tls_ms?: number | null
+          total_latency_ms?: number | null
+          ttfb_ms?: number | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       runtime_policy_enforcement: {
         Row: {
           action_on_match: string
