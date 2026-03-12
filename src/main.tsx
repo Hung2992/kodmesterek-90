@@ -20,6 +20,9 @@ initQuantumPerformanceMonitoring({
   }
 });
 
+// Initialize Real User Monitoring
+initRUM();
+
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
     <BrowserRouter>
