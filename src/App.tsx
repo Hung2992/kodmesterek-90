@@ -28,6 +28,7 @@ import CompanyOnboarding from '@/pages/CompanyOnboarding';
 import AboutPlatform from '@/pages/AboutPlatform';
 import MyFinancePage from '@/pages/MyFinancePage';
 import { ThemeProvider } from '@/styles/theme/ThemeProvider';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 // Apply the theme provider to the entire application
 function App() {
@@ -110,6 +111,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Toaster />
+      <SpeedInsights />
     </ThemeProvider>
   );
 }
