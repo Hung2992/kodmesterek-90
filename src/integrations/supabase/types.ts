@@ -2451,6 +2451,289 @@ export type Database = {
         }
         Relationships: []
       }
+      alert_dispatch_queue: {
+        Row: {
+          alert_id: string
+          channel_type: string
+          created_at: string
+          failed_at: string | null
+          id: string
+          last_error: string | null
+          latency_ms: number | null
+          max_retries: number
+          next_retry_at: string
+          org_id: string | null
+          payload: Json
+          retry_count: number
+          sent_at: string | null
+          status: string
+          webhook_config_id: string
+          webhook_url: string
+        }
+        Insert: {
+          alert_id: string
+          channel_type?: string
+          created_at?: string
+          failed_at?: string | null
+          id?: string
+          last_error?: string | null
+          latency_ms?: number | null
+          max_retries?: number
+          next_retry_at?: string
+          org_id?: string | null
+          payload?: Json
+          retry_count?: number
+          sent_at?: string | null
+          status?: string
+          webhook_config_id: string
+          webhook_url: string
+        }
+        Update: {
+          alert_id?: string
+          channel_type?: string
+          created_at?: string
+          failed_at?: string | null
+          id?: string
+          last_error?: string | null
+          latency_ms?: number | null
+          max_retries?: number
+          next_retry_at?: string
+          org_id?: string | null
+          payload?: Json
+          retry_count?: number
+          sent_at?: string | null
+          status?: string
+          webhook_config_id?: string
+          webhook_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alert_dispatch_queue_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "alert_dispatch_queue_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      alert_events: {
+        Row: {
+          acknowledged_at: string | null
+          acknowledged_by: string | null
+          alert_type: string
+          assigned_at: string | null
+          assigned_to: string | null
+          auto_acknowledged: boolean | null
+          closed_at: string | null
+          closed_by: string | null
+          confidence: number | null
+          created_at: string
+          description: string | null
+          id: string
+          metadata: Json | null
+          org_id: string | null
+          predicted_severity: string | null
+          prediction_confidence: number | null
+          resolution_note: string | null
+          resolved_at: string | null
+          risk_score: number | null
+          routed_channels: string[] | null
+          severity: string
+          snoozed_until: string | null
+          source: string | null
+          status: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          alert_type: string
+          assigned_at?: string | null
+          assigned_to?: string | null
+          auto_acknowledged?: boolean | null
+          closed_at?: string | null
+          closed_by?: string | null
+          confidence?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          metadata?: Json | null
+          org_id?: string | null
+          predicted_severity?: string | null
+          prediction_confidence?: number | null
+          resolution_note?: string | null
+          resolved_at?: string | null
+          risk_score?: number | null
+          routed_channels?: string[] | null
+          severity: string
+          snoozed_until?: string | null
+          source?: string | null
+          status?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          alert_type?: string
+          assigned_at?: string | null
+          assigned_to?: string | null
+          auto_acknowledged?: boolean | null
+          closed_at?: string | null
+          closed_by?: string | null
+          confidence?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          metadata?: Json | null
+          org_id?: string | null
+          predicted_severity?: string | null
+          prediction_confidence?: number | null
+          resolution_note?: string | null
+          resolved_at?: string | null
+          risk_score?: number | null
+          routed_channels?: string[] | null
+          severity?: string
+          snoozed_until?: string | null
+          source?: string | null
+          status?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alert_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "alert_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      alert_prediction_rules: {
+        Row: {
+          action: string
+          action_params: Json | null
+          condition_type: string
+          condition_value: string
+          created_at: string
+          hit_count: number
+          id: string
+          is_active: boolean
+          org_id: string | null
+          rule_name: string
+          updated_at: string
+        }
+        Insert: {
+          action: string
+          action_params?: Json | null
+          condition_type: string
+          condition_value: string
+          created_at?: string
+          hit_count?: number
+          id?: string
+          is_active?: boolean
+          org_id?: string | null
+          rule_name: string
+          updated_at?: string
+        }
+        Update: {
+          action?: string
+          action_params?: Json | null
+          condition_type?: string
+          condition_value?: string
+          created_at?: string
+          hit_count?: number
+          id?: string
+          is_active?: boolean
+          org_id?: string | null
+          rule_name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alert_prediction_rules_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "alert_prediction_rules_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      alert_workflow_log: {
+        Row: {
+          action: string
+          alert_id: string
+          created_at: string
+          details: Json | null
+          id: string
+          org_id: string | null
+          performed_by: string
+        }
+        Insert: {
+          action: string
+          alert_id: string
+          created_at?: string
+          details?: Json | null
+          id?: string
+          org_id?: string | null
+          performed_by: string
+        }
+        Update: {
+          action?: string
+          alert_id?: string
+          created_at?: string
+          details?: Json | null
+          id?: string
+          org_id?: string | null
+          performed_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alert_workflow_log_alert_id_fkey"
+            columns: ["alert_id"]
+            isOneToOne: false
+            referencedRelation: "alert_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alert_workflow_log_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "alert_workflow_log_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       alignment_verification_kernel: {
         Row: {
           amplification_chain: Json | null
@@ -2630,6 +2913,126 @@ export type Database = {
           version?: string
         }
         Relationships: []
+      }
+      anomaly_baselines: {
+        Row: {
+          confidence: number
+          created_at: string
+          day_type: string
+          ema_alpha: number
+          hour_of_day: number
+          id: string
+          mean: number
+          metric_key: string
+          org_id: string | null
+          sample_count: number
+          std_dev: number
+          trend_slope: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          confidence?: number
+          created_at?: string
+          day_type: string
+          ema_alpha?: number
+          hour_of_day: number
+          id?: string
+          mean?: number
+          metric_key: string
+          org_id?: string | null
+          sample_count?: number
+          std_dev?: number
+          trend_slope?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          confidence?: number
+          created_at?: string
+          day_type?: string
+          ema_alpha?: number
+          hour_of_day?: number
+          id?: string
+          mean?: number
+          metric_key?: string
+          org_id?: string | null
+          sample_count?: number
+          std_dev?: number
+          trend_slope?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "anomaly_baselines_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "anomaly_baselines_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      anomaly_model_state: {
+        Row: {
+          created_at: string
+          id: string
+          last_training_time: string
+          maturity_level: string
+          model_version: number
+          org_id: string | null
+          threshold_multiplier: number
+          total_samples: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_training_time?: string
+          maturity_level?: string
+          model_version?: number
+          org_id?: string | null
+          threshold_multiplier?: number
+          total_samples?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_training_time?: string
+          maturity_level?: string
+          model_version?: number
+          org_id?: string | null
+          threshold_multiplier?: number
+          total_samples?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "anomaly_model_state_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "anomaly_model_state_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       api_usage_logs: {
         Row: {
@@ -2979,6 +3382,42 @@ export type Database = {
           total_liabilities?: number | null
           transparency_protocol?: Json | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      badge_definitions: {
+        Row: {
+          category: string
+          condition_type: string | null
+          condition_value: number | null
+          created_at: string
+          description: string | null
+          icon: string
+          id: string
+          name: string
+          xp_threshold: number | null
+        }
+        Insert: {
+          category?: string
+          condition_type?: string | null
+          condition_value?: number | null
+          created_at?: string
+          description?: string | null
+          icon?: string
+          id?: string
+          name: string
+          xp_threshold?: number | null
+        }
+        Update: {
+          category?: string
+          condition_type?: string | null
+          condition_value?: number | null
+          created_at?: string
+          description?: string | null
+          icon?: string
+          id?: string
+          name?: string
+          xp_threshold?: number | null
         }
         Relationships: []
       }
@@ -4015,6 +4454,63 @@ export type Database = {
         }
         Relationships: []
       }
+      cascade_patterns: {
+        Row: {
+          affected_chain: string[]
+          avg_propagation_seconds: number
+          confidence: number
+          created_at: string
+          id: string
+          last_seen_at: string
+          occurrence_count: number
+          org_id: string | null
+          root_service: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          affected_chain?: string[]
+          avg_propagation_seconds?: number
+          confidence?: number
+          created_at?: string
+          id?: string
+          last_seen_at?: string
+          occurrence_count?: number
+          org_id?: string | null
+          root_service: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          affected_chain?: string[]
+          avg_propagation_seconds?: number
+          confidence?: number
+          created_at?: string
+          id?: string
+          last_seen_at?: string
+          occurrence_count?: number
+          org_id?: string | null
+          root_service?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cascade_patterns_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "cascade_patterns_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       central_bank_coordination: {
         Row: {
           agreed_actions: Json | null
@@ -4162,6 +4658,105 @@ export type Database = {
         }
         Relationships: []
       }
+      challenge_progress: {
+        Row: {
+          challenge_date: string
+          challenge_id: string
+          completed: boolean
+          completed_at: string | null
+          created_at: string
+          id: string
+          org_id: string | null
+          progress: number
+          user_id: string
+        }
+        Insert: {
+          challenge_date?: string
+          challenge_id: string
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          org_id?: string | null
+          progress?: number
+          user_id: string
+        }
+        Update: {
+          challenge_date?: string
+          challenge_id?: string
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          org_id?: string | null
+          progress?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "challenge_progress_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "daily_challenges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "challenge_progress_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "challenge_progress_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chart_of_accounts: {
+        Row: {
+          account_type: string
+          code: string
+          created_at: string | null
+          currency: string | null
+          description: string | null
+          is_active: boolean | null
+          name: string
+          parent_code: string | null
+        }
+        Insert: {
+          account_type: string
+          code: string
+          created_at?: string | null
+          currency?: string | null
+          description?: string | null
+          is_active?: boolean | null
+          name: string
+          parent_code?: string | null
+        }
+        Update: {
+          account_type?: string
+          code?: string
+          created_at?: string | null
+          currency?: string | null
+          description?: string | null
+          is_active?: boolean | null
+          name?: string
+          parent_code?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chart_of_accounts_parent_code_fkey"
+            columns: ["parent_code"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
       circuit_breaker_events: {
         Row: {
           action_taken: string
@@ -4220,6 +4815,48 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      circuit_breakers: {
+        Row: {
+          cooldown_seconds: number
+          created_at: string
+          failure_count: number
+          failure_policy: string
+          failure_threshold: number
+          id: string
+          last_failure_at: string | null
+          reset_at: string | null
+          service_name: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          cooldown_seconds?: number
+          created_at?: string
+          failure_count?: number
+          failure_policy?: string
+          failure_threshold?: number
+          id?: string
+          last_failure_at?: string | null
+          reset_at?: string | null
+          service_name: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          cooldown_seconds?: number
+          created_at?: string
+          failure_count?: number
+          failure_policy?: string
+          failure_threshold?: number
+          id?: string
+          last_failure_at?: string | null
+          reset_at?: string | null
+          service_name?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       civilization_autopoiesis_engine: {
         Row: {
@@ -5970,6 +6607,48 @@ export type Database = {
         }
         Relationships: []
       }
+      command_queue: {
+        Row: {
+          command_type: string
+          correlation_id: string
+          created_at: string
+          error_message: string | null
+          id: string
+          idempotency_key: string | null
+          payload: Json
+          processed_at: string | null
+          result: Json | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          command_type: string
+          correlation_id?: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          idempotency_key?: string | null
+          payload?: Json
+          processed_at?: string | null
+          result?: Json | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          command_type?: string
+          correlation_id?: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          idempotency_key?: string | null
+          payload?: Json
+          processed_at?: string | null
+          result?: Json | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       commissions: {
         Row: {
           affiliate_id: string
@@ -6747,6 +7426,39 @@ export type Database = {
         }
         Relationships: []
       }
+      compliance_flags: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          flag_type: string
+          id: string
+          reason: string | null
+          resolved_at: string | null
+          severity: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          flag_type: string
+          id?: string
+          reason?: string | null
+          resolved_at?: string | null
+          severity?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          flag_type?: string
+          id?: string
+          reason?: string | null
+          resolved_at?: string | null
+          severity?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       compliance_policy_engine: {
         Row: {
           action_definitions: Json
@@ -6870,6 +7582,39 @@ export type Database = {
           rule_name?: string
           rule_type?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      consistency_checks: {
+        Row: {
+          check_type: string
+          created_at: string
+          details: Json
+          drift_count: number | null
+          id: string
+          max_drift: number | null
+          status: string
+          total_users_checked: number | null
+        }
+        Insert: {
+          check_type: string
+          created_at?: string
+          details?: Json
+          drift_count?: number | null
+          id?: string
+          max_drift?: number | null
+          status?: string
+          total_users_checked?: number | null
+        }
+        Update: {
+          check_type?: string
+          created_at?: string
+          details?: Json
+          drift_count?: number | null
+          id?: string
+          max_drift?: number | null
+          status?: string
+          total_users_checked?: number | null
         }
         Relationships: []
       }
@@ -7005,6 +7750,30 @@ export type Database = {
           verified_theorems?: Json | null
           violation_detection_rules?: Json | null
           virtue_ethics_parameters?: Json | null
+        }
+        Relationships: []
+      }
+      consumer_offsets: {
+        Row: {
+          consumer_name: string
+          events_processed: number
+          id: string
+          last_event_id: string | null
+          last_processed_at: string
+        }
+        Insert: {
+          consumer_name: string
+          events_processed?: number
+          id?: string
+          last_event_id?: string | null
+          last_processed_at?: string
+        }
+        Update: {
+          consumer_name?: string
+          events_processed?: number
+          id?: string
+          last_event_id?: string | null
+          last_processed_at?: string
         }
         Relationships: []
       }
@@ -7822,6 +8591,72 @@ export type Database = {
         }
         Relationships: []
       }
+      creator_profiles: {
+        Row: {
+          bio: string | null
+          created_at: string
+          payout_details: Json | null
+          payout_method: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          payout_details?: Json | null
+          payout_method?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          payout_details?: Json | null
+          payout_method?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      creator_subscriptions: {
+        Row: {
+          created_at: string
+          creator_id: string
+          currency: string
+          expires_at: string | null
+          id: string
+          price: number
+          started_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          creator_id: string
+          currency?: string
+          expires_at?: string | null
+          id?: string
+          price?: number
+          started_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          creator_id?: string
+          currency?: string
+          expires_at?: string | null
+          id?: string
+          price?: number
+          started_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       creator_tips: {
         Row: {
           amount: number
@@ -7874,13 +8709,16 @@ export type Database = {
           created_at: string
           credit_note_number: string
           currency: string
+          gross_amount: number | null
           id: string
           invoice_id: string
           issued_at: string | null
+          net_amount: number | null
           notes: string | null
           organization_id: string | null
           reason: string
           status: string
+          tax_amount: number | null
           updated_at: string
           user_id: string
         }
@@ -7891,13 +8729,16 @@ export type Database = {
           created_at?: string
           credit_note_number: string
           currency?: string
+          gross_amount?: number | null
           id?: string
           invoice_id: string
           issued_at?: string | null
+          net_amount?: number | null
           notes?: string | null
           organization_id?: string | null
           reason: string
           status?: string
+          tax_amount?: number | null
           updated_at?: string
           user_id: string
         }
@@ -7908,13 +8749,16 @@ export type Database = {
           created_at?: string
           credit_note_number?: string
           currency?: string
+          gross_amount?: number | null
           id?: string
           invoice_id?: string
           issued_at?: string | null
+          net_amount?: number | null
           notes?: string | null
           organization_id?: string | null
           reason?: string
           status?: string
+          tax_amount?: number | null
           updated_at?: string
           user_id?: string
         }
@@ -8771,6 +9615,36 @@ export type Database = {
         }
         Relationships: []
       }
+      currencies: {
+        Row: {
+          code: string
+          created_at: string
+          currency_type: string
+          is_active: boolean
+          name: string
+          precision_digits: number
+          symbol: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          currency_type?: string
+          is_active?: boolean
+          name: string
+          precision_digits?: number
+          symbol?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          currency_type?: string
+          is_active?: boolean
+          name?: string
+          precision_digits?: number
+          symbol?: string | null
+        }
+        Relationships: []
+      }
       daily_challenges: {
         Row: {
           challenge_type: string
@@ -8849,6 +9723,45 @@ export type Database = {
           storage_uri?: string
           verified_at?: string | null
           verified_by?: string | null
+        }
+        Relationships: []
+      }
+      dead_letter_events: {
+        Row: {
+          correlation_id: string | null
+          dead_lettered_at: string
+          error_message: string | null
+          event_type: string
+          failure_count: number
+          id: string
+          last_processor: string | null
+          original_created_at: string | null
+          original_event_id: string | null
+          payload: Json
+        }
+        Insert: {
+          correlation_id?: string | null
+          dead_lettered_at?: string
+          error_message?: string | null
+          event_type: string
+          failure_count?: number
+          id?: string
+          last_processor?: string | null
+          original_created_at?: string | null
+          original_event_id?: string | null
+          payload?: Json
+        }
+        Update: {
+          correlation_id?: string | null
+          dead_lettered_at?: string
+          error_message?: string | null
+          event_type?: string
+          failure_count?: number
+          id?: string
+          last_processor?: string | null
+          original_created_at?: string | null
+          original_event_id?: string | null
+          payload?: Json
         }
         Relationships: []
       }
@@ -10714,6 +11627,199 @@ export type Database = {
           },
         ]
       }
+      escrow_accounts: {
+        Row: {
+          created_at: string
+          id: string
+          locked_amount: number
+          reason: string
+          release_at: string | null
+          status: string
+          updated_at: string
+          wallet_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          locked_amount?: number
+          reason: string
+          release_at?: string | null
+          status?: string
+          updated_at?: string
+          wallet_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          locked_amount?: number
+          reason?: string
+          release_at?: string | null
+          status?: string
+          updated_at?: string
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "escrow_accounts_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      escrow_events: {
+        Row: {
+          created_at: string
+          escrow_id: string
+          event_type: string
+          id: string
+          metadata: Json | null
+        }
+        Insert: {
+          created_at?: string
+          escrow_id: string
+          event_type: string
+          id?: string
+          metadata?: Json | null
+        }
+        Update: {
+          created_at?: string
+          escrow_id?: string
+          event_type?: string
+          id?: string
+          metadata?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "escrow_events_escrow_id_fkey"
+            columns: ["escrow_id"]
+            isOneToOne: false
+            referencedRelation: "escrow_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_outbox: {
+        Row: {
+          aggregate_id: string
+          aggregate_type: string
+          correlation_id: string | null
+          created_at: string
+          error_message: string | null
+          event_type: string
+          id: string
+          max_retries: number
+          next_retry_at: string | null
+          payload: Json
+          published_at: string | null
+          retry_count: number
+          status: string
+        }
+        Insert: {
+          aggregate_id: string
+          aggregate_type: string
+          correlation_id?: string | null
+          created_at?: string
+          error_message?: string | null
+          event_type: string
+          id?: string
+          max_retries?: number
+          next_retry_at?: string | null
+          payload?: Json
+          published_at?: string | null
+          retry_count?: number
+          status?: string
+        }
+        Update: {
+          aggregate_id?: string
+          aggregate_type?: string
+          correlation_id?: string | null
+          created_at?: string
+          error_message?: string | null
+          event_type?: string
+          id?: string
+          max_retries?: number
+          next_retry_at?: string | null
+          payload?: Json
+          published_at?: string | null
+          retry_count?: number
+          status?: string
+        }
+        Relationships: []
+      }
+      event_processing_log: {
+        Row: {
+          duration_ms: number | null
+          error_message: string | null
+          event_id: string
+          id: string
+          processed_at: string
+          processor: string
+          status: string
+        }
+        Insert: {
+          duration_ms?: number | null
+          error_message?: string | null
+          event_id: string
+          id?: string
+          processed_at?: string
+          processor: string
+          status?: string
+        }
+        Update: {
+          duration_ms?: number | null
+          error_message?: string | null
+          event_id?: string
+          id?: string
+          processed_at?: string
+          processor?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      event_store: {
+        Row: {
+          aggregate_id: string
+          aggregate_type: string
+          causation_id: string | null
+          correlation_id: string | null
+          created_at: string
+          created_by: string | null
+          event_type: string
+          id: string
+          payload: Json
+          schema_version: number
+          version: number
+        }
+        Insert: {
+          aggregate_id: string
+          aggregate_type: string
+          causation_id?: string | null
+          correlation_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          event_type: string
+          id?: string
+          payload?: Json
+          schema_version?: number
+          version?: number
+        }
+        Update: {
+          aggregate_id?: string
+          aggregate_type?: string
+          causation_id?: string | null
+          correlation_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          event_type?: string
+          id?: string
+          payload?: Json
+          schema_version?: number
+          version?: number
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           color: string | null
@@ -12332,6 +13438,45 @@ export type Database = {
           },
         ]
       }
+      fraud_signals: {
+        Row: {
+          created_at: string | null
+          details: Json | null
+          id: string
+          resolved: boolean | null
+          resolved_at: string | null
+          resolved_by: string | null
+          score_contribution: number | null
+          severity: string | null
+          signal_type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          details?: Json | null
+          id?: string
+          resolved?: boolean | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          score_contribution?: number | null
+          severity?: string | null
+          signal_type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          details?: Json | null
+          id?: string
+          resolved?: boolean | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          score_contribution?: number | null
+          severity?: string | null
+          signal_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       fx_rates: {
         Row: {
           base_currency: string
@@ -13326,6 +14471,42 @@ export type Database = {
           status?: string | null
           updated_at?: string
           urgency_level?: string | null
+        }
+        Relationships: []
+      }
+      idempotency_keys: {
+        Row: {
+          created_at: string
+          endpoint: string
+          expires_at: string
+          id: string
+          idempotency_key: string
+          request_hash: string | null
+          response_body: Json | null
+          response_status: number | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          endpoint: string
+          expires_at?: string
+          id?: string
+          idempotency_key: string
+          request_hash?: string | null
+          response_body?: Json | null
+          response_status?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          endpoint?: string
+          expires_at?: string
+          id?: string
+          idempotency_key?: string
+          request_hash?: string | null
+          response_body?: Json | null
+          response_status?: number | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -14790,57 +15971,91 @@ export type Database = {
       }
       journal_entries: {
         Row: {
+          base_currency: string | null
           created_at: string
           created_by: string | null
           currency: string
           description: string | null
+          entry_date: string | null
           entry_hash: string | null
           entry_number: number
+          fx_rate: number | null
           id: string
           idempotency_key: string | null
+          metadata: Json | null
+          original_entry_id: string | null
           posted: boolean
           posted_at: string | null
           posted_by: string | null
           previous_entry_hash: string | null
           reference: string | null
+          reference_id: string | null
+          reference_type: string | null
           reversal_of: string | null
           reversed_by: string | null
+          status: string | null
+          user_id: string | null
         }
         Insert: {
+          base_currency?: string | null
           created_at?: string
           created_by?: string | null
           currency?: string
           description?: string | null
+          entry_date?: string | null
           entry_hash?: string | null
           entry_number?: never
+          fx_rate?: number | null
           id?: string
           idempotency_key?: string | null
+          metadata?: Json | null
+          original_entry_id?: string | null
           posted?: boolean
           posted_at?: string | null
           posted_by?: string | null
           previous_entry_hash?: string | null
           reference?: string | null
+          reference_id?: string | null
+          reference_type?: string | null
           reversal_of?: string | null
           reversed_by?: string | null
+          status?: string | null
+          user_id?: string | null
         }
         Update: {
+          base_currency?: string | null
           created_at?: string
           created_by?: string | null
           currency?: string
           description?: string | null
+          entry_date?: string | null
           entry_hash?: string | null
           entry_number?: never
+          fx_rate?: number | null
           id?: string
           idempotency_key?: string | null
+          metadata?: Json | null
+          original_entry_id?: string | null
           posted?: boolean
           posted_at?: string | null
           posted_by?: string | null
           previous_entry_hash?: string | null
           reference?: string | null
+          reference_id?: string | null
+          reference_type?: string | null
           reversal_of?: string | null
           reversed_by?: string | null
+          status?: string | null
+          user_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "journal_entries_original_entry_id_fkey"
+            columns: ["original_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "journal_entries_reversal_of_fkey"
             columns: ["reversal_of"]
@@ -14908,6 +16123,42 @@ export type Database = {
             referencedColumns: ["account_id"]
           },
         ]
+      }
+      kyc_checks: {
+        Row: {
+          check_type: string
+          completed_at: string | null
+          created_at: string
+          id: string
+          provider: string
+          result: Json | null
+          status: string
+          submitted_at: string | null
+          user_id: string
+        }
+        Insert: {
+          check_type?: string
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          provider?: string
+          result?: Json | null
+          status?: string
+          submitted_at?: string | null
+          user_id: string
+        }
+        Update: {
+          check_type?: string
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          provider?: string
+          result?: Json | null
+          status?: string
+          submitted_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       kyc_documents: {
         Row: {
@@ -15192,6 +16443,56 @@ export type Database = {
           },
         ]
       }
+      ledger_entries: {
+        Row: {
+          amount: number
+          balance_after: number | null
+          created_at: string
+          currency: string
+          direction: string
+          entry_hash: string | null
+          id: string
+          previous_hash: string | null
+          sequence_number: number | null
+          transaction_id: string
+          wallet_id: string
+        }
+        Insert: {
+          amount: number
+          balance_after?: number | null
+          created_at?: string
+          currency?: string
+          direction: string
+          entry_hash?: string | null
+          id?: string
+          previous_hash?: string | null
+          sequence_number?: number | null
+          transaction_id: string
+          wallet_id: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number | null
+          created_at?: string
+          currency?: string
+          direction?: string
+          entry_hash?: string | null
+          id?: string
+          previous_hash?: string | null
+          sequence_number?: number | null
+          transaction_id?: string
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_entries_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ledger_finality_seal: {
         Row: {
           finality_hash: string
@@ -15225,6 +16526,137 @@ export type Database = {
             foreignKeyName: "ledger_finality_seal_journal_entry_id_fkey"
             columns: ["journal_entry_id"]
             isOneToOne: true
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ledger_lines: {
+        Row: {
+          account_code: string
+          base_currency: string | null
+          created_at: string | null
+          credit: number
+          currency: string | null
+          debit: number
+          description: string | null
+          fx_rate: number | null
+          id: string
+          journal_entry_id: string
+        }
+        Insert: {
+          account_code: string
+          base_currency?: string | null
+          created_at?: string | null
+          credit?: number
+          currency?: string | null
+          debit?: number
+          description?: string | null
+          fx_rate?: number | null
+          id?: string
+          journal_entry_id: string
+        }
+        Update: {
+          account_code?: string
+          base_currency?: string | null
+          created_at?: string | null
+          credit?: number
+          currency?: string | null
+          debit?: number
+          description?: string | null
+          fx_rate?: number | null
+          id?: string
+          journal_entry_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_lines_account_code_fkey"
+            columns: ["account_code"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "ledger_lines_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ledger_metadata: {
+        Row: {
+          created_at: string
+          id: string
+          ledger_entry_id: string
+          metadata: Json
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          ledger_entry_id: string
+          metadata?: Json
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ledger_entry_id?: string
+          metadata?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_metadata_ledger_entry_id_fkey"
+            columns: ["ledger_entry_id"]
+            isOneToOne: false
+            referencedRelation: "ledger_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ledger_overrides: {
+        Row: {
+          approved_at: string | null
+          approved_by: string
+          correction_entry_id: string | null
+          created_at: string | null
+          id: string
+          original_entry_id: string
+          override_type: string | null
+          reason: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by: string
+          correction_entry_id?: string | null
+          created_at?: string | null
+          id?: string
+          original_entry_id: string
+          override_type?: string | null
+          reason: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string
+          correction_entry_id?: string | null
+          created_at?: string | null
+          id?: string
+          original_entry_id?: string
+          override_type?: string | null
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_overrides_correction_entry_id_fkey"
+            columns: ["correction_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_overrides_original_entry_id_fkey"
+            columns: ["original_entry_id"]
+            isOneToOne: false
             referencedRelation: "journal_entries"
             referencedColumns: ["id"]
           },
@@ -17548,6 +18980,126 @@ export type Database = {
         }
         Relationships: []
       }
+      notification_preferences: {
+        Row: {
+          created_at: string | null
+          daily_digest: boolean | null
+          id: string
+          milestone_reached: boolean | null
+          subscription_received: boolean | null
+          tip_received: boolean | null
+          updated_at: string | null
+          user_id: string
+          withdrawal_status: boolean | null
+        }
+        Insert: {
+          created_at?: string | null
+          daily_digest?: boolean | null
+          id?: string
+          milestone_reached?: boolean | null
+          subscription_received?: boolean | null
+          tip_received?: boolean | null
+          updated_at?: string | null
+          user_id: string
+          withdrawal_status?: boolean | null
+        }
+        Update: {
+          created_at?: string | null
+          daily_digest?: boolean | null
+          id?: string
+          milestone_reached?: boolean | null
+          subscription_received?: boolean | null
+          tip_received?: boolean | null
+          updated_at?: string | null
+          user_id?: string
+          withdrawal_status?: boolean | null
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          payload: Json | null
+          read_at: string | null
+          title: string | null
+          type: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          payload?: Json | null
+          read_at?: string | null
+          title?: string | null
+          type: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          payload?: Json | null
+          read_at?: string | null
+          title?: string | null
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      organization_invites: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string
+          organization_id: string
+          role: string
+          token: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          email: string
+          expires_at?: string
+          id?: string
+          invited_by: string
+          organization_id: string
+          role?: string
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string
+          organization_id?: string
+          role?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_invites_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "organization_invites_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_members: {
         Row: {
           accepted_at: string | null
@@ -17792,6 +19344,7 @@ export type Database = {
           created_at: string
           currency: string
           id: string
+          idempotency_key: string | null
           invoice_id: string
           notes: string | null
           payment_id: string | null
@@ -17808,6 +19361,7 @@ export type Database = {
           created_at?: string
           currency?: string
           id?: string
+          idempotency_key?: string | null
           invoice_id: string
           notes?: string | null
           payment_id?: string | null
@@ -17824,6 +19378,7 @@ export type Database = {
           created_at?: string
           currency?: string
           id?: string
+          idempotency_key?: string | null
           invoice_id?: string
           notes?: string | null
           payment_id?: string | null
@@ -19561,6 +21116,45 @@ export type Database = {
         }
         Relationships: []
       }
+      pending_operations: {
+        Row: {
+          amount: number
+          completed_at: string | null
+          created_at: string
+          currency: string
+          expires_at: string | null
+          id: string
+          metadata: Json | null
+          operation_type: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          completed_at?: string | null
+          created_at?: string
+          currency?: string
+          expires_at?: string | null
+          id?: string
+          metadata?: Json | null
+          operation_type: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          completed_at?: string | null
+          created_at?: string
+          currency?: string
+          expires_at?: string | null
+          id?: string
+          metadata?: Json | null
+          operation_type?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       performance_reviews: {
         Row: {
           acknowledged_at: string | null
@@ -20161,6 +21755,47 @@ export type Database = {
           updated_by?: string | null
         }
         Relationships: []
+      }
+      platform_fees: {
+        Row: {
+          created_at: string
+          currency: string
+          fee_amount: number
+          fee_percentage: number | null
+          fee_type: string
+          id: string
+          transaction_id: string | null
+          treasury_account_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          fee_amount: number
+          fee_percentage?: number | null
+          fee_type?: string
+          id?: string
+          transaction_id?: string | null
+          treasury_account_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          fee_amount?: number
+          fee_percentage?: number | null
+          fee_type?: string
+          id?: string
+          transaction_id?: string | null
+          treasury_account_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "platform_fees_treasury_account_id_fkey"
+            columns: ["treasury_account_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       predictive_risk_signals: {
         Row: {
@@ -21110,6 +22745,45 @@ export type Database = {
           },
         ]
       }
+      refund_decision_rules: {
+        Row: {
+          action: string
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          max_amount: number | null
+          max_risk_score: number
+          min_risk_score: number
+          priority: number | null
+          rule_name: string
+          user_tiers: string[] | null
+        }
+        Insert: {
+          action: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          max_amount?: number | null
+          max_risk_score?: number
+          min_risk_score?: number
+          priority?: number | null
+          rule_name: string
+          user_tiers?: string[] | null
+        }
+        Update: {
+          action?: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          max_amount?: number | null
+          max_risk_score?: number
+          min_risk_score?: number
+          priority?: number | null
+          rule_name?: string
+          user_tiers?: string[] | null
+        }
+        Relationships: []
+      }
       refund_requests: {
         Row: {
           amount: number
@@ -21120,10 +22794,12 @@ export type Database = {
           credit_note_id: string | null
           currency: string
           id: string
+          idempotency_key: string | null
           invoice_id: string
           payment_id: string | null
           processed_at: string | null
           reason: string
+          refund_method: string | null
           refund_type: string
           rejected_at: string | null
           rejected_reason: string | null
@@ -21140,10 +22816,12 @@ export type Database = {
           credit_note_id?: string | null
           currency?: string
           id?: string
+          idempotency_key?: string | null
           invoice_id: string
           payment_id?: string | null
           processed_at?: string | null
           reason: string
+          refund_method?: string | null
           refund_type?: string
           rejected_at?: string | null
           rejected_reason?: string | null
@@ -21160,10 +22838,12 @@ export type Database = {
           credit_note_id?: string | null
           currency?: string
           id?: string
+          idempotency_key?: string | null
           invoice_id?: string
           payment_id?: string | null
           processed_at?: string | null
           reason?: string
+          refund_method?: string | null
           refund_type?: string
           rejected_at?: string | null
           rejected_reason?: string | null
@@ -21175,7 +22855,7 @@ export type Database = {
           {
             foreignKeyName: "refund_requests_credit_note_id_fkey"
             columns: ["credit_note_id"]
-            isOneToOne: false
+            isOneToOne: true
             referencedRelation: "credit_notes"
             referencedColumns: ["id"]
           },
@@ -22768,6 +24448,30 @@ export type Database = {
         }
         Relationships: []
       }
+      risk_scores: {
+        Row: {
+          current_score: number
+          flags: string[] | null
+          last_updated: string
+          risk_level: string
+          user_id: string
+        }
+        Insert: {
+          current_score?: number
+          flags?: string[] | null
+          last_updated?: string
+          risk_level?: string
+          user_id: string
+        }
+        Update: {
+          current_score?: number
+          flags?: string[] | null
+          last_updated?: string
+          risk_level?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       risk_signal_pipeline: {
         Row: {
           acknowledged_at: string | null
@@ -24293,6 +25997,30 @@ export type Database = {
         }
         Relationships: []
       }
+      site_settings: {
+        Row: {
+          id: string
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: Json
+        }
+        Insert: {
+          id?: string
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Update: {
+          id?: string
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Relationships: []
+      }
       sla_guarantees: {
         Row: {
           applies_to: string | null
@@ -24665,6 +26393,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      social_clicks: {
+        Row: {
+          created_at: string
+          id: string
+          platform: string
+          referrer: string | null
+          url: string
+          user_agent: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          platform: string
+          referrer?: string | null
+          url: string
+          user_agent?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          platform?: string
+          referrer?: string | null
+          url?: string
+          user_agent?: string | null
+        }
+        Relationships: []
       }
       sovereign_adoption_protocol: {
         Row: {
@@ -25428,6 +27183,42 @@ export type Database = {
           trust_building_measures?: Json | null
           updated_at?: string
           zopa_estimate?: Json | null
+        }
+        Relationships: []
+      }
+      spend_limits: {
+        Row: {
+          created_at: string
+          currency: string
+          daily_limit: number
+          id: string
+          is_custom: boolean
+          monthly_limit: number
+          per_transaction_limit: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          daily_limit?: number
+          id?: string
+          is_custom?: boolean
+          monthly_limit?: number
+          per_transaction_limit?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          daily_limit?: number
+          id?: string
+          is_custom?: boolean
+          monthly_limit?: number
+          per_transaction_limit?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -26379,6 +28170,63 @@ export type Database = {
           },
         ]
       }
+      tenant_webhook_configs: {
+        Row: {
+          channel_name: string
+          channel_type: string
+          config: Json
+          created_at: string
+          id: string
+          is_active: boolean
+          min_severity: string
+          org_id: string | null
+          updated_at: string
+          user_id: string
+          webhook_url: string | null
+        }
+        Insert: {
+          channel_name?: string
+          channel_type: string
+          config?: Json
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          min_severity?: string
+          org_id?: string | null
+          updated_at?: string
+          user_id: string
+          webhook_url?: string | null
+        }
+        Update: {
+          channel_name?: string
+          channel_type?: string
+          config?: Json
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          min_severity?: string
+          org_id?: string | null
+          updated_at?: string
+          user_id?: string
+          webhook_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_webhook_configs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_webhook_configs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       time_entries: {
         Row: {
           approved_at: string | null
@@ -26572,6 +28420,7 @@ export type Database = {
           available_balance: number
           last_transaction_at: string | null
           locked_balance: number
+          pending_balance: number
           reputation_score: number
           staked_balance: number
           total_earned: number
@@ -26583,6 +28432,7 @@ export type Database = {
           available_balance?: number
           last_transaction_at?: string | null
           locked_balance?: number
+          pending_balance?: number
           reputation_score?: number
           staked_balance?: number
           total_earned?: number
@@ -26594,6 +28444,7 @@ export type Database = {
           available_balance?: number
           last_transaction_at?: string | null
           locked_balance?: number
+          pending_balance?: number
           reputation_score?: number
           staked_balance?: number
           total_earned?: number
@@ -26610,12 +28461,15 @@ export type Database = {
           counterparty_id: string | null
           created_at: string
           description: string | null
+          entry_hash: string | null
           entry_type: Database["public"]["Enums"]["token_entry_type"]
           id: string
           idempotency_key: string | null
           metadata: Json | null
+          previous_hash: string | null
           reference_id: string | null
           reference_type: string | null
+          sequence_number: number | null
           transaction_id: string
           user_id: string
         }
@@ -26625,12 +28479,15 @@ export type Database = {
           counterparty_id?: string | null
           created_at?: string
           description?: string | null
+          entry_hash?: string | null
           entry_type: Database["public"]["Enums"]["token_entry_type"]
           id?: string
           idempotency_key?: string | null
           metadata?: Json | null
+          previous_hash?: string | null
           reference_id?: string | null
           reference_type?: string | null
+          sequence_number?: number | null
           transaction_id: string
           user_id: string
         }
@@ -26640,12 +28497,15 @@ export type Database = {
           counterparty_id?: string | null
           created_at?: string
           description?: string | null
+          entry_hash?: string | null
           entry_type?: Database["public"]["Enums"]["token_entry_type"]
           id?: string
           idempotency_key?: string | null
           metadata?: Json | null
+          previous_hash?: string | null
           reference_id?: string | null
           reference_type?: string | null
+          sequence_number?: number | null
           transaction_id?: string
           user_id?: string
         }
@@ -26717,6 +28577,47 @@ export type Database = {
             columns: ["seal_id"]
             isOneToOne: false
             referencedRelation: "ledger_finality_seal"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      treasury_accounts: {
+        Row: {
+          account_type: string
+          balance: number
+          created_at: string
+          currency: string
+          id: string
+          label: string | null
+          updated_at: string
+          wallet_id: string
+        }
+        Insert: {
+          account_type?: string
+          balance?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          label?: string | null
+          updated_at?: string
+          wallet_id: string
+        }
+        Update: {
+          account_type?: string
+          balance?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          label?: string | null
+          updated_at?: string
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treasury_accounts_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
             referencedColumns: ["id"]
           },
         ]
@@ -27740,24 +29641,30 @@ export type Database = {
       }
       user_badges: {
         Row: {
+          awarded_at: string | null
           badge_id: string
           earned_at: string
           id: string
           is_featured: boolean
+          org_id: string | null
           user_id: string
         }
         Insert: {
+          awarded_at?: string | null
           badge_id: string
           earned_at?: string
           id?: string
           is_featured?: boolean
+          org_id?: string | null
           user_id: string
         }
         Update: {
+          awarded_at?: string | null
           badge_id?: string
           earned_at?: string
           id?: string
           is_featured?: boolean
+          org_id?: string | null
           user_id?: string
         }
         Relationships: [
@@ -27766,6 +29673,20 @@ export type Database = {
             columns: ["badge_id"]
             isOneToOne: false
             referencedRelation: "badges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_badges_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "user_badges_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -27842,6 +29763,51 @@ export type Database = {
           user_id?: string
           verified_at?: string | null
           wise_recipient_id?: number | null
+        }
+        Relationships: []
+      }
+      user_bank_cards: {
+        Row: {
+          bank_name: string
+          card_label: string
+          card_last4: string
+          card_type: string
+          cardholder_name: string
+          created_at: string | null
+          expiry_month: number
+          expiry_year: number
+          id: string
+          is_primary: boolean | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          bank_name: string
+          card_label?: string
+          card_last4: string
+          card_type?: string
+          cardholder_name: string
+          created_at?: string | null
+          expiry_month: number
+          expiry_year: number
+          id?: string
+          is_primary?: boolean | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          bank_name?: string
+          card_label?: string
+          card_last4?: string
+          card_type?: string
+          cardholder_name?: string
+          created_at?: string | null
+          expiry_month?: number
+          expiry_year?: number
+          id?: string
+          is_primary?: boolean | null
+          updated_at?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -27961,6 +29927,69 @@ export type Database = {
         }
         Relationships: []
       }
+      user_crypto_wallets: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_primary: boolean | null
+          network: string
+          updated_at: string | null
+          user_id: string
+          wallet_address: string
+          wallet_label: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_primary?: boolean | null
+          network?: string
+          updated_at?: string | null
+          user_id: string
+          wallet_address: string
+          wallet_label?: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_primary?: boolean | null
+          network?: string
+          updated_at?: string | null
+          user_id?: string
+          wallet_address?: string
+          wallet_label?: string
+        }
+        Relationships: []
+      }
+      user_devices: {
+        Row: {
+          created_at: string
+          device_fingerprint: string | null
+          id: string
+          ip_address: unknown
+          last_seen_at: string | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          device_fingerprint?: string | null
+          id?: string
+          ip_address?: unknown
+          last_seen_at?: string | null
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          device_fingerprint?: string | null
+          id?: string
+          ip_address?: unknown
+          last_seen_at?: string | null
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_economic_stats: {
         Row: {
           created_at: string
@@ -28015,6 +30044,48 @@ export type Database = {
         }
         Relationships: []
       }
+      user_geo_activity: {
+        Row: {
+          action_type: string
+          city: string | null
+          country_code: string | null
+          created_at: string
+          device_fingerprint: string | null
+          id: string
+          ip_address: string | null
+          latitude: number | null
+          longitude: number | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          action_type?: string
+          city?: string | null
+          country_code?: string | null
+          created_at?: string
+          device_fingerprint?: string | null
+          id?: string
+          ip_address?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          action_type?: string
+          city?: string | null
+          country_code?: string | null
+          created_at?: string
+          device_fingerprint?: string | null
+          id?: string
+          ip_address?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_profiles: {
         Row: {
           avatar_url: string | null
@@ -28028,6 +30099,7 @@ export type Database = {
           last_activity: string | null
           monthly_xp: number | null
           notification_settings: Json | null
+          social_links: Json | null
           theme: string | null
           timezone: string | null
           total_xp: number | null
@@ -28047,6 +30119,7 @@ export type Database = {
           last_activity?: string | null
           monthly_xp?: number | null
           notification_settings?: Json | null
+          social_links?: Json | null
           theme?: string | null
           timezone?: string | null
           total_xp?: number | null
@@ -28066,12 +30139,73 @@ export type Database = {
           last_activity?: string | null
           monthly_xp?: number | null
           notification_settings?: Json | null
+          social_links?: Json | null
           theme?: string | null
           timezone?: string | null
           total_xp?: number | null
           updated_at?: string
           user_id?: string
           weekly_xp?: number | null
+        }
+        Relationships: []
+      }
+      user_risk_profiles: {
+        Row: {
+          account_status: string | null
+          avg_refund_amount_30d: number | null
+          created_at: string | null
+          frozen_at: string | null
+          frozen_by: string | null
+          frozen_reason: string | null
+          last_risk_assessment: string | null
+          refund_count_30d: number | null
+          risk_breakdown: Json | null
+          risk_level: string | null
+          risk_score: number | null
+          stddev_refund_amount_30d: number | null
+          tier_updated_at: string | null
+          total_refunds_30d: number | null
+          updated_at: string | null
+          user_id: string
+          user_tier: string | null
+        }
+        Insert: {
+          account_status?: string | null
+          avg_refund_amount_30d?: number | null
+          created_at?: string | null
+          frozen_at?: string | null
+          frozen_by?: string | null
+          frozen_reason?: string | null
+          last_risk_assessment?: string | null
+          refund_count_30d?: number | null
+          risk_breakdown?: Json | null
+          risk_level?: string | null
+          risk_score?: number | null
+          stddev_refund_amount_30d?: number | null
+          tier_updated_at?: string | null
+          total_refunds_30d?: number | null
+          updated_at?: string | null
+          user_id: string
+          user_tier?: string | null
+        }
+        Update: {
+          account_status?: string | null
+          avg_refund_amount_30d?: number | null
+          created_at?: string | null
+          frozen_at?: string | null
+          frozen_by?: string | null
+          frozen_reason?: string | null
+          last_risk_assessment?: string | null
+          refund_count_30d?: number | null
+          risk_breakdown?: Json | null
+          risk_level?: string | null
+          risk_score?: number | null
+          stddev_refund_amount_30d?: number | null
+          tier_updated_at?: string | null
+          total_refunds_30d?: number | null
+          updated_at?: string | null
+          user_id?: string
+          user_tier?: string | null
         }
         Relationships: []
       }
@@ -28187,6 +30321,48 @@ export type Database = {
           },
         ]
       }
+      user_transactions: {
+        Row: {
+          amount: number
+          category: string
+          created_at: string | null
+          currency: string
+          description: string | null
+          id: string
+          payment_method: string | null
+          transaction_date: string
+          type: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          category: string
+          created_at?: string | null
+          currency?: string
+          description?: string | null
+          id?: string
+          payment_method?: string | null
+          transaction_date?: string
+          type: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          category?: string
+          created_at?: string | null
+          currency?: string
+          description?: string | null
+          id?: string
+          payment_method?: string | null
+          transaction_date?: string
+          type?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_wallets: {
         Row: {
           chain_id: number
@@ -28222,6 +30398,57 @@ export type Database = {
           wallet_address?: string
         }
         Relationships: []
+      }
+      user_xp: {
+        Row: {
+          current_streak: number
+          id: string
+          last_activity_at: string | null
+          level: number
+          longest_streak: number
+          org_id: string | null
+          total_xp: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          current_streak?: number
+          id?: string
+          last_activity_at?: string | null
+          level?: number
+          longest_streak?: number
+          org_id?: string | null
+          total_xp?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          current_streak?: number
+          id?: string
+          last_activity_at?: string | null
+          level?: number
+          longest_streak?: number
+          org_id?: string | null
+          total_xp?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_xp_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "user_xp_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_xp_history: {
         Row: {
@@ -28705,6 +30932,83 @@ export type Database = {
         }
         Relationships: []
       }
+      visa_api_log: {
+        Row: {
+          action: string
+          created_at: string
+          error_message: string | null
+          id: string
+          response_status: number | null
+          success: boolean
+          user_id: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          response_status?: number | null
+          success?: boolean
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          response_status?: number | null
+          success?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wallet_freezes: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          freeze_type: string
+          id: string
+          is_active: boolean
+          reason: string
+          release_reason: string | null
+          released_at: string | null
+          wallet_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          freeze_type?: string
+          id?: string
+          is_active?: boolean
+          reason: string
+          release_reason?: string | null
+          released_at?: string | null
+          wallet_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          freeze_type?: string
+          id?: string
+          is_active?: boolean
+          reason?: string
+          release_reason?: string | null
+          released_at?: string | null
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_freezes_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wallet_transactions: {
         Row: {
           amount: number
@@ -28875,6 +31179,87 @@ export type Database = {
           },
         ]
       }
+      wise_transfers: {
+        Row: {
+          created_at: string
+          fee: number | null
+          id: string
+          quote_id: string | null
+          rate: number | null
+          recipient_name: string | null
+          source_amount: number
+          source_currency: string
+          status: string
+          target_amount: number | null
+          target_currency: string
+          updated_at: string
+          user_id: string
+          wise_transfer_id: string
+        }
+        Insert: {
+          created_at?: string
+          fee?: number | null
+          id?: string
+          quote_id?: string | null
+          rate?: number | null
+          recipient_name?: string | null
+          source_amount: number
+          source_currency: string
+          status?: string
+          target_amount?: number | null
+          target_currency: string
+          updated_at?: string
+          user_id: string
+          wise_transfer_id: string
+        }
+        Update: {
+          created_at?: string
+          fee?: number | null
+          id?: string
+          quote_id?: string | null
+          rate?: number | null
+          recipient_name?: string | null
+          source_amount?: number
+          source_currency?: string
+          status?: string
+          target_amount?: number | null
+          target_currency?: string
+          updated_at?: string
+          user_id?: string
+          wise_transfer_id?: string
+        }
+        Relationships: []
+      }
+      wise_webhook_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: string
+          payload: Json
+          processed_at: string | null
+          resource_id: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: string
+          payload?: Json
+          processed_at?: string | null
+          resource_id?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: string
+          payload?: Json
+          processed_at?: string | null
+          resource_id?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       withdrawal_requests: {
         Row: {
           account_holder_name: string | null
@@ -28955,6 +31340,51 @@ export type Database = {
           withdrawal_type?: string
         }
         Relationships: []
+      }
+      xp_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: string
+          metadata: Json | null
+          org_id: string | null
+          user_id: string
+          xp_amount: number
+        }
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: string
+          metadata?: Json | null
+          org_id?: string | null
+          user_id: string
+          xp_amount: number
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: string
+          metadata?: Json | null
+          org_id?: string | null
+          user_id?: string
+          xp_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "xp_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "mv_mrr_by_org"
+            referencedColumns: ["organization_id"]
+          },
+          {
+            foreignKeyName: "xp_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
@@ -29187,6 +31617,16 @@ export type Database = {
           table_name: string
         }[]
       }
+      award_xp: {
+        Args: {
+          p_event_type: string
+          p_metadata?: Json
+          p_org_id: string
+          p_user_id: string
+          p_xp_amount: number
+        }
+        Returns: number
+      }
       burn_tokens: {
         Args: {
           p_amount: number
@@ -29327,6 +31767,20 @@ export type Database = {
         }
         Returns: Json
       }
+      check_circuit_breaker: { Args: { p_service: string }; Returns: boolean }
+      check_geo_anomaly: {
+        Args: {
+          p_current_country: string
+          p_current_ip?: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
+      check_ledger_integrity: { Args: never; Returns: Json }
+      check_ledger_rate_limit: {
+        Args: { p_max_per_minute?: number; p_user_id: string }
+        Returns: boolean
+      }
       check_rate_limit: {
         Args: {
           p_action: string
@@ -29347,6 +31801,10 @@ export type Database = {
             }
             Returns: Json
           }
+      check_spend_limit: {
+        Args: { p_amount: number; p_currency?: string; p_user_id: string }
+        Returns: Json
+      }
       check_usage_limit: {
         Args: {
           p_action: Database["public"]["Enums"]["metered_action"]
@@ -29355,10 +31813,35 @@ export type Database = {
         }
         Returns: Json
       }
+      claim_outbox_batch: {
+        Args: { p_batch_size?: number; p_consumer?: string }
+        Returns: {
+          aggregate_id: string
+          aggregate_type: string
+          correlation_id: string | null
+          created_at: string
+          error_message: string | null
+          event_type: string
+          id: string
+          max_retries: number
+          next_retry_at: string | null
+          payload: Json
+          published_at: string | null
+          retry_count: number
+          status: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "event_outbox"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       cleanup_access_decision_logs: {
         Args: { p_retention_days?: number }
         Returns: number
       }
+      cleanup_expired_idempotency_keys: { Args: never; Returns: undefined }
       cleanup_rate_limit_logs: { Args: never; Returns: undefined }
       cleanup_signature_rate_limits: {
         Args: { p_retention_days?: number }
@@ -29401,6 +31884,17 @@ export type Database = {
         }
         Returns: string
       }
+      create_journal_entry: {
+        Args: {
+          p_currency?: string
+          p_description: string
+          p_lines: Json
+          p_metadata?: Json
+          p_reference_id: string
+          p_reference_type: string
+        }
+        Returns: Json
+      }
       create_payout_request: {
         Args: {
           p_amount: number
@@ -29417,6 +31911,18 @@ export type Database = {
       detect_privilege_escalation: {
         Args: { _attempted_action: string; _context?: Json; _user_id: string }
         Returns: undefined
+      }
+      emit_event: {
+        Args: {
+          p_aggregate_id: string
+          p_aggregate_type: string
+          p_causation_id?: string
+          p_correlation_id?: string
+          p_created_by?: string
+          p_event_type: string
+          p_payload?: Json
+        }
+        Returns: string
       }
       emit_financial_event: {
         Args: {
@@ -29447,6 +31953,10 @@ export type Database = {
       evaluate_policy: {
         Args: { _action: string; _resource: string; _user_id: string }
         Returns: boolean
+      }
+      evaluate_refund_decision: {
+        Args: { p_refund_request_id: string }
+        Returns: Json
       }
       execute_ai_control_action: {
         Args: {
@@ -29528,6 +32038,7 @@ export type Database = {
         Returns: string
       }
       generate_invoice_number: { Args: never; Returns: string }
+      generate_journal_entry_number: { Args: never; Returns: string }
       generate_salary_invoice: {
         Args: { p_month: string; p_user_id: string }
         Returns: string
@@ -29555,6 +32066,17 @@ export type Database = {
           top_denied_permissions: Json
           top_denied_users: Json
           total_checks: number
+        }[]
+      }
+      get_account_balances: {
+        Args: { p_as_of?: string }
+        Returns: {
+          account_code: string
+          account_name: string
+          account_type: string
+          balance: number
+          total_credit: number
+          total_debit: number
         }[]
       }
       get_applicable_tax_rate: {
@@ -29597,25 +32119,41 @@ export type Database = {
           user_id: string
         }[]
       }
-      get_fx_rate: {
-        Args: {
-          p_date?: string
-          p_from_currency: string
-          p_to_currency: string
-        }
-        Returns: number
-      }
-      get_leaderboard: {
-        Args: { limit_count?: number }
-        Returns: {
-          current_level: number
-          current_rank: string
-          display_name: string
-          earned_badges: Json
-          total_xp: number
-          user_id: string
-        }[]
-      }
+      get_cfo_metrics: { Args: never; Returns: Json }
+      get_cohort_analysis: { Args: never; Returns: Json }
+      get_fx_rate:
+        | { Args: { p_base: string; p_target: string }; Returns: number }
+        | {
+            Args: {
+              p_date?: string
+              p_from_currency: string
+              p_to_currency: string
+            }
+            Returns: number
+          }
+      get_leaderboard:
+        | {
+            Args: { limit_count?: number }
+            Returns: {
+              current_level: number
+              current_rank: string
+              display_name: string
+              earned_badges: Json
+              total_xp: number
+              user_id: string
+            }[]
+          }
+        | {
+            Args: { p_limit?: number; p_org_id: string }
+            Returns: {
+              badge_count: number
+              current_streak: number
+              level: number
+              total_xp: number
+              user_id: string
+            }[]
+          }
+      get_loss_estimation: { Args: never; Returns: Json }
       get_payroll_monthly_summary: {
         Args: { p_period_month?: string }
         Returns: {
@@ -29655,6 +32193,15 @@ export type Database = {
         }[]
       }
       get_revenue_dashboard: { Args: { p_org_id?: string }; Returns: Json }
+      get_social_click_stats: {
+        Args: { since: string }
+        Returns: {
+          clicks: number
+          last30: number
+          last7: number
+          platform: string
+        }[]
+      }
       get_tax_liability_summary: {
         Args: { p_period_month?: string }
         Returns: {
@@ -29674,6 +32221,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      get_user_org_ids: { Args: { _user_id: string }; Returns: string[] }
       get_user_organizations: { Args: { p_user_id: string }; Returns: string[] }
       get_user_permissions: {
         Args: { _user_id: string }
@@ -29719,6 +32267,23 @@ export type Database = {
         Args: { p_currency?: string; p_user_id: string }
         Returns: Json
       }
+      get_webhook_health: {
+        Args: { p_org_id: string }
+        Returns: {
+          avg_latency_ms: number
+          last_error: string
+          last_failure: string
+          last_success: string
+          success_rate: number
+          total_failed: number
+          total_sent: number
+          webhook_config_id: string
+        }[]
+      }
+      get_xp_multiplier: {
+        Args: { p_org_id: string; p_user_id: string }
+        Returns: number
+      }
       grant_role: {
         Args: {
           target_role: Database["public"]["Enums"]["app_role"]
@@ -29750,6 +32315,10 @@ export type Database = {
           _permission: Database["public"]["Enums"]["app_permission"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      has_org_role: {
+        Args: { _org_id: string; _role: string; _user_id: string }
         Returns: boolean
       }
       has_permission: {
@@ -29784,14 +32353,20 @@ export type Database = {
         }
         Returns: Json
       }
+      is_account_frozen: { Args: { p_user_id: string }; Returns: boolean }
       is_org_admin: {
-        Args: { p_org_id: string; p_user_id: string }
+        Args: { _org_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_org_member: {
+        Args: { _org_id: string; _user_id: string }
         Returns: boolean
       }
       is_stripe_event_processed: {
         Args: { p_event_id: string }
         Returns: boolean
       }
+      is_wallet_frozen: { Args: { p_wallet_id: string }; Returns: boolean }
       lock_accounting_period: {
         Args: { p_period_id: string }
         Returns: undefined
@@ -29882,6 +32457,10 @@ export type Database = {
         }
         Returns: string
       }
+      move_to_dead_letter: {
+        Args: { p_outbox_id: string; p_processor?: string }
+        Returns: undefined
+      }
       pay_invoice_from_wallet: {
         Args: { p_invoice_id: string; p_user_id: string }
         Returns: Json
@@ -29901,13 +32480,24 @@ export type Database = {
         Returns: string
       }
       process_daily_salaries: { Args: never; Returns: Json }
-      process_refund: {
-        Args: { p_approved_by?: string; p_refund_request_id: string }
-        Returns: Json
-      }
+      process_refund:
+        | { Args: { p_refund_request_id: string }; Returns: Json }
+        | {
+            Args: { p_approved_by?: string; p_refund_request_id: string }
+            Returns: Json
+          }
       process_settlement_queue: {
         Args: { p_epoch_id: string; p_max_items?: number }
         Returns: Json
+      }
+      rebuild_balances_from_ledger: {
+        Args: never
+        Returns: {
+          computed_balance: number
+          drift: number
+          stored_balance: number
+          user_id: string
+        }[]
       }
       recalculate_fiat_balance: {
         Args: { p_currency: string; p_user_id: string }
@@ -29917,16 +32507,33 @@ export type Database = {
         Args: { p_user_id: string }
         Returns: number
       }
-      record_partial_payment: {
-        Args: {
-          p_amount: number
-          p_invoice_id: string
-          p_notes?: string
-          p_payment_method?: string
-          p_reference?: string
-        }
-        Returns: Json
+      recalculate_user_risk: { Args: { p_user_id: string }; Returns: Json }
+      record_circuit_failure: {
+        Args: { p_service: string }
+        Returns: undefined
       }
+      record_partial_payment:
+        | {
+            Args: {
+              p_amount: number
+              p_invoice_id: string
+              p_notes?: string
+              p_payment_method?: string
+              p_reference?: string
+            }
+            Returns: Json
+          }
+        | {
+            Args: {
+              p_amount: number
+              p_idempotency_key?: string
+              p_invoice_id: string
+              p_notes?: string
+              p_payment_method?: string
+              p_reference?: string
+            }
+            Returns: Json
+          }
       record_risk_prediction: {
         Args: {
           p_confidence: number
@@ -29998,7 +32605,7 @@ export type Database = {
       }
       reverse_journal_entry: {
         Args: { p_entry_id: string; p_reason?: string }
-        Returns: string
+        Returns: Json
       }
       revoke_role: {
         Args: {
@@ -30030,6 +32637,7 @@ export type Database = {
         }
         Returns: string
       }
+      run_consistency_check: { Args: never; Returns: string }
       run_liquidity_stress_check: {
         Args: { p_snapshot_type?: string; p_stress_scenario?: string }
         Returns: Json
@@ -30043,6 +32651,15 @@ export type Database = {
         Returns: Json
       }
       seal_journal_entry: { Args: { p_entry_id: string }; Returns: string }
+      set_account_freeze:
+        | {
+            Args: { p_action: string; p_reason?: string; p_user_id: string }
+            Returns: Json
+          }
+        | {
+            Args: { p_freeze: boolean; p_reason?: string; p_user_id: string }
+            Returns: Json
+          }
       sign_settlement_epoch: {
         Args: { p_epoch_id: string; p_validator_id: string }
         Returns: boolean
@@ -30121,6 +32738,18 @@ export type Database = {
         }
         Returns: undefined
       }
+      upsert_anomaly_model: {
+        Args: {
+          _baselines?: Json
+          _maturity_level?: string
+          _model_version?: number
+          _org_id?: string
+          _threshold_multiplier?: number
+          _total_samples?: number
+          _user_id: string
+        }
+        Returns: undefined
+      }
       validate_user_table_security: {
         Args: never
         Returns: {
@@ -30153,6 +32782,17 @@ export type Database = {
           details: string
           first_broken_seal: string
           total_seals: number
+        }[]
+      }
+      verify_ledger_hash_chain: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: {
+          break_detected: boolean
+          computed_hash: string
+          entry_id: string
+          is_valid: boolean
+          sequence_num: number
+          stored_hash: string
         }[]
       }
     }
