@@ -68,7 +68,7 @@ export const useTransactionStore = create<TransactionState>()(
           .select('*')
           .order('created_at', { ascending: false });
         if (error) throw error;
-        const txs = (data ?? []) as DBTransaction[];
+        const txs = (data ?? []).map((d: any) => ({ ...d, timestamp: d.created_at })) as DBTransaction[];
         set({
           transactions: txs,
           filteredTransactions: txs,
