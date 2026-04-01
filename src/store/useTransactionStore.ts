@@ -87,13 +87,14 @@ export const useTransactionStore = create<TransactionState>()(
       try {
         const { data: { user } } = await supabase.auth.getUser();
         if (!user) throw new Error('Nem vagy bejelentkezve');
+        const row: any = { ...transaction, user_id: user.id };
         const { data, error } = await supabase
           .from('financial_transactions')
-          .insert({ ...transaction, user_id: user.id })
+          .insert(row)
           .select()
           .single();
         if (error) throw error;
-        const newTx = data as DBTransaction;
+        const newTx = { ...data, timestamp: data.created_at } as DBTransaction;
         set(state => {
           const txs = [newTx, ...state.transactions];
           return {
