@@ -48,9 +48,10 @@ export function useCreateTransaction() {
   const { user } = useAuth();
   return useMutation({
     mutationFn: async (input: Omit<FinancialTransaction, 'id' | 'user_id' | 'created_at'>) => {
+      const row: any = { ...input, user_id: user!.id };
       const { data, error } = await supabase
         .from('financial_transactions')
-        .insert({ ...input, user_id: user!.id })
+        .insert(row)
         .select()
         .single();
       if (error) throw error;
