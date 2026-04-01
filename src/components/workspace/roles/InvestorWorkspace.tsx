@@ -19,35 +19,20 @@ import {
   BarChart3,
   Calendar,
   DollarSign,
-  LineChart
+  LineChart,
+  Loader2
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useInvestments, usePortfolioSummary } from '@/hooks/useInvestments';
+import { useFinancialTransactions, useTransactionSummary } from '@/hooks/useFinancialTransactions';
 
-/**
- * InvestorWorkspace - Befektető munkapanelje
- * 
- * Hozzáférés: Befektetési adatok, pénzügyi jelentések, portfolió
- * Fő funkciók: Portfolió áttekintés, hozamok, dokumentumok
- */
 export const InvestorWorkspace: React.FC = () => {
-  const [notifications, setNotifications] = useState<Notification[]>([
-    {
-      id: '1',
-      title: 'Negyedéves jelentés elérhető',
-      message: 'Q4 2023 pénzügyi jelentés letölthető',
-      type: 'info',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24),
-      read: false,
-    },
-    {
-      id: '2',
-      title: 'Osztalék jóváírás',
-      message: 'Éves osztalék jóváírva a számládon',
-      type: 'success',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 48),
-      read: false,
-    },
-  ]);
+  const { data: investments, isLoading: investmentsLoading } = useInvestments();
+  const { data: portfolio, isLoading: portfolioLoading } = usePortfolioSummary();
+  const { data: transactions, isLoading: txLoading } = useFinancialTransactions(20);
+  const txSummary = useTransactionSummary();
+
+  const [notifications, setNotifications] = useState<Notification[]>([]);
 
   const quickActions: QuickAction[] = [
     { id: 'portfolio', label: 'Portfolió', icon: PieChart, onClick: () => toast.info('Portfolió áttekintés...') },
@@ -56,16 +41,32 @@ export const InvestorWorkspace: React.FC = () => {
     { id: 'calendar', label: 'Események', icon: Calendar, onClick: () => toast.info('Befektetői események...') },
   ];
 
-  const investments = [
-    { id: '1', asset: 'A sorozat', amount: '10,000,000 Ft', ownership: '2.5%', value: '12,500,000 Ft', return: '+25%' },
-    { id: '2', asset: 'Konvertibilis kötvény', amount: '5,000,000 Ft', ownership: '-', value: '5,250,000 Ft', return: '+5%' },
-    { id: '3', asset: 'B sorozat', amount: '15,000,000 Ft', ownership: '1.8%', value: '18,000,000 Ft', return: '+20%' },
-  ];
-
   const handleExport = async (format: string) => {
     await new Promise(resolve => setTimeout(resolve, 1000));
     console.log(`Exporting as ${format}`);
   };
+
+  const isLoading = investmentsLoading || portfolioLoading;
+
+  const investmentRows = (investments ?? []).map(inv => ({
+    id: inv.id,
+    asset: inv.name,
+    amount: `${Number(inv.invested_amount).toLocaleString('hu-HU')} ${inv.currency}`,
+    ownership: inv.ownership_pct ? `${inv.ownership_pct}%` : '-',
+    value: `${Number(inv.current_value).toLocaleString('hu-HU')} ${inv.currency}`,
+    return: inv.invested_amount > 0
+      ? `${((Number(inv.current_value) - Number(inv.invested_amount)) / Number(inv.invested_amount) * 100).toFixed(1)}%`
+      : '0%',
+  }));
+
+  const transactionRows = (transactions ?? []).map(tx => ({
+    id: tx.id,
+    type: tx.type === 'income' ? 'Bevétel' : tx.type === 'expense' ? 'Kiadás' : tx.type,
+    amount: `${Number(tx.amount).toLocaleString('hu-HU')} ${tx.currency}`,
+    description: tx.description,
+    status: tx.status === 'completed' ? '✅' : tx.status === 'pending' ? '⏳' : '❌',
+    date: new Date(tx.created_at).toLocaleDateString('hu-HU'),
+  }));
 
   return (
     <div className="space-y-6">
@@ -88,75 +89,98 @@ export const InvestorWorkspace: React.FC = () => {
         }
       />
 
-      {/* KPI Widgetek */}
+      {/* KPI Widgetek - valós adatokból */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatWidget
           title="Összes befektetés"
-          value="30,000,000 Ft"
+          value={isLoading ? '...' : portfolio ? `${Number(portfolio.total_invested).toLocaleString('hu-HU')} Ft` : 'Nincs adat'}
           icon={DollarSign}
           variant="info"
         />
         <StatWidget
           title="Aktuális érték"
-          value="35,750,000 Ft"
+          value={isLoading ? '...' : portfolio ? `${Number(portfolio.total_current_value).toLocaleString('hu-HU')} Ft` : 'Nincs adat'}
           icon={TrendingUp}
-          trend={{ value: 19, label: 'hozam' }}
+          trend={portfolio ? { value: Number(portfolio.total_return_pct), label: 'hozam' } : undefined}
           variant="success"
         />
         <StatWidget
           title="Éves hozam"
-          value="+19.2%"
+          value={isLoading ? '...' : portfolio ? `${portfolio.total_return_pct > 0 ? '+' : ''}${portfolio.total_return_pct}%` : 'Nincs adat'}
           icon={LineChart}
-          variant="success"
+          variant={portfolio && portfolio.total_return_pct >= 0 ? 'success' : 'danger'}
         />
         <StatWidget
           title="Portfolió elemek"
-          value="3"
+          value={isLoading ? '...' : portfolio ? String(portfolio.total_investments) : '0'}
           icon={PieChart}
           variant="info"
         />
       </div>
 
-      {/* Gyors műveletek */}
       <QuickActions actions={quickActions} columns={4} />
 
-      {/* Tartalom */}
       <Tabs defaultValue="portfolio" className="space-y-4">
         <TabsList>
           <TabsTrigger value="portfolio">Portfolió</TabsTrigger>
-          <TabsTrigger value="reports">Jelentések</TabsTrigger>
+          <TabsTrigger value="transactions">Tranzakciók</TabsTrigger>
           <TabsTrigger value="documents">Dokumentumok</TabsTrigger>
-          <TabsTrigger value="events">Események</TabsTrigger>
         </TabsList>
 
         <TabsContent value="portfolio">
           <Card>
             <CardHeader>
               <CardTitle>Befektetési portfolió</CardTitle>
-              <CardDescription>Aktuális befektetések és hozamok</CardDescription>
+              <CardDescription>Valós befektetések és számított hozamok</CardDescription>
             </CardHeader>
             <CardContent>
-              <DataTable
-                columns={[
-                  { key: 'asset', header: 'Befektetés' },
-                  { key: 'amount', header: 'Befizetett' },
-                  { key: 'ownership', header: 'Részesedés' },
-                  { key: 'value', header: 'Aktuális érték' },
-                  { key: 'return', header: 'Hozam' },
-                ]}
-                data={investments}
-              />
+              {isLoading ? (
+                <div className="flex items-center justify-center py-8">
+                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+              ) : investmentRows.length === 0 ? (
+                <p className="text-muted-foreground text-center py-8">Még nincsenek befektetések rögzítve.</p>
+              ) : (
+                <DataTable
+                  columns={[
+                    { key: 'asset', header: 'Befektetés' },
+                    { key: 'amount', header: 'Befizetett' },
+                    { key: 'ownership', header: 'Részesedés' },
+                    { key: 'value', header: 'Aktuális érték' },
+                    { key: 'return', header: 'Hozam' },
+                  ]}
+                  data={investmentRows}
+                />
+              )}
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="reports">
+        <TabsContent value="transactions">
           <Card>
             <CardHeader>
-              <CardTitle>Pénzügyi jelentések</CardTitle>
+              <CardTitle>Tranzakció történet</CardTitle>
+              <CardDescription>Valós tranzakciók az adatbázisból</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground">Negyedéves és éves jelentések...</p>
+              {txLoading ? (
+                <div className="flex items-center justify-center py-8">
+                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+              ) : transactionRows.length === 0 ? (
+                <p className="text-muted-foreground text-center py-8">Még nincsenek tranzakciók.</p>
+              ) : (
+                <DataTable
+                  columns={[
+                    { key: 'date', header: 'Dátum' },
+                    { key: 'type', header: 'Típus' },
+                    { key: 'description', header: 'Leírás' },
+                    { key: 'amount', header: 'Összeg' },
+                    { key: 'status', header: 'Státusz' },
+                  ]}
+                  data={transactionRows}
+                />
+              )}
             </CardContent>
           </Card>
         </TabsContent>
@@ -167,18 +191,7 @@ export const InvestorWorkspace: React.FC = () => {
               <CardTitle>Befektetői dokumentumok</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground">Szerződések, tájékoztatók...</p>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="events">
-          <Card>
-            <CardHeader>
-              <CardTitle>Befektetői események</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">Közelgő befektetői találkozók...</p>
+              <p className="text-muted-foreground text-center py-8">Még nincsenek dokumentumok feltöltve.</p>
             </CardContent>
           </Card>
         </TabsContent>

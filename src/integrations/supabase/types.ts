@@ -13274,6 +13274,48 @@ export type Database = {
         }
         Relationships: []
       }
+      financial_transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          description: string
+          id: string
+          metadata: Json | null
+          method: string
+          reference_id: string | null
+          status: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          description?: string
+          id?: string
+          metadata?: Json | null
+          method?: string
+          reference_id?: string | null
+          status?: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          description?: string
+          id?: string
+          metadata?: Json | null
+          method?: string
+          reference_id?: string | null
+          status?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       formal_governance_verification: {
         Row: {
           abstraction_levels: Json | null
@@ -15642,6 +15684,54 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      investments: {
+        Row: {
+          created_at: string
+          currency: string
+          current_value: number
+          id: string
+          invested_amount: number
+          invested_at: string
+          name: string
+          notes: string | null
+          ownership_pct: number | null
+          status: string
+          type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          current_value?: number
+          id?: string
+          invested_amount?: number
+          invested_at?: string
+          name: string
+          notes?: string | null
+          ownership_pct?: number | null
+          status?: string
+          type?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          current_value?: number
+          id?: string
+          invested_amount?: number
+          invested_at?: string
+          name?: string
+          notes?: string | null
+          ownership_pct?: number | null
+          status?: string
+          type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       invoice_line_items: {
         Row: {
@@ -31518,6 +31608,17 @@ export type Database = {
           settled_amount: number | null
           tax_type: string | null
           total_amount: number | null
+        }
+        Relationships: []
+      }
+      portfolio_summary: {
+        Row: {
+          total_current_value: number | null
+          total_invested: number | null
+          total_investments: number | null
+          total_profit: number | null
+          total_return_pct: number | null
+          user_id: string | null
         }
         Relationships: []
       }
