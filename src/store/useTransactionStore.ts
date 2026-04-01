@@ -4,19 +4,9 @@ import { supabase } from '@/integrations/supabase/client';
 
 type LoadingStatus = 'idle' | 'loading' | 'success' | 'error';
 
-interface DBTransaction {
-  id: string;
-  user_id: string;
-  type: string;
-  amount: number;
-  currency: string;
-  method: string;
-  description: string;
-  status: string;
-  reference_id: string | null;
-  metadata: Record<string, unknown> | null;
-  created_at: string;
-}
+import { Transaction } from '@/types/transaction';
+
+type DBTransaction = Transaction;
 
 interface TransactionState {
   transactions: DBTransaction[];

@@ -6,12 +6,16 @@ export type TransactionCurrency = 'HUF' | 'EUR' | 'USD';
 
 export interface Transaction {
   id: string;
-  userId?: string;
+  user_id?: string;
   type: TransactionType;
   amount: number;
-  currency: TransactionCurrency;
-  method: TransactionMethod;
+  currency: TransactionCurrency | string;
+  method: TransactionMethod | string;
   description: string;
   status: TransactionStatus;
   timestamp: string | Date;
+  /** DB alias for timestamp */
+  created_at?: string;
+  reference_id?: string | null;
+  metadata?: Record<string, unknown> | null;
 }
