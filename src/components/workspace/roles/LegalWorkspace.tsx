@@ -19,48 +19,46 @@ import {
   FilePlus,
   Search,
   Clock,
-  CheckCircle
+  CheckCircle,
+  Inbox
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
 
-/**
- * LegalWorkspace - Jogi szakértő munkapanelje
- * 
- * Hozzáférés: Szerződések, jogi dokumentumok, compliance
- * Fő funkciók: Szerződés kezelés, jogi vélemények, határidők
- */
 export const LegalWorkspace: React.FC = () => {
-  const [notifications, setNotifications] = useState<Notification[]>([
-    {
-      id: '1',
-      title: 'Szerződés lejár',
-      message: 'ABC Kft. szerződése 7 napon belül lejár',
-      type: 'warning',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60),
-      read: false,
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+
+  const { data: contracts } = useQuery({
+    queryKey: ['legal-workspace-contracts'],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from('contracts')
+        .select('id, title, type, status, expiry_date')
+        .order('created_at', { ascending: false });
+      return (data ?? []).map(c => ({
+        id: c.id,
+        name: c.title,
+        type: c.type ?? '-',
+        status: c.status === 'active' ? 'Aktív' : c.status === 'draft' ? 'Tervezet' : c.status ?? '-',
+        expires: c.expiry_date ?? '-',
+      }));
     },
-    {
-      id: '2',
-      title: 'Új aláírási kérelem',
-      message: 'Partnerségi szerződés aláírásra vár',
-      type: 'info',
-      timestamp: new Date(Date.now() - 1000 * 60 * 120),
-      read: false,
-    },
-  ]);
+  });
+
+  const activeCount = contracts?.filter(c => c.status === 'Aktív').length ?? 0;
+  const pendingCount = contracts?.filter(c => c.status === 'Tervezet').length ?? 0;
+  const expiringCount = contracts?.filter(c => {
+    if (c.expires === '-') return false;
+    const diff = (new Date(c.expires).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
+    return diff >= 0 && diff <= 30;
+  }).length ?? 0;
 
   const quickActions: QuickAction[] = [
     { id: 'new-contract', label: 'Új szerződés', icon: FilePlus, onClick: () => toast.info('Szerződés létrehozása...') },
     { id: 'search-docs', label: 'Dokumentum keresés', icon: Search, onClick: () => toast.info('Keresés...') },
     { id: 'deadlines', label: 'Határidők', icon: Clock, onClick: () => toast.info('Határidők...') },
     { id: 'approval', label: 'Jóváhagyások', icon: CheckCircle, onClick: () => toast.info('Jóváhagyások...') },
-  ];
-
-  const contracts = [
-    { id: '1', name: 'Szolgáltatási szerződés - ABC Kft.', type: 'Szolgáltatási', status: 'Aktív', expires: '2024-02-15' },
-    { id: '2', name: 'NDA - XYZ Zrt.', type: 'Titoktartási', status: 'Aláírásra vár', expires: '-' },
-    { id: '3', name: 'Bérleti szerződés - Irodaház', type: 'Bérleti', status: 'Aktív', expires: '2024-12-31' },
-    { id: '4', name: 'Partnerségi megállapodás - DEF Kft.', type: 'Partnerségi', status: 'Tervezet', expires: '-' },
   ];
 
   const handleExport = async (format: string) => {
@@ -89,38 +87,15 @@ export const LegalWorkspace: React.FC = () => {
         }
       />
 
-      {/* KPI Widgetek */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatWidget
-          title="Aktív szerződések"
-          value="47"
-          icon={FileText}
-          variant="info"
-        />
-        <StatWidget
-          title="Aláírásra vár"
-          value="5"
-          icon={Gavel}
-          variant="warning"
-        />
-        <StatWidget
-          title="Közeli lejáratok"
-          value="3"
-          icon={Clock}
-          variant="danger"
-        />
-        <StatWidget
-          title="Compliance státusz"
-          value="98%"
-          icon={CheckCircle}
-          variant="success"
-        />
+        <StatWidget title="Aktív szerződések" value={String(activeCount)} icon={FileText} variant="info" />
+        <StatWidget title="Aláírásra vár" value={String(pendingCount)} icon={Gavel} variant="warning" />
+        <StatWidget title="Közeli lejáratok" value={String(expiringCount)} icon={Clock} variant="danger" />
+        <StatWidget title="Összes szerződés" value={String(contracts?.length ?? 0)} icon={CheckCircle} variant="success" />
       </div>
 
-      {/* Gyors műveletek */}
       <QuickActions actions={quickActions} columns={4} />
 
-      {/* Tartalom */}
       <Tabs defaultValue="contracts" className="space-y-4">
         <TabsList>
           <TabsTrigger value="contracts">Szerződések</TabsTrigger>
@@ -136,49 +111,44 @@ export const LegalWorkspace: React.FC = () => {
               <CardDescription>Aktív és archivált szerződések</CardDescription>
             </CardHeader>
             <CardContent>
-              <DataTable
-                columns={[
-                  { key: 'name', header: 'Szerződés neve' },
-                  { key: 'type', header: 'Típus' },
-                  { key: 'status', header: 'Státusz' },
-                  { key: 'expires', header: 'Lejárat' },
-                ]}
-                data={contracts}
-              />
+              {!contracts || contracts.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
+                  <Inbox className="h-10 w-10 mb-2 opacity-40" />
+                  <p className="text-sm">Nincs szerződés az adatbázisban</p>
+                </div>
+              ) : (
+                <DataTable
+                  columns={[
+                    { key: 'name', header: 'Szerződés neve' },
+                    { key: 'type', header: 'Típus' },
+                    { key: 'status', header: 'Státusz' },
+                    { key: 'expires', header: 'Lejárat' },
+                  ]}
+                  data={contracts}
+                />
+              )}
             </CardContent>
           </Card>
         </TabsContent>
 
         <TabsContent value="templates">
           <Card>
-            <CardHeader>
-              <CardTitle>Szerződés sablonok</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">Szabványos szerződés minták...</p>
-            </CardContent>
+            <CardHeader><CardTitle>Szerződés sablonok</CardTitle></CardHeader>
+            <CardContent><p className="text-muted-foreground">Nincs elérhető sablon</p></CardContent>
           </Card>
         </TabsContent>
 
         <TabsContent value="compliance">
           <Card>
-            <CardHeader>
-              <CardTitle>Compliance követés</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">Jogszabályi megfelelőség...</p>
-            </CardContent>
+            <CardHeader><CardTitle>Compliance követés</CardTitle></CardHeader>
+            <CardContent><p className="text-muted-foreground">Nincs compliance adat</p></CardContent>
           </Card>
         </TabsContent>
 
         <TabsContent value="deadlines">
           <Card>
-            <CardHeader>
-              <CardTitle>Határidő naptár</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">Fontos dátumok és emlékeztetők...</p>
-            </CardContent>
+            <CardHeader><CardTitle>Határidő naptár</CardTitle></CardHeader>
+            <CardContent><p className="text-muted-foreground">Nincs határidő rögzítve</p></CardContent>
           </Card>
         </TabsContent>
       </Tabs>
