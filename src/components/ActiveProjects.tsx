@@ -2,8 +2,10 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Clock, AlertCircle, Users } from "lucide-react";
+import { CheckCircle2, Clock, AlertCircle, Users, Inbox } from "lucide-react";
 import { cn } from '@/lib/utils';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
 
 interface ProjectCardProps {
   title: string;
@@ -67,60 +69,52 @@ function ProjectCard({ title, description, status, dueDate, teamSize, tags }: Pr
 }
 
 export function ActiveProjects() {
-  const projects = [
-    {
-      title: "Globális Hőmérséklet Monitor",
-      description: "Valós idejű adatgyűjtés és elemzés a globális felmelegedés követésére.",
-      status: "active" as const,
-      dueDate: "2025. Júl. 15",
-      teamSize: 8,
-      tags: ["Klíma", "Elemzés", "IoT"]
+  const { data: contracts, isLoading } = useQuery({
+    queryKey: ['active-projects-contracts'],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from('contracts')
+        .select('id, title, notes, status, expiry_date, tags, party_b_company')
+        .eq('status', 'active')
+        .order('created_at', { ascending: false })
+        .limit(8);
+      return data ?? [];
     },
-    {
-      title: "Kvantum Titkosítás",
-      description: "Fejlett kvantum-biztos titkosítási protokollok kifejlesztése.",
-      status: "pending" as const,
-      dueDate: "2025. Aug. 30",
-      teamSize: 5,
-      tags: ["Biztonság", "Kutatás"]
-    },
-    {
-      title: "AI Etikai Keretrendszer",
-      description: "Nemzetközi AI fejlesztési és etikai szabványok kidolgozása.",
-      status: "active" as const,
-      dueDate: "2025. Szept. 22",
-      teamSize: 12,
-      tags: ["AI", "Etika", "Szabályozás"]
-    },
-    {
-      title: "Vízbiztonság Kezdeményezés",
-      description: "Vízforrások megtisztítására és védelmére szolgáló stratégiák.",
-      status: "critical" as const,
-      dueDate: "2025. Jún. 10",
-      teamSize: 7,
-      tags: ["Víz", "Egészség", "Fenntarthatóság"]
-    }
-  ];
+  });
+
+  const projects = (contracts ?? []).map(c => ({
+    title: c.title,
+    description: c.notes ?? 'Nincs leírás',
+    status: 'active' as const,
+    dueDate: c.expiry_date ?? '-',
+    teamSize: 0,
+    tags: c.tags ?? [],
+  }));
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold">Aktív Projektek</h2>
-        <Badge className="bg-nexus-primary text-white hover:bg-nexus-primary/90">12 Projekt</Badge>
+        <Badge className="bg-nexus-primary text-white hover:bg-nexus-primary/90">
+          {projects.length} Projekt
+        </Badge>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={index}
-            title={project.title}
-            description={project.description}
-            status={project.status}
-            dueDate={project.dueDate}
-            teamSize={project.teamSize}
-            tags={project.tags}
-          />
-        ))}
-      </div>
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Betöltés...</p>
+      ) : projects.length === 0 ? (
+        <Card className="bg-nexus-muted border-nexus-muted">
+          <CardContent className="flex flex-col items-center justify-center py-12 text-muted-foreground">
+            <Inbox className="h-10 w-10 mb-2 opacity-40" />
+            <p className="text-sm">Nincs aktív projekt</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
+          {projects.map((project, index) => (
+            <ProjectCard key={index} {...project} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
