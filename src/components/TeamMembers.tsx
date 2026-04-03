@@ -35,14 +35,14 @@ export function TeamMembers() {
     queryFn: async () => {
       const { data } = await supabase
         .from('profiles')
-        .select('id, first_name, last_name, avatar_url')
+        .select('id, display_name, avatar_url')
         .limit(20);
       return data ?? [];
     },
   });
 
   const members = (profiles ?? []).map(p => ({
-    name: [p.first_name, p.last_name].filter(Boolean).join(' ') || 'Névtelen',
+    name: p.display_name || 'Névtelen',
     role: 'Felhasználó',
     avatar: p.avatar_url ?? undefined,
   }));
