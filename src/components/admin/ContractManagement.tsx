@@ -3,66 +3,31 @@ import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileText, Eye, Download, Filter, Plus, AlertTriangle } from 'lucide-react';
-
-const contracts = [
-  { 
-    id: "CNT-2026-001", 
-    title: "Enterprise Platform Szerződés", 
-    company: "QCX Finance Zrt.", 
-    startDate: "2025-06-01", 
-    endDate: "2027-05-31", 
-    status: "Aktív", 
-    value: 48500000 
-  },
-  { 
-    id: "CNT-2026-002", 
-    title: "Blockchain Infrastruktúra", 
-    company: "Web3 Solutions Kft.", 
-    startDate: "2025-09-15", 
-    endDate: "2026-09-14", 
-    status: "Aktív", 
-    value: 24800000 
-  },
-  { 
-    id: "CNT-2026-003", 
-    title: "NFT Marketplace Licenc", 
-    company: "Digital Assets Hungary Zrt.", 
-    startDate: "2025-11-01", 
-    endDate: "2026-02-28", 
-    status: "Lejáró", 
-    value: 12500000 
-  },
-  { 
-    id: "CNT-2026-004", 
-    title: "DAO Governance Partnerség", 
-    company: "Decentralized Tech Kft.", 
-    startDate: "2025-08-01", 
-    endDate: "2026-07-31", 
-    status: "Aktív", 
-    value: 18900000 
-  },
-  { 
-    id: "CNT-2026-005", 
-    title: "Quantum Security Audit", 
-    company: "CyberShield Europe Zrt.", 
-    startDate: "2026-01-01", 
-    endDate: "2026-12-31", 
-    status: "Aktív", 
-    value: 35200000 
-  },
-  { 
-    id: "CNT-2026-006", 
-    title: "Staking Platform Integráció", 
-    company: "DeFi Connect Kft.", 
-    startDate: "2025-12-01", 
-    endDate: "2026-03-31", 
-    status: "Lejáró", 
-    value: 8700000 
-  },
-];
+import { FileText, Eye, Download, Filter, Plus, AlertTriangle, Inbox } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
 
 export function ContractManagement() {
+  const { data: contracts, isLoading } = useQuery({
+    queryKey: ['contracts-management'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('contracts')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const activeCount = contracts?.filter(c => c.status === 'active').length ?? 0;
+  const expiringCount = contracts?.filter(c => {
+    if (!c.expiry_date) return false;
+    const diff = (new Date(c.expiry_date).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
+    return diff >= 0 && diff <= 90;
+  }).length ?? 0;
+  const totalValue = contracts?.reduce((s, c) => s + Number(c.value ?? 0), 0) ?? 0;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
@@ -73,20 +38,20 @@ export function ContractManagement() {
           <CardContent>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-muted-foreground">Aktív szerződések (2026)</p>
-                <p className="text-2xl font-bold">204</p>
+                <p className="text-sm text-muted-foreground">Aktív szerződések</p>
+                <p className="text-2xl font-bold">{activeCount}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Lejáró (2026 Q1)</p>
-                <p className="text-2xl font-bold text-amber-500">9</p>
+                <p className="text-sm text-muted-foreground">Lejáró (90 napon belül)</p>
+                <p className="text-2xl font-bold text-amber-500">{expiringCount}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Teljes szerződéses érték</p>
-                <p className="text-2xl font-bold">148.6M Ft</p>
+                <p className="text-2xl font-bold">{totalValue.toLocaleString('hu-HU')} Ft</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Új szerződés (2026 Jan)</p>
-                <p className="text-2xl font-bold text-green-600">+12</p>
+                <p className="text-sm text-muted-foreground">Összes szerződés</p>
+                <p className="text-2xl font-bold">{contracts?.length ?? 0}</p>
               </div>
             </div>
           </CardContent>
@@ -114,59 +79,70 @@ export function ContractManagement() {
           <CardDescription>Az összes aktív és közelgő szerződés áttekintése</CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Azonosító</TableHead>
-                <TableHead>Cím</TableHead>
-                <TableHead>Cég</TableHead>
-                <TableHead>Kezdet</TableHead>
-                <TableHead>Lejárat</TableHead>
-                <TableHead>Állapot</TableHead>
-                <TableHead className="text-right">Érték (Ft)</TableHead>
-                <TableHead className="text-right">Műveletek</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {contracts.map((contract) => (
-                <TableRow key={contract.id}>
-                  <TableCell className="font-medium">{contract.id}</TableCell>
-                  <TableCell>{contract.title}</TableCell>
-                  <TableCell>{contract.company}</TableCell>
-                  <TableCell>{contract.startDate}</TableCell>
-                  <TableCell>{contract.endDate}</TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-1">
-                      {contract.status === 'Lejáró' && 
-                        <AlertTriangle className="h-4 w-4 text-amber-500" />
-                      }
-                      <span className={`px-2 py-1 rounded-full text-xs ${
-                        contract.status === 'Aktív' 
-                          ? 'bg-green-100 text-green-800' 
-                          : 'bg-amber-100 text-amber-800'
-                      }`}>
-                        {contract.status}
-                      </span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {contract.value.toLocaleString()}
-                  </TableCell>
-                  <TableCell className="text-right space-x-2">
-                    <Button variant="ghost" size="sm">
-                      <Eye className="h-4 w-4" />
-                    </Button>
-                    <Button variant="ghost" size="sm">
-                      <FileText className="h-4 w-4" />
-                    </Button>
-                    <Button variant="ghost" size="sm">
-                      <Download className="h-4 w-4" />
-                    </Button>
-                  </TableCell>
+          {isLoading ? (
+            <div className="text-center py-8 text-muted-foreground">Betöltés...</div>
+          ) : !contracts || contracts.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
+              <Inbox className="h-12 w-12 mb-3 opacity-40" />
+              <p className="text-sm">Nincs szerződés az adatbázisban</p>
+              <p className="text-xs mt-1">Hozzon létre új szerződést a fenti gombbal</p>
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Azonosító</TableHead>
+                  <TableHead>Cím</TableHead>
+                  <TableHead>Cég</TableHead>
+                  <TableHead>Kezdet</TableHead>
+                  <TableHead>Lejárat</TableHead>
+                  <TableHead>Állapot</TableHead>
+                  <TableHead className="text-right">Érték</TableHead>
+                  <TableHead className="text-right">Műveletek</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {contracts.map((contract) => {
+                  const isExpiring = contract.expiry_date && 
+                    (new Date(contract.expiry_date).getTime() - Date.now()) / (1000 * 60 * 60 * 24) <= 90 &&
+                    (new Date(contract.expiry_date).getTime() - Date.now()) >= 0;
+                  return (
+                    <TableRow key={contract.id}>
+                      <TableCell className="font-medium">{contract.contract_number ?? '-'}</TableCell>
+                      <TableCell>{contract.title}</TableCell>
+                      <TableCell>{contract.party_b_company ?? contract.party_b_name ?? '-'}</TableCell>
+                      <TableCell>{contract.effective_date ?? '-'}</TableCell>
+                      <TableCell>{contract.expiry_date ?? '-'}</TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-1">
+                          {isExpiring && <AlertTriangle className="h-4 w-4 text-amber-500" />}
+                          <span className={`px-2 py-1 rounded-full text-xs ${
+                            contract.status === 'active'
+                              ? 'bg-green-100 text-green-800'
+                              : contract.status === 'expired'
+                              ? 'bg-red-100 text-red-800'
+                              : 'bg-amber-100 text-amber-800'
+                          }`}>
+                            {contract.status === 'active' ? 'Aktív' : 
+                             contract.status === 'expired' ? 'Lejárt' : 
+                             contract.status ?? 'Ismeretlen'}
+                          </span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {contract.value ? `${Number(contract.value).toLocaleString('hu-HU')} ${contract.currency ?? 'Ft'}` : '-'}
+                      </TableCell>
+                      <TableCell className="text-right space-x-2">
+                        <Button variant="ghost" size="sm"><Eye className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="sm"><FileText className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="sm"><Download className="h-4 w-4" /></Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          )}
         </CardContent>
       </Card>
     </div>
