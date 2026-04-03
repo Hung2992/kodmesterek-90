@@ -98,7 +98,7 @@ export function AdminOverview() {
   const { data: notifCount } = useQuery({
     queryKey: ['admin-notif-count'],
     queryFn: async () => {
-      const { count } = await supabase.from('notifications' as any).select('*', { count: 'exact', head: true }).eq('is_read', false);
+      const { count } = await supabase.from('notifications').select('*', { count: 'exact', head: true }).eq('is_read', false);
       return count ?? 0;
     },
   });
