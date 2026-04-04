@@ -46,7 +46,7 @@ export function ContractManagement() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Lejáró (90 napon belül)</p>
-                <p className="text-2xl font-bold text-amber-500">{expiringCount}</p>
+                <p className="text-2xl font-bold text-warning">{expiringCount}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Teljes szerződéses érték</p>
