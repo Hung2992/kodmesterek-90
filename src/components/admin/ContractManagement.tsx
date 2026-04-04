@@ -122,10 +122,10 @@ export function ContractManagement() {
                           {isExpiring && <AlertTriangle className="h-4 w-4 text-amber-500" />}
                           <span className={`px-2 py-1 rounded-full text-xs ${
                             contract.status === 'active'
-                              ? 'bg-green-100 text-green-800'
+                              ? 'bg-primary/10 text-primary'
                               : contract.status === 'expired'
-                              ? 'bg-red-100 text-red-800'
-                              : 'bg-amber-100 text-amber-800'
+                              ? 'bg-destructive/10 text-destructive'
+                              : 'bg-muted text-muted-foreground'
                           }`}>
                             {contract.status === 'active' ? 'Aktív' : 
                              contract.status === 'expired' ? 'Lejárt' : 
