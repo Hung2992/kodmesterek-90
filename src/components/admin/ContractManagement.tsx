@@ -119,7 +119,7 @@ export function ContractManagement() {
                       <TableCell>{contract.expiry_date ?? '-'}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1">
-                          {isExpiring && <AlertTriangle className="h-4 w-4 text-amber-500" />}
+                          {isExpiring && <AlertTriangle className="h-4 w-4 text-warning" />}
                           <span className={`px-2 py-1 rounded-full text-xs ${
                             contract.status === 'active'
                               ? 'bg-primary/10 text-primary'
