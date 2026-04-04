@@ -46,7 +46,7 @@ export function ContractManagement() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Lejáró (90 napon belül)</p>
-                <p className="text-2xl font-bold text-amber-500">{expiringCount}</p>
+                <p className="text-2xl font-bold text-warning">{expiringCount}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Teljes szerződéses érték</p>
@@ -119,13 +119,13 @@ export function ContractManagement() {
                       <TableCell>{contract.expiry_date ?? '-'}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1">
-                          {isExpiring && <AlertTriangle className="h-4 w-4 text-amber-500" />}
+                          {isExpiring && <AlertTriangle className="h-4 w-4 text-warning" />}
                           <span className={`px-2 py-1 rounded-full text-xs ${
                             contract.status === 'active'
-                              ? 'bg-green-100 text-green-800'
+                              ? 'bg-primary/10 text-primary'
                               : contract.status === 'expired'
-                              ? 'bg-red-100 text-red-800'
-                              : 'bg-amber-100 text-amber-800'
+                              ? 'bg-destructive/10 text-destructive'
+                              : 'bg-muted text-muted-foreground'
                           }`}>
                             {contract.status === 'active' ? 'Aktív' : 
                              contract.status === 'expired' ? 'Lejárt' : 
