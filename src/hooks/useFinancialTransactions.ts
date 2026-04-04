@@ -24,7 +24,7 @@ export function useFinancialTransactions(limit = 50) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('financial_transactions')
-        .select('*')
+        .select('id, user_id, type, amount, currency, method, description, status, reference_id, metadata, created_at')
         .order('created_at', { ascending: false })
         .limit(limit);
       if (error) throw error;
