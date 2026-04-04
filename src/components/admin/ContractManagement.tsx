@@ -1,11 +1,12 @@
-
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileText, Eye, Download, Filter, Plus, AlertTriangle, Inbox } from 'lucide-react';
+import { FileText, Eye, Download, Filter, Plus, AlertTriangle } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { EmptyState } from '@/components/ui/empty-state';
+import { TableSkeleton } from '@/components/ui/dashboard-skeleton';
 
 export function ContractManagement() {
   const { data: contracts, isLoading } = useQuery({
@@ -13,7 +14,7 @@ export function ContractManagement() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('contracts')
-        .select('*')
+        .select('id, contract_number, title, party_b_company, party_b_name, effective_date, expiry_date, status, value, currency')
         .order('created_at', { ascending: false });
       if (error) throw error;
       return data ?? [];
@@ -23,7 +24,9 @@ export function ContractManagement() {
   const activeCount = contracts?.filter(c => c.status === 'active').length ?? 0;
   const expiringCount = contracts?.filter(c => {
     if (!c.expiry_date) return false;
-    const diff = (new Date(c.expiry_date).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
+    const d = new Date(c.expiry_date);
+    if (isNaN(d.getTime())) return false;
+    const diff = (d.getTime() - Date.now()) / (1000 * 60 * 60 * 24);
     return diff >= 0 && diff <= 90;
   }).length ?? 0;
   const totalValue = contracts?.reduce((s, c) => s + Number(c.value ?? 0), 0) ?? 0;
@@ -80,13 +83,14 @@ export function ContractManagement() {
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <div className="text-center py-8 text-muted-foreground">Betöltés...</div>
+            <TableSkeleton rows={5} cols={7} />
           ) : !contracts || contracts.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
-              <Inbox className="h-12 w-12 mb-3 opacity-40" />
-              <p className="text-sm">Nincs szerződés az adatbázisban</p>
-              <p className="text-xs mt-1">Hozzon létre új szerződést a fenti gombbal</p>
-            </div>
+            <EmptyState
+              title="Nincs szerződés még"
+              description="Hozzon létre új szerződést az adatok megjelenítéséhez"
+              actionLabel="+ Új szerződés"
+              onAction={() => {}}
+            />
           ) : (
             <Table>
               <TableHeader>
