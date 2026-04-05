@@ -16,7 +16,7 @@ import { ProcessSteps } from '@/components/ProcessSteps';
 import { LicensePurchaseButton } from '@/components/license/LicensePurchaseButton';
 import { WalletBalanceCard } from '@/components/web3/WalletBalanceCard';
 
-const Index = () => {
+const Index: React.FC = () => {
   const { user } = useAuth();
 
   // If not logged in, show landing page
