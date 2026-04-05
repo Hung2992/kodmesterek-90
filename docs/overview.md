@@ -1,71 +1,98 @@
 
-# 🚀 Quantum2025Mind - Project Overview
+# Quantum2025Mind – Valós Szoftver Leírás
 
-## 🎯 Mission Statement
+## Mi ez a szoftver?
 
-**Quantum2025Mind AI** is a professional financial management and quantum security platform that combines advanced transaction management with quantum-resistant security layers, comprehensive export capabilities, and enterprise-grade development practices.
+A **Quantum2025Mind** egy webalapú üzleti menedzsment platform (ERP-lite), amely Supabase backend-re épül, React frontendel. Elsősorban kis- és középvállalkozások számára készült, pénzügyi, HR, CRM, raktár és logisztikai modulokkal.
 
-## 🏗️ Architecture Overview
+## Valós, működő funkciók
 
-### Frontend Stack
-- **React 18** with TypeScript for type-safe development
-- **Vite** for lightning-fast build performance
-- **Tailwind CSS + shadcn/ui** for consistent design system
-- **Zustand** for efficient state management
-- **TanStack Query** for server state management
+### 🔐 Hitelesítés és jogosultságkezelés
+- Supabase Auth alapú bejelentkezés/regisztráció
+- Szerepkör-alapú hozzáférés (RBAC) – 19+ szerep (admin, hr_manager, accountant, sales_manager, stb.)
+- Védett útvonalak és admin route-ok
+- Felhasználói profil és fiókkezelés
 
-### Key Features
-- **Multi-Currency Transaction Processing** with real-time conversion
-- **Advanced Export System** (CSV, JSON, Excel) with Hungarian localization
-- **Interactive Financial Visualization** using Recharts
-- **Quantum-Resistant Security** with multi-layer authentication
-- **Enterprise-Grade CI/CD** with automated testing and deployment
+### 💰 Pénzügyi modul
+- Pénzügyi tranzakciók listázása, szűrése, létrehozása (Supabase-ból valós adatokkal)
+- Bevétel/kiadás összesítés és havi csoportosítás
+- Szerződéskezelés (státuszok, értékek, felek)
+- Tulajdonosi bevétel dashboard
+- Személyes pénzügyi áttekintés
 
-## 🔐 Security Architecture
+### 👥 CRM modul
+- Kapcsolatok (kontaktok) kezelése
+- Lead-ek nyilvántartása
+- Üzletek (deal-ek) pipeline-ja
+- Tevékenységnapló
 
-### Quantum Security Layers
-- **Encryption**: AES-256 with quantum-resistant algorithms
-- **Authentication**: Multi-factor authentication with biometric support
-- **Network Security**: Zero-trust architecture with encrypted communications
-- **Data Protection**: End-to-end encryption for financial transactions
+### 🏭 Raktárkezelés (Inventory)
+- Raktárak kezelése
+- Termékek nyilvántartása
+- Készletszintek követése
+- Készletmozgások (be, ki, transzfer, korrekció)
 
-### Compliance & Standards
-- **OWASP Security Guidelines** implementation
-- **GDPR Compliance** for data protection
-- **PCI DSS** standards for financial data handling
-- **SOC 2 Type II** security controls
+### 👔 HR modul
+- Munkaidő-nyilvántartás
+- Szabadságkérelmek és egyenlegek
+- Teljesítményértékelések
+- Bérszámfejtési rekordok
 
-## 📊 Business Value
+### 📧 Marketing
+- Email kampányok kezelése
+- Feliratkozók nyilvántartása
 
-### For Financial Institutions
-- **Real-time Transaction Processing** with sub-second response times
-- **Comprehensive Audit Trails** for regulatory compliance
-- **Advanced Analytics** for risk assessment and forecasting
-- **Scalable Architecture** supporting millions of transactions
+### 🚚 Logisztika
+- Szállítmányok követése (státuszok: pending → delivered)
 
-### For Developers
-- **Type-Safe Development** with comprehensive TypeScript coverage
-- **Component-Driven Architecture** with Storybook documentation
-- **Automated Testing** with 90%+ code coverage
-- **Visual Regression Testing** with Chromatic integration
+### 🏢 Admin felület
+- Felhasználók kezelése
+- Audit napló
+- Rendszerbeállítások
+- Pénzügyi tranzakciók áttekintése
+- API használati statisztikák
+- Előfizetés-kezelés
 
-## 🌍 Global Scalability
+### 🌐 Landing page és marketing oldalak
+- Többszekciós landing page (Hero, Szolgáltatások, Miért mi, SLA garancia, stb.)
+- Árazási oldal
+- Licenc vásárlási folyamat
+- ÁSZF és Adatvédelmi tájékoztató
+- Stílus útmutató
 
-- **Multi-Language Support** with i18n implementation
-- **Currency Conversion** with real-time exchange rates
-- **Geographic Redundancy** with CDN distribution
-- **Cloud-Native Deployment** on enterprise infrastructure
+### 📊 Dashboard
+- Bejelentkezett felhasználók vezérlőpultja
+- Aktív projektek áttekintés
+- Csapat tagok és szakértelem megjelenítés
+- Folyamatlépések vizualizáció
 
-## 📈 Performance Metrics
+## Technikai valóság
 
-- **Load Time**: Sub-2 second initial page load
-- **Interaction Response**: <100ms for financial operations
-- **Lighthouse Score**: 90+ across all categories
-- **Uptime**: 99.99% SLA with monitoring
+### Ami ténylegesen működik:
+- **Frontend**: React 18 + TypeScript + Vite + Tailwind CSS + shadcn/ui
+- **Backend**: Supabase (PostgreSQL + Auth + RLS)
+- **Állapotkezelés**: Zustand + TanStack React Query
+- **Adatbázis**: 14+ tábla valós RLS szabályokkal
+- **Export**: CSV, JSON, Excel formátumok
 
-## 🤝 Integration Capabilities
+### Ami NEM része a szoftvernek (korábban túlzottan leírt):
+- ❌ Nincs kvantumellenálló titkosítás – standard Supabase Auth-ot használ
+- ❌ Nincs blokklánc integráció – a "blockchain" komponensek UI demo-k
+- ❌ Nincs AI motor – nincs gépi tanulás vagy MI döntéshozatal
+- ❌ Nincs valós idejű árfolyam API – nincs külső pénzügyi API kapcsolat
+- ❌ Nincs 99.99% SLA – egy Lovable-hosted alkalmazás
+- ❌ Nincs SOC 2 / PCI DSS tanúsítvány
+- ❌ Nincs zero-trust architektúra – standard webalkalmazás biztonsággal
+- ❌ Nincs sub-100ms válaszidő garancia
+- ❌ Nincs millió tranzakciós skálázhatóság tesztelve
 
-- **REST APIs** for third-party integration
-- **Webhook Support** for real-time notifications
-- **Export Formats**: CSV, JSON, XLSX with custom formatting
-- **Database Compatibility**: PostgreSQL, MySQL, MongoDB support
+## Összegzés
+
+Ez egy **jól strukturált, valós adatbázisra épülő ERP-lite webalkalmazás**, amely:
+- ✅ Kezeli a pénzügyeket, HR-t, CRM-et, raktárt és logisztikát
+- ✅ Szerepkör-alapú hozzáféréssel rendelkezik
+- ✅ Valós Supabase adatbázist használ
+- ✅ Modern, reszponzív UI-val rendelkezik
+- ✅ Exportálási lehetőségeket kínál
+
+Egy **kis-középvállalati menedzsment eszköz**, nem pedig kvantumbiztonsági védelmi rendszer.
