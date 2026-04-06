@@ -3814,6 +3814,53 @@ export type Database = {
         }
         Relationships: []
       }
+      bill_payments: {
+        Row: {
+          amount: number
+          bill_id: string
+          created_at: string
+          currency: string
+          id: string
+          paid_at: string | null
+          payment_method: string
+          status: string
+          stripe_payment_intent_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          bill_id: string
+          created_at?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          payment_method?: string
+          status?: string
+          stripe_payment_intent_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          bill_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          payment_method?: string
+          status?: string
+          stripe_payment_intent_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bill_payments_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "user_bills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       billing_cycles: {
         Row: {
           amount: number
@@ -29901,6 +29948,65 @@ export type Database = {
         }
         Relationships: []
       }
+      user_bills: {
+        Row: {
+          account_number: string | null
+          amount: number
+          auto_pay: boolean
+          bank_card_id: string | null
+          bill_type: Database["public"]["Enums"]["bill_type"]
+          created_at: string
+          currency: string
+          due_day: number
+          id: string
+          is_active: boolean
+          notes: string | null
+          provider_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          account_number?: string | null
+          amount?: number
+          auto_pay?: boolean
+          bank_card_id?: string | null
+          bill_type?: Database["public"]["Enums"]["bill_type"]
+          created_at?: string
+          currency?: string
+          due_day?: number
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          provider_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          account_number?: string | null
+          amount?: number
+          auto_pay?: boolean
+          bank_card_id?: string | null
+          bill_type?: Database["public"]["Enums"]["bill_type"]
+          created_at?: string
+          currency?: string
+          due_day?: number
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          provider_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_bills_bank_card_id_fkey"
+            columns: ["bank_card_id"]
+            isOneToOne: false
+            referencedRelation: "user_bank_cards"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_challenge_progress: {
         Row: {
           challenge_id: string
@@ -32940,6 +33046,13 @@ export type Database = {
         | "warehouse_staff"
         | "logistics"
         | "marketing"
+      bill_type:
+        | "internet"
+        | "utility"
+        | "phone"
+        | "rent"
+        | "insurance"
+        | "other"
       company_audit_event_type:
         | "verification_granted"
         | "verification_revoked"
@@ -33187,6 +33300,7 @@ export const Constants = {
         "logistics",
         "marketing",
       ],
+      bill_type: ["internet", "utility", "phone", "rent", "insurance", "other"],
       company_audit_event_type: [
         "verification_granted",
         "verification_revoked",
