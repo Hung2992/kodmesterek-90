@@ -106,7 +106,6 @@ function App() {
           <Route path="/payment" element={
             <ProtectedRoute><PaymentPage /></ProtectedRoute>
           } />
-          } />
           <Route path="/license-success" element={<LicenseSuccess />} />
           <Route path="/license-canceled" element={<LicenseCanceled />} />
           <Route path="*" element={<NotFound />} />
