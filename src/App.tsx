@@ -32,6 +32,7 @@ const WorkspacePage = lazy(() => import('@/pages/WorkspacePage'));
 const CompanyOnboarding = lazy(() => import('@/pages/CompanyOnboarding'));
 const AboutPlatform = lazy(() => import('@/pages/AboutPlatform'));
 const MyFinancePage = lazy(() => import('@/pages/MyFinancePage'));
+const PaymentPage = lazy(() => import('@/pages/PaymentPage'));
 
 // Named exports need wrapper
 const LicenseSuccess = lazy(() => import('@/pages/LicenseSuccess').then(m => ({ default: m.LicenseSuccess })));
@@ -101,6 +102,9 @@ function App() {
           <Route path="/about-platform" element={<AboutPlatform />} />
           <Route path="/my-finance" element={
             <ProtectedRoute><MyFinancePage /></ProtectedRoute>
+          } />
+          <Route path="/payment" element={
+            <ProtectedRoute><PaymentPage /></ProtectedRoute>
           } />
           <Route path="/license-success" element={<LicenseSuccess />} />
           <Route path="/license-canceled" element={<LicenseCanceled />} />

@@ -20162,6 +20162,116 @@ export type Database = {
           },
         ]
       }
+      payment_audit_trail: {
+        Row: {
+          amount: number | null
+          audit_hash: string | null
+          changed_by: string | null
+          created_at: string
+          currency: string | null
+          id: string
+          metadata: Json | null
+          new_status: string
+          payment_event_id: string | null
+          previous_status: string | null
+          provider: string | null
+          reason: string | null
+          user_id: string | null
+        }
+        Insert: {
+          amount?: number | null
+          audit_hash?: string | null
+          changed_by?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          metadata?: Json | null
+          new_status: string
+          payment_event_id?: string | null
+          previous_status?: string | null
+          provider?: string | null
+          reason?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number | null
+          audit_hash?: string | null
+          changed_by?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          metadata?: Json | null
+          new_status?: string
+          payment_event_id?: string | null
+          previous_status?: string | null
+          provider?: string | null
+          reason?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_audit_trail_payment_event_id_fkey"
+            columns: ["payment_event_id"]
+            isOneToOne: false
+            referencedRelation: "payment_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_events: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          description: string | null
+          error_message: string | null
+          event_type: string
+          id: string
+          idempotency_key: string | null
+          ip_address: string | null
+          metadata: Json | null
+          method: string | null
+          payment_intent_id: string | null
+          provider: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          description?: string | null
+          error_message?: string | null
+          event_type: string
+          id?: string
+          idempotency_key?: string | null
+          ip_address?: string | null
+          metadata?: Json | null
+          method?: string | null
+          payment_intent_id?: string | null
+          provider?: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          description?: string | null
+          error_message?: string | null
+          event_type?: string
+          id?: string
+          idempotency_key?: string | null
+          ip_address?: string | null
+          metadata?: Json | null
+          method?: string | null
+          payment_intent_id?: string | null
+          provider?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount: number
