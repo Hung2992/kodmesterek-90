@@ -377,6 +377,92 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_procurement_orders: {
+        Row: {
+          actual_arrival: string | null
+          created_at: string
+          currency: string
+          expected_arrival: string | null
+          id: string
+          linked_order_id: string | null
+          linked_product_id: string | null
+          notes: string | null
+          order_status: string
+          ordered_by: string | null
+          payment_method: string
+          payment_status: string
+          product_name: string
+          product_sku: string | null
+          profit_amount: number | null
+          quantity: number
+          selling_price: number | null
+          supplier_name: string
+          supplier_url: string | null
+          total_cost: number | null
+          tracking_number: string | null
+          unit_cost: number
+          updated_at: string
+        }
+        Insert: {
+          actual_arrival?: string | null
+          created_at?: string
+          currency?: string
+          expected_arrival?: string | null
+          id?: string
+          linked_order_id?: string | null
+          linked_product_id?: string | null
+          notes?: string | null
+          order_status?: string
+          ordered_by?: string | null
+          payment_method?: string
+          payment_status?: string
+          product_name: string
+          product_sku?: string | null
+          profit_amount?: number | null
+          quantity?: number
+          selling_price?: number | null
+          supplier_name: string
+          supplier_url?: string | null
+          total_cost?: number | null
+          tracking_number?: string | null
+          unit_cost?: number
+          updated_at?: string
+        }
+        Update: {
+          actual_arrival?: string | null
+          created_at?: string
+          currency?: string
+          expected_arrival?: string | null
+          id?: string
+          linked_order_id?: string | null
+          linked_product_id?: string | null
+          notes?: string | null
+          order_status?: string
+          ordered_by?: string | null
+          payment_method?: string
+          payment_status?: string
+          product_name?: string
+          product_sku?: string | null
+          profit_amount?: number | null
+          quantity?: number
+          selling_price?: number | null
+          supplier_name?: string
+          supplier_url?: string | null
+          total_cost?: number | null
+          tracking_number?: string | null
+          unit_cost?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_procurement_orders_linked_order_id_fkey"
+            columns: ["linked_order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       adversarial_attack_models: {
         Row: {
           attack_name: string
@@ -991,6 +1077,48 @@ export type Database = {
           session_type?: string
           status?: string
           total_rounds?: number | null
+        }
+        Relationships: []
+      }
+      agent_decisions: {
+        Row: {
+          agent_type: string
+          confidence: number | null
+          created_at: string
+          decision_type: string
+          execution_time_ms: number | null
+          human_override: boolean | null
+          id: string
+          input_data: Json
+          output_data: Json
+          swarm_id: string | null
+          was_correct: boolean | null
+        }
+        Insert: {
+          agent_type: string
+          confidence?: number | null
+          created_at?: string
+          decision_type: string
+          execution_time_ms?: number | null
+          human_override?: boolean | null
+          id?: string
+          input_data?: Json
+          output_data?: Json
+          swarm_id?: string | null
+          was_correct?: boolean | null
+        }
+        Update: {
+          agent_type?: string
+          confidence?: number | null
+          created_at?: string
+          decision_type?: string
+          execution_time_ms?: number | null
+          human_override?: boolean | null
+          id?: string
+          input_data?: Json
+          output_data?: Json
+          swarm_id?: string | null
+          was_correct?: boolean | null
         }
         Relationships: []
       }
@@ -1708,6 +1836,78 @@ export type Database = {
           },
         ]
       }
+      agent_memory: {
+        Row: {
+          agent_type: string
+          content: Json
+          context: Json | null
+          created_at: string
+          expires_at: string | null
+          id: string
+          importance_score: number | null
+          last_recalled_at: string | null
+          memory_type: string
+          recalled_count: number | null
+        }
+        Insert: {
+          agent_type: string
+          content?: Json
+          context?: Json | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          importance_score?: number | null
+          last_recalled_at?: string | null
+          memory_type?: string
+          recalled_count?: number | null
+        }
+        Update: {
+          agent_type?: string
+          content?: Json
+          context?: Json | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          importance_score?: number | null
+          last_recalled_at?: string | null
+          memory_type?: string
+          recalled_count?: number | null
+        }
+        Relationships: []
+      }
+      agent_network_messages: {
+        Row: {
+          acknowledged: boolean | null
+          created_at: string
+          from_agent: string
+          id: string
+          message_type: string
+          payload: Json
+          priority: string | null
+          to_agent: string
+        }
+        Insert: {
+          acknowledged?: boolean | null
+          created_at?: string
+          from_agent: string
+          id?: string
+          message_type?: string
+          payload?: Json
+          priority?: string | null
+          to_agent: string
+        }
+        Update: {
+          acknowledged?: boolean | null
+          created_at?: string
+          from_agent?: string
+          id?: string
+          message_type?: string
+          payload?: Json
+          priority?: string | null
+          to_agent?: string
+        }
+        Relationships: []
+      }
       agent_reputation_ledger: {
         Row: {
           accuracy_score: number | null
@@ -1911,6 +2111,108 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      agent_trading_signals: {
+        Row: {
+          agent_type: string
+          asset: string
+          closed_at: string | null
+          confidence: number | null
+          created_at: string
+          direction: string
+          entry_price: number | null
+          id: string
+          pnl: number | null
+          reasoning: Json | null
+          signal_type: string
+          status: string | null
+          stop_loss: number | null
+          target_price: number | null
+          user_id: string | null
+        }
+        Insert: {
+          agent_type?: string
+          asset: string
+          closed_at?: string | null
+          confidence?: number | null
+          created_at?: string
+          direction: string
+          entry_price?: number | null
+          id?: string
+          pnl?: number | null
+          reasoning?: Json | null
+          signal_type: string
+          status?: string | null
+          stop_loss?: number | null
+          target_price?: number | null
+          user_id?: string | null
+        }
+        Update: {
+          agent_type?: string
+          asset?: string
+          closed_at?: string | null
+          confidence?: number | null
+          created_at?: string
+          direction?: string
+          entry_price?: number | null
+          id?: string
+          pnl?: number | null
+          reasoning?: Json | null
+          signal_type?: string
+          status?: string | null
+          stop_loss?: number | null
+          target_price?: number | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      agent_workflows: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          current_step: number | null
+          error: string | null
+          id: string
+          results: Json | null
+          started_at: string | null
+          status: string
+          steps: Json
+          trigger_type: string | null
+          updated_at: string
+          user_id: string | null
+          workflow_name: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          current_step?: number | null
+          error?: string | null
+          id?: string
+          results?: Json | null
+          started_at?: string | null
+          status?: string
+          steps?: Json
+          trigger_type?: string | null
+          updated_at?: string
+          user_id?: string | null
+          workflow_name: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          current_step?: number | null
+          error?: string | null
+          id?: string
+          results?: Json | null
+          started_at?: string | null
+          status?: string
+          steps?: Json
+          trigger_type?: string | null
+          updated_at?: string
+          user_id?: string | null
+          workflow_name?: string
+        }
+        Relationships: []
       }
       ai_adversarial_defense_network: {
         Row: {
@@ -2241,6 +2543,50 @@ export type Database = {
           },
         ]
       }
+      ai_predictions: {
+        Row: {
+          confidence: number
+          created_at: string
+          ice_probability: number
+          id: string
+          model_version: string | null
+          predicted_for: string
+          reasoning: string | null
+          recommended_action: string
+          zone_id: string
+        }
+        Insert: {
+          confidence?: number
+          created_at?: string
+          ice_probability: number
+          id?: string
+          model_version?: string | null
+          predicted_for: string
+          reasoning?: string | null
+          recommended_action: string
+          zone_id: string
+        }
+        Update: {
+          confidence?: number
+          created_at?: string
+          ice_probability?: number
+          id?: string
+          model_version?: string | null
+          predicted_for?: string
+          reasoning?: string | null
+          recommended_action?: string
+          zone_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_predictions_zone_id_fkey"
+            columns: ["zone_id"]
+            isOneToOne: false
+            referencedRelation: "heating_zones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_reasoning_graphs: {
         Row: {
           created_at: string
@@ -2405,6 +2751,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      ai_size_recommendations: {
+        Row: {
+          based_on_orders: number | null
+          confidence_score: number | null
+          created_at: string
+          id: string
+          product_id: string | null
+          reasoning: string | null
+          recommended_size: string | null
+          user_id: string
+        }
+        Insert: {
+          based_on_orders?: number | null
+          confidence_score?: number | null
+          created_at?: string
+          id?: string
+          product_id?: string | null
+          reasoning?: string | null
+          recommended_size?: string | null
+          user_id: string
+        }
+        Update: {
+          based_on_orders?: number | null
+          confidence_score?: number | null
+          created_at?: string
+          id?: string
+          product_id?: string | null
+          reasoning?: string | null
+          recommended_size?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       ai_suggestions: {
         Row: {
@@ -2734,6 +3113,50 @@ export type Database = {
           },
         ]
       }
+      alerts: {
+        Row: {
+          alert_type: string
+          created_at: string
+          id: string
+          message: string
+          resolved: boolean
+          resolved_at: string | null
+          resolved_by: string | null
+          severity: Database["public"]["Enums"]["alert_severity"]
+          zone_id: string | null
+        }
+        Insert: {
+          alert_type: string
+          created_at?: string
+          id?: string
+          message: string
+          resolved?: boolean
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: Database["public"]["Enums"]["alert_severity"]
+          zone_id?: string | null
+        }
+        Update: {
+          alert_type?: string
+          created_at?: string
+          id?: string
+          message?: string
+          resolved?: boolean
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: Database["public"]["Enums"]["alert_severity"]
+          zone_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alerts_zone_id_fkey"
+            columns: ["zone_id"]
+            isOneToOne: false
+            referencedRelation: "heating_zones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       alignment_verification_kernel: {
         Row: {
           amplification_chain: Json | null
@@ -3034,6 +3457,45 @@ export type Database = {
           },
         ]
       }
+      api_keys: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          is_active: boolean | null
+          key_hash: string
+          key_preview: string
+          last_used_at: string | null
+          name: string
+          permissions: string[] | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          key_hash: string
+          key_preview: string
+          last_used_at?: string | null
+          name: string
+          permissions?: string[] | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          key_hash?: string
+          key_preview?: string
+          last_used_at?: string | null
+          name?: string
+          permissions?: string[] | null
+        }
+        Relationships: []
+      }
       api_usage_logs: {
         Row: {
           created_at: string
@@ -3163,6 +3625,39 @@ export type Database = {
           updated_at?: string
           updated_by?: string | null
           value?: string
+        }
+        Relationships: []
+      }
+      auto_reorders: {
+        Row: {
+          created_at: string
+          id: string
+          interval_days: number
+          is_active: boolean
+          next_order_date: string | null
+          product_id: string
+          quantity: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          interval_days?: number
+          is_active?: boolean
+          next_order_date?: string | null
+          product_id: string
+          quantity?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          interval_days?: number
+          is_active?: boolean
+          next_order_date?: string | null
+          product_id?: string
+          quantity?: number
+          user_id?: string
         }
         Relationships: []
       }
@@ -4118,6 +4613,39 @@ export type Database = {
           },
         ]
       }
+      birthday_discounts: {
+        Row: {
+          birthday: string | null
+          created_at: string
+          discount_code: string | null
+          discount_percent: number | null
+          id: string
+          last_sent_year: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          birthday?: string | null
+          created_at?: string
+          discount_code?: string | null
+          discount_percent?: number | null
+          id?: string
+          last_sent_year?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          birthday?: string | null
+          created_at?: string
+          discount_code?: string | null
+          discount_percent?: number | null
+          id?: string
+          last_sent_year?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       blueprints: {
         Row: {
           created_at: string | null
@@ -4204,6 +4732,42 @@ export type Database = {
           },
         ]
       }
+      brand_size_comparisons: {
+        Row: {
+          brand_a: string
+          brand_b: string
+          category: string | null
+          created_at: string
+          id: string
+          notes: string | null
+          size_a: string
+          size_b: string
+          user_id: string
+        }
+        Insert: {
+          brand_a: string
+          brand_b: string
+          category?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          size_a: string
+          size_b: string
+          user_id: string
+        }
+        Update: {
+          brand_a?: string
+          brand_b?: string
+          category?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          size_a?: string
+          size_b?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       brand_usage_permissions: {
         Row: {
           allowed_usage_context: string[] | null
@@ -4246,6 +4810,42 @@ export type Database = {
           id?: string
           marketing_claim_validated?: boolean | null
           requires_legal_approval?: boolean | null
+        }
+        Relationships: []
+      }
+      budget_settings: {
+        Row: {
+          alert_threshold_percent: number
+          created_at: string
+          current_spent: number
+          id: string
+          is_active: boolean
+          monthly_budget: number
+          reset_day: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          alert_threshold_percent?: number
+          created_at?: string
+          current_spent?: number
+          id?: string
+          is_active?: boolean
+          monthly_budget?: number
+          reset_day?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          alert_threshold_percent?: number
+          created_at?: string
+          current_spent?: number
+          id?: string
+          is_active?: boolean
+          monthly_budget?: number
+          reset_day?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -6763,6 +7363,107 @@ export type Database = {
           },
         ]
       }
+      community_lookbooks: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          image_urls: string[] | null
+          likes_count: number
+          product_ids: string[] | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_urls?: string[] | null
+          likes_count?: number
+          product_ids?: string[] | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_urls?: string[] | null
+          likes_count?: number
+          product_ids?: string[] | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      community_posts: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          likes_count: number
+          post_type: string
+          product_id: string | null
+          replies_count: number
+          title: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          likes_count?: number
+          post_type?: string
+          product_id?: string | null
+          replies_count?: number
+          title: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          likes_count?: number
+          post_type?: string
+          product_id?: string | null
+          replies_count?: number
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      community_replies: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_replies_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "community_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       company_audit_events: {
         Row: {
           actor_display_name: string | null
@@ -8497,6 +9198,48 @@ export type Database = {
           },
         ]
       }
+      conversion_tests: {
+        Row: {
+          created_at: string
+          ended_at: string | null
+          id: string
+          name: string
+          started_at: string | null
+          status: string
+          test_type: string
+          traffic_split: Json | null
+          updated_at: string
+          variants: Json
+          winner_variant: string | null
+        }
+        Insert: {
+          created_at?: string
+          ended_at?: string | null
+          id?: string
+          name: string
+          started_at?: string | null
+          status?: string
+          test_type?: string
+          traffic_split?: Json | null
+          updated_at?: string
+          variants?: Json
+          winner_variant?: string | null
+        }
+        Update: {
+          created_at?: string
+          ended_at?: string | null
+          id?: string
+          name?: string
+          started_at?: string | null
+          status?: string
+          test_type?: string
+          traffic_split?: Json | null
+          updated_at?: string
+          variants?: Json
+          winner_variant?: string | null
+        }
+        Relationships: []
+      }
       country_invoice_configs: {
         Row: {
           country_code: string
@@ -8563,6 +9306,51 @@ export type Database = {
           tax_id_required?: boolean
           thousands_separator?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      coupons: {
+        Row: {
+          code: string
+          created_at: string
+          description: string | null
+          discount_amount: number | null
+          discount_percent: number | null
+          id: string
+          is_active: boolean
+          max_uses: number | null
+          updated_at: string
+          used_count: number
+          valid_from: string
+          valid_until: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number | null
+          discount_percent?: number | null
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          updated_at?: string
+          used_count?: number
+          valid_from?: string
+          valid_until?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number | null
+          discount_percent?: number | null
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          updated_at?: string
+          used_count?: number
+          valid_from?: string
+          valid_until?: string | null
         }
         Relationships: []
       }
@@ -9112,6 +9900,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      crm_customer_notes: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          note: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          note: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          note?: string
+        }
+        Relationships: []
       }
       crm_deals: {
         Row: {
@@ -9692,6 +10507,104 @@ export type Database = {
         }
         Relationships: []
       }
+      currency_settings: {
+        Row: {
+          code: string
+          created_at: string
+          decimal_places: number | null
+          exchange_rate: number
+          id: string
+          is_active: boolean | null
+          is_default: boolean | null
+          name: string
+          symbol: string
+          updated_at: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          decimal_places?: number | null
+          exchange_rate?: number
+          id?: string
+          is_active?: boolean | null
+          is_default?: boolean | null
+          name: string
+          symbol: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          decimal_places?: number | null
+          exchange_rate?: number
+          id?: string
+          is_active?: boolean | null
+          is_default?: boolean | null
+          name?: string
+          symbol?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      customer_group_members: {
+        Row: {
+          added_at: string
+          group_id: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          added_at?: string
+          group_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          added_at?: string
+          group_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_group_members_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "customer_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_groups: {
+        Row: {
+          color: string | null
+          conditions: Json | null
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          color?: string | null
+          conditions?: Json | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          color?: string | null
+          conditions?: Json | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       daily_challenges: {
         Row: {
           challenge_type: string
@@ -9884,6 +10797,63 @@ export type Database = {
         }
         Relationships: []
       }
+      delivery_time_preferences: {
+        Row: {
+          created_at: string
+          id: string
+          preferred_slot: string
+          special_instructions: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          preferred_slot?: string
+          special_instructions?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          preferred_slot?: string
+          special_instructions?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      digital_receipts: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string | null
+          pdf_url: string | null
+          receipt_email: string | null
+          receipt_type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          pdf_url?: string | null
+          receipt_email?: string | null
+          receipt_type?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          pdf_url?: string | null
+          receipt_email?: string | null
+          receipt_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       documentation_exports: {
         Row: {
           content: string | null
@@ -9973,6 +10943,60 @@ export type Database = {
           tech_stack?: Json | null
           updated_at?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      dynamic_pricing_rules: {
+        Row: {
+          applicable_categories: string[] | null
+          applicable_products: string[] | null
+          conditions: Json | null
+          created_at: string
+          discount_value: number
+          id: string
+          is_active: boolean
+          min_order_amount: number | null
+          min_quantity: number | null
+          name: string
+          priority: number | null
+          rule_type: string
+          updated_at: string
+          valid_from: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          applicable_categories?: string[] | null
+          applicable_products?: string[] | null
+          conditions?: Json | null
+          created_at?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          min_order_amount?: number | null
+          min_quantity?: number | null
+          name: string
+          priority?: number | null
+          rule_type?: string
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          applicable_categories?: string[] | null
+          applicable_products?: string[] | null
+          conditions?: Json | null
+          created_at?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          min_order_amount?: number | null
+          min_quantity?: number | null
+          name?: string
+          priority?: number | null
+          rule_type?: string
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
         }
         Relationships: []
       }
@@ -11166,6 +12190,45 @@ export type Database = {
         }
         Relationships: []
       }
+      email_automations: {
+        Row: {
+          body_html: string | null
+          created_at: string
+          delay_minutes: number | null
+          id: string
+          is_active: boolean | null
+          name: string
+          sent_count: number | null
+          subject: string
+          trigger_type: string
+          updated_at: string
+        }
+        Insert: {
+          body_html?: string | null
+          created_at?: string
+          delay_minutes?: number | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          sent_count?: number | null
+          subject?: string
+          trigger_type?: string
+          updated_at?: string
+        }
+        Update: {
+          body_html?: string | null
+          created_at?: string
+          delay_minutes?: number | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          sent_count?: number | null
+          subject?: string
+          trigger_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       email_campaign_subscribers: {
         Row: {
           bounce_reason: string | null
@@ -11374,6 +12437,57 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      enhanced_coupons: {
+        Row: {
+          code: string
+          created_at: string | null
+          description: string | null
+          discount_type: string
+          discount_value: number
+          first_purchase_only: boolean | null
+          id: string
+          is_active: boolean | null
+          max_uses: number | null
+          min_order_amount: number | null
+          updated_at: string | null
+          used_count: number | null
+          valid_from: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string | null
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          first_purchase_only?: boolean | null
+          id?: string
+          is_active?: boolean | null
+          max_uses?: number | null
+          min_order_amount?: number | null
+          updated_at?: string | null
+          used_count?: number | null
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string | null
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          first_purchase_only?: boolean | null
+          id?: string
+          is_active?: boolean | null
+          max_uses?: number | null
+          min_order_amount?: number | null
+          updated_at?: string | null
+          used_count?: number | null
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: []
       }
       enterprise_licensing_agreements: {
         Row: {
@@ -12330,6 +13444,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      favorite_pickup_points: {
+        Row: {
+          address: string
+          city: string | null
+          created_at: string | null
+          id: string
+          is_default: boolean | null
+          name: string
+          postal_code: string | null
+          user_id: string
+        }
+        Insert: {
+          address: string
+          city?: string | null
+          created_at?: string | null
+          id?: string
+          is_default?: boolean | null
+          name: string
+          postal_code?: string | null
+          user_id: string
+        }
+        Update: {
+          address?: string
+          city?: string | null
+          created_at?: string | null
+          id?: string
+          is_default?: boolean | null
+          name?: string
+          postal_code?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       feature_flags: {
         Row: {
@@ -13363,6 +14510,27 @@ export type Database = {
         }
         Relationships: []
       }
+      followed_brands: {
+        Row: {
+          brand_name: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          brand_name: string
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          brand_name?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       formal_governance_verification: {
         Row: {
           abstraction_levels: Json | null
@@ -13566,6 +14734,39 @@ export type Database = {
         }
         Relationships: []
       }
+      fulfillment_settings: {
+        Row: {
+          auto_tracking_email: boolean | null
+          courier_name: string
+          created_at: string
+          id: string
+          is_active: boolean | null
+          packaging_type: string | null
+          tracking_url_template: string | null
+          updated_at: string
+        }
+        Insert: {
+          auto_tracking_email?: boolean | null
+          courier_name: string
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          packaging_type?: string | null
+          tracking_url_template?: string | null
+          updated_at?: string
+        }
+        Update: {
+          auto_tracking_email?: boolean | null
+          courier_name?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          packaging_type?: string | null
+          tracking_url_template?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       fx_rates: {
         Row: {
           base_currency: string
@@ -13593,6 +14794,45 @@ export type Database = {
           rate_date?: string
           source?: string
           target_currency?: string
+        }
+        Relationships: []
+      }
+      gdpr_requests: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          details: string | null
+          id: string
+          processed_at: string | null
+          processed_by: string | null
+          request_type: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          processed_at?: string | null
+          processed_by?: string | null
+          request_type: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          processed_at?: string | null
+          processed_by?: string | null
+          request_type?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -13794,6 +15034,117 @@ export type Database = {
           trigger_events?: Json | null
           updated_at?: string
           worst_case_outcome?: Json | null
+        }
+        Relationships: []
+      }
+      gift_cards: {
+        Row: {
+          balance: number
+          code: string
+          created_at: string
+          currency: string
+          expires_at: string | null
+          id: string
+          message: string | null
+          original_amount: number
+          purchased_by: string | null
+          recipient_email: string | null
+          recipient_name: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          balance?: number
+          code: string
+          created_at?: string
+          currency?: string
+          expires_at?: string | null
+          id?: string
+          message?: string | null
+          original_amount?: number
+          purchased_by?: string | null
+          recipient_email?: string | null
+          recipient_name?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          balance?: number
+          code?: string
+          created_at?: string
+          currency?: string
+          expires_at?: string | null
+          id?: string
+          message?: string | null
+          original_amount?: number
+          purchased_by?: string | null
+          recipient_email?: string | null
+          recipient_name?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      gift_wrap_options: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          name: string
+          price: number
+          sort_order: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name: string
+          price?: number
+          sort_order?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name?: string
+          price?: number
+          sort_order?: number | null
+        }
+        Relationships: []
+      }
+      gift_wrapping_preferences: {
+        Row: {
+          created_at: string
+          default_message: string | null
+          id: string
+          is_enabled: boolean
+          updated_at: string
+          user_id: string
+          wrapping_style: string | null
+        }
+        Insert: {
+          created_at?: string
+          default_message?: string | null
+          id?: string
+          is_enabled?: boolean
+          updated_at?: string
+          user_id: string
+          wrapping_style?: string | null
+        }
+        Update: {
+          created_at?: string
+          default_message?: string | null
+          id?: string
+          is_enabled?: boolean
+          updated_at?: string
+          user_id?: string
+          wrapping_style?: string | null
         }
         Relationships: []
       }
@@ -14455,6 +15806,140 @@ export type Database = {
           },
         ]
       }
+      heating_events: {
+        Row: {
+          created_at: string
+          ended_at: string | null
+          energy_kwh: number | null
+          id: string
+          notes: string | null
+          started_at: string
+          trigger: Database["public"]["Enums"]["heating_trigger"]
+          triggered_by: string | null
+          zone_id: string
+        }
+        Insert: {
+          created_at?: string
+          ended_at?: string | null
+          energy_kwh?: number | null
+          id?: string
+          notes?: string | null
+          started_at?: string
+          trigger?: Database["public"]["Enums"]["heating_trigger"]
+          triggered_by?: string | null
+          zone_id: string
+        }
+        Update: {
+          created_at?: string
+          ended_at?: string | null
+          energy_kwh?: number | null
+          id?: string
+          notes?: string | null
+          started_at?: string
+          trigger?: Database["public"]["Enums"]["heating_trigger"]
+          triggered_by?: string | null
+          zone_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "heating_events_zone_id_fkey"
+            columns: ["zone_id"]
+            isOneToOne: false
+            referencedRelation: "heating_zones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      heating_zones: {
+        Row: {
+          ai_auto_mode: boolean
+          capacity_kw: number
+          created_at: string
+          created_by: string | null
+          current_temperature: number | null
+          id: string
+          latitude: number | null
+          length_meters: number
+          location: string
+          longitude: number | null
+          name: string
+          status: Database["public"]["Enums"]["zone_status"]
+          target_temperature: number | null
+          updated_at: string
+        }
+        Insert: {
+          ai_auto_mode?: boolean
+          capacity_kw?: number
+          created_at?: string
+          created_by?: string | null
+          current_temperature?: number | null
+          id?: string
+          latitude?: number | null
+          length_meters?: number
+          location: string
+          longitude?: number | null
+          name: string
+          status?: Database["public"]["Enums"]["zone_status"]
+          target_temperature?: number | null
+          updated_at?: string
+        }
+        Update: {
+          ai_auto_mode?: boolean
+          capacity_kw?: number
+          created_at?: string
+          created_by?: string | null
+          current_temperature?: number | null
+          id?: string
+          latitude?: number | null
+          length_meters?: number
+          location?: string
+          longitude?: number | null
+          name?: string
+          status?: Database["public"]["Enums"]["zone_status"]
+          target_temperature?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      homepage_banners: {
+        Row: {
+          button_text: string | null
+          created_at: string
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          link_url: string | null
+          sort_order: number | null
+          subtitle: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          button_text?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          link_url?: string | null
+          sort_order?: number | null
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          button_text?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          link_url?: string | null
+          sort_order?: number | null
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       hybrid_intelligence_governance: {
         Row: {
           accountability_chain: Json | null
@@ -14596,6 +16081,51 @@ export type Database = {
           response_body?: Json | null
           response_status?: number | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      import_export_jobs: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          entity_type: string
+          error_message: string | null
+          file_name: string | null
+          file_url: string | null
+          id: string
+          job_type: string
+          processed_records: number | null
+          status: string
+          total_records: number | null
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          entity_type: string
+          error_message?: string | null
+          file_name?: string | null
+          file_url?: string | null
+          id?: string
+          job_type?: string
+          processed_records?: number | null
+          status?: string
+          total_records?: number | null
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          entity_type?: string
+          error_message?: string | null
+          file_name?: string | null
+          file_url?: string | null
+          id?: string
+          job_type?: string
+          processed_records?: number | null
+          status?: string
+          total_records?: number | null
         }
         Relationships: []
       }
@@ -15843,6 +17373,48 @@ export type Database = {
           },
         ]
       }
+      invoice_settings: {
+        Row: {
+          auto_generate: boolean | null
+          company_address: string | null
+          company_bank_account: string | null
+          company_name: string | null
+          company_tax_number: string | null
+          created_at: string
+          footer_note: string | null
+          id: string
+          next_number: number | null
+          prefix: string | null
+          updated_at: string
+        }
+        Insert: {
+          auto_generate?: boolean | null
+          company_address?: string | null
+          company_bank_account?: string | null
+          company_name?: string | null
+          company_tax_number?: string | null
+          created_at?: string
+          footer_note?: string | null
+          id?: string
+          next_number?: number | null
+          prefix?: string | null
+          updated_at?: string
+        }
+        Update: {
+          auto_generate?: boolean | null
+          company_address?: string | null
+          company_bank_account?: string | null
+          company_name?: string | null
+          company_tax_number?: string | null
+          created_at?: string
+          footer_note?: string | null
+          id?: string
+          next_number?: number | null
+          prefix?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       invoice_status_history: {
         Row: {
           changed_by: string | null
@@ -16106,6 +17678,44 @@ export type Database = {
           },
         ]
       }
+      iot_api_keys: {
+        Row: {
+          active: boolean
+          created_at: string
+          device_name: string
+          id: string
+          key_hash: string
+          last_used_at: string | null
+          zone_id: string | null
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          device_name: string
+          id?: string
+          key_hash: string
+          last_used_at?: string | null
+          zone_id?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          device_name?: string
+          id?: string
+          key_hash?: string
+          last_used_at?: string | null
+          zone_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "iot_api_keys_zone_id_fkey"
+            columns: ["zone_id"]
+            isOneToOne: false
+            referencedRelation: "heating_zones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       journal_entries: {
         Row: {
           base_currency: string | null
@@ -16261,6 +17871,42 @@ export type Database = {
           },
         ]
       }
+      knowledge_base_articles: {
+        Row: {
+          author_id: string | null
+          category: string | null
+          content: string
+          created_at: string
+          id: string
+          is_published: boolean | null
+          title: string
+          updated_at: string
+          view_count: number | null
+        }
+        Insert: {
+          author_id?: string | null
+          category?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          is_published?: boolean | null
+          title: string
+          updated_at?: string
+          view_count?: number | null
+        }
+        Update: {
+          author_id?: string | null
+          category?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          is_published?: boolean | null
+          title?: string
+          updated_at?: string
+          view_count?: number | null
+        }
+        Relationships: []
+      }
       kyc_checks: {
         Row: {
           check_type: string
@@ -16384,6 +18030,24 @@ export type Database = {
           single_tx_limit?: number
           tier?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      launch_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
         }
         Relationships: []
       }
@@ -18127,6 +19791,176 @@ export type Database = {
         }
         Relationships: []
       }
+      locale_preferences: {
+        Row: {
+          created_at: string
+          currency: string
+          date_format: string
+          id: string
+          language: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          date_format?: string
+          id?: string
+          language?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          date_format?: string
+          id?: string
+          language?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      low_stock_alerts: {
+        Row: {
+          created_at: string
+          id: string
+          is_triggered: boolean
+          product_id: string
+          threshold: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_triggered?: boolean
+          product_id: string
+          threshold?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_triggered?: boolean
+          product_id?: string
+          threshold?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      loyalty_points: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          order_id: string | null
+          points: number
+          source: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          order_id?: string | null
+          points: number
+          source?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          order_id?: string | null
+          points?: number
+          source?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loyalty_points_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      loyalty_redemption_rules: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean | null
+          min_order_amount: number | null
+          points_required: number
+          reward_type: string | null
+          reward_value: number | null
+          rule_name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          min_order_amount?: number | null
+          points_required?: number
+          reward_type?: string | null
+          reward_value?: number | null
+          rule_name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          min_order_amount?: number | null
+          points_required?: number
+          reward_type?: string | null
+          reward_value?: number | null
+          rule_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      loyalty_tiers: {
+        Row: {
+          created_at: string | null
+          discount_percentage: number | null
+          early_access: boolean | null
+          free_shipping: boolean | null
+          icon: string | null
+          id: string
+          min_points: number
+          name: string
+          sort_order: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          discount_percentage?: number | null
+          early_access?: boolean | null
+          free_shipping?: boolean | null
+          icon?: string | null
+          id?: string
+          min_points?: number
+          name: string
+          sort_order?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          discount_percentage?: number | null
+          early_access?: boolean | null
+          free_shipping?: boolean | null
+          icon?: string | null
+          id?: string
+          min_points?: number
+          name?: string
+          sort_order?: number | null
+        }
+        Relationships: []
+      }
       macro_policy_feedback_loop: {
         Row: {
           actual_outcomes: Json | null
@@ -18403,6 +20237,39 @@ export type Database = {
         }
         Relationships: []
       }
+      maintenance_mode: {
+        Row: {
+          allowed_ips: string[] | null
+          created_at: string
+          id: string
+          is_active: boolean | null
+          message: string | null
+          planned_end: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          allowed_ips?: string[] | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          message?: string | null
+          planned_end?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          allowed_ips?: string[] | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          message?: string | null
+          planned_end?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       market_data_sovereignty: {
         Row: {
           access_tier: string | null
@@ -18508,6 +20375,87 @@ export type Database = {
           staleness_threshold_ms?: number | null
           total_data_points_ingested?: number | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      marketing_campaigns: {
+        Row: {
+          campaign_type: string
+          click_count: number | null
+          content: string | null
+          created_at: string
+          id: string
+          name: string
+          open_count: number | null
+          scheduled_at: string | null
+          sent_at: string | null
+          sent_count: number | null
+          status: string
+          subject: string | null
+          target_segment: string | null
+          updated_at: string
+        }
+        Insert: {
+          campaign_type?: string
+          click_count?: number | null
+          content?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          open_count?: number | null
+          scheduled_at?: string | null
+          sent_at?: string | null
+          sent_count?: number | null
+          status?: string
+          subject?: string | null
+          target_segment?: string | null
+          updated_at?: string
+        }
+        Update: {
+          campaign_type?: string
+          click_count?: number | null
+          content?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          open_count?: number | null
+          scheduled_at?: string | null
+          sent_at?: string | null
+          sent_count?: number | null
+          status?: string
+          subject?: string | null
+          target_segment?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      material_preferences: {
+        Row: {
+          allergies: string[]
+          created_at: string
+          id: string
+          notes: string | null
+          sensitive_materials: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          allergies?: string[]
+          created_at?: string
+          id?: string
+          notes?: string | null
+          sensitive_materials?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          allergies?: string[]
+          created_at?: string
+          id?: string
+          notes?: string | null
+          sensitive_materials?: string[]
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -19117,12 +21065,57 @@ export type Database = {
         }
         Relationships: []
       }
+      notification_log: {
+        Row: {
+          channel: string | null
+          created_at: string
+          error_message: string | null
+          id: string
+          recipient_email: string | null
+          recipient_user_id: string | null
+          rule_id: string | null
+          status: string | null
+        }
+        Insert: {
+          channel?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          recipient_email?: string | null
+          recipient_user_id?: string | null
+          rule_id?: string | null
+          status?: string | null
+        }
+        Update: {
+          channel?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          recipient_email?: string | null
+          recipient_user_id?: string | null
+          rule_id?: string | null
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_log_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "notification_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notification_preferences: {
         Row: {
           created_at: string | null
           daily_digest: boolean | null
           id: string
           milestone_reached: boolean | null
+          new_products: boolean | null
+          order_updates: boolean | null
+          price_drops: boolean | null
+          promotions: boolean | null
           subscription_received: boolean | null
           tip_received: boolean | null
           updated_at: string | null
@@ -19134,6 +21127,10 @@ export type Database = {
           daily_digest?: boolean | null
           id?: string
           milestone_reached?: boolean | null
+          new_products?: boolean | null
+          order_updates?: boolean | null
+          price_drops?: boolean | null
+          promotions?: boolean | null
           subscription_received?: boolean | null
           tip_received?: boolean | null
           updated_at?: string | null
@@ -19145,11 +21142,51 @@ export type Database = {
           daily_digest?: boolean | null
           id?: string
           milestone_reached?: boolean | null
+          new_products?: boolean | null
+          order_updates?: boolean | null
+          price_drops?: boolean | null
+          promotions?: boolean | null
           subscription_received?: boolean | null
           tip_received?: boolean | null
           updated_at?: string | null
           user_id?: string
           withdrawal_status?: boolean | null
+        }
+        Relationships: []
+      }
+      notification_rules: {
+        Row: {
+          channels: string[] | null
+          conditions: Json | null
+          created_at: string
+          email_template: string | null
+          event_type: string
+          id: string
+          is_active: boolean | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          channels?: string[] | null
+          conditions?: Json | null
+          created_at?: string
+          email_template?: string | null
+          event_type: string
+          id?: string
+          is_active?: boolean | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          channels?: string[] | null
+          conditions?: Json | null
+          created_at?: string
+          email_template?: string | null
+          event_type?: string
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -19185,6 +21222,160 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      order_templates: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          notes: string | null
+          product_ids: string[]
+          quantities: number[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          notes?: string | null
+          product_ids?: string[]
+          quantities?: number[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          notes?: string | null
+          product_ids?: string[]
+          quantities?: number[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      order_tracking: {
+        Row: {
+          carrier: string | null
+          created_at: string | null
+          description: string | null
+          id: string
+          latitude: number | null
+          location: string | null
+          longitude: number | null
+          order_id: string
+          status: string
+          tracking_number: string | null
+        }
+        Insert: {
+          carrier?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          latitude?: number | null
+          location?: string | null
+          longitude?: number | null
+          order_id: string
+          status: string
+          tracking_number?: string | null
+        }
+        Update: {
+          carrier?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          latitude?: number | null
+          location?: string | null
+          longitude?: number | null
+          order_id?: string
+          status?: string
+          tracking_number?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_tracking_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          coupon_code: string | null
+          created_at: string
+          discount_amount: number | null
+          estimated_delivery: string | null
+          id: string
+          items: Json
+          notes: string | null
+          payment_method: string | null
+          procurement_order_id: string | null
+          procurement_status: string | null
+          shipping_address: string | null
+          shipping_city: string | null
+          shipping_name: string | null
+          shipping_phone: string | null
+          shipping_zip: string | null
+          status: string
+          total_amount: number
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          coupon_code?: string | null
+          created_at?: string
+          discount_amount?: number | null
+          estimated_delivery?: string | null
+          id?: string
+          items?: Json
+          notes?: string | null
+          payment_method?: string | null
+          procurement_order_id?: string | null
+          procurement_status?: string | null
+          shipping_address?: string | null
+          shipping_city?: string | null
+          shipping_name?: string | null
+          shipping_phone?: string | null
+          shipping_zip?: string | null
+          status?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          coupon_code?: string | null
+          created_at?: string
+          discount_amount?: number | null
+          estimated_delivery?: string | null
+          id?: string
+          items?: Json
+          notes?: string | null
+          payment_method?: string | null
+          procurement_order_id?: string | null
+          procurement_status?: string | null
+          shipping_address?: string | null
+          shipping_city?: string | null
+          shipping_name?: string | null
+          shipping_phone?: string | null
+          shipping_zip?: string | null
+          status?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_procurement_order_id_fkey"
+            columns: ["procurement_order_id"]
+            isOneToOne: false
+            referencedRelation: "admin_procurement_orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       organization_invites: {
         Row: {
@@ -19470,6 +21661,86 @@ export type Database = {
           total_revenue?: number
           transaction_revenue?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      package_tracking: {
+        Row: {
+          carrier: string
+          created_at: string
+          id: string
+          last_update: string | null
+          order_id: string
+          status: string
+          tracking_number: string | null
+          tracking_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          carrier?: string
+          created_at?: string
+          id?: string
+          last_update?: string | null
+          order_id: string
+          status?: string
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          carrier?: string
+          created_at?: string
+          id?: string
+          last_update?: string | null
+          order_id?: string
+          status?: string
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "package_tracking_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      packaging_preferences: {
+        Row: {
+          created_at: string
+          eco_packaging: boolean
+          gift_message: string | null
+          gift_wrap: boolean
+          id: string
+          packaging_type: string
+          special_instructions: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          eco_packaging?: boolean
+          gift_message?: string | null
+          gift_wrap?: boolean
+          id?: string
+          packaging_type?: string
+          special_instructions?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          eco_packaging?: boolean
+          gift_message?: string | null
+          gift_wrap?: boolean
+          id?: string
+          packaging_type?: string
+          special_instructions?: string | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -20269,6 +22540,69 @@ export type Database = {
           provider?: string
           status?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      payment_integrations: {
+        Row: {
+          config: Json | null
+          created_at: string
+          id: string
+          is_active: boolean | null
+          name: string
+          provider: string
+          test_mode: boolean | null
+          updated_at: string
+        }
+        Insert: {
+          config?: Json | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          name: string
+          provider: string
+          test_mode?: boolean | null
+          updated_at?: string
+        }
+        Update: {
+          config?: Json | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          provider?: string
+          test_mode?: boolean | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payment_methods: {
+        Row: {
+          config: Json | null
+          created_at: string
+          id: string
+          is_active: boolean
+          method_type: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          config?: Json | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          method_type?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          config?: Json | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          method_type?: string
+          name?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -21489,6 +23823,56 @@ export type Database = {
           },
         ]
       }
+      personalized_offers: {
+        Row: {
+          coupon_code: string | null
+          created_at: string | null
+          description: string | null
+          discount_amount: number | null
+          discount_percent: number | null
+          id: string
+          is_used: boolean | null
+          product_id: string | null
+          title: string
+          user_id: string
+          valid_until: string | null
+        }
+        Insert: {
+          coupon_code?: string | null
+          created_at?: string | null
+          description?: string | null
+          discount_amount?: number | null
+          discount_percent?: number | null
+          id?: string
+          is_used?: boolean | null
+          product_id?: string | null
+          title: string
+          user_id: string
+          valid_until?: string | null
+        }
+        Update: {
+          coupon_code?: string | null
+          created_at?: string | null
+          description?: string | null
+          discount_amount?: number | null
+          discount_percent?: number | null
+          id?: string
+          is_used?: boolean | null
+          product_id?: string | null
+          title?: string
+          user_id?: string
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "personalized_offers_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plan_limits: {
         Row: {
           action: Database["public"]["Enums"]["metered_action"]
@@ -22044,6 +24428,77 @@ export type Database = {
           },
         ]
       }
+      poll_votes: {
+        Row: {
+          created_at: string | null
+          id: string
+          option_index: number
+          poll_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          option_index: number
+          poll_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          option_index?: number
+          poll_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "poll_votes_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "product_polls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      popup_rules: {
+        Row: {
+          conditions: Json | null
+          content: Json
+          created_at: string
+          display_frequency: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          popup_type: string
+          priority: number | null
+          updated_at: string
+        }
+        Insert: {
+          conditions?: Json | null
+          content?: Json
+          created_at?: string
+          display_frequency?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          popup_type?: string
+          priority?: number | null
+          updated_at?: string
+        }
+        Update: {
+          conditions?: Json | null
+          content?: Json
+          created_at?: string
+          display_frequency?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          popup_type?: string
+          priority?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       predictive_risk_signals: {
         Row: {
           acknowledged_at: string | null
@@ -22140,6 +24595,74 @@ export type Database = {
         }
         Relationships: []
       }
+      preorders: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          notified_at: string | null
+          product_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          notified_at?: string | null
+          product_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          notified_at?: string | null
+          product_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      price_alerts: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          notified: boolean
+          product_id: string
+          target_price: number | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          notified?: boolean
+          product_id: string
+          target_price?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          notified?: boolean
+          product_id?: string
+          target_price?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_alerts_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       processed_stripe_events: {
         Row: {
           event_type: string
@@ -22160,6 +24683,458 @@ export type Database = {
           processed_at?: string
         }
         Relationships: []
+      }
+      product_alerts: {
+        Row: {
+          alert_type: string
+          created_at: string
+          id: string
+          is_notified: boolean
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          alert_type?: string
+          created_at?: string
+          id?: string
+          is_notified?: boolean
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          alert_type?: string
+          created_at?: string
+          id?: string
+          is_notified?: boolean
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      product_answers: {
+        Row: {
+          answer: string
+          created_at: string | null
+          id: string
+          is_seller: boolean | null
+          question_id: string
+          user_id: string
+        }
+        Insert: {
+          answer: string
+          created_at?: string | null
+          id?: string
+          is_seller?: boolean | null
+          question_id: string
+          user_id: string
+        }
+        Update: {
+          answer?: string
+          created_at?: string | null
+          id?: string
+          is_seller?: boolean | null
+          question_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "product_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_attributes: {
+        Row: {
+          attribute_type: string
+          category_filter: string | null
+          created_at: string
+          id: string
+          is_active: boolean | null
+          name: string
+          possible_values: string[] | null
+          sort_order: number | null
+        }
+        Insert: {
+          attribute_type?: string
+          category_filter?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          name: string
+          possible_values?: string[] | null
+          sort_order?: number | null
+        }
+        Update: {
+          attribute_type?: string
+          category_filter?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          possible_values?: string[] | null
+          sort_order?: number | null
+        }
+        Relationships: []
+      }
+      product_categories: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          name: string
+          slug: string
+          sort_order: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name: string
+          slug: string
+          sort_order?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name?: string
+          slug?: string
+          sort_order?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_comparisons: {
+        Row: {
+          created_at: string | null
+          id: string
+          name: string | null
+          product_ids: string[]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          name?: string | null
+          product_ids: string[]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          name?: string | null
+          product_ids?: string[]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      product_faqs: {
+        Row: {
+          answer: string | null
+          answered_by: string | null
+          asked_by: string | null
+          created_at: string
+          id: string
+          is_approved: boolean | null
+          product_id: string | null
+          question: string
+          sort_order: number | null
+          updated_at: string
+        }
+        Insert: {
+          answer?: string | null
+          answered_by?: string | null
+          asked_by?: string | null
+          created_at?: string
+          id?: string
+          is_approved?: boolean | null
+          product_id?: string | null
+          question: string
+          sort_order?: number | null
+          updated_at?: string
+        }
+        Update: {
+          answer?: string | null
+          answered_by?: string | null
+          asked_by?: string | null
+          created_at?: string
+          id?: string
+          is_approved?: boolean | null
+          product_id?: string | null
+          question?: string
+          sort_order?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_images: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string
+          is_primary: boolean
+          product_id: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url: string
+          is_primary?: boolean
+          product_id: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string
+          is_primary?: boolean
+          product_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "shop_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_polls: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          ends_at: string | null
+          id: string
+          is_active: boolean | null
+          options: Json
+          title: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          options?: Json
+          title: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          options?: Json
+          title?: string
+        }
+        Relationships: []
+      }
+      product_preorders: {
+        Row: {
+          created_at: string
+          id: string
+          notified_at: string | null
+          notify_email: string | null
+          product_id: string | null
+          status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          notified_at?: string | null
+          notify_email?: string | null
+          product_id?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          notified_at?: string | null
+          notify_email?: string | null
+          product_id?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      product_questions: {
+        Row: {
+          answer: string | null
+          answered_at: string | null
+          answered_by: string | null
+          created_at: string
+          id: string
+          is_public: boolean
+          product_id: string
+          question: string
+          user_id: string
+        }
+        Insert: {
+          answer?: string | null
+          answered_at?: string | null
+          answered_by?: string | null
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          product_id: string
+          question: string
+          user_id: string
+        }
+        Update: {
+          answer?: string | null
+          answered_at?: string | null
+          answered_by?: string | null
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          product_id?: string
+          question?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      product_recommendations: {
+        Row: {
+          created_at: string | null
+          id: string
+          product_id: string
+          recommendation_type: string | null
+          recommended_product_id: string
+          score: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          product_id: string
+          recommendation_type?: string | null
+          recommended_product_id: string
+          score?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          product_id?: string
+          recommendation_type?: string | null
+          recommended_product_id?: string
+          score?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_recommendations_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_recommendations_recommended_product_id_fkey"
+            columns: ["recommended_product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_reviews: {
+        Row: {
+          admin_reply: string | null
+          comment: string | null
+          created_at: string
+          id: string
+          is_approved: boolean | null
+          product_id: string
+          rating: number
+          title: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_reply?: string | null
+          comment?: string | null
+          created_at?: string
+          id?: string
+          is_approved?: boolean | null
+          product_id: string
+          rating: number
+          title?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_reply?: string | null
+          comment?: string | null
+          created_at?: string
+          id?: string
+          is_approved?: boolean | null
+          product_id?: string
+          rating?: number
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "shop_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_waitlists: {
+        Row: {
+          created_at: string | null
+          email: string | null
+          id: string
+          notified_at: string | null
+          position: number | null
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          notified_at?: string | null
+          position?: number | null
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          notified_at?: string | null
+          position?: number | null
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_waitlists_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       products: {
         Row: {
@@ -22217,31 +25192,55 @@ export type Database = {
       }
       profiles: {
         Row: {
+          address_line: string | null
           avatar_url: string | null
+          card_holder_name: string | null
+          card_last4: string | null
+          city: string | null
+          country: string | null
           created_at: string
           display_name: string | null
           email: string | null
           id: string
+          phone: string | null
+          preferred_payment: string | null
           updated_at: string
           user_id: string
+          zip_code: string | null
         }
         Insert: {
+          address_line?: string | null
           avatar_url?: string | null
+          card_holder_name?: string | null
+          card_last4?: string | null
+          city?: string | null
+          country?: string | null
           created_at?: string
           display_name?: string | null
           email?: string | null
           id?: string
+          phone?: string | null
+          preferred_payment?: string | null
           updated_at?: string
           user_id: string
+          zip_code?: string | null
         }
         Update: {
+          address_line?: string | null
           avatar_url?: string | null
+          card_holder_name?: string | null
+          card_last4?: string | null
+          city?: string | null
+          country?: string | null
           created_at?: string
           display_name?: string | null
           email?: string | null
           id?: string
+          phone?: string | null
+          preferred_payment?: string | null
           updated_at?: string
           user_id?: string
+          zip_code?: string | null
         }
         Relationships: []
       }
@@ -22281,6 +25280,57 @@ export type Database = {
           model?: string | null
           platform?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      promotions: {
+        Row: {
+          applicable_categories: string[] | null
+          applicable_product_ids: string[] | null
+          created_at: string
+          description: string | null
+          discount_value: number | null
+          id: string
+          is_active: boolean | null
+          min_order_amount: number | null
+          min_quantity: number | null
+          name: string
+          promo_type: string
+          updated_at: string
+          valid_from: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          applicable_categories?: string[] | null
+          applicable_product_ids?: string[] | null
+          created_at?: string
+          description?: string | null
+          discount_value?: number | null
+          id?: string
+          is_active?: boolean | null
+          min_order_amount?: number | null
+          min_quantity?: number | null
+          name: string
+          promo_type?: string
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          applicable_categories?: string[] | null
+          applicable_product_ids?: string[] | null
+          created_at?: string
+          description?: string | null
+          discount_value?: number | null
+          id?: string
+          is_active?: boolean | null
+          min_order_amount?: number | null
+          min_quantity?: number | null
+          name?: string
+          promo_type?: string
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
         }
         Relationships: []
       }
@@ -22909,6 +25959,54 @@ export type Database = {
         }
         Relationships: []
       }
+      receipt_preferences: {
+        Row: {
+          created_at: string
+          id: string
+          is_digital_preferred: boolean
+          receipt_email: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_digital_preferred?: boolean
+          receipt_email?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_digital_preferred?: boolean
+          receipt_email?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      recently_viewed: {
+        Row: {
+          id: string
+          product_id: string
+          user_id: string
+          viewed_at: string
+        }
+        Insert: {
+          id?: string
+          product_id: string
+          user_id: string
+          viewed_at?: string
+        }
+        Update: {
+          id?: string
+          product_id?: string
+          user_id?: string
+          viewed_at?: string
+        }
+        Relationships: []
+      }
       referral_rewards: {
         Row: {
           cash_reward: number | null
@@ -23118,6 +26216,62 @@ export type Database = {
             columns: ["payment_id"]
             isOneToOne: false
             referencedRelation: "billing_payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      refunds: {
+        Row: {
+          amount: number
+          bank_details: Json | null
+          created_at: string
+          currency: string
+          customer_name: string
+          id: string
+          method: string
+          notes: string | null
+          order_id: string | null
+          processed_by: string | null
+          reason: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          bank_details?: Json | null
+          created_at?: string
+          currency?: string
+          customer_name?: string
+          id?: string
+          method?: string
+          notes?: string | null
+          order_id?: string | null
+          processed_by?: string | null
+          reason?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          bank_details?: Json | null
+          created_at?: string
+          currency?: string
+          customer_name?: string
+          id?: string
+          method?: string
+          notes?: string | null
+          order_id?: string | null
+          processed_by?: string | null
+          reason?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "refunds_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
             referencedColumns: ["id"]
           },
         ]
@@ -23889,6 +27043,140 @@ export type Database = {
         }
         Relationships: []
       }
+      return_preferences: {
+        Row: {
+          auto_label: boolean
+          created_at: string
+          default_reason: string | null
+          id: string
+          pickup_address: string | null
+          preferred_method: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          auto_label?: boolean
+          created_at?: string
+          default_reason?: string | null
+          id?: string
+          pickup_address?: string | null
+          preferred_method?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          auto_label?: boolean
+          created_at?: string
+          default_reason?: string | null
+          id?: string
+          pickup_address?: string | null
+          preferred_method?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      return_requests: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          exchange_product_id: string | null
+          id: string
+          order_id: string
+          reason: string
+          refund_amount: number | null
+          request_type: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          exchange_product_id?: string | null
+          id?: string
+          order_id: string
+          reason: string
+          refund_amount?: number | null
+          request_type?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          exchange_product_id?: string | null
+          id?: string
+          order_id?: string
+          reason?: string
+          refund_amount?: number | null
+          request_type?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "return_requests_exchange_product_id_fkey"
+            columns: ["exchange_product_id"]
+            isOneToOne: false
+            referencedRelation: "shop_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "return_requests_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      returns: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          id: string
+          order_id: string | null
+          reason: string
+          refund_amount: number | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          reason: string
+          refund_amount?: number | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          reason?: string
+          refund_amount?: number | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "returns_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       revenue_reports: {
         Row: {
           calculated_fee: number
@@ -24162,6 +27450,113 @@ export type Database = {
           min_monthly_fee?: number | null
           priority_support?: boolean
           revenue_share_percentage?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      review_images: {
+        Row: {
+          created_at: string | null
+          id: string
+          image_url: string
+          review_id: string
+          sort_order: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          image_url: string
+          review_id: string
+          sort_order?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          image_url?: string
+          review_id?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_images_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "product_reviews"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      review_incentives: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string | null
+          rating: number | null
+          review_text: string | null
+          reward_claimed: boolean | null
+          reward_code: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id?: string | null
+          rating?: number | null
+          review_text?: string | null
+          reward_claimed?: boolean | null
+          reward_code?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string | null
+          rating?: number | null
+          review_text?: string | null
+          reward_claimed?: boolean | null
+          reward_code?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      review_settings: {
+        Row: {
+          allow_anonymous: boolean | null
+          auto_approve: boolean | null
+          banned_words: string[] | null
+          created_at: string
+          id: string
+          max_reviews_per_product: number | null
+          min_word_count: number | null
+          require_purchase: boolean | null
+          spam_filter_enabled: boolean | null
+          updated_at: string
+        }
+        Insert: {
+          allow_anonymous?: boolean | null
+          auto_approve?: boolean | null
+          banned_words?: string[] | null
+          created_at?: string
+          id?: string
+          max_reviews_per_product?: number | null
+          min_word_count?: number | null
+          require_purchase?: boolean | null
+          spam_filter_enabled?: boolean | null
+          updated_at?: string
+        }
+        Update: {
+          allow_anonymous?: boolean | null
+          auto_approve?: boolean | null
+          banned_words?: string[] | null
+          created_at?: string
+          id?: string
+          max_reviews_per_product?: number | null
+          min_word_count?: number | null
+          require_purchase?: boolean | null
+          spam_filter_enabled?: boolean | null
           updated_at?: string
         }
         Relationships: []
@@ -25132,6 +28527,90 @@ export type Database = {
           },
         ]
       }
+      sales_rules: {
+        Row: {
+          action: Json | null
+          conditions: Json | null
+          created_at: string
+          ends_at: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          priority: number | null
+          rule_type: string
+          starts_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          action?: Json | null
+          conditions?: Json | null
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          priority?: number | null
+          rule_type?: string
+          starts_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          action?: Json | null
+          conditions?: Json | null
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          priority?: number | null
+          rule_type?: string
+          starts_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      saved_addresses: {
+        Row: {
+          address: string
+          city: string
+          created_at: string
+          id: string
+          is_default: boolean
+          label: string
+          name: string
+          phone: string
+          updated_at: string
+          user_id: string
+          zip: string
+        }
+        Insert: {
+          address: string
+          city: string
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          name: string
+          phone: string
+          updated_at?: string
+          user_id: string
+          zip: string
+        }
+        Update: {
+          address?: string
+          city?: string
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+          user_id?: string
+          zip?: string
+        }
+        Relationships: []
+      }
       saved_filters: {
         Row: {
           created_at: string | null
@@ -25164,6 +28643,50 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      sensor_readings: {
+        Row: {
+          air_temperature: number | null
+          humidity: number | null
+          ice_risk_percent: number
+          id: string
+          precipitation_mm: number | null
+          recorded_at: string
+          source: string
+          surface_temperature: number
+          zone_id: string
+        }
+        Insert: {
+          air_temperature?: number | null
+          humidity?: number | null
+          ice_risk_percent?: number
+          id?: string
+          precipitation_mm?: number | null
+          recorded_at?: string
+          source?: string
+          surface_temperature: number
+          zone_id: string
+        }
+        Update: {
+          air_temperature?: number | null
+          humidity?: number | null
+          ice_risk_percent?: number
+          id?: string
+          precipitation_mm?: number | null
+          recorded_at?: string
+          source?: string
+          surface_temperature?: number
+          zone_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sensor_readings_zone_id_fkey"
+            columns: ["zone_id"]
+            isOneToOne: false
+            referencedRelation: "heating_zones"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       settlement_ai_agents: {
         Row: {
@@ -26211,6 +29734,209 @@ export type Database = {
           },
         ]
       }
+      shipping_addresses: {
+        Row: {
+          address_line: string
+          city: string
+          country: string
+          created_at: string
+          id: string
+          is_default: boolean
+          label: string
+          name: string
+          phone: string | null
+          updated_at: string
+          user_id: string
+          zip_code: string
+        }
+        Insert: {
+          address_line: string
+          city: string
+          country?: string
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          name: string
+          phone?: string | null
+          updated_at?: string
+          user_id: string
+          zip_code: string
+        }
+        Update: {
+          address_line?: string
+          city?: string
+          country?: string
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          name?: string
+          phone?: string | null
+          updated_at?: string
+          user_id?: string
+          zip_code?: string
+        }
+        Relationships: []
+      }
+      shipping_methods: {
+        Row: {
+          created_at: string
+          description: string | null
+          estimated_days_max: number | null
+          estimated_days_min: number | null
+          free_above: number | null
+          id: string
+          is_active: boolean
+          name: string
+          price: number
+          sort_order: number
+          updated_at: string
+          zones: string[] | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          estimated_days_max?: number | null
+          estimated_days_min?: number | null
+          free_above?: number | null
+          id?: string
+          is_active?: boolean
+          name: string
+          price?: number
+          sort_order?: number
+          updated_at?: string
+          zones?: string[] | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          estimated_days_max?: number | null
+          estimated_days_min?: number | null
+          free_above?: number | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          price?: number
+          sort_order?: number
+          updated_at?: string
+          zones?: string[] | null
+        }
+        Relationships: []
+      }
+      shop_products: {
+        Row: {
+          category: string
+          colors: string[] | null
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean
+          name: string
+          original_price: number | null
+          price: number
+          sizes: string[] | null
+          stock: number
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          colors?: string[] | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          name: string
+          original_price?: number | null
+          price?: number
+          sizes?: string[] | null
+          stock?: number
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          colors?: string[] | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          name?: string
+          original_price?: number | null
+          price?: number
+          sizes?: string[] | null
+          stock?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      shopping_list_items: {
+        Row: {
+          created_at: string
+          id: string
+          list_id: string
+          notes: string | null
+          priority: number
+          product_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          list_id: string
+          notes?: string | null
+          priority?: number
+          product_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          list_id?: string
+          notes?: string | null
+          priority?: number
+          product_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shopping_list_items_list_id_fkey"
+            columns: ["list_id"]
+            isOneToOne: false
+            referencedRelation: "shopping_lists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shopping_lists: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_public: boolean
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       signature_rate_limit: {
         Row: {
           attempt_count: number
@@ -26265,6 +29991,48 @@ export type Database = {
           updated_at?: string
           updated_by?: string | null
           value?: Json
+        }
+        Relationships: []
+      }
+      size_quiz_results: {
+        Row: {
+          body_type: string
+          chest: number | null
+          created_at: string
+          height: number
+          hip: number | null
+          id: string
+          recommended_size: string | null
+          updated_at: string
+          user_id: string
+          waist: number | null
+          weight: number
+        }
+        Insert: {
+          body_type?: string
+          chest?: number | null
+          created_at?: string
+          height: number
+          hip?: number | null
+          id?: string
+          recommended_size?: string | null
+          updated_at?: string
+          user_id: string
+          waist?: number | null
+          weight: number
+        }
+        Update: {
+          body_type?: string
+          chest?: number | null
+          created_at?: string
+          height?: number
+          hip?: number | null
+          id?: string
+          recommended_size?: string | null
+          updated_at?: string
+          user_id?: string
+          waist?: number | null
+          weight?: number
         }
         Relationships: []
       }
@@ -26665,6 +30433,39 @@ export type Database = {
           referrer?: string | null
           url?: string
           user_agent?: string | null
+        }
+        Relationships: []
+      }
+      social_links: {
+        Row: {
+          created_at: string
+          id: string
+          is_public: boolean
+          platform: string
+          profile_url: string | null
+          updated_at: string
+          user_id: string
+          username: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          platform: string
+          profile_url?: string | null
+          updated_at?: string
+          user_id: string
+          username?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          platform?: string
+          profile_url?: string | null
+          updated_at?: string
+          user_id?: string
+          username?: string | null
         }
         Relationships: []
       }
@@ -27469,6 +31270,36 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_permissions: {
+        Row: {
+          created_at: string
+          granted_by: string | null
+          id: string
+          is_active: boolean | null
+          permission_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          granted_by?: string | null
+          id?: string
+          is_active?: boolean | null
+          permission_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          granted_by?: string | null
+          id?: string
+          is_active?: boolean | null
+          permission_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       staking_records: {
         Row: {
           amount: number
@@ -27523,6 +31354,1266 @@ export type Database = {
           updated_at?: string
           user_id?: string
           wallet_address?: string
+        }
+        Relationships: []
+      }
+      stock_notifications: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          notified: boolean
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          notified?: boolean
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          notified?: boolean
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      store_settings: {
+        Row: {
+          ab_testing_enabled: boolean | null
+          ab_tests: Json | null
+          accounting_auto_invoice: boolean | null
+          accounting_export_format: string | null
+          accounting_invoice_prefix: string | null
+          accounting_vat_rate: number | null
+          ai_product_tagging_enabled: boolean
+          ai_product_tagging_settings: Json | null
+          analytics_custom_body_code: string | null
+          analytics_custom_head_code: string | null
+          analytics_enabled: boolean | null
+          analytics_fb_conversions_token: string | null
+          analytics_gtm_id: string | null
+          analytics_meta_pixel_id: string | null
+          analytics_tiktok_pixel_id: string | null
+          api_key_enabled: boolean | null
+          api_webhooks: Json | null
+          appearance_announcement_bar_bg_color: string | null
+          appearance_announcement_bar_enabled: boolean | null
+          appearance_announcement_bar_text: string | null
+          appearance_footer_style: string | null
+          appearance_header_style: string | null
+          appearance_product_card_style: string | null
+          attribution_channels: Json | null
+          attribution_utm_enabled: boolean | null
+          auto_hide_out_of_stock: boolean | null
+          auto_reorder_enabled: boolean | null
+          auto_reorder_settings: Json | null
+          auto_reply_message: string | null
+          b2b_pricing_enabled: boolean | null
+          bundle_deals_mgmt_enabled: boolean
+          bundle_deals_mgmt_settings: Json | null
+          bundle_discount_percent: number | null
+          bundle_rules: Json | null
+          business_hours: Json | null
+          checkout_custom_enabled: boolean | null
+          checkout_custom_settings: Json | null
+          checkout_enable_gift_wrap: boolean
+          checkout_enable_notes: boolean
+          checkout_gift_wrap_price: number
+          checkout_min_order_amount: number
+          checkout_require_city: boolean
+          checkout_require_phone: boolean
+          checkout_require_zip: boolean
+          checkout_success_message: string | null
+          compare_enabled: boolean | null
+          compare_max_products: number | null
+          compare_show_differences_only: boolean | null
+          contact_address: string | null
+          contact_email: string | null
+          contact_phone: string | null
+          cookie_analytics_enabled: boolean | null
+          cookie_banner_button_text: string | null
+          cookie_banner_enabled: boolean
+          cookie_banner_position: string | null
+          cookie_banner_text: string | null
+          cookie_consent_enabled: boolean | null
+          cookie_expiry_days: number | null
+          cookie_functional_enabled: boolean | null
+          cookie_marketing_enabled: boolean | null
+          cookie_privacy_url: string | null
+          coupon_auto_apply_enabled: boolean | null
+          coupon_first_order_discount: boolean | null
+          coupon_first_order_value: number | null
+          coupon_max_per_user: number | null
+          coupon_rules_enabled: boolean | null
+          coupon_rules_settings: Json | null
+          coupon_stackable: boolean | null
+          created_at: string
+          crosssell_enabled: boolean | null
+          crosssell_upsell_enabled: boolean | null
+          crosssell_upsell_settings: Json | null
+          csat_enabled: boolean | null
+          csat_settings: Json | null
+          currency: string
+          custom_order_statuses: Json | null
+          customer_group_pricing: Json | null
+          customer_segmentation_enabled: boolean | null
+          customer_segmentation_settings: Json | null
+          customer_surveys_enabled: boolean | null
+          customer_surveys_settings: Json | null
+          data_retention_days: number | null
+          default_language: string | null
+          delivery_blocked_days: Json | null
+          delivery_express_enabled: boolean | null
+          delivery_express_surcharge: number | null
+          delivery_slot_duration_min: number | null
+          delivery_slots_enabled: boolean | null
+          discount_advanced_rules: Json | null
+          discount_auto_enabled: boolean
+          discount_auto_min_amount: number
+          discount_auto_type: string | null
+          discount_auto_value: number
+          discount_quantity_enabled: boolean
+          discount_quantity_rules: Json | null
+          discount_stacking_enabled: boolean | null
+          discount_tier_pricing_enabled: boolean | null
+          discount_vip_enabled: boolean
+          discount_vip_tiers: Json | null
+          dynamic_price_automation_enabled: boolean
+          dynamic_price_automation_settings: Json | null
+          dynamic_pricing_enabled: boolean | null
+          dynamic_pricing_settings: Json | null
+          email_abandoned_cart_delay_hours: number
+          email_abandoned_cart_enabled: boolean
+          email_coupon_notification: boolean
+          email_order_confirmation: boolean
+          email_review_request_delay_days: number
+          email_review_request_enabled: boolean
+          email_sender_domain: string | null
+          email_sequences_enabled: boolean | null
+          email_sequences_settings: Json | null
+          email_shipping_notification: boolean
+          email_templates_custom: Json | null
+          email_welcome_body: string | null
+          email_welcome_enabled: boolean
+          email_welcome_subject: string | null
+          erp_sync_enabled: boolean | null
+          erp_sync_settings: Json | null
+          facebook_pixel_id: string | null
+          feedback_campaigns_enabled: boolean
+          feedback_campaigns_settings: Json | null
+          flash_sale_enabled: boolean | null
+          flash_sale_rules: Json | null
+          free_shipping_above: number | null
+          gdpr_center_enabled: boolean | null
+          gdpr_center_settings: Json | null
+          gdpr_cookie_consent_enabled: boolean | null
+          gdpr_data_retention_days: number | null
+          gdpr_privacy_policy_url: string | null
+          giftcard_custom_design: boolean | null
+          giftcard_enabled: boolean | null
+          giftcard_expiry_months: number | null
+          giftcard_max_amount: number | null
+          giftcard_min_amount: number | null
+          giftcard_system_enabled: boolean | null
+          giftcard_system_settings: Json | null
+          google_analytics_id: string | null
+          i18n_auto_translate: boolean | null
+          i18n_default_language: string | null
+          i18n_show_switcher: boolean | null
+          i18n_supported_languages: Json | null
+          id: string
+          installment_payment_enabled: boolean
+          installment_payment_settings: Json | null
+          inventory_forecast_enabled: boolean
+          inventory_forecast_settings: Json | null
+          inventory_movement_log_enabled: boolean
+          inventory_movement_log_settings: Json | null
+          invoice_address: string | null
+          invoice_automation_enabled: boolean | null
+          invoice_automation_settings: Json | null
+          invoice_bank_account: string | null
+          invoice_company_name: string | null
+          invoice_footer_text: string | null
+          invoice_generator_enabled: boolean
+          invoice_generator_settings: Json | null
+          invoice_header_text: string | null
+          invoice_tax_number: string | null
+          lang_auto_detect: boolean
+          lang_available: string[] | null
+          lang_default: string | null
+          logo_url: string | null
+          low_stock_threshold: number | null
+          loyalty_analytics_enabled: boolean | null
+          loyalty_analytics_settings: Json | null
+          loyalty_automation_enabled: boolean
+          loyalty_automation_settings: Json | null
+          loyalty_badge_enabled: boolean | null
+          loyalty_badges_enabled: boolean | null
+          loyalty_dashboard_enabled: boolean
+          loyalty_dashboard_settings: Json | null
+          loyalty_discount_per_points: number | null
+          loyalty_enabled: boolean | null
+          loyalty_expiry_months: number | null
+          loyalty_gamification: Json | null
+          loyalty_levels: Json | null
+          loyalty_min_redeem: number | null
+          loyalty_points_per_currency: number | null
+          loyalty_points_rules_enabled: boolean | null
+          loyalty_points_rules_settings: Json | null
+          loyalty_redemption_rate: number | null
+          loyalty_rewards_enabled: boolean
+          loyalty_rewards_settings: Json | null
+          loyalty_tiers: Json | null
+          maintenance_banner_text: string | null
+          maintenance_enabled: boolean
+          maintenance_ip_whitelist: string | null
+          maintenance_message: string | null
+          maintenance_password: string | null
+          maintenance_return_date: string | null
+          margin_management_enabled: boolean
+          margin_management_settings: Json | null
+          media_manager_enabled: boolean
+          media_manager_settings: Json | null
+          meta_robots: string | null
+          multi_warehouse_enabled: boolean | null
+          multi_warehouse_settings: Json | null
+          multichannel_enabled: boolean | null
+          multichannel_settings: Json | null
+          multilang_auto_translate: boolean | null
+          multilang_available_languages: Json | null
+          multilang_default_language: string | null
+          multilang_enabled: boolean | null
+          notif_order_status_sms: boolean | null
+          notif_promo_push: boolean | null
+          notif_push_enabled: boolean | null
+          notif_sms_enabled: boolean | null
+          notif_sms_provider: string | null
+          notification_cancelled_order: boolean | null
+          notification_daily_summary: boolean | null
+          notification_email: string | null
+          notification_low_stock: boolean | null
+          notification_new_order: boolean | null
+          notification_new_review: boolean | null
+          notification_new_user: boolean | null
+          notification_slack_webhook: string | null
+          nps_enabled: boolean | null
+          nps_settings: Json | null
+          og_image_url: string | null
+          order_auto_cancel_hours: number | null
+          order_auto_confirm: boolean | null
+          order_automation_enabled: boolean
+          order_automation_settings: Json | null
+          order_consolidation_enabled: boolean
+          order_consolidation_settings: Json | null
+          order_require_payment_proof: boolean | null
+          order_workflow_enabled: boolean | null
+          order_workflow_settings: Json | null
+          order_workflow_steps: Json | null
+          packaging_custom_enabled: boolean | null
+          packaging_custom_settings: Json | null
+          payment_card_enabled: boolean
+          payment_cash_enabled: boolean
+          payment_cod_enabled: boolean
+          payment_installment_enabled: boolean | null
+          payment_installment_months: number | null
+          payment_min_order_amount: number | null
+          payment_transfer_bank_name: string | null
+          payment_transfer_enabled: boolean | null
+          payment_transfer_iban: string | null
+          personalized_recommendations_enabled: boolean
+          personalized_recommendations_settings: Json | null
+          popup_banner_enabled: boolean | null
+          popup_banner_settings: Json | null
+          popup_banners: Json | null
+          popup_exit_enabled: boolean
+          popup_exit_intent_enabled: boolean | null
+          popup_exit_text: string | null
+          popup_exit_title: string | null
+          popup_newsletter_delay_seconds: number
+          popup_newsletter_enabled: boolean
+          popup_newsletter_text: string | null
+          popup_newsletter_title: string | null
+          popup_promo_enabled: boolean
+          popup_promo_image_url: string | null
+          popup_promo_text: string | null
+          popup_promo_title: string | null
+          preorder_mgmt_enabled: boolean | null
+          preorder_mgmt_settings: Json | null
+          price_rules_scheduled: Json | null
+          price_rules_seasonal_enabled: boolean | null
+          privacy_banner_text: string | null
+          privacy_policy: string | null
+          product_auto_archive_days: number | null
+          product_badges_enabled: boolean | null
+          product_badges_settings: Json | null
+          product_compare_enabled: boolean | null
+          product_compare_settings: Json | null
+          product_default_sort: string | null
+          product_default_view: string | null
+          product_feed_channels: Json | null
+          product_feed_enabled: boolean | null
+          product_filter_by_color: boolean | null
+          product_filter_by_material: boolean | null
+          product_filter_by_price: boolean | null
+          product_filter_by_size: boolean | null
+          product_grid_columns: number
+          product_items_per_page: number
+          product_quick_view_enabled: boolean
+          product_ranking_enabled: boolean
+          product_ranking_settings: Json | null
+          product_recall_enabled: boolean | null
+          product_recall_settings: Json | null
+          product_scheduling_enabled: boolean | null
+          product_scheduling_settings: Json | null
+          product_seasonal_enabled: boolean | null
+          product_seo_manager_enabled: boolean | null
+          product_seo_manager_settings: Json | null
+          product_show_discount_badge: boolean
+          product_show_stock_badge: boolean
+          product_tags: Json | null
+          product_variants_enabled: boolean
+          product_variants_settings: Json | null
+          quality_assurance_enabled: boolean | null
+          quality_assurance_settings: Json | null
+          recommendation_engine_enabled: boolean | null
+          recommendation_engine_settings: Json | null
+          reg_require_address: boolean
+          reg_require_name: boolean
+          reg_require_phone: boolean
+          reg_social_login_enabled: boolean
+          reg_terms_required: boolean
+          reg_welcome_message: string | null
+          remarketing_automation_enabled: boolean
+          remarketing_automation_settings: Json | null
+          reply_to_email: string | null
+          retention_enabled: boolean
+          retention_settings: Json | null
+          return_auto_approve: boolean | null
+          return_deadline_days: number | null
+          return_policy: string | null
+          return_reasons: Json | null
+          return_refund_method: string | null
+          returns_automation_enabled: boolean
+          returns_automation_settings: Json | null
+          returns_mgmt_enabled: boolean
+          returns_mgmt_settings: Json | null
+          review_moderation_enabled: boolean | null
+          review_moderation_settings: Json | null
+          review_reward_enabled: boolean | null
+          review_reward_photo_bonus: number | null
+          review_reward_points: number | null
+          reviews_enabled: boolean | null
+          reviews_require_approval: boolean | null
+          satisfaction_automation_enabled: boolean
+          satisfaction_automation_settings: Json | null
+          segment_custom_rules: Json | null
+          segment_rfm_enabled: boolean | null
+          segment_vip_min_orders: number | null
+          segment_vip_min_spend: number | null
+          sender_name: string | null
+          seo_advanced_settings: Json | null
+          seo_canonical_url: string | null
+          seo_description: string | null
+          seo_google_analytics_id: string | null
+          seo_keywords: string | null
+          seo_meta_description: string | null
+          seo_meta_title: string | null
+          seo_og_image: string | null
+          seo_og_image_url: string | null
+          seo_robots: string | null
+          seo_search_console_code: string | null
+          seo_sitemap_enabled: boolean | null
+          seo_structured_data_enabled: boolean
+          seo_title: string | null
+          shipping_cost_rules_enabled: boolean
+          shipping_cost_rules_settings: Json | null
+          shipping_default_cost: number | null
+          shipping_fee: number
+          shipping_free_limit: number | null
+          shipping_methods: Json | null
+          shipping_zones: Json | null
+          shipping_zones_mgmt_enabled: boolean | null
+          shipping_zones_mgmt_settings: Json | null
+          sitemap_enabled: boolean | null
+          size_chart_template: string | null
+          social_auto_post_enabled: boolean | null
+          social_auto_posting: boolean | null
+          social_facebook: string | null
+          social_facebook_url: string | null
+          social_instagram: string | null
+          social_instagram_url: string | null
+          social_media_integrations: Json | null
+          social_pinterest: string | null
+          social_share_buttons_enabled: boolean | null
+          social_tiktok: string | null
+          social_tiktok_url: string | null
+          social_twitter: string | null
+          social_youtube: string | null
+          social_youtube_url: string | null
+          stock_alert_auto_enabled: boolean | null
+          stock_alert_auto_settings: Json | null
+          stock_alert_email: string | null
+          stock_alert_enabled: boolean | null
+          stock_alert_threshold: number | null
+          stock_auto_hide: boolean | null
+          stock_auto_reorder_enabled: boolean | null
+          stock_auto_reorder_threshold: number | null
+          stock_show_availability_text: boolean | null
+          stock_show_remaining_count: boolean | null
+          store_name: string
+          supplier_auto_reorder_enabled: boolean | null
+          supplier_management: Json | null
+          supported_languages: string[] | null
+          system_cache_version: number | null
+          system_maintenance_mode: boolean | null
+          terms_and_conditions: string | null
+          theme_accent_color: string | null
+          theme_bg_color: string | null
+          theme_button_radius: string | null
+          theme_custom_css: string | null
+          theme_favicon_url: string | null
+          theme_font_body: string | null
+          theme_font_heading: string | null
+          theme_footer_text: string | null
+          theme_header_height: string | null
+          theme_logo_position: string | null
+          theme_primary_color: string | null
+          ticketing_auto_assign: boolean | null
+          ticketing_enabled: boolean | null
+          ticketing_priorities: Json | null
+          ticketing_sla_hours: number | null
+          updated_at: string
+          upsell_enabled: boolean | null
+          warranty_info: string | null
+          webhook_events_enabled: boolean | null
+          webhook_events_settings: Json | null
+        }
+        Insert: {
+          ab_testing_enabled?: boolean | null
+          ab_tests?: Json | null
+          accounting_auto_invoice?: boolean | null
+          accounting_export_format?: string | null
+          accounting_invoice_prefix?: string | null
+          accounting_vat_rate?: number | null
+          ai_product_tagging_enabled?: boolean
+          ai_product_tagging_settings?: Json | null
+          analytics_custom_body_code?: string | null
+          analytics_custom_head_code?: string | null
+          analytics_enabled?: boolean | null
+          analytics_fb_conversions_token?: string | null
+          analytics_gtm_id?: string | null
+          analytics_meta_pixel_id?: string | null
+          analytics_tiktok_pixel_id?: string | null
+          api_key_enabled?: boolean | null
+          api_webhooks?: Json | null
+          appearance_announcement_bar_bg_color?: string | null
+          appearance_announcement_bar_enabled?: boolean | null
+          appearance_announcement_bar_text?: string | null
+          appearance_footer_style?: string | null
+          appearance_header_style?: string | null
+          appearance_product_card_style?: string | null
+          attribution_channels?: Json | null
+          attribution_utm_enabled?: boolean | null
+          auto_hide_out_of_stock?: boolean | null
+          auto_reorder_enabled?: boolean | null
+          auto_reorder_settings?: Json | null
+          auto_reply_message?: string | null
+          b2b_pricing_enabled?: boolean | null
+          bundle_deals_mgmt_enabled?: boolean
+          bundle_deals_mgmt_settings?: Json | null
+          bundle_discount_percent?: number | null
+          bundle_rules?: Json | null
+          business_hours?: Json | null
+          checkout_custom_enabled?: boolean | null
+          checkout_custom_settings?: Json | null
+          checkout_enable_gift_wrap?: boolean
+          checkout_enable_notes?: boolean
+          checkout_gift_wrap_price?: number
+          checkout_min_order_amount?: number
+          checkout_require_city?: boolean
+          checkout_require_phone?: boolean
+          checkout_require_zip?: boolean
+          checkout_success_message?: string | null
+          compare_enabled?: boolean | null
+          compare_max_products?: number | null
+          compare_show_differences_only?: boolean | null
+          contact_address?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          cookie_analytics_enabled?: boolean | null
+          cookie_banner_button_text?: string | null
+          cookie_banner_enabled?: boolean
+          cookie_banner_position?: string | null
+          cookie_banner_text?: string | null
+          cookie_consent_enabled?: boolean | null
+          cookie_expiry_days?: number | null
+          cookie_functional_enabled?: boolean | null
+          cookie_marketing_enabled?: boolean | null
+          cookie_privacy_url?: string | null
+          coupon_auto_apply_enabled?: boolean | null
+          coupon_first_order_discount?: boolean | null
+          coupon_first_order_value?: number | null
+          coupon_max_per_user?: number | null
+          coupon_rules_enabled?: boolean | null
+          coupon_rules_settings?: Json | null
+          coupon_stackable?: boolean | null
+          created_at?: string
+          crosssell_enabled?: boolean | null
+          crosssell_upsell_enabled?: boolean | null
+          crosssell_upsell_settings?: Json | null
+          csat_enabled?: boolean | null
+          csat_settings?: Json | null
+          currency?: string
+          custom_order_statuses?: Json | null
+          customer_group_pricing?: Json | null
+          customer_segmentation_enabled?: boolean | null
+          customer_segmentation_settings?: Json | null
+          customer_surveys_enabled?: boolean | null
+          customer_surveys_settings?: Json | null
+          data_retention_days?: number | null
+          default_language?: string | null
+          delivery_blocked_days?: Json | null
+          delivery_express_enabled?: boolean | null
+          delivery_express_surcharge?: number | null
+          delivery_slot_duration_min?: number | null
+          delivery_slots_enabled?: boolean | null
+          discount_advanced_rules?: Json | null
+          discount_auto_enabled?: boolean
+          discount_auto_min_amount?: number
+          discount_auto_type?: string | null
+          discount_auto_value?: number
+          discount_quantity_enabled?: boolean
+          discount_quantity_rules?: Json | null
+          discount_stacking_enabled?: boolean | null
+          discount_tier_pricing_enabled?: boolean | null
+          discount_vip_enabled?: boolean
+          discount_vip_tiers?: Json | null
+          dynamic_price_automation_enabled?: boolean
+          dynamic_price_automation_settings?: Json | null
+          dynamic_pricing_enabled?: boolean | null
+          dynamic_pricing_settings?: Json | null
+          email_abandoned_cart_delay_hours?: number
+          email_abandoned_cart_enabled?: boolean
+          email_coupon_notification?: boolean
+          email_order_confirmation?: boolean
+          email_review_request_delay_days?: number
+          email_review_request_enabled?: boolean
+          email_sender_domain?: string | null
+          email_sequences_enabled?: boolean | null
+          email_sequences_settings?: Json | null
+          email_shipping_notification?: boolean
+          email_templates_custom?: Json | null
+          email_welcome_body?: string | null
+          email_welcome_enabled?: boolean
+          email_welcome_subject?: string | null
+          erp_sync_enabled?: boolean | null
+          erp_sync_settings?: Json | null
+          facebook_pixel_id?: string | null
+          feedback_campaigns_enabled?: boolean
+          feedback_campaigns_settings?: Json | null
+          flash_sale_enabled?: boolean | null
+          flash_sale_rules?: Json | null
+          free_shipping_above?: number | null
+          gdpr_center_enabled?: boolean | null
+          gdpr_center_settings?: Json | null
+          gdpr_cookie_consent_enabled?: boolean | null
+          gdpr_data_retention_days?: number | null
+          gdpr_privacy_policy_url?: string | null
+          giftcard_custom_design?: boolean | null
+          giftcard_enabled?: boolean | null
+          giftcard_expiry_months?: number | null
+          giftcard_max_amount?: number | null
+          giftcard_min_amount?: number | null
+          giftcard_system_enabled?: boolean | null
+          giftcard_system_settings?: Json | null
+          google_analytics_id?: string | null
+          i18n_auto_translate?: boolean | null
+          i18n_default_language?: string | null
+          i18n_show_switcher?: boolean | null
+          i18n_supported_languages?: Json | null
+          id?: string
+          installment_payment_enabled?: boolean
+          installment_payment_settings?: Json | null
+          inventory_forecast_enabled?: boolean
+          inventory_forecast_settings?: Json | null
+          inventory_movement_log_enabled?: boolean
+          inventory_movement_log_settings?: Json | null
+          invoice_address?: string | null
+          invoice_automation_enabled?: boolean | null
+          invoice_automation_settings?: Json | null
+          invoice_bank_account?: string | null
+          invoice_company_name?: string | null
+          invoice_footer_text?: string | null
+          invoice_generator_enabled?: boolean
+          invoice_generator_settings?: Json | null
+          invoice_header_text?: string | null
+          invoice_tax_number?: string | null
+          lang_auto_detect?: boolean
+          lang_available?: string[] | null
+          lang_default?: string | null
+          logo_url?: string | null
+          low_stock_threshold?: number | null
+          loyalty_analytics_enabled?: boolean | null
+          loyalty_analytics_settings?: Json | null
+          loyalty_automation_enabled?: boolean
+          loyalty_automation_settings?: Json | null
+          loyalty_badge_enabled?: boolean | null
+          loyalty_badges_enabled?: boolean | null
+          loyalty_dashboard_enabled?: boolean
+          loyalty_dashboard_settings?: Json | null
+          loyalty_discount_per_points?: number | null
+          loyalty_enabled?: boolean | null
+          loyalty_expiry_months?: number | null
+          loyalty_gamification?: Json | null
+          loyalty_levels?: Json | null
+          loyalty_min_redeem?: number | null
+          loyalty_points_per_currency?: number | null
+          loyalty_points_rules_enabled?: boolean | null
+          loyalty_points_rules_settings?: Json | null
+          loyalty_redemption_rate?: number | null
+          loyalty_rewards_enabled?: boolean
+          loyalty_rewards_settings?: Json | null
+          loyalty_tiers?: Json | null
+          maintenance_banner_text?: string | null
+          maintenance_enabled?: boolean
+          maintenance_ip_whitelist?: string | null
+          maintenance_message?: string | null
+          maintenance_password?: string | null
+          maintenance_return_date?: string | null
+          margin_management_enabled?: boolean
+          margin_management_settings?: Json | null
+          media_manager_enabled?: boolean
+          media_manager_settings?: Json | null
+          meta_robots?: string | null
+          multi_warehouse_enabled?: boolean | null
+          multi_warehouse_settings?: Json | null
+          multichannel_enabled?: boolean | null
+          multichannel_settings?: Json | null
+          multilang_auto_translate?: boolean | null
+          multilang_available_languages?: Json | null
+          multilang_default_language?: string | null
+          multilang_enabled?: boolean | null
+          notif_order_status_sms?: boolean | null
+          notif_promo_push?: boolean | null
+          notif_push_enabled?: boolean | null
+          notif_sms_enabled?: boolean | null
+          notif_sms_provider?: string | null
+          notification_cancelled_order?: boolean | null
+          notification_daily_summary?: boolean | null
+          notification_email?: string | null
+          notification_low_stock?: boolean | null
+          notification_new_order?: boolean | null
+          notification_new_review?: boolean | null
+          notification_new_user?: boolean | null
+          notification_slack_webhook?: string | null
+          nps_enabled?: boolean | null
+          nps_settings?: Json | null
+          og_image_url?: string | null
+          order_auto_cancel_hours?: number | null
+          order_auto_confirm?: boolean | null
+          order_automation_enabled?: boolean
+          order_automation_settings?: Json | null
+          order_consolidation_enabled?: boolean
+          order_consolidation_settings?: Json | null
+          order_require_payment_proof?: boolean | null
+          order_workflow_enabled?: boolean | null
+          order_workflow_settings?: Json | null
+          order_workflow_steps?: Json | null
+          packaging_custom_enabled?: boolean | null
+          packaging_custom_settings?: Json | null
+          payment_card_enabled?: boolean
+          payment_cash_enabled?: boolean
+          payment_cod_enabled?: boolean
+          payment_installment_enabled?: boolean | null
+          payment_installment_months?: number | null
+          payment_min_order_amount?: number | null
+          payment_transfer_bank_name?: string | null
+          payment_transfer_enabled?: boolean | null
+          payment_transfer_iban?: string | null
+          personalized_recommendations_enabled?: boolean
+          personalized_recommendations_settings?: Json | null
+          popup_banner_enabled?: boolean | null
+          popup_banner_settings?: Json | null
+          popup_banners?: Json | null
+          popup_exit_enabled?: boolean
+          popup_exit_intent_enabled?: boolean | null
+          popup_exit_text?: string | null
+          popup_exit_title?: string | null
+          popup_newsletter_delay_seconds?: number
+          popup_newsletter_enabled?: boolean
+          popup_newsletter_text?: string | null
+          popup_newsletter_title?: string | null
+          popup_promo_enabled?: boolean
+          popup_promo_image_url?: string | null
+          popup_promo_text?: string | null
+          popup_promo_title?: string | null
+          preorder_mgmt_enabled?: boolean | null
+          preorder_mgmt_settings?: Json | null
+          price_rules_scheduled?: Json | null
+          price_rules_seasonal_enabled?: boolean | null
+          privacy_banner_text?: string | null
+          privacy_policy?: string | null
+          product_auto_archive_days?: number | null
+          product_badges_enabled?: boolean | null
+          product_badges_settings?: Json | null
+          product_compare_enabled?: boolean | null
+          product_compare_settings?: Json | null
+          product_default_sort?: string | null
+          product_default_view?: string | null
+          product_feed_channels?: Json | null
+          product_feed_enabled?: boolean | null
+          product_filter_by_color?: boolean | null
+          product_filter_by_material?: boolean | null
+          product_filter_by_price?: boolean | null
+          product_filter_by_size?: boolean | null
+          product_grid_columns?: number
+          product_items_per_page?: number
+          product_quick_view_enabled?: boolean
+          product_ranking_enabled?: boolean
+          product_ranking_settings?: Json | null
+          product_recall_enabled?: boolean | null
+          product_recall_settings?: Json | null
+          product_scheduling_enabled?: boolean | null
+          product_scheduling_settings?: Json | null
+          product_seasonal_enabled?: boolean | null
+          product_seo_manager_enabled?: boolean | null
+          product_seo_manager_settings?: Json | null
+          product_show_discount_badge?: boolean
+          product_show_stock_badge?: boolean
+          product_tags?: Json | null
+          product_variants_enabled?: boolean
+          product_variants_settings?: Json | null
+          quality_assurance_enabled?: boolean | null
+          quality_assurance_settings?: Json | null
+          recommendation_engine_enabled?: boolean | null
+          recommendation_engine_settings?: Json | null
+          reg_require_address?: boolean
+          reg_require_name?: boolean
+          reg_require_phone?: boolean
+          reg_social_login_enabled?: boolean
+          reg_terms_required?: boolean
+          reg_welcome_message?: string | null
+          remarketing_automation_enabled?: boolean
+          remarketing_automation_settings?: Json | null
+          reply_to_email?: string | null
+          retention_enabled?: boolean
+          retention_settings?: Json | null
+          return_auto_approve?: boolean | null
+          return_deadline_days?: number | null
+          return_policy?: string | null
+          return_reasons?: Json | null
+          return_refund_method?: string | null
+          returns_automation_enabled?: boolean
+          returns_automation_settings?: Json | null
+          returns_mgmt_enabled?: boolean
+          returns_mgmt_settings?: Json | null
+          review_moderation_enabled?: boolean | null
+          review_moderation_settings?: Json | null
+          review_reward_enabled?: boolean | null
+          review_reward_photo_bonus?: number | null
+          review_reward_points?: number | null
+          reviews_enabled?: boolean | null
+          reviews_require_approval?: boolean | null
+          satisfaction_automation_enabled?: boolean
+          satisfaction_automation_settings?: Json | null
+          segment_custom_rules?: Json | null
+          segment_rfm_enabled?: boolean | null
+          segment_vip_min_orders?: number | null
+          segment_vip_min_spend?: number | null
+          sender_name?: string | null
+          seo_advanced_settings?: Json | null
+          seo_canonical_url?: string | null
+          seo_description?: string | null
+          seo_google_analytics_id?: string | null
+          seo_keywords?: string | null
+          seo_meta_description?: string | null
+          seo_meta_title?: string | null
+          seo_og_image?: string | null
+          seo_og_image_url?: string | null
+          seo_robots?: string | null
+          seo_search_console_code?: string | null
+          seo_sitemap_enabled?: boolean | null
+          seo_structured_data_enabled?: boolean
+          seo_title?: string | null
+          shipping_cost_rules_enabled?: boolean
+          shipping_cost_rules_settings?: Json | null
+          shipping_default_cost?: number | null
+          shipping_fee?: number
+          shipping_free_limit?: number | null
+          shipping_methods?: Json | null
+          shipping_zones?: Json | null
+          shipping_zones_mgmt_enabled?: boolean | null
+          shipping_zones_mgmt_settings?: Json | null
+          sitemap_enabled?: boolean | null
+          size_chart_template?: string | null
+          social_auto_post_enabled?: boolean | null
+          social_auto_posting?: boolean | null
+          social_facebook?: string | null
+          social_facebook_url?: string | null
+          social_instagram?: string | null
+          social_instagram_url?: string | null
+          social_media_integrations?: Json | null
+          social_pinterest?: string | null
+          social_share_buttons_enabled?: boolean | null
+          social_tiktok?: string | null
+          social_tiktok_url?: string | null
+          social_twitter?: string | null
+          social_youtube?: string | null
+          social_youtube_url?: string | null
+          stock_alert_auto_enabled?: boolean | null
+          stock_alert_auto_settings?: Json | null
+          stock_alert_email?: string | null
+          stock_alert_enabled?: boolean | null
+          stock_alert_threshold?: number | null
+          stock_auto_hide?: boolean | null
+          stock_auto_reorder_enabled?: boolean | null
+          stock_auto_reorder_threshold?: number | null
+          stock_show_availability_text?: boolean | null
+          stock_show_remaining_count?: boolean | null
+          store_name?: string
+          supplier_auto_reorder_enabled?: boolean | null
+          supplier_management?: Json | null
+          supported_languages?: string[] | null
+          system_cache_version?: number | null
+          system_maintenance_mode?: boolean | null
+          terms_and_conditions?: string | null
+          theme_accent_color?: string | null
+          theme_bg_color?: string | null
+          theme_button_radius?: string | null
+          theme_custom_css?: string | null
+          theme_favicon_url?: string | null
+          theme_font_body?: string | null
+          theme_font_heading?: string | null
+          theme_footer_text?: string | null
+          theme_header_height?: string | null
+          theme_logo_position?: string | null
+          theme_primary_color?: string | null
+          ticketing_auto_assign?: boolean | null
+          ticketing_enabled?: boolean | null
+          ticketing_priorities?: Json | null
+          ticketing_sla_hours?: number | null
+          updated_at?: string
+          upsell_enabled?: boolean | null
+          warranty_info?: string | null
+          webhook_events_enabled?: boolean | null
+          webhook_events_settings?: Json | null
+        }
+        Update: {
+          ab_testing_enabled?: boolean | null
+          ab_tests?: Json | null
+          accounting_auto_invoice?: boolean | null
+          accounting_export_format?: string | null
+          accounting_invoice_prefix?: string | null
+          accounting_vat_rate?: number | null
+          ai_product_tagging_enabled?: boolean
+          ai_product_tagging_settings?: Json | null
+          analytics_custom_body_code?: string | null
+          analytics_custom_head_code?: string | null
+          analytics_enabled?: boolean | null
+          analytics_fb_conversions_token?: string | null
+          analytics_gtm_id?: string | null
+          analytics_meta_pixel_id?: string | null
+          analytics_tiktok_pixel_id?: string | null
+          api_key_enabled?: boolean | null
+          api_webhooks?: Json | null
+          appearance_announcement_bar_bg_color?: string | null
+          appearance_announcement_bar_enabled?: boolean | null
+          appearance_announcement_bar_text?: string | null
+          appearance_footer_style?: string | null
+          appearance_header_style?: string | null
+          appearance_product_card_style?: string | null
+          attribution_channels?: Json | null
+          attribution_utm_enabled?: boolean | null
+          auto_hide_out_of_stock?: boolean | null
+          auto_reorder_enabled?: boolean | null
+          auto_reorder_settings?: Json | null
+          auto_reply_message?: string | null
+          b2b_pricing_enabled?: boolean | null
+          bundle_deals_mgmt_enabled?: boolean
+          bundle_deals_mgmt_settings?: Json | null
+          bundle_discount_percent?: number | null
+          bundle_rules?: Json | null
+          business_hours?: Json | null
+          checkout_custom_enabled?: boolean | null
+          checkout_custom_settings?: Json | null
+          checkout_enable_gift_wrap?: boolean
+          checkout_enable_notes?: boolean
+          checkout_gift_wrap_price?: number
+          checkout_min_order_amount?: number
+          checkout_require_city?: boolean
+          checkout_require_phone?: boolean
+          checkout_require_zip?: boolean
+          checkout_success_message?: string | null
+          compare_enabled?: boolean | null
+          compare_max_products?: number | null
+          compare_show_differences_only?: boolean | null
+          contact_address?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          cookie_analytics_enabled?: boolean | null
+          cookie_banner_button_text?: string | null
+          cookie_banner_enabled?: boolean
+          cookie_banner_position?: string | null
+          cookie_banner_text?: string | null
+          cookie_consent_enabled?: boolean | null
+          cookie_expiry_days?: number | null
+          cookie_functional_enabled?: boolean | null
+          cookie_marketing_enabled?: boolean | null
+          cookie_privacy_url?: string | null
+          coupon_auto_apply_enabled?: boolean | null
+          coupon_first_order_discount?: boolean | null
+          coupon_first_order_value?: number | null
+          coupon_max_per_user?: number | null
+          coupon_rules_enabled?: boolean | null
+          coupon_rules_settings?: Json | null
+          coupon_stackable?: boolean | null
+          created_at?: string
+          crosssell_enabled?: boolean | null
+          crosssell_upsell_enabled?: boolean | null
+          crosssell_upsell_settings?: Json | null
+          csat_enabled?: boolean | null
+          csat_settings?: Json | null
+          currency?: string
+          custom_order_statuses?: Json | null
+          customer_group_pricing?: Json | null
+          customer_segmentation_enabled?: boolean | null
+          customer_segmentation_settings?: Json | null
+          customer_surveys_enabled?: boolean | null
+          customer_surveys_settings?: Json | null
+          data_retention_days?: number | null
+          default_language?: string | null
+          delivery_blocked_days?: Json | null
+          delivery_express_enabled?: boolean | null
+          delivery_express_surcharge?: number | null
+          delivery_slot_duration_min?: number | null
+          delivery_slots_enabled?: boolean | null
+          discount_advanced_rules?: Json | null
+          discount_auto_enabled?: boolean
+          discount_auto_min_amount?: number
+          discount_auto_type?: string | null
+          discount_auto_value?: number
+          discount_quantity_enabled?: boolean
+          discount_quantity_rules?: Json | null
+          discount_stacking_enabled?: boolean | null
+          discount_tier_pricing_enabled?: boolean | null
+          discount_vip_enabled?: boolean
+          discount_vip_tiers?: Json | null
+          dynamic_price_automation_enabled?: boolean
+          dynamic_price_automation_settings?: Json | null
+          dynamic_pricing_enabled?: boolean | null
+          dynamic_pricing_settings?: Json | null
+          email_abandoned_cart_delay_hours?: number
+          email_abandoned_cart_enabled?: boolean
+          email_coupon_notification?: boolean
+          email_order_confirmation?: boolean
+          email_review_request_delay_days?: number
+          email_review_request_enabled?: boolean
+          email_sender_domain?: string | null
+          email_sequences_enabled?: boolean | null
+          email_sequences_settings?: Json | null
+          email_shipping_notification?: boolean
+          email_templates_custom?: Json | null
+          email_welcome_body?: string | null
+          email_welcome_enabled?: boolean
+          email_welcome_subject?: string | null
+          erp_sync_enabled?: boolean | null
+          erp_sync_settings?: Json | null
+          facebook_pixel_id?: string | null
+          feedback_campaigns_enabled?: boolean
+          feedback_campaigns_settings?: Json | null
+          flash_sale_enabled?: boolean | null
+          flash_sale_rules?: Json | null
+          free_shipping_above?: number | null
+          gdpr_center_enabled?: boolean | null
+          gdpr_center_settings?: Json | null
+          gdpr_cookie_consent_enabled?: boolean | null
+          gdpr_data_retention_days?: number | null
+          gdpr_privacy_policy_url?: string | null
+          giftcard_custom_design?: boolean | null
+          giftcard_enabled?: boolean | null
+          giftcard_expiry_months?: number | null
+          giftcard_max_amount?: number | null
+          giftcard_min_amount?: number | null
+          giftcard_system_enabled?: boolean | null
+          giftcard_system_settings?: Json | null
+          google_analytics_id?: string | null
+          i18n_auto_translate?: boolean | null
+          i18n_default_language?: string | null
+          i18n_show_switcher?: boolean | null
+          i18n_supported_languages?: Json | null
+          id?: string
+          installment_payment_enabled?: boolean
+          installment_payment_settings?: Json | null
+          inventory_forecast_enabled?: boolean
+          inventory_forecast_settings?: Json | null
+          inventory_movement_log_enabled?: boolean
+          inventory_movement_log_settings?: Json | null
+          invoice_address?: string | null
+          invoice_automation_enabled?: boolean | null
+          invoice_automation_settings?: Json | null
+          invoice_bank_account?: string | null
+          invoice_company_name?: string | null
+          invoice_footer_text?: string | null
+          invoice_generator_enabled?: boolean
+          invoice_generator_settings?: Json | null
+          invoice_header_text?: string | null
+          invoice_tax_number?: string | null
+          lang_auto_detect?: boolean
+          lang_available?: string[] | null
+          lang_default?: string | null
+          logo_url?: string | null
+          low_stock_threshold?: number | null
+          loyalty_analytics_enabled?: boolean | null
+          loyalty_analytics_settings?: Json | null
+          loyalty_automation_enabled?: boolean
+          loyalty_automation_settings?: Json | null
+          loyalty_badge_enabled?: boolean | null
+          loyalty_badges_enabled?: boolean | null
+          loyalty_dashboard_enabled?: boolean
+          loyalty_dashboard_settings?: Json | null
+          loyalty_discount_per_points?: number | null
+          loyalty_enabled?: boolean | null
+          loyalty_expiry_months?: number | null
+          loyalty_gamification?: Json | null
+          loyalty_levels?: Json | null
+          loyalty_min_redeem?: number | null
+          loyalty_points_per_currency?: number | null
+          loyalty_points_rules_enabled?: boolean | null
+          loyalty_points_rules_settings?: Json | null
+          loyalty_redemption_rate?: number | null
+          loyalty_rewards_enabled?: boolean
+          loyalty_rewards_settings?: Json | null
+          loyalty_tiers?: Json | null
+          maintenance_banner_text?: string | null
+          maintenance_enabled?: boolean
+          maintenance_ip_whitelist?: string | null
+          maintenance_message?: string | null
+          maintenance_password?: string | null
+          maintenance_return_date?: string | null
+          margin_management_enabled?: boolean
+          margin_management_settings?: Json | null
+          media_manager_enabled?: boolean
+          media_manager_settings?: Json | null
+          meta_robots?: string | null
+          multi_warehouse_enabled?: boolean | null
+          multi_warehouse_settings?: Json | null
+          multichannel_enabled?: boolean | null
+          multichannel_settings?: Json | null
+          multilang_auto_translate?: boolean | null
+          multilang_available_languages?: Json | null
+          multilang_default_language?: string | null
+          multilang_enabled?: boolean | null
+          notif_order_status_sms?: boolean | null
+          notif_promo_push?: boolean | null
+          notif_push_enabled?: boolean | null
+          notif_sms_enabled?: boolean | null
+          notif_sms_provider?: string | null
+          notification_cancelled_order?: boolean | null
+          notification_daily_summary?: boolean | null
+          notification_email?: string | null
+          notification_low_stock?: boolean | null
+          notification_new_order?: boolean | null
+          notification_new_review?: boolean | null
+          notification_new_user?: boolean | null
+          notification_slack_webhook?: string | null
+          nps_enabled?: boolean | null
+          nps_settings?: Json | null
+          og_image_url?: string | null
+          order_auto_cancel_hours?: number | null
+          order_auto_confirm?: boolean | null
+          order_automation_enabled?: boolean
+          order_automation_settings?: Json | null
+          order_consolidation_enabled?: boolean
+          order_consolidation_settings?: Json | null
+          order_require_payment_proof?: boolean | null
+          order_workflow_enabled?: boolean | null
+          order_workflow_settings?: Json | null
+          order_workflow_steps?: Json | null
+          packaging_custom_enabled?: boolean | null
+          packaging_custom_settings?: Json | null
+          payment_card_enabled?: boolean
+          payment_cash_enabled?: boolean
+          payment_cod_enabled?: boolean
+          payment_installment_enabled?: boolean | null
+          payment_installment_months?: number | null
+          payment_min_order_amount?: number | null
+          payment_transfer_bank_name?: string | null
+          payment_transfer_enabled?: boolean | null
+          payment_transfer_iban?: string | null
+          personalized_recommendations_enabled?: boolean
+          personalized_recommendations_settings?: Json | null
+          popup_banner_enabled?: boolean | null
+          popup_banner_settings?: Json | null
+          popup_banners?: Json | null
+          popup_exit_enabled?: boolean
+          popup_exit_intent_enabled?: boolean | null
+          popup_exit_text?: string | null
+          popup_exit_title?: string | null
+          popup_newsletter_delay_seconds?: number
+          popup_newsletter_enabled?: boolean
+          popup_newsletter_text?: string | null
+          popup_newsletter_title?: string | null
+          popup_promo_enabled?: boolean
+          popup_promo_image_url?: string | null
+          popup_promo_text?: string | null
+          popup_promo_title?: string | null
+          preorder_mgmt_enabled?: boolean | null
+          preorder_mgmt_settings?: Json | null
+          price_rules_scheduled?: Json | null
+          price_rules_seasonal_enabled?: boolean | null
+          privacy_banner_text?: string | null
+          privacy_policy?: string | null
+          product_auto_archive_days?: number | null
+          product_badges_enabled?: boolean | null
+          product_badges_settings?: Json | null
+          product_compare_enabled?: boolean | null
+          product_compare_settings?: Json | null
+          product_default_sort?: string | null
+          product_default_view?: string | null
+          product_feed_channels?: Json | null
+          product_feed_enabled?: boolean | null
+          product_filter_by_color?: boolean | null
+          product_filter_by_material?: boolean | null
+          product_filter_by_price?: boolean | null
+          product_filter_by_size?: boolean | null
+          product_grid_columns?: number
+          product_items_per_page?: number
+          product_quick_view_enabled?: boolean
+          product_ranking_enabled?: boolean
+          product_ranking_settings?: Json | null
+          product_recall_enabled?: boolean | null
+          product_recall_settings?: Json | null
+          product_scheduling_enabled?: boolean | null
+          product_scheduling_settings?: Json | null
+          product_seasonal_enabled?: boolean | null
+          product_seo_manager_enabled?: boolean | null
+          product_seo_manager_settings?: Json | null
+          product_show_discount_badge?: boolean
+          product_show_stock_badge?: boolean
+          product_tags?: Json | null
+          product_variants_enabled?: boolean
+          product_variants_settings?: Json | null
+          quality_assurance_enabled?: boolean | null
+          quality_assurance_settings?: Json | null
+          recommendation_engine_enabled?: boolean | null
+          recommendation_engine_settings?: Json | null
+          reg_require_address?: boolean
+          reg_require_name?: boolean
+          reg_require_phone?: boolean
+          reg_social_login_enabled?: boolean
+          reg_terms_required?: boolean
+          reg_welcome_message?: string | null
+          remarketing_automation_enabled?: boolean
+          remarketing_automation_settings?: Json | null
+          reply_to_email?: string | null
+          retention_enabled?: boolean
+          retention_settings?: Json | null
+          return_auto_approve?: boolean | null
+          return_deadline_days?: number | null
+          return_policy?: string | null
+          return_reasons?: Json | null
+          return_refund_method?: string | null
+          returns_automation_enabled?: boolean
+          returns_automation_settings?: Json | null
+          returns_mgmt_enabled?: boolean
+          returns_mgmt_settings?: Json | null
+          review_moderation_enabled?: boolean | null
+          review_moderation_settings?: Json | null
+          review_reward_enabled?: boolean | null
+          review_reward_photo_bonus?: number | null
+          review_reward_points?: number | null
+          reviews_enabled?: boolean | null
+          reviews_require_approval?: boolean | null
+          satisfaction_automation_enabled?: boolean
+          satisfaction_automation_settings?: Json | null
+          segment_custom_rules?: Json | null
+          segment_rfm_enabled?: boolean | null
+          segment_vip_min_orders?: number | null
+          segment_vip_min_spend?: number | null
+          sender_name?: string | null
+          seo_advanced_settings?: Json | null
+          seo_canonical_url?: string | null
+          seo_description?: string | null
+          seo_google_analytics_id?: string | null
+          seo_keywords?: string | null
+          seo_meta_description?: string | null
+          seo_meta_title?: string | null
+          seo_og_image?: string | null
+          seo_og_image_url?: string | null
+          seo_robots?: string | null
+          seo_search_console_code?: string | null
+          seo_sitemap_enabled?: boolean | null
+          seo_structured_data_enabled?: boolean
+          seo_title?: string | null
+          shipping_cost_rules_enabled?: boolean
+          shipping_cost_rules_settings?: Json | null
+          shipping_default_cost?: number | null
+          shipping_fee?: number
+          shipping_free_limit?: number | null
+          shipping_methods?: Json | null
+          shipping_zones?: Json | null
+          shipping_zones_mgmt_enabled?: boolean | null
+          shipping_zones_mgmt_settings?: Json | null
+          sitemap_enabled?: boolean | null
+          size_chart_template?: string | null
+          social_auto_post_enabled?: boolean | null
+          social_auto_posting?: boolean | null
+          social_facebook?: string | null
+          social_facebook_url?: string | null
+          social_instagram?: string | null
+          social_instagram_url?: string | null
+          social_media_integrations?: Json | null
+          social_pinterest?: string | null
+          social_share_buttons_enabled?: boolean | null
+          social_tiktok?: string | null
+          social_tiktok_url?: string | null
+          social_twitter?: string | null
+          social_youtube?: string | null
+          social_youtube_url?: string | null
+          stock_alert_auto_enabled?: boolean | null
+          stock_alert_auto_settings?: Json | null
+          stock_alert_email?: string | null
+          stock_alert_enabled?: boolean | null
+          stock_alert_threshold?: number | null
+          stock_auto_hide?: boolean | null
+          stock_auto_reorder_enabled?: boolean | null
+          stock_auto_reorder_threshold?: number | null
+          stock_show_availability_text?: boolean | null
+          stock_show_remaining_count?: boolean | null
+          store_name?: string
+          supplier_auto_reorder_enabled?: boolean | null
+          supplier_management?: Json | null
+          supported_languages?: string[] | null
+          system_cache_version?: number | null
+          system_maintenance_mode?: boolean | null
+          terms_and_conditions?: string | null
+          theme_accent_color?: string | null
+          theme_bg_color?: string | null
+          theme_button_radius?: string | null
+          theme_custom_css?: string | null
+          theme_favicon_url?: string | null
+          theme_font_body?: string | null
+          theme_font_heading?: string | null
+          theme_footer_text?: string | null
+          theme_header_height?: string | null
+          theme_logo_position?: string | null
+          theme_primary_color?: string | null
+          ticketing_auto_assign?: boolean | null
+          ticketing_enabled?: boolean | null
+          ticketing_priorities?: Json | null
+          ticketing_sla_hours?: number | null
+          updated_at?: string
+          upsell_enabled?: boolean | null
+          warranty_info?: string | null
+          webhook_events_enabled?: boolean | null
+          webhook_events_settings?: Json | null
         }
         Relationships: []
       }
@@ -27676,6 +32767,42 @@ export type Database = {
           updated_at?: string
           watermark_delay_ms?: number | null
           window_config?: Json | null
+        }
+        Relationships: []
+      }
+      style_preferences: {
+        Row: {
+          avoid_colors: string[] | null
+          avoid_styles: string[] | null
+          created_at: string
+          favorite_colors: string[] | null
+          favorite_styles: string[] | null
+          id: string
+          notes: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avoid_colors?: string[] | null
+          avoid_styles?: string[] | null
+          created_at?: string
+          favorite_colors?: string[] | null
+          favorite_styles?: string[] | null
+          id?: string
+          notes?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avoid_colors?: string[] | null
+          avoid_styles?: string[] | null
+          created_at?: string
+          favorite_colors?: string[] | null
+          favorite_styles?: string[] | null
+          id?: string
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -27855,6 +32982,54 @@ export type Database = {
           },
         ]
       }
+      supanator_profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      supanator_user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       superintelligence_singularity_layer: {
         Row: {
           active_negotiations: Json | null
@@ -28026,6 +33201,90 @@ export type Database = {
         }
         Relationships: []
       }
+      supplier_payments: {
+        Row: {
+          amount: number
+          bank_details: Json | null
+          created_at: string
+          currency: string
+          id: string
+          invoice_ref: string | null
+          method: string
+          notes: string | null
+          processed_by: string | null
+          status: string
+          supplier_name: string
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          bank_details?: Json | null
+          created_at?: string
+          currency?: string
+          id?: string
+          invoice_ref?: string | null
+          method?: string
+          notes?: string | null
+          processed_by?: string | null
+          status?: string
+          supplier_name: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          bank_details?: Json | null
+          created_at?: string
+          currency?: string
+          id?: string
+          invoice_ref?: string | null
+          method?: string
+          notes?: string | null
+          processed_by?: string | null
+          status?: string
+          supplier_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      support_tickets: {
+        Row: {
+          admin_reply: string | null
+          assigned_to: string | null
+          created_at: string
+          id: string
+          message: string
+          priority: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_reply?: string | null
+          assigned_to?: string | null
+          created_at?: string
+          id?: string
+          message: string
+          priority?: string
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_reply?: string | null
+          assigned_to?: string | null
+          created_at?: string
+          id?: string
+          message?: string
+          priority?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       supranational_protocol_engine: {
         Row: {
           burden_sharing_formula: Json | null
@@ -28140,6 +33399,36 @@ export type Database = {
           tariff_schedule?: Json | null
           technical_assistance_provisions?: Json | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      system_logs: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: string
+          level: string
+          message: string
+          metadata: Json | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: string
+          level?: string
+          message: string
+          metadata?: Json | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: string
+          level?: string
+          message?: string
+          metadata?: Json | null
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -28349,6 +33638,39 @@ export type Database = {
           is_active?: boolean
           name?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      tax_rates: {
+        Row: {
+          applies_to: string | null
+          country: string | null
+          created_at: string
+          id: string
+          is_active: boolean | null
+          is_default: boolean | null
+          name: string
+          rate: number
+        }
+        Insert: {
+          applies_to?: string | null
+          country?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          is_default?: boolean | null
+          name: string
+          rate?: number
+        }
+        Update: {
+          applies_to?: string | null
+          country?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          is_default?: boolean | null
+          name?: string
+          rate?: number
         }
         Relationships: []
       }
@@ -28827,6 +34149,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      translations: {
+        Row: {
+          created_at: string
+          entity_id: string
+          entity_type: string
+          field_name: string
+          id: string
+          language_code: string
+          translated_value: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          entity_id: string
+          entity_type: string
+          field_name: string
+          id?: string
+          language_code?: string
+          translated_value: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          entity_id?: string
+          entity_type?: string
+          field_name?: string
+          id?: string
+          language_code?: string
+          translated_value?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       treasury_accounts: {
         Row: {
@@ -29757,6 +35112,48 @@ export type Database = {
           },
         ]
       }
+      upsell_rules: {
+        Row: {
+          created_at: string
+          discount_pct: number | null
+          id: string
+          is_active: boolean | null
+          name: string
+          priority: number | null
+          recommended_product_ids: string[] | null
+          rule_type: string
+          source_category: string | null
+          source_product_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          discount_pct?: number | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          priority?: number | null
+          recommended_product_ids?: string[] | null
+          rule_type?: string
+          source_category?: string | null
+          source_product_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          discount_pct?: number | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          priority?: number | null
+          recommended_product_ids?: string[] | null
+          rule_type?: string
+          source_category?: string | null
+          source_product_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       usage_events: {
         Row: {
           action: Database["public"]["Enums"]["metered_action"]
@@ -30536,6 +35933,48 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      user_size_profiles: {
+        Row: {
+          body_type: string | null
+          bottom_size: string | null
+          created_at: string
+          height_cm: number | null
+          id: string
+          notes: string | null
+          shoe_size: string | null
+          top_size: string | null
+          updated_at: string
+          user_id: string
+          weight_kg: number | null
+        }
+        Insert: {
+          body_type?: string | null
+          bottom_size?: string | null
+          created_at?: string
+          height_cm?: number | null
+          id?: string
+          notes?: string | null
+          shoe_size?: string | null
+          top_size?: string | null
+          updated_at?: string
+          user_id: string
+          weight_kg?: number | null
+        }
+        Update: {
+          body_type?: string | null
+          bottom_size?: string | null
+          created_at?: string
+          height_cm?: number | null
+          id?: string
+          notes?: string | null
+          shoe_size?: string | null
+          top_size?: string | null
+          updated_at?: string
+          user_id?: string
+          weight_kg?: number | null
         }
         Relationships: []
       }
@@ -31485,6 +36924,48 @@ export type Database = {
           },
         ]
       }
+      webhooks: {
+        Row: {
+          created_at: string
+          events: string[]
+          failure_count: number | null
+          id: string
+          is_active: boolean | null
+          last_status_code: number | null
+          last_triggered_at: string | null
+          name: string
+          secret: string | null
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          events?: string[]
+          failure_count?: number | null
+          id?: string
+          is_active?: boolean | null
+          last_status_code?: number | null
+          last_triggered_at?: string | null
+          name: string
+          secret?: string | null
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          events?: string[]
+          failure_count?: number | null
+          id?: string
+          is_active?: boolean | null
+          last_status_code?: number | null
+          last_triggered_at?: string | null
+          name?: string
+          secret?: string | null
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       wise_transfers: {
         Row: {
           created_at: string
@@ -31565,6 +37046,65 @@ export type Database = {
           status?: string
         }
         Relationships: []
+      }
+      wishlist_shares: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_public: boolean | null
+          share_token: string
+          title: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_public?: boolean | null
+          share_token?: string
+          title?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_public?: boolean | null
+          share_token?: string
+          title?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wishlists: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wishlists_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "shop_products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       withdrawal_requests: {
         Row: {
@@ -32661,6 +38201,10 @@ export type Database = {
         }
         Returns: string
       }
+      increment_coupon_usage: {
+        Args: { coupon_code_input: string }
+        Returns: undefined
+      }
       initiate_emergency_halt: {
         Args: {
           p_affected_regions?: string[]
@@ -33015,6 +38559,13 @@ export type Database = {
         Returns: string
       }
       sum_creator_tips: { Args: { uid: string }; Returns: number }
+      supanator_has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       transfer_tokens: {
         Args: {
           p_amount: number
@@ -33114,6 +38665,7 @@ export type Database = {
       }
     }
     Enums: {
+      alert_severity: "info" | "warning" | "critical"
       app_permission:
         | "users.view"
         | "users.edit"
@@ -33156,6 +38708,8 @@ export type Database = {
         | "warehouse_staff"
         | "logistics"
         | "marketing"
+        | "operator"
+        | "viewer"
       bill_type:
         | "internet"
         | "utility"
@@ -33189,6 +38743,7 @@ export type Database = {
         | "admin_executive"
         | "international_partner"
         | "founder"
+      heating_trigger: "manual" | "ai_auto" | "scheduled" | "emergency"
       invoice_status:
         | "draft"
         | "pending"
@@ -33239,6 +38794,7 @@ export type Database = {
         | "access_unlock"
         | "fee"
         | "penalty"
+      zone_status: "idle" | "heating" | "cooling" | "maintenance" | "offline"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -33366,6 +38922,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      alert_severity: ["info", "warning", "critical"],
       app_permission: [
         "users.view",
         "users.edit",
@@ -33409,6 +38966,8 @@ export const Constants = {
         "warehouse_staff",
         "logistics",
         "marketing",
+        "operator",
+        "viewer",
       ],
       bill_type: ["internet", "utility", "phone", "rent", "insurance", "other"],
       company_audit_event_type: [
@@ -33440,6 +38999,7 @@ export const Constants = {
         "international_partner",
         "founder",
       ],
+      heating_trigger: ["manual", "ai_auto", "scheduled", "emergency"],
       invoice_status: [
         "draft",
         "pending",
@@ -33495,6 +39055,7 @@ export const Constants = {
         "fee",
         "penalty",
       ],
+      zone_status: ["idle", "heating", "cooling", "maintenance", "offline"],
     },
   },
 } as const
