@@ -23823,6 +23823,156 @@ export type Database = {
           },
         ]
       }
+      personal_income_entries: {
+        Row: {
+          amount: number
+          category: string
+          created_at: string
+          currency: string
+          description: string | null
+          id: string
+          is_recurring: boolean
+          metadata: Json
+          received_at: string
+          source: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          category?: string
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          is_recurring?: boolean
+          metadata?: Json
+          received_at?: string
+          source: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          category?: string
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          is_recurring?: boolean
+          metadata?: Json
+          received_at?: string
+          source?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      personal_investments: {
+        Row: {
+          asset_name: string
+          asset_type: string
+          buy_price: number
+          created_at: string
+          currency: string
+          current_price: number | null
+          id: string
+          notes: string | null
+          purchase_date: string
+          quantity: number
+          sold: boolean
+          sold_date: string | null
+          sold_price: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          asset_name: string
+          asset_type?: string
+          buy_price: number
+          created_at?: string
+          currency?: string
+          current_price?: number | null
+          id?: string
+          notes?: string | null
+          purchase_date?: string
+          quantity: number
+          sold?: boolean
+          sold_date?: string | null
+          sold_price?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          asset_name?: string
+          asset_type?: string
+          buy_price?: number
+          created_at?: string
+          currency?: string
+          current_price?: number | null
+          id?: string
+          notes?: string | null
+          purchase_date?: string
+          quantity?: number
+          sold?: boolean
+          sold_date?: string | null
+          sold_price?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      personal_stripe_offers: {
+        Row: {
+          active: boolean
+          allow_custom_amount: boolean
+          created_at: string
+          currency: string
+          description: string | null
+          id: string
+          interval: string | null
+          min_amount: number | null
+          mode: string
+          name: string
+          price_amount: number | null
+          stripe_price_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          allow_custom_amount?: boolean
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          interval?: string | null
+          min_amount?: number | null
+          mode?: string
+          name: string
+          price_amount?: number | null
+          stripe_price_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          allow_custom_amount?: boolean
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          interval?: string | null
+          min_amount?: number | null
+          mode?: string
+          name?: string
+          price_amount?: number | null
+          stripe_price_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       personalized_offers: {
         Row: {
           coupon_code: string | null

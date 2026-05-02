@@ -33,6 +33,8 @@ const CompanyOnboarding = lazy(() => import('@/pages/CompanyOnboarding'));
 const AboutPlatform = lazy(() => import('@/pages/AboutPlatform'));
 const MyFinancePage = lazy(() => import('@/pages/MyFinancePage'));
 const PaymentPage = lazy(() => import('@/pages/PaymentPage'));
+const PersonalCenterPage = lazy(() => import('@/pages/PersonalCenterPage'));
+const BuyOfferPage = lazy(() => import('@/pages/BuyOfferPage'));
 
 // Named exports need wrapper
 const LicenseSuccess = lazy(() => import('@/pages/LicenseSuccess').then(m => ({ default: m.LicenseSuccess })));
@@ -59,6 +61,12 @@ function App() {
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/buy/:offerId" element={<BuyOfferPage />} />
+          <Route path="/personal" element={
+            <ProtectedRoute><PersonalCenterPage /></ProtectedRoute>
+          } />
+          <Route path="/payment-success" element={<div className="min-h-screen grid place-items-center text-center p-4"><div><h1 className="text-3xl font-bold mb-2">✅ Sikeres fizetés!</h1><p className="text-muted-foreground">Köszönjük a vásárlást.</p></div></div>} />
+          <Route path="/payment-canceled" element={<div className="min-h-screen grid place-items-center text-center p-4"><div><h1 className="text-3xl font-bold mb-2">Fizetés megszakítva</h1></div></div>} />
           <Route path="/licensing-model" element={
             <ProtectedRoute><LicensingModel /></ProtectedRoute>
           } />
